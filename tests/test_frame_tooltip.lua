@@ -109,7 +109,7 @@ test("teleport tooltip: without room on the right it opens left of the popup", f
     assertEqual(t, 524, "its top level with the button's top")
 end)
 
-test("teleport tooltip: the placer is PlaceBeside, with the button and the popup as its group", function()
+test("teleport tooltip: PlaceOr's body placer is PlaceBeside, with the button and the popup as its group", function()
     -- red under: PlaceAttached on the button (a chrome placement for a body element), or the
     -- button's own rect as the group.
     local _, mock, f, btn = armed()
@@ -183,6 +183,76 @@ test("teleport tooltip: the leave hides it", function()
     btn.__fire("OnLeave")
     scr.restore()
     assertTrue(not tip:IsShown(), "hidden on leave")
+end)
+
+-- ---------------------------------------------------------------------------
+-- LibKa0s-Tooltip-1.0 minor 2 (RV124A-WG): PlaceOr, FollowGrowth, HideFor
+-- ---------------------------------------------------------------------------
+--
+-- The popup's place-or-attach-above wrapper retired onto Tip.PlaceOr (body kind, the popup as the
+-- group), a spell tooltip the client refills after Show is re-placed through Tip.FollowGrowth, and
+-- the leave hides the tooltip only while the button still owns it (Tip.HideFor).
+
+local function spyOn(Tip, name)
+    local calls, real = {}, Tip[name]
+    Tip[name] = function(...)
+        calls[#calls + 1] = { ... }
+        return real(...)
+    end
+    return calls, function() Tip[name] = real end
+end
+
+test("teleport tooltip: the placer is Tip.PlaceOr, a body element beside the popup", function()
+    -- red under: the host's own PlaceBeside-then-attach wrapper (no PlaceOr call), or a kind or
+    -- group other than body / the popup.
+    local _, mock, f, btn = armed()
+    local Tip = mock.LibStub("LibKa0s-Tooltip-1.0")
+    local calls, restore = spyOn(Tip, "PlaceOr")
+    local scr, tip = screen(mock)
+    place(f, 600, 400, 400, 260)
+    place(btn, 700, 500, 24, 24)
+    btn.__fire("OnEnter")
+    restore()
+    scr.restore()
+    assertEqual(#calls, 1, "one PlaceOr per hover")
+    assertEqual(calls[1][1], tip, "on GameTooltip")
+    assertEqual(calls[1][2], btn, "for the hovered button")
+    assertNil(calls[1][3], "the body kind (nil)")
+    assertEqual(calls[1][4], f, "beside the popup, the whole window group")
+end)
+
+test("teleport tooltip: a tooltip that grows after Show is re-placed while the button owns it", function()
+    -- red under: no FollowGrowth, so a late-growing spell tooltip keeps its first point.
+    local _, mock, f, btn = armed()
+    local Tip = mock.LibStub("LibKa0s-Tooltip-1.0")
+    local scr, tip = screen(mock)
+    place(f, 600, 400, 400, 260)
+    place(btn, 700, 500, 24, 24)
+    btn.__fire("OnEnter")
+    local calls, restore = spyOn(Tip, "PlaceBeside")
+    tip:__size(250, 300)
+    tip.__fire("OnSizeChanged", 250, 300)
+    local afterGrowth = #calls
+    tip:SetOwner(mock.UIParent, "ANCHOR_NONE")   -- another frame takes the tooltip
+    tip.__fire("OnSizeChanged", 250, 320)
+    restore()
+    local _, _, _, t = scr.rectOf(tip)
+    scr.restore()
+    assertEqual(afterGrowth, 1, "the growth re-placed it beside the popup once")
+    assertEqual(#calls, 1, "another owner's tooltip is not re-placed for the button")
+    assertEqual(t, 524, "still top level with the button")
+end)
+
+test("teleport tooltip: the leave leaves a tooltip another frame owns", function()
+    -- red under: onTeleportLeave = GameTooltip:Hide() with no owner check.
+    local _, mock, _, btn = armed()
+    local scr, tip = screen(mock)
+    btn.__fire("OnEnter")
+    tip:SetOwner(mock.UIParent, "ANCHOR_NONE")
+    tip:Show()
+    btn.__fire("OnLeave")
+    scr.restore()
+    assertTrue(tip:IsShown(), "another owner's tooltip stays up")
 end)
 
 -- The addon's own placing code (core/, modules/; settings/ is the Settings canvas, which the rule

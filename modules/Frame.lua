@@ -553,29 +553,42 @@ end
 -- WHERE THE TOOLTIP OPENS (LibKa0s#92, AD-92-WG; standalone-windows, *Tooltip placement*). The
 -- button sits in the popup's content, so it is a body element: its tooltip opens beside the
 -- window group (the popup; nothing docks to it), outside its outer edge, right when it fits and
--- otherwise left, its top level with the button's, through LibKa0s-Tooltip-1.0's PlaceBeside,
--- after Show so the real size is measured. When the placer places nothing (geometry it cannot
--- read, or the major absent) the tooltip is attached centered above the button, TIP_GAP up:
--- never the cursor and never a corner offset (the retired owner anchor off the button's right
--- was one). The major is read at call time, so a newer copy another addon loaded is the one used.
+-- otherwise left, its top level with the button's, after Show so the real size is measured. The
+-- place-or-attach chain is LibKa0s-Tooltip-1.0's PlaceOr (minor 2, RV124A-WG): PlaceBeside, else
+-- PlaceAttached, else attached centered above the button, TIP_GAP up; never the cursor and never a
+-- corner offset. FollowGrowth re-places a spell tooltip the client refills after Show, and HideFor
+-- hides it on leave only while the button still owns it. The major is read at call time, so a newer
+-- copy another addon loaded is the one used; with the major absent the tooltip is attached above by
+-- hand and the leave checks the owner itself.
 local TIP_GAP = 2   -- LibKa0s-Tooltip-1.0's TIP_GAP, for the library-less attach
 
-local function placeTeleportTip(tip, btn)
+local function tipLib()
     local Tip = LibStub and LibStub("LibKa0s-Tooltip-1.0", true)
-    local lib = type(Tip) == "table" and type(Tip.PlaceBeside) == "function"
-    if lib and Tip.PlaceBeside(tip, btn, f) then return end
-    tip:ClearAllPoints()
-    tip:SetPoint("BOTTOM", btn, "TOP", 0, (lib and tonumber(Tip.TIP_GAP)) or TIP_GAP)
+    return type(Tip) == "table" and type(Tip.PlaceOr) == "function" and Tip or nil
 end
 
 local function onTeleportEnter(self)
     GameTooltip:SetOwner(self, "ANCHOR_NONE")
     GameTooltip:SetSpellByID(self.__wgSpellID)
     GameTooltip:Show()
-    placeTeleportTip(GameTooltip, self)
+    local Tip = tipLib()
+    if Tip then
+        Tip.PlaceOr(GameTooltip, self, nil, f)
+        if type(Tip.FollowGrowth) == "function" then Tip.FollowGrowth(GameTooltip, self) end
+        return
+    end
+    GameTooltip:ClearAllPoints()
+    GameTooltip:SetPoint("BOTTOM", self, "TOP", 0, TIP_GAP)
 end
 
-local function onTeleportLeave() GameTooltip:Hide() end
+local function onTeleportLeave(self)
+    local Tip = tipLib()
+    if Tip and type(Tip.HideFor) == "function" then
+        Tip.HideFor(GameTooltip, self)
+    elseif GameTooltip:IsOwned(self) then
+        GameTooltip:Hide()
+    end
+end
 
 -- Material-effect trace (debug-logging-§10): log the actual press. The button registers the down
 -- edge as well as the up (see RegisterForClicks in modules/FrameLayout.lua), so the `down` check is what keeps

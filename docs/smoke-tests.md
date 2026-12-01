@@ -20,9 +20,9 @@ number out of use rather than handing it to a new one.
 | PROFILE-1 – PROFILE-14 | [Profiles](#profiles) | The Profiles page, `/wg profile`, persistence, what a switch leaves alone, the page in combat |
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-14 | [Combat](#combat) | Reset popup and Settings registration in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual |
-| POPUP-1 – POPUP-14 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark |
+| POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
 | TEST-1 – TEST-13 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader |
-| TELE-1 – TELE-9 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens |
+| TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-8 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-33 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console |
@@ -491,6 +491,12 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `/wg resetall` → the confirm is a Blizzard StaticPopup, a
   companion, and shows no gear: Accept and Cancel only. Cancel it. Fail: a popup with no gear, a gear
   on the confirm, or a Lua error. Result:
+- **POPUP-16. The lock mark keeps its face through many toggles (RV124A-WG, WidgetsHeader minor 3
+  `SetArt`).** `/wg test notify`, then click the padlock ten times, ending unlocked → each click
+  swaps open and closed padlock with no flicker, the art is the same size and centered on the band
+  every time, and it ends on the **open** padlock. Pick another skin with the popup up, then click it
+  twice more → the padlock keeps that skin's icon color and its size. Fail: a padlock that shrinks,
+  shifts, shows the wrong state, or goes blank, or a Lua error. Result:
 
 ## Test mode
 
@@ -574,6 +580,17 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   the bottom of the screen → the tooltip stays on screen, sliding up only as far as it must. With
   TELE-3's cooldown popup the tooltip opens in the same place. Never at the pointer and never off the
   icon's top-right corner, where it opened before. Result:
+- **TELE-10. The spell tooltip follows the button and leaves other tooltips alone (RV124A-WG,
+  LibKa0s-Tooltip-1.0 minor 2 `PlaceOr`, `FollowGrowth`, `HideFor`).** `/wg test notify` with a
+  teleport you know, the popup in the middle of the screen. Hover the icon → the tooltip opens where
+  TELE-9 says, and if it grows a line or two after it appears (the cooldown text filling in), it stays
+  beside the popup with its top level with the icon's, never hanging off a stale point. Move the
+  pointer off → it hides. Drag the popup to the top edge of the screen and hover again → still beside
+  the popup and on screen. Then hover the icon, and while its tooltip is up press a key that shows
+  another tooltip (or mouse straight onto the title-bar gear, so its "Open settings" tip takes over)
+  → leaving the icon does not hide the gear's tooltip. Fail: a tooltip off the popup's edge after it
+  grows, one left up after the leave, another frame's tooltip hidden by the leave, or a Lua error.
+  Result:
 
 ## Real Group Finder flow
 
@@ -1406,3 +1423,9 @@ the settings page's AceGUI pullouts, which the standard's selected-row rule leav
 sample leader's library-absent copy is gone, so a load without the Sim major shows `Unknown`; with
 the major loaded, as the TOC always does, TEST-13's `Mockshield-Mockrealm` is unchanged and no pass
 mark came off.
+
+Owed from the LibKa0s v1.124.0 adoptions (Ka0sAddonsCommonTasks `docs/2026-12-01-REVENDOR_LIBKA0S_V1_124/`,
+item RV124A-WG): the new TELE-10, the teleport tooltip placed through `PlaceOr`, re-placed as it grows
+and hidden on leave only while the button owns it, and POPUP-16, the lock mark's face repainted
+through its own `SetArt`. TELE-9's placement is unchanged, so it keeps its check. The keybind test
+change is test-only and owes no check.

@@ -13,5 +13,11 @@
   - `ka0s-bounded luacheck .`: 0 warnings / 0 errors in 79 files.
   - `python3 -m unittest discover -s tools/seeds -p 'test_*.py'`: 26 tests OK.
   - The largest own file is modules/Frame.lua at 1286 lines, under the 1500 cap.
-- README Tests badge: still reads 1141, and this commit leaves it alone. The re-vendor edits only the README provenance line and credits; M3 sync-docs owns the badge.
-- Candidates and adoptions: milestone M2 adds `02_CANDIDATES.md`, `03_DECISIONS.md` and `04_EXECUTION_PLAN.md` to this bundle. The run decided them upfront (Ka0sAddonsCommonTasks `docs/2026-12-01-REVENDOR_LIBKA0S_V1_124/00_PLAN.md`).
+- README Tests badge: the re-vendor commit left it at 1141. RV124A-WG sets it to 1149/1149.
+- Candidates and adoptions (milestone M2, decided upfront in Ka0sAddonsCommonTasks `docs/2026-12-01-REVENDOR_LIBKA0S_V1_124/00_PLAN.md`): three candidates, all adopted in one item, RV124A-WG (02_CANDIDATES.md, 03_DECISIONS.md, 04_EXECUTION_PLAN.md):
+  - `placeor`: the teleport tooltip places through Tooltip minor 2's `PlaceOr`, follows late growth through `FollowGrowth`, and the leave hides it only while the button owns it (`HideFor`). The `placeTeleportTip` wrapper is retired, and the library-absent arm stays.
+  - `headerart`: the lock mark repaints through WidgetsHeader minor 3's `SetArt`, so `GetArt` follows the face. The `SetTexture` path stays as the fallback.
+  - `keybindmock`: the keybind cases pass their mock to `Kit.keybindThroughTab` (kit revision 68), and the harness's write to `Kit.__exposedMock` is gone.
+  - Declined: none. No icon is newly drawn, and no issue is filed.
+- RV124A-WG gate: `ka0s-bounded lua tests/run.lua` 1149 passed, 0 failed, 1 skipped, 1150 total; `ka0s-bounded luacheck .` 0 warnings / 0 errors in 79 files; seed unittest 26 OK; the largest own file is modules/Frame.lua at 1299 lines; `tests/perf.lua` runs (recorded only). `docs/test-cases.md` is regenerated and now lists `test_toc_paths`, which the M1 review found missing.
+- Smoke owed: TELE-10 and POPUP-16 (`docs/smoke-tests.md`).

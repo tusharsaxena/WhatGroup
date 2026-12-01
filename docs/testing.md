@@ -155,7 +155,7 @@ labels, the brand), `NS.BINDINGS`, the General strip ending in **Keybindings**, 
 bound through `Kit.keybindThroughTab` reaching `GetBindingKey`, a `SetBinding` showing after
 `UPDATE_BINDINGS`, and the combat refusal. `tests/wow_mock.lua` installs the kit's
 `tests/_kit/mock_bindings.lua` on every build. Because every case builds its own instance, a case
-names its mock to the kit's driver through `T.useBindingMock` (`tests/run.lua`). Capture, conflict
+hands its mock to the kit's driver as `Kit.keybindThroughTab`'s trailing argument (kit revision 68). Capture, conflict
 and sync-debounce cases are the library's and are not repeated here (testing-§8).
 
 Coverage extends past pure logic into the UI and event layers — the popup's
