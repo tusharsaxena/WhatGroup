@@ -71,10 +71,10 @@ write, so only a case naming another skin proves `NS.DEFAULT_SKIN` and
 The suites, in run order: `test_harness`, `test_libka0s`,
 `test_surface_parity`, `test_mediasetup`, `test_envsetup`, `test_util`,
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
-`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`,
-`test_snapshot`, `test_diagnostics`, `test_launcher`, `test_keybinds`, `test_lifecycle`,
+`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`,
+`test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
 `test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
-`test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Seven more run last and arrive with the
+`test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Nine more run last and arrive with the
 vendored kit rather than living in `tests/`, each declared by the pair form
 `{ name = ..., dir = "tests/_kit/" }` (testing-§9): `test_eol` (line-endings-§7), `test_prose`
 (localization-§5, reading this repo's per-file, per-word waivers from `tests/prose_waivers.lua`),
@@ -84,7 +84,11 @@ vendored kit rather than living in `tests/`, each declared by the pair form
 `test_diagnostics` holds the report's sections), `test_lizard_sighted` (automated-tests-§3, the
 cases behind the sighted complexity shadow `run-automated-tests.sh` builds), and `test_skin_values`
 and `test_skin_switch` (skinning-§1, run against `Kit.skinValues` and `Kit.skinSwitch` in
-`tests/run.lua`, the second over the surfaces `tests/skin_surfaces.lua` declares).
+`tests/run.lua`, the second over the surfaces `tests/skin_surfaces.lua` declares), `test_client_globals`
+(no call of a global function the client lacks, read statically from the tracked source), and
+`test_toc_paths` (kit revision 68, LibKa0s#112, toc-file-§5: every `core\`, `modules\` or `settings\`
+path a comment in `WhatGroup.toc` names still exists; the TOC's load-order comments are the only
+lines of it nothing else reads).
 
 `test_libka0s` is the integration suite for the adopted LibKa0s majors: that
 each really registers, that each descriptor is well-formed, that the degraded
@@ -162,7 +166,10 @@ Coverage extends past pure logic into the UI and event layers — the popup's
 field rendering and secure-teleport-button states (`test_frame`, with the master controls, the visibility gate's
 combat transition and Escape in combat in `test_frame_visibility`, and the combat reopen of a
 soft-hidden popup in `test_frame_secure`; the popup's strata, levels and soft-hide mouse rules, on the
-kit's `tests/_kit/mock_layers.lua` recorder, in `test_frame_layers`), the settings
+kit's `tests/_kit/mock_layers.lua` recorder, in `test_frame_layers`; the title-bar marks, the lock
+mark's repaint through the strip's `SetArt` and its `SetTexture` fallback, in `test_frame_header`; the
+teleport tooltip's placement through `LibKa0s-Tooltip-1.0`'s `PlaceOr`, its `FollowGrowth` re-place
+and the `HideFor` leave, in `test_frame_tooltip`), the settings
 panel's deferred build and widget write-back (`test_panel`), the Profiles page and the
 reaction to a profile switch, copy or reset (`test_profiles`), the delayed
 join-notify pipeline (`test_notify`), and the event/hook wiring
