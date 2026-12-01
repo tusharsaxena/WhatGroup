@@ -260,5 +260,8 @@ Kit.run{
         { name = "test_skin_values", dir = "tests/_kit/" },
         { name = "test_skin_switch", dir = "tests/_kit/" },
         { name = "test_client_globals", dir = "tests/_kit/" },
+        -- Kit revision 68's TOC comment-path gate (LibKa0s v1.123.0): every path a WhatGroup.toc
+        -- comment names must resolve.
+        { name = "test_toc_paths", dir = "tests/_kit/" },
     },
 }
