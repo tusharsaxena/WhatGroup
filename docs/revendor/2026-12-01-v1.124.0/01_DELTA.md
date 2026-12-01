@@ -53,7 +53,7 @@ IconBrowser.lua          BROWSER_MINOR 2 -> 3
 Sim.lua                  LibKa0s-Sim-1.0 5 -> 6
 ```
 
-Every other file in the tag's `LibKa0s.xml` kept its minor. There are 23 new files and no cross-major skew, and no `NEEDS_*` floor rises.
+Every other file in the tag's `LibKa0s.xml` kept its minor. There are 21 new files and no cross-major skew, and no `NEEDS_*` floor rises.
 
 ## 3d Diffs
 
@@ -91,7 +91,7 @@ These consumed majors moved: Tooltip (1 -> 2), Widgets (30 -> 31, WidgetsHeader 
 ### Blockers (fixed in the re-vendor commit)
 
 1. **Kit 68 suite inventory.** The new kit suite `test_toc_paths` must be declared in `tests/run.lua`'s suites (`{ name = "test_toc_paths", dir = "tests/_kit/" }`), or `Kit.assertSuiteInventory` fails. `toc_paths.lua` and `mock_foreverdb.lua` are helpers and need no entry. Every path a `WhatGroup.toc` comment names resolves, so the new gate passes.
-2. **The explicit LibKa0s file list.** `tests/loader.lua` lists every `LibKa0s.xml` file in XML order, and `tests/test_harness.lua` checks that order. It gains the 23 new files in XML order: `TooltipBlock.lua` after `Tooltip.lua`; `ForeverDB.lua` and the eleven Verdict files after `Item.lua`; the six Feed files after `Toast.lua`; `WidgetsDragPlace.lua` after `WidgetsBar.lua`; and `OptionsIconChooser.lua` after `OptionsMedia.lua`. Evidence: `diff` of the vendored and v1.124.0 `LibKa0s.xml` file lists. The stale "nothing here adopts it" comment on `Tooltip.lua` is corrected, because modules/Frame.lua uses `PlaceBeside`.
+2. **The explicit LibKa0s file list.** `tests/loader.lua` lists every `LibKa0s.xml` file in XML order, and `tests/test_harness.lua` checks that order. It gains the 21 new files in XML order: `TooltipBlock.lua` after `Tooltip.lua`; `ForeverDB.lua` and the eleven Verdict files after `Item.lua`; the six Feed files after `Toast.lua`; `WidgetsDragPlace.lua` after `WidgetsBar.lua`; and `OptionsIconChooser.lua` after `OptionsMedia.lua`. Evidence: `diff` of the vendored and v1.124.0 `LibKa0s.xml` file lists. The stale "nothing here adopts it" comment on `Tooltip.lua` is corrected, because modules/Frame.lua uses `PlaceBeside`.
 3. **Options 39 instance members.** `OptionsIconChooser.lua` attaches `O.IconChooser`, `O.IconChooserLease`, `O.IconChooserStandDown`, `O.IconChooserStandUp` and `O.IconChooserIsStoodDown` to every instance. `tests/test_surface_parity.lua`'s Options parity must ignore the five, because the degraded Helpers stub in `settings/OptionsSetup.lua` carries no icon-chooser row.
 
 No exact-minor pin on a moved file was found in `tests/`.
