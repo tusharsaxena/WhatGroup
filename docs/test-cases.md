@@ -665,7 +665,7 @@ Total.
 - popup skin: the degraded S.MarkText answers a string a caller can concatenate
 - popup skin: the degraded facade paints a token name with that token's color
 
-### test_frame_header.lua (18)
+### test_frame_header.lua (20)
 
 - popup header: the title bar reads lock · settings · close through W.HeaderButtons
 - popup header: the marks sit right-aligned at the strip's one pitch, close in the corner
@@ -680,20 +680,25 @@ Total.
 - popup header: the lock mark draws unlock and offers to lock while the popup is unlocked
 - popup header: a popup first shown locked builds its lock mark locked
 - popup header: the lock mark's click runs SlashToggleLock and repaints from the profile
+- popup header: the lock mark's recorded art follows its face (WidgetsHeader 3 SetArt)
+- popup header: a mark whose SetArt places nothing still repaints its face
 - popup header: a click under the pointer re-shows the lock mark's tooltip with the new words
 - popup header: the lock mark follows the row whichever surface writes it
 - popup header: a profile switch repaints the lock mark from the incoming profile
 - popup header: the lock mark is the owner's Mark and carries a hover tooltip
 - popup header: with LibKa0s absent the popup builds with no marks and still closes
 
-### test_frame_tooltip.lua (7)
+### test_frame_tooltip.lua (10)
 
 - teleport tooltip: a body element, it opens right of the popup, top level with the button
 - teleport tooltip: without room on the right it opens left of the popup
-- teleport tooltip: the placer is PlaceBeside, with the button and the popup as its group
+- teleport tooltip: PlaceOr's body placer is PlaceBeside, with the button and the popup as its group
 - teleport tooltip: unreadable geometry attaches it centered above the button, never the cursor
 - teleport tooltip: with the Tooltip major absent it is still attached above, never the cursor
 - teleport tooltip: the leave hides it
+- teleport tooltip: the placer is Tip.PlaceOr, a body element beside the popup
+- teleport tooltip: a tooltip that grows after Show is re-placed while the button owns it
+- teleport tooltip: the leave leaves a tooltip another frame owns
 - teleport tooltip: no cursor or corner anchor in the addon's own placing code
 
 ### test_panel.lua (63)
@@ -990,7 +995,7 @@ Total.
 
 - launcher descriptor passes openSkinPicker, which runs the skin verb
 
-### test_keybinds.lua (8)
+### test_keybinds.lua (9)
 
 - keybinds: Bindings.xml files every binding in the addon's own category, labeled, brand-titled
 - keybinds: NS.BINDINGS is the one table, Show window first, each with a localized tooltip
@@ -1000,6 +1005,7 @@ Total.
 - keybinds: a key set on the client's page shows in the tab after UPDATE_BINDINGS
 - keybinds: a second key, set on the client's page, reads '<key> +1' on the one key button
 - keybinds: in combat the tab refuses, and no binding is written or saved
+- keybinds: the cases hand the kit their mock, never through its private field
 
 ### test_lifecycle.lua (46)
 
@@ -1303,6 +1309,11 @@ Total.
 - client globals: every allowlist row has a reason and a finding to excuse
 - client globals: the check is falsifiable, a planted bare call is flagged for both clients
 
+### test_toc_paths.lua (2)
+
+- toc paths: every core/modules/settings path a TOC comment names exists
+- toc paths: the check is falsifiable, a planted stale path fails and a live one passes
+
 ## Totals
 
 | Suite | Cases |
@@ -1325,8 +1336,8 @@ Total.
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
 | test_frame_skin.lua | 26 |
-| test_frame_header.lua | 18 |
-| test_frame_tooltip.lua | 7 |
+| test_frame_header.lua | 20 |
+| test_frame_tooltip.lua | 10 |
 | test_panel.lua | 63 |
 | test_skinsetup.lua | 18 |
 | test_skin_outline.lua | 10 |
@@ -1339,7 +1350,7 @@ Total.
 | test_diagnostics.lua | 20 |
 | test_launcher.lua | 41 |
 | test_launcher_skin_entry.lua | 1 |
-| test_keybinds.lua | 8 |
+| test_keybinds.lua | 9 |
 | test_lifecycle.lua | 46 |
 | test_debuglog.lua | 72 |
 | test_library_lines.lua | 8 |
@@ -1358,5 +1369,6 @@ Total.
 | test_skin_values.lua | 3 |
 | test_skin_switch.lua | 26 |
 | test_client_globals.lua | 3 |
+| test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1141** |
+| **Total** | **1149** |

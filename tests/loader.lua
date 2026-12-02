@@ -27,8 +27,10 @@ local LIBKA0S = {
     -- nothing here adopts it.
     "libs/LibKa0s/CorePixel.lua",
     -- New in LibKa0s v1.105.0: the tooltip placement major (Tooltip minor 1, LibKa0s#92).
-    -- Nothing here adopts it yet.
+    -- modules/Frame.lua places the teleport button's tooltip through it (PlaceBeside).
     "libs/LibKa0s/Tooltip.lua",
+    -- New in LibKa0s v1.123.0: the tooltip block major (TooltipBlock minor 1). Nothing here adopts it.
+    "libs/LibKa0s/TooltipBlock.lua",
     "libs/LibKa0s/Env.lua",
     -- New in LibKa0s v1.55.0: three majors. Compat is looked up by core/Compat.lua; Bus and Schema
     -- are not adopted. The client loads every file of the XML, so this list carries all three in
@@ -41,10 +43,31 @@ local LIBKA0S = {
     "libs/LibKa0s/Schema.lua",
     "libs/LibKa0s/Pool.lua",
     "libs/LibKa0s/Item.lua",
+    -- New in LibKa0s v1.114.0: the ForeverDB major; in v1.119.0 the Verdict major with its ten
+    -- peeled files. Nothing here adopts either; the client loads every file of the XML.
+    "libs/LibKa0s/ForeverDB.lua",
+    "libs/LibKa0s/Verdict.lua",
+    "libs/LibKa0s/VerdictConstants.lua",
+    "libs/LibKa0s/VerdictClassData.lua",
+    "libs/LibKa0s/VerdictTierTokens.lua",
+    "libs/LibKa0s/VerdictEvaluate.lua",
+    "libs/LibKa0s/VerdictReads.lua",
+    "libs/LibKa0s/VerdictCollect.lua",
+    "libs/LibKa0s/VerdictFacts.lua",
+    "libs/LibKa0s/VerdictScore.lua",
+    "libs/LibKa0s/VerdictGear.lua",
+    "libs/LibKa0s/VerdictSettings.lua",
     -- New in LibKa0s v1.75.0: the stateless LibCustomGlow-1.0 driver (Glow minor 1). Nothing here adopts it.
     "libs/LibKa0s/Glow.lua",
     -- New in LibKa0s v1.79.0: the Toast major (Toast minor 1). Nothing here adopts it.
     "libs/LibKa0s/Toast.lua",
+    -- New in LibKa0s v1.121.0: the Feed major and its peeled files (FeedRowFit and FeedPreview in v1.124.0). Nothing here adopts it.
+    "libs/LibKa0s/Feed.lua",
+    "libs/LibKa0s/FeedModel.lua",
+    "libs/LibKa0s/FeedRow.lua",
+    "libs/LibKa0s/FeedRowFit.lua",
+    "libs/LibKa0s/FeedInput.lua",
+    "libs/LibKa0s/FeedPreview.lua",
     -- New in LibKa0s v1.96.0: the Callout major and its settings rows (Callout, CalloutSettings), and in
     -- v1.99.0 the WaypointArrow major and its rows (WaypointArrow, WaypointArrowSettings). Nothing here
     -- adopts either; the client loads every file of the XML.
@@ -107,6 +130,9 @@ local LIBKA0S = {
     -- are W.HeaderButtons' (modules/FrameLayout.lua, AD-86-WG); nothing here adopts W.Bar.
     "libs/LibKa0s/WidgetsHeader.lua",
     "libs/LibKa0s/WidgetsBar.lua",
+    -- New in LibKa0s v1.123.0: the DragHandle place spec (WidgetsDragPlace minor 1, LibKa0s#120).
+    -- The popup is a title-bar-dragged window, not a DragHandle anchor; nothing here adopts it.
+    "libs/LibKa0s/WidgetsDragPlace.lua",
     "libs/LibKa0s/DebugLog.lua",
     -- New in LibKa0s v1.60.0: DebugLog's second file, the diagnostics report (debug-logging-§14).
     -- It attaches to the DebugLog shell, so it loads right after it, as the XML has it.
@@ -164,6 +190,9 @@ local LIBKA0S = {
     "libs/LibKa0s/OptionsSwitch.lua",
     -- New in LibKa0s v1.83.0: the Ka0sMedia_* picker widgets.
     "libs/LibKa0s/OptionsMedia.lua",
+    -- New in LibKa0s v1.123.0: the icon chooser row (OptionsIconChooser minor 1). This addon has no
+    -- icon choice and adopts nothing from it.
+    "libs/LibKa0s/OptionsIconChooser.lua",
     -- New in LibKa0s v1.86.0: the new major LibKa0s-IconBrowser-1.0 (IconBrowserSources,
     -- IconBrowserWindow and IconBrowser, minor 1 each), after OptionsMedia in LibKa0s.xml. This addon
     -- has no icon chooser and adopts nothing from it; the client loads every file of the XML.

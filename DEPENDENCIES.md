@@ -197,10 +197,11 @@ Stated explicitly, because each of these is a reasonable guess that happens to b
 - **No test dependency beyond `git` and a shell.** The suites `require` nothing outside `tests/`, and
   every shell-out needs only `git` or a POSIX shell, because the collection takes no LuaFileSystem
   dependency: `tests/_kit/inventory.lua`'s `listDir` lists a directory with `ls -A` (`dir /b` on
-  cmd.exe); `tests/test_register.lua`'s `glob` globs with `ls -1`; the doc-structure, lint-config, prose
-  and layout-cap gates read the tracked set with `git ls-files` (`tests/test_doc_structure.lua`'s `trackedMarkdown`,
+  cmd.exe); `tests/test_register.lua`'s `glob` globs with `ls -1`; the doc-structure, lint-config, prose,
+  layout-cap, client-globals and TOC-path gates read the tracked set with `git ls-files` (`tests/test_doc_structure.lua`'s `trackedMarkdown`,
   `tests/test_lintconfig.lua`'s `trackedLua`, `tests/_kit/test_prose.lua`'s `trackedPaths`,
-  `tests/_kit/test_layout_cap.lua`'s `trackedFiles`); `--jobs` fans the suites out as backgrounded `sh` children
+  `tests/_kit/test_layout_cap.lua`'s `trackedFiles`, `tests/_kit/client_globals.lua`'s `CG.collect`,
+  `tests/_kit/toc_paths.lua`'s `TP.collect`, kit revision 68); `--jobs` fans the suites out as backgrounded `sh` children
   (`tests/_kit/framework.lua`'s `spawnShards`, run through `os.execute`, with `nproc` in its `cpuCount` for `--jobs auto`); and the
   vendored-payload gate reads the sibling checkout with `git` — `tests/_kit/vendor_sync.lua`'s `gitOut`
   (the `git -C <sibling> …` runner behind its `show` and `ls-tree` reads) and `gitShowMany`

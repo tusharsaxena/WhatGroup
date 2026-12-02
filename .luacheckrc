@@ -66,7 +66,7 @@ read_globals = {
   "wipe", "tinsert",
 }
 
--- The harness publishes its exposed table under a per-repo global, written at tests/run.lua:97 and
+-- The harness publishes its exposed table under a per-repo global, written at tests/run.lua:109 and
 -- read by every suite file. It is declared HERE rather than in the top-level `read_globals` on
 -- purpose: a name granted at the top level is granted to core/, modules/ and settings/ as much as
 -- to a suite, and no shipped file may ever reach for the test harness. `globals` rather than

@@ -73,16 +73,20 @@ local function buildMarks(f, titleBar, dismissPopup)
     })
 end
 
---- Repaint the lock mark on `f` (the popup) from profile.locked: its art through NS.Icon and its
---- `__tip`, which the mark reads on each hover. A popup without marks (no library) is left alone.
+--- Repaint the lock mark on `f` (the popup) from profile.locked: its art through the mark's own
+--- SetArt (WidgetsHeader minor 3, which keeps GetArt and the crop in step; RV124A-WG), else through
+--- NS.Icon on an older copy's mark, and its `__tip`, which the mark reads on each hover. A popup
+--- without marks (no library) is left alone.
 function FrameLayout.PaintLock(f)
     local hb = f and rawget(f, "headerButtons")
     local b = hb and hb.extras and hb.extras.lock
     if not b then return end
     local icon, tip = lockLook(isLocked())
     b.__tip = tip
-    local path = b.icon and NS.Icon(icon)
-    if path then b.icon:SetTexture(path) end
+    if not (type(b.SetArt) == "function" and b:SetArt(icon)) then
+        local path = b.icon and NS.Icon(icon)
+        if path then b.icon:SetTexture(path) end
+    end
     -- The library's showTip reads `__tip` on OnEnter only, so a tip already up on the mark (the
     -- pointer still on it after a click) is re-shown with the new words. Not protected: safe in combat.
     local tipFrame = GameTooltip

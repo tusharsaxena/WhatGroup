@@ -218,6 +218,34 @@ test("popup header: the lock mark's click runs SlashToggleLock and repaints from
     assertEqual(art(b), NS.Icon("unlock"))
 end)
 
+test("popup header: the lock mark's recorded art follows its face (WidgetsHeader 3 SetArt)", function()
+    -- red under: PaintLock writing the texture by hand, so GetArt keeps the build-time face.
+    local NS, _, mock = T.bootAddon()
+    shown(NS, mock)
+    local b = lockMark(mock)
+    assertEqual(b:GetArt(), "unlock", "built unlocked")
+    local calls, realSetArt = {}, b.SetArt
+    b.SetArt = function(self, icon, ...) calls[#calls + 1] = icon; return realSetArt(self, icon, ...) end
+    b.__scripts.OnClick(b, "LeftButton")
+    assertEqual(calls[#calls], "lock", "the repaint goes through the mark's SetArt")
+    assertEqual(b:GetArt(), "lock", "the recorded art says lock")
+    assertEqual(art(b), NS.Icon("lock"), "and the face draws it")
+    b.__scripts.OnClick(b, "LeftButton")
+    assertEqual(b:GetArt(), "unlock", "and back")
+    assertEqual(art(b), NS.Icon("unlock"))
+end)
+
+test("popup header: a mark whose SetArt places nothing still repaints its face", function()
+    -- red under: a SetArt-only repaint, which leaves the mark drawing the old state when SetArt
+    -- answers false (no Media copy resolves the art; an older copy's mark is caught the same way).
+    local NS, _, mock = T.bootAddon()
+    shown(NS, mock)
+    local b = lockMark(mock)
+    b.SetArt = function() return false end
+    b.__scripts.OnClick(b, "LeftButton")
+    assertEqual(art(b), NS.Icon("lock"), "the face draws lock through the fallback")
+end)
+
 --- A tooltip stand-in that tracks its owner and its text, so a hovered mark's tip is assertable.
 local function recordingTip(mock)
     local tip = { shown = false }
