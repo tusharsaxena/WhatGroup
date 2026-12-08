@@ -333,9 +333,12 @@ function()
     end
 
     -- Now reach the handlers the client can no longer reach, and the two one-way hooks with them.
-    mock.__fireUnconditional(NS.addon, "GROUP_ROSTER_UPDATE", "GROUP_ROSTER_UPDATE")
-    mock.__fireUnconditional(NS.addon, "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_DISABLED")
-    mock.__fireUnconditional(NS.addon, "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_ENABLED")
+    -- Each fire must REACH a handler: the kit answers 0 when it had nothing to fire at, and the
+    -- zero-write assertions below would then be measuring the harness's silence, not the addon's.
+    -- red under: rename OnCombatStateChanged (the fire reaches nothing).
+    for _, ev in ipairs({ "GROUP_ROSTER_UPDATE", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
+        assertTrue(mock.__fireUnconditional(NS.addon, ev, ev) >= 1, ev .. " reached a handler")
+    end
     NS.addon:OnApplyToGroup(100)
     NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "applied")
     NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "inviteaccepted")
