@@ -1457,4 +1457,5 @@ Owed from the LibKa0s v1.129.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-08
 item RV-WhatGroup): the new SKIN-44, the skin notice's combat retry now armed by the library's
 `O.SkinNoticeArm` through this addon's AceTimer. The rest of the release reaches this addon as
 hygiene: no member it calls changed shape, the popup's header marks draw as before (no tint is set),
-and no pass mark came off.
+and no pass mark came off. The popup title's brand span is now built by the facade's `S.Escape`
+with the same bytes (SKIN-1 and the skin-switch title checks cover it).

@@ -40,8 +40,6 @@ local addonName, NS = ...
 --   NS.SKIN_SOURCE_OPTIONS  the source row's values, and NS.SKIN_OPTIONS the skin row's (every
 --   NS.SKIN_OPTIONS         registered skin, in the library's order). settings/Schema.lua reads both.
 --   NS.SKIN_FALLBACK        the host copy of the Ka0s Default tokens the degraded facade answers.
---   NS.SkinEscape(name)     a color token as a "|cffrrggbb" escape, rounded to the byte, so markup
---                           written as a literal keeps its bytes on Ka0s Default (|cffffd700).
 --   NS.SkinPaintAce(w)      an AceGUI widget this addon acquired itself, painted for this owner:
 --   NS.SkinPaintAceTree(c)  `Skin:PaintAce` / `Skin:PaintAceTree` with the owner bound (the facade
 --                           carries neither). Release restores stock. The addon sets no
@@ -120,16 +118,6 @@ NS.SKIN_FALLBACK = {
     ["text.highlight"] = { 1, 1, 1, 1 },             -- the popup's field values (modules/FrameSkin.lua)
 }
 for name, def in pairs(NS.SKIN_TOKENS) do NS.SKIN_FALLBACK[name] = def.default end
-
---- A color token as a "|cffrrggbb" escape, each channel rounded to the nearest byte, so markup a
---- call site wrote as a literal keeps its bytes on Ka0s Default. nil for a token the skin leaves
---- alone. Read at call time: a cached escape would stay in the old skin after a switch.
-function NS.SkinEscape(name)
-    local r, g, b = NS.Skin.Color(name)
-    if r == nil then return nil end
-    local function byte(v) return math.floor(v * 255 + 0.5) end
-    return ("|cff%02x%02x%02x"):format(byte(r), byte(g), byte(b))
-end
 
 -- The Font outline modes (LibKa0s-Skin-1.0 minor 9's OUTLINE_MODES), with the Skin tab's words.
 NS.SKIN_OUTLINE_OPTIONS = {

@@ -16,7 +16,7 @@ surface carries a typed look value.
   popup's FFD700 gold, following `title.text` and `text.heading`) and `wg.placeholder` (its 888888
   gray, following `text.disabled`). Each keeps Ka0s Default's exact pixel and follows its role token
   under every other skin (the rollout's X1, X2 and X12). It publishes `NS.Skin` (the owner's facade),
-  `NS.SkinEscape`, `NS.SkinPaintAce` / `NS.SkinPaintAceTree`, and `NS.ApplySkinChoice` /
+  `NS.SkinPaintAce` / `NS.SkinPaintAceTree`, and `NS.ApplySkinChoice` /
   `NS.ApplySkinIgnore` / `NS.ApplySkinOverride` / `NS.ApplySkinOutline`. Its degraded arm answers
   every facade name from `NS.SKIN_FALLBACK`, a host copy of the Ka0s Default tokens the addon reads,
   which `tests/test_skinsetup.lua` holds to the library's values; `tests/test_surface_parity.lua`
@@ -48,7 +48,7 @@ surface carries a typed look value.
   `fromSkin` on the icon's Texture, which the library hangs on a plain child of the secure button, the labels in `wg.label`, the values in `text.highlight`, the placeholders and the teleport note in
   `wg.placeholder`, and **Close** as the skin's `Button` (the flat control under Ka0s Default too,
   inventory D4). Its `OnLooksChanged` hook does the two things the library cannot replay: it re-sets
-  the title, whose "WhatGroup" span is a `NS.SkinEscape("wg.brand")` escape, and it re-anchors the
+  the title, whose "WhatGroup" span is the facade's `S.Escape("wg.brand", …)`, and it re-anchors the
   **secure teleport button** beside its label, because a skin's font moves the label and the offset
   is read from where the label renders. `SetPoint` on the secure button is refused in combat, so the
   anchor waits on the popup's combat-end queue (key `teleportAnchor`). While the addon stands down

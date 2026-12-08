@@ -87,8 +87,8 @@ test("skin seam: the owner tokens draw today's exact pixels under Ka0s Default",
         assertTrue(near(r, rgb[1]) and near(g, rgb[2]) and near(b, rgb[3]), name .. ": Ka0s Default value")
         assertTrue(a == nil or a == 1, name .. ": opaque")
     end
-    assertEqual(NS.SkinEscape("wg.label"), "|cffffd700", "the label gold, byte for byte")
-    assertEqual(NS.SkinEscape("wg.placeholder"), "|cff888888", "the placeholder gray, byte for byte")
+    assertEqual(NS.Skin.Escape("wg.label", ""), "|cffffd700|r", "the label gold, byte for byte")
+    assertEqual(NS.Skin.Escape("wg.placeholder", ""), "|cff888888|r", "the placeholder gray, byte for byte")
 end)
 
 test("skin seam: each owner token follows its library role token under another skin", function()
@@ -367,7 +367,7 @@ test("skin seam: without the library the facade answers Ka0s Default and applies
     assertFalse(S.IsEnabled())
     local r, g, b = S.Color("wg.label")
     assertTrue(near(r, 1) and near(g, 215 / 255) and near(b, 0), "the degraded label gold")
-    assertEqual(degraded.SkinEscape("wg.placeholder"), "|cff888888")
+    assertEqual(degraded.Skin.Escape("wg.placeholder", ""), "|cff888888|r")
     local changed, reload = degraded.ApplySkinChoice("ka0s", "obsidian")
     assertFalse(changed)
     assertFalse(reload)
@@ -380,8 +380,7 @@ test("skin seam: the degraded Escape wraps text as the live facade does", functi
     local live = T.newAddon()
     local degraded = T.newAddon{ skip = T.loadAddon.libFiles }
     assertEqual(degraded.Skin.Escape("wg.label", "x"), "|cffffd700x|r", "the degraded label gold")
-    assertEqual(live.Skin.Escape("wg.label", "x"), live.SkinEscape("wg.label") .. "x|r",
-        "the live facade answers the same shape")
+    assertEqual(live.Skin.Escape("wg.label", "x"), "|cffffd700x|r", "the live facade's Ka0s Default")
     assertEqual(degraded.Skin.Escape("wg.label", "x"), live.Skin.Escape("wg.label", "x"),
         "both arms agree under Ka0s Default")
     assertEqual(degraded.Skin.Escape("wg.unknown", 7), "7", "no copy: the text alone")

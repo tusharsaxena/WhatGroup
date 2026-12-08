@@ -66,7 +66,9 @@ local anchored = {}   -- the x, y last applied, so a switch that moved nothing q
 local painted = {}    -- [fs] = the token a value string last took (FrameSkin.Value)
 
 function FrameSkin.Title(fs)
-    fs:SetText((NS.SkinEscape("wg.brand") or "") .. L["WhatGroup"] .. "|r — " .. L["Group Info"])
+    -- The brand span in wg.brand through the facade's S.Escape (LibKa0s Skin minor 19), which the
+    -- degraded facade answers too. Read at call time: a cached escape would keep the old skin.
+    fs:SetText(NS.Skin.Escape("wg.brand", L["WhatGroup"]) .. " — " .. L["Group Info"])
 end
 
 function FrameSkin.Label(fs) NS.Skin.Text(fs, "wg.label") end

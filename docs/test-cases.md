@@ -641,9 +641,10 @@ Total.
 - layers: the owed Hide at combat end leaves the controls ready for the next show
 - layers: no SetFrameStrata literal and no absolute SetFrameLevel in core, modules or settings
 
-### test_frame_skin.lua (26)
+### test_frame_skin.lua (27)
 
 - popup skin: the title's brand span reads wg.brand, FFD700 byte for byte on Ka0s Default
+- popup skin: without the library the title carries the same bytes
 - popup skin: every field label is painted in wg.label, with no inline color
 - popup skin: values read text.highlight, and every placeholder wg.placeholder
 - popup skin: the teleport note is painted in wg.placeholder, its text plain
@@ -1349,7 +1350,7 @@ Total.
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
-| test_frame_skin.lua | 26 |
+| test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_panel.lua | 63 |
@@ -1385,4 +1386,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1163** |
+| **Total** | **1164** |
