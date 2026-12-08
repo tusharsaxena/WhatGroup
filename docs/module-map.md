@@ -47,6 +47,10 @@ Where each responsibility lives in the source tree. Pair this map with the actua
 | `docs/automated-tests/RESULTS.md` | **Generated** one-row-per-run record across all four suites, with the complexity watch list (automated-tests-§4) — one file overwritten in place, so its git history is the trend line. Regenerated and its diff read at **every release**, never a commit gate. Never hand-edit it. |
 | `docs/*.md` | Topic-specific deep dives (this file is one of them). |
 
+## Clients
+
+The per-client feature table's place (clients-§4). All features serve Retail; the addon is Retail-only by owner decision. Its core is the Premade Group Finder, and the `C_LFGList` apply, application and search-result surface it captures from is retail-specific, as is the `Settings.RegisterCanvasLayoutCategory` panel shape. The same reason is recorded in [scope.md → Out of scope](./scope.md#out-of-scope) and in the README's supported-clients sentence.
+
 ## Load order
 
 `WhatGroup.toc` is the source of truth. Order is dependency, not alphabetical:

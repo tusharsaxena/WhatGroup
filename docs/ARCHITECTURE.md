@@ -48,7 +48,7 @@ LFG events ─▶ capture pipeline ─▶ pendingInfo
 
 | Subsystem | Lives in | Read |
 |-----------|----------|------|
-| Per-file responsibility map | `WhatGroup.toc`, `core/WhatGroup.lua`, `defaults/TeleportSpells.lua`, `settings/Schema.lua`, `settings/Panel.lua`, `modules/Frame.lua` | [docs/module-map.md](./module-map.md) |
+| Per-file responsibility map, and the per-client feature statement (Retail-only by owner decision, clients-§4) | `WhatGroup.toc`, `core/WhatGroup.lua`, `defaults/TeleportSpells.lua`, `settings/Schema.lua`, `settings/Panel.lua`, `modules/Frame.lua` | [docs/module-map.md](./module-map.md) |
 | Boundary decisions (in / out of scope, resolved choices) | — | [docs/scope.md](./scope.md) |
 | LFG capture pipeline + queue mechanics + the details chat link's click route | `core/WhatGroup.lua` | [docs/data-flow.md](./data-flow.md) |
 | Settings schema, panel wiring, helpers, db.profile shape | `settings/SchemaSetup.lua`, `settings/Schema.lua`, `settings/OptionsSetup.lua`, `settings/Panel.lua` | [docs/settings-panel.md](./settings-panel.md) |
