@@ -1129,9 +1129,10 @@ local APPLICATION_ENDED = {
     failed            = true,
 }
 
--- The two short status arms live out here rather than inline. The handler is the file's most
--- complex function and sits at the CCN 15 ceiling (`automated-tests-§3`, `performance-§10`); the "inviteaccepted" arm is the
--- one that has to be read as a whole, so the other two pay for it by being named instead.
+-- The two short status arms live out here rather than inline. The handler is among the file's most
+-- complex functions, near the CCN 15 ceiling (`automated-tests-§3`, `performance-§10`); the
+-- "inviteaccepted" arm is the one that has to be read as a whole, so the other two pay for it by
+-- being named instead.
 
 -- Move the capture off its search-result key and onto the application id the server has just
 -- minted for it. Nothing under that key is not an error: the apply may have happened with the
