@@ -38,6 +38,8 @@ Start here, then read the docs:
   `data-flow.md`, `common-tasks.md`, `smoke-tests.md`, …), registered in `docs/ARCHITECTURE.md` ->
   `## Documentation map`.
 - **`DEPENDENCIES.md`** — the toolchain contract: what to install to build, run, test or release.
+- **`docs/adoption-declines.md`** — every LibKa0s module or surface this addon declined. A new
+  adoption decline is a row there, never a GitHub issue.
 
 Green gate before every commit: `lua tests/run.lua`,
 `~/.claude/dev-copilot/bin/ka0s-bounded luacheck .` (0/0; the kit bounds the suite on load, and

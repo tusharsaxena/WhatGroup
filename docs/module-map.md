@@ -145,6 +145,7 @@ Libs are copied as-is from Ka0s KickCD (`/mnt/d/Profile/Users/Tushar/Documents/G
   - [frame.md](./frame.md) — popup dialog, its title-bar marks
   - [skins.md](./skins.md) — how the addon wears a LibKa0s skin: the owner seam, the popup's look, the first-run picker, the gates
   - [tooltips.md](./tooltips.md) — every tooltip the popup shows and who places it
+  - [adoption-declines.md](./adoption-declines.md) — the LibKa0s modules and surfaces declined, and when to revisit each
   - [stand-down.md](./stand-down.md) — what disabled means: the latch, its two holds, what goes down and what survives
   - [compat-layer.md](./compat-layer.md) — the nine `core/Compat.lua` shims and each one's degrade default
   - [midnight-quirks.md](./midnight-quirks.md) — Blizzard-API gotchas
