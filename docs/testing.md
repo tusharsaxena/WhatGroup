@@ -232,6 +232,17 @@ notification actually printed. Firing a recorded post-hook by hand skips the
 body that stood between the click and the addon in the 2026-09-12 report, and
 every case passed while the link did nothing in the client.
 
+An eighth is the **combat refusal on a protected subtree**. During
+`mock.combat`, a call that changes the visibility or geometry of a frame that is
+protected or holds a protected descendant (`Show`, `Hide`, `SetPoint`,
+`ClearAllPoints`, `SetSize`, `SetWidth`, `SetHeight`, `SetScale`,
+`StartMoving`) is refused and recorded as `"<frame>:<Verb>()"` in
+`mock.blocked`. Each entry is one `ADDON_ACTION_BLOCKED` the client would raise.
+The popup parents the secure teleport button, so it is such a frame. Until
+2026-12-08 only `Show` and `Hide` were modeled. That let a combat drag of the
+title bar and the geometry guards in `ApplyFrameSize`, `ApplyFrameScale` and
+`ResetFramePosition` go untested (WHG-4).
+
 `_G` points back at the mock table itself, because `settings/Panel.lua` and the
 library both read several APIs through an explicit `_G.` — without it
 `Settings.Register` silently early-returns and the whole panel merely *looks*

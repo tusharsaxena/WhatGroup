@@ -660,6 +660,34 @@ test("frame: the deferred show restores a pendingInfo cleared during the wait", 
     assertEqual(fields(mock).group:GetText(), "Group Before Combat")
 end)
 
+test("frame: size, scale and reset position are refused in combat, never blocked", function()
+    -- The popup parents the secure teleport button, so the client refuses geometry on it during
+    -- lockdown. The mock models that refusal (tests/wow_mock.lua `blockedIn`); this pins the three
+    -- combat guards in modules/Frame.lua against it.
+    -- red under: drop the InCombatLockdown guard from ApplyFrameSize, ApplyFrameScale or
+    -- ResetFramePosition.
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()          -- built out of combat
+    local f = popup(mock)
+    local w, h, scale, points = f:GetWidth(), f:GetHeight(), f:GetScale(), f:GetNumPoints()
+    mock.combat = true
+    NS.addon.db.profile.scale = 1.5
+    NS.addon:ApplyFrameSize()
+    NS.addon:ApplyFrameScale()
+    NS.addon:ResetFramePosition()
+    assertEqual(#mock.blocked, 0, "no geometry call reached the protected subtree in combat")
+    assertEqual(f:GetWidth(), w)
+    assertEqual(f:GetHeight(), h)
+    assertEqual(f:GetScale(), scale)
+    assertEqual(f:GetNumPoints(), points)
+
+    -- The mock does see a geometry call that is not guarded, so the zero above means something.
+    f:SetSize(10, 10)
+    assertEqual(mock.blocked[1], "WhatGroupFrame:SetSize()", "the mock records an unguarded resize")
+    mock.combat = false
+end)
+
 test("frame: repeated in-combat shows queue exactly one deferred show", function()
     local NS, _, mock = T.enableAddon()
     mock.combat = true

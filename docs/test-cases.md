@@ -511,7 +511,7 @@ Total.
 - notify: the Role row is omitted when no role is known
 - notify: the Role row follows the Leader row
 
-### test_frame.lua (61)
+### test_frame.lua (62)
 
 - frame: nothing is created at addon load
 - frame: the first ShowFrame builds and shows the popup
@@ -557,6 +557,7 @@ Total.
 - frame: a first show in combat defers the build and says so
 - frame: leaving combat builds the deferred popup
 - frame: the deferred show restores a pendingInfo cleared during the wait
+- frame: size, scale and reset position are refused in combat, never blocked
 - frame: repeated in-combat shows queue exactly one deferred show
 - frame: a show requested in combat is deferred, not forced
 - frame: a popup held at alpha 0 comes back in combat without a Show
@@ -1331,7 +1332,7 @@ Total.
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
 | test_notify.lua | 55 |
-| test_frame.lua | 61 |
+| test_frame.lua | 62 |
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
@@ -1371,4 +1372,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1149** |
+| **Total** | **1150** |
