@@ -772,7 +772,7 @@ Total.
 - panel: the Test notification button names its run and its preview (WHA-L08)
 - panel: the header Defaults tooltip is the library's Reset all settings wording (WHA-L12)
 
-### test_skinsetup.lua (19)
+### test_skinsetup.lua (23)
 
 - skin seam: the owner is the folder name, registered at file load, and NS.Skin is its facade
 - skin seam: the read answers Ka0s Default before the profile store exists
@@ -793,6 +793,10 @@ Total.
 - skin seam: the host copy of Ka0s Default equals the library's, token for token
 - skin seam: without the library the facade answers Ka0s Default and applies nothing
 - skin seam: the degraded Escape wraps text as the live facade does
+- skin notice: repeated combat asks arm one AceTimer retry, which asks again
+- skin notice: the retry stops once the ask no longer answers combat
+- skin notice: NS.HideSkinPicker puts out the armed retry
+- skin notice: stood down, the ask records only, answers standdown and arms nothing
 
 ### test_skin_outline.lua (10)
 
@@ -1349,7 +1353,7 @@ Total.
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_panel.lua | 63 |
-| test_skinsetup.lua | 19 |
+| test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
 | test_skin_verb.lua | 7 |
@@ -1381,4 +1385,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1159** |
+| **Total** | **1163** |

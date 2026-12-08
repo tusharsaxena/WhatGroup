@@ -104,7 +104,7 @@ launcher's row is global: [docs/settings-panel.md](./settings-panel.md).
 
 **Named non-setting state, second entry.** `db.global.minimap.minimapPos`, the angle the player dragged the button to. **Owner:** LibDBIcon-1.0, handed the whole `db.global.minimap` table at `Register`. Its sibling `hide` IS a row, whose `set` moves that key rather than the section — which is what stops the dragged angle being flattened.
 
-**Named non-setting state, third entry.** `db.global.skinNotice`, the newest skin-notice version this account has recorded (a number; no row, no control). **Owner:** `core/SkinSetup.lua`'s `noticeStore`. **Writer:** `noticeStore.set`, called only by LibKa0s `O.SkinNotice` from `NS.MaybeShowSkinNotice`.
+**Named non-setting state, third entry.** `db.global.skinNotice`, the newest skin-notice version this account has recorded (a number; no row, no control). **Owner:** `core/SkinSetup.lua`'s `noticeStore`. **Writer:** `noticeStore.set`, called only by LibKa0s `O.SkinNotice`, through the `O.SkinNoticeArm` handle `NS.MaybeShowSkinNotice` builds.
 
 **No structural registry (`architecture-§5`).** WhatGroup holds no collection whose members the
 player creates or deletes: every profile value is a fixed schema row, so there is no registry writer

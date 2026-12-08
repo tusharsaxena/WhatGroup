@@ -26,7 +26,7 @@ number out of use rather than handing it to a new one.
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-33 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console |
-| SKIN-1 – SKIN-42 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
+| SKIN-1 – SKIN-44 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
 | LOC-1 – LOC-6 | [Non-English client](#non-english-client) | A deDE or frFR client, and the `IsSpellKnown` readers |
 
@@ -1237,6 +1237,15 @@ Default is SKIN-1's list and nothing else.
   unchanged. Fail: a new profile on any other skin, a stored choice rewritten, or a Lua error.
   Result:
 
+- **SKIN-44. The skin notice waits out combat through the library's retry (LibKa0s v1.129.0,
+  O.SkinNoticeArm, LIB-PCS-25).** With WhatGroup the only Ka0s addon enabled, `/run
+  WhatGroupDB.global.skinNotice = nil`, log out, and log back in beside a training dummy; attack it
+  at once, before the login start fires → no picker in combat; leave combat → the skin picker shows
+  within about five seconds, once. Repeat, typing `/wg disable` while still in combat → leave
+  combat and wait ten seconds: no picker. Fail: a picker in combat, a picker twice, a picker on a
+  disabled addon, or a Lua error.
+  Result:
+
 ## Library-absent install
 
 Quit the game and rename `Interface/AddOns/WhatGroup/libs/LibKa0s` to `libs/LibKa0s.off` first,
@@ -1443,3 +1452,9 @@ item RV124A-WG): the new TELE-10, the teleport tooltip placed through `PlaceOr`,
 and hidden on leave only while the button owns it, and POPUP-16, the lock mark's face repainted
 through its own `SetArt`. TELE-9's placement is unchanged, so it keeps its check. The keybind test
 change is test-only and owes no check.
+
+Owed from the LibKa0s v1.129.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-08-COLLECTION_SWEEP/`,
+item RV-WhatGroup): the new SKIN-44, the skin notice's combat retry now armed by the library's
+`O.SkinNoticeArm` through this addon's AceTimer. The rest of the release reaches this addon as
+hygiene: no member it calls changed shape, the popup's header marks draw as before (no tint is set),
+and no pass mark came off.

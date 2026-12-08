@@ -174,8 +174,9 @@ test("parity: the Options helpers stub carries the whole live surface", function
         "IconChooser", "IconChooserLease", "IconChooserStandDown", "IconChooserStandUp",
         "IconChooserIsStoodDown",
         -- OptionsSkinPickerQueue minor 2 (LibKa0s v1.129.0): the skin notice's combat retry. The
-        -- skin notice runs only through the library (NS.MaybeShowSkinNotice answers "unavailable"
-        -- without it), so no degraded caller reaches it; a stub copy would be a second retry timer.
+        -- one caller, NS.MaybeShowSkinNotice, asks for it behind a type check and answers
+        -- "unavailable" without it, so no degraded caller reaches it; a stub copy would be a second
+        -- retry timer.
         "SkinNoticeArm",
     })
 end)

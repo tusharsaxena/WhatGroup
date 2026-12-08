@@ -233,7 +233,7 @@ test("disabled 4: no timer, ticker or OnUpdate survives, and none is armed after
 end)
 
 test("disabled 4: the skin notice's combat retry is canceled by the stand-down and writes nothing", function()
-    -- core/SkinSetup.lua's MaybeShowSkinNotice asks again every NOTICE_RETRY seconds while the
+    -- core/SkinSetup.lua's MaybeShowSkinNotice (O.SkinNoticeArm) asks again every 5 s while the
     -- library answers "combat". That retry is the other thing this addon can leave armed: if it
     -- outlived the stand-down, its record-only branch could write db.global.skinNotice.
     -- red under: arming the notice retry with C_Timer.After (no handle the stand-down can cancel).

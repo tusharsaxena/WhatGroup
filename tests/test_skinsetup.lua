@@ -386,3 +386,77 @@ test("skin seam: the degraded Escape wraps text as the live facade does", functi
         "both arms agree under Ka0s Default")
     assertEqual(degraded.Skin.Escape("wg.unknown", 7), "7", "no copy: the text alone")
 end)
+
+-- ── the skin notice's combat retry ───────────────────────────────────────────────────────────
+-- Characterization of NS.MaybeShowSkinNotice's retry, written before the move onto the library's
+-- O.SkinNoticeArm (LIB-PCS-25): the cases hold the behavior, whichever side arms the timer.
+
+--- An enabled addon whose instance's O.SkinNotice answers `answer.why`, counting the asks.
+local function noticeBench()
+    local NS, _, mock = T.enableAddon()
+    -- The login start is an AceTimer too, and its fire asks for the notice: put it out first, so
+    -- every timer and every ask below is the retry's.
+    NS.HideSkinPicker()
+    local O = NS.addon.Settings.Helpers
+    local bench = { NS = NS, mock = mock, why = "combat", asks = 0, records = 0 }
+    O.SkinNotice = function(_, store, recordOnly)
+        if recordOnly then bench.records = bench.records + 1; store.set(999); return nil, "claimed" end
+        bench.asks = bench.asks + 1
+        return nil, bench.why
+    end
+    return bench
+end
+
+test("skin notice: repeated combat asks arm one AceTimer retry, which asks again", function()
+    -- red under: arming a retry per ask (a pile of timers each re-asking), a raw C_Timer.After with
+    -- no handle, or a retry that never asks again.
+    local b = noticeBench()
+    local live = #b.mock.__timers()
+    local _, why = b.NS.MaybeShowSkinNotice()
+    assertEqual(why, "combat")
+    b.NS.MaybeShowSkinNotice()
+    assertEqual(b.asks, 2)
+    assertEqual(#b.mock.__timers(), live + 1, "one retry armed for two combat asks")
+    b.mock.__fireTimers()
+    assertEqual(b.asks, 3, "the retry asked again")
+    assertEqual(#b.mock.__timers(), live + 1, "still in combat: the next retry is armed")
+end)
+
+test("skin notice: the retry stops once the ask no longer answers combat", function()
+    -- red under: re-arming on every fire whatever the answer, so the chain outlives the fight.
+    local b = noticeBench()
+    local live = #b.mock.__timers()
+    b.NS.MaybeShowSkinNotice()
+    b.why = "seen"
+    b.mock.__fireTimers()
+    assertEqual(b.asks, 2, "the retry asked once more")
+    assertEqual(#b.mock.__timers(), live, "and armed nothing after combat")
+    b.mock.__fireTimers()
+    assertEqual(b.asks, 2, "nothing asks again")
+end)
+
+test("skin notice: NS.HideSkinPicker puts out the armed retry", function()
+    -- The stand-down's arm (WHG-2). red under: HideSkinPicker canceling only the login start.
+    local b = noticeBench()
+    local live = #b.mock.__timers()
+    b.NS.MaybeShowSkinNotice()
+    assertEqual(#b.mock.__timers(), live + 1)
+    b.NS.HideSkinPicker()
+    assertEqual(#b.mock.__timers(), live, "no retry is still going to wake up")
+    b.mock.__fireTimers()
+    assertEqual(b.asks, 1, "and none asks again")
+end)
+
+test("skin notice: stood down, the ask records only, answers standdown and arms nothing", function()
+    -- SG-L3: a stood-down addon shows nothing, but a seen record still silences the rest.
+    -- red under: asking for a frame while stood down, or arming a retry there.
+    local b = noticeBench()
+    b.NS.addon.Settings.Helpers.Set("enabled", false)
+    local live = #b.mock.__timers()
+    local frame, why = b.NS.MaybeShowSkinNotice()
+    assertNil(frame)
+    assertEqual(why, "standdown")
+    assertEqual(b.asks, 0, "no ask for a frame")
+    assertEqual(b.records, 1, "one record-only call")
+    assertEqual(#b.mock.__timers(), live, "no retry armed")
+end)
