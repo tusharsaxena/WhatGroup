@@ -47,7 +47,7 @@ the teardown, and the latch is their only caller.
 
 **Down:** all four AceEvent registrations actually `UnregisterEvent`'d; the chat link's
 `EventRegistry` `"SetItemRef"` callback actually `UnregisterCallback`'d (and re-registered by
-`NS.StandUp`); the notify timer and the teleport cooldown ticker canceled; the capture state wiped; the popup and its ESC proxy off screen,
+`NS.StandUp`); the notify timer, the teleport cooldown ticker, and (through `NS.HideSkinPicker`) the skin picker's login timer and the skin notice's combat retry canceled, the retry being an AceTimer handle since 2026-12-08 so a late fire cannot reach the stood-down record-only write (WHG-2); the capture state wiped; the popup and its ESC proxy off screen,
 with `visibilityAllows` answering **no at the source** so a combat edge, a settings change or a
 `/wg test` cannot re-show them behind the switch's back; the combat-end queue wiped, along with
 the stashes its deferred teleport configure and deferred first show read.

@@ -232,6 +232,38 @@ test("disabled 4: no timer, ticker or OnUpdate survives, and none is armed after
     assertEqual(#mock.__timers(), 0, "and none was armed by anything that arrived afterwards")
 end)
 
+test("disabled 4: the skin notice's combat retry is canceled by the stand-down and writes nothing", function()
+    -- core/SkinSetup.lua's MaybeShowSkinNotice asks again every NOTICE_RETRY seconds while the
+    -- library answers "combat". That retry is the other thing this addon can leave armed: if it
+    -- outlived the stand-down, its record-only branch could write db.global.skinNotice.
+    -- red under: arming the notice retry with C_Timer.After (no handle the stand-down can cancel).
+    local NS, mock = up()
+    local O = NS.addon.Settings.Helpers
+    local real = O.SkinNotice
+    -- Combat on a running addon; once stood down, another addon has claimed the notice, so the
+    -- record-only call writes -- the library's "claimed" path.
+    O.SkinNotice = function(_, store, recordOnly)
+        if recordOnly then store.set(999); return nil, "claimed" end
+        return nil, "combat"
+    end
+    local cBefore, aceBefore = #mock.timers, #mock.__timers()
+    local _, why = NS.MaybeShowSkinNotice()
+    assertEqual(why, "combat")
+    assertTrue(#mock.timers + #mock.__timers() > cBefore + aceBefore, "a notice retry is armed")
+
+    switchOff(NS)
+    mock.__resetSvWrites()
+    assertEqual(#mock.__timers(), 0, "no AceTimer is still going to wake up")
+    assertEqual(#mock.timers, cBefore, "and no raw C_Timer retry is queued")
+
+    mock.fireCTimers()
+    mock.__fireTimers()
+    local paths = {}
+    for _, w in ipairs(mock.__svWrites()) do paths[#paths + 1] = w.path end
+    O.SkinNotice = real
+    assertEqual(#paths, 0, "zero SavedVariables writes, got: " .. joined(paths))
+end)
+
 -- ---------------------------------------------------------------------------
 -- 5. Every frame that was shown is hidden
 -- ---------------------------------------------------------------------------

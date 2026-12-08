@@ -1173,13 +1173,14 @@ Total.
 
 - every evidence id the register cites is assigned by its bundle in docs/audits/ or docs/reviews/
 
-### test_disabled.lua (22)
+### test_disabled.lua (23)
 
 - disabled 1: enabled, the addon holds a NON-EMPTY registration set
 - disabled 3: the registration set is EMPTY, by count and by name
 - disabled 3: the write seam is the route — the checkbox and the verb reach the same latch
 - disabled: no raw frame registration exists at any point, in combat or out
 - disabled 4: no timer, ticker or OnUpdate survives, and none is armed afterwards
+- disabled 4: the skin notice's combat retry is canceled by the stand-down and writes nothing
 - disabled 5: every frame shown while enabled is hidden, and the show ladder answers no
 - disabled 6: firing every event it used to watch writes nothing, says nothing, shows nothing
 - disabled 7: every reserved verb answers normally, and the bare /wg opens the panel
@@ -1360,7 +1361,7 @@ Total.
 | test_lintconfig.lua | 6 |
 | test_doc_structure.lua | 9 |
 | test_register.lua | 1 |
-| test_disabled.lua | 22 |
+| test_disabled.lua | 23 |
 | test_vendor_sync.lua | 3 |
 | test_glyphs.lua | 1 |
 | test_eol.lua | 2 |
@@ -1373,4 +1374,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1151** |
+| **Total** | **1152** |

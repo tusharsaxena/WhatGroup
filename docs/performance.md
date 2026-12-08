@@ -29,7 +29,7 @@ grep -rnE 'RegisterEvent|SetScript\("OnUpdate"|C_Timer|ScheduleRepeatingTimer|Sc
   core modules settings defaults locales
 ```
 
-As measured on 2026-11-06 the sweep returns **thirty-one lines across six files**. Eleven of them are
+As measured on 2026-12-08 the sweep returns **twenty-nine lines across six files**. Eleven of them are
 prose: the pattern names appear inside comments — two in `core/CoreSetup.lua` (around the
 `NS.SafeRegisterEvent` binding), eight in `core/WhatGroup.lua` (two in the file header, the `NS.RejectedEvents` note, the
 `hooksecurefunc` fallback gate, two in `registerFeatureEvents`' header, `OnApplyToGroup`'s
@@ -37,7 +37,7 @@ self-gated body and `_TryFireJoinNotify`) and one in `core/LifecycleSetup.lua` �
 discipline rather than doing anything. Three more are the `NS.SafeRegisterEvent` seam itself, which
 registers nothing on its own account: in `core/CoreSetup.lua`, the library-absent stub and its
 `pcall`ed `RegisterEvent`, and the line that binds the library's. The four `registerFeatureEvents`
-rows below are its callers. The other **seventeen are call sites**, and they are the twelve rows below
+rows below are its callers. The other **fifteen are call sites**, and they are the twelve rows below
 — the two `C_Timer.After(0, …)` hops share a row, and the skin notice's combat retry and the skin
 picker's login timer each share one with the guard line above them. The rows are in the order the
 grep prints them, so the two can be read side by side. A hit that maps onto neither list is the end of
@@ -51,7 +51,7 @@ Every call site, with the per-hit work:
 
 | Site | What it is | Work while the player is in combat |
 |---|---|---|
-| `core/SkinSetup.lua`, `NS.MaybeShowSkinNotice` | `_G.C_Timer.After(NOTICE_RETRY, …)` | **One-shot** 5-second retry for the skin notice, armed only when the library's `SkinNotice` answers `"combat"` and no retry is already waiting (the `noticeWaiting` guard on the line above it). Each fire re-asks once; while the player is still in combat that ask answers `"combat"` again and arms the next retry, so the chain lasts at most as long as the fight, and only while a skin notice is still owed. |
+| `core/SkinSetup.lua`, `NS.MaybeShowSkinNotice` | `NS.addon:ScheduleTimer(…, NOTICE_RETRY)` | **One-shot** 5-second AceTimer retry for the skin notice, armed only when the library's `SkinNotice` answers `"combat"` and no retry is already waiting (the `noticeTimer` guard on the line above it). Canceled by the stand-down (`NS.HideSkinPicker`), so a late fire can never reach the stood-down branch's record-only write (WHG-2); until 2026-12-08 it was a raw `C_Timer.After` with no handle. Each fire re-asks once; while the player is still in combat that ask answers `"combat"` again and arms the next retry, so the chain lasts at most as long as the fight, and only while a skin notice is still owed. |
 | `core/SkinSetup.lua`, `NS.ScheduleSkinPicker` | `a:ScheduleTimer(…, 2)` | **One-shot** AceTimer for the first-run skin picker, armed from `OnEnable` (`NS.ScheduleSkinPicker`); the line above it is its guard, which schedules nothing while a timer is pending. Canceled by the stand-down (`NS.HideSkinPicker`). Not repeating, and nothing runs in combat: a picker due in combat is queued for combat end. |
 | `core/WhatGroup.lua`, file scope | `hooksecurefunc(C_LFGList, "ApplyToGroup", …)` | Fires only when the **player clicks Apply** in the LFG browser, which is not a combat action. Stashes one table. |
 | `core/WhatGroup.lua`, file scope (the `SetItemRef` fallback) | `hooksecurefunc("SetItemRef", …)` | **Installed only on a degraded client** (`NS.Compat.AddOnLinkType()` nil). There it fires on every **chat-link click**: one type check and one prefix compare, then a return for every link that is not ours. On a current client the line does not run; `EventRegistry:RegisterCallback` in `registerLinkCallback` runs in its place, with the same per-click work, and only for `addon:` link clicks, and it is unregistered while the addon is disabled. |
