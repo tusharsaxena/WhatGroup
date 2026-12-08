@@ -245,42 +245,19 @@ is the conformance suite. Detail: [stand-down.md](./stand-down.md).
 
 ## Frame layering
 
-The addon's one layers table is `NS.Constants.LAYERS` in `core/Constants.lua` (frame-layering-§5);
-its header comment holds the whole stack, library and Blizzard tiers included, and every
-`SetFrameStrata` reads it. The tiers the addon's own frames take:
-
-- **DIALOG (`MODAL`)**: the group info popup `WhatGroupFrame`, not toplevel, `Raise()`d on an
-  explicit show out of combat: frame-layering-§1's event-raised-notice exception (register row
-  below). Its children inherit the strata at the popup's level + 1, with no explicit level, because
-  none of them overlap.
-- **Exempt (T0)**: the ESC proxy `WhatGroupFrameEscape` and the binding button
-  `WhatGroupTogglePopup`, with no visuals and no mouse.
-
-The popup body keeps the mouse, so a click on the visible popup stays on it. The combat soft hide
-makes the title bar, its two marks and the Close button mouse-dead and every show restores them
-(frame-layering-§4); the body and the teleport button are the soft-hide residual (register row
-below). The addon sets no frame level, and
-`tests/test_frame_layers.lua` pins all of this. Popup detail: [docs/frame.md](./frame.md).
-
-**The popup's title-bar marks** (**lock · settings · close**, `W.HeaderButtons`, AD-86-WG) join the
-combat soft hide's mouse-dead set: [frame.md → Title-bar marks](./frame.md#title-bar-marks).
+The one layers table is `NS.Constants.LAYERS` in `core/Constants.lua` (frame-layering-§5), and every
+`SetFrameStrata` reads it. The tiers, the popup's mouse and the combat soft hide:
+[frame.md → Frame layering](./frame.md#frame-layering).
 
 ## Tooltip placement
 
-standalone-windows' *Tooltip placement* (v2.113.0; AD-92-WG, LibKa0s#92) binds every tooltip of the
-popup. The addon places one tooltip of its own, the teleport button's spell tooltip, beside the popup
-through `LibKa0s-Tooltip-1.0`'s `PlaceOr`; nothing in `core/` or `modules/` goes on the cursor or at
-a corner offset (`tests/test_frame_tooltip.lua`). What the library places and what the rule leaves
-alone: [tooltips.md](./tooltips.md).
+The teleport button's spell tooltip goes beside the popup through `LibKa0s-Tooltip-1.0`'s `PlaceOr`
+(standalone-windows' *Tooltip placement*, AD-92-WG); the rest: [tooltips.md](./tooltips.md).
 
 ## Skins
 
-WhatGroup wears a LibKa0s skin (skinning-§1 to §3): everything it draws paints through the
-`LibKa0s-Skin-1.0` facade with the owner `"WhatGroup"`, registered at file load by
-`core/SkinSetup.lua`, and no surface carries a typed look value. The choice is eight `skin.*` profile
-rows on the Skin tab, `NS.ApplySkinChoice` repaints on every profile event, and the library-absent
-path answers from `NS.SKIN_FALLBACK`. The seam, the popup's look, the first-run picker, the gates
-and what stays Blizzard's: [skins.md](./skins.md).
+Everything WhatGroup draws paints through the `LibKa0s-Skin-1.0` facade with the owner `"WhatGroup"`
+(skinning-§1 to §3), chosen by the eight `skin.*` rows on the Skin tab: [skins.md](./skins.md).
 
 ## Invariants worth not breaking
 
@@ -421,7 +398,7 @@ generated directories are named once each and never enumerated per run: `docs/au
 
 | Doc | Covers |
 |---|---|
-| `frame.md` | The popup frame: layout, rows, the title-bar marks and the teleport buttons |
+| `frame.md` | The popup frame: layout, rows, the title-bar marks, the teleport buttons and its frame layering |
 | `skins.md` | How WhatGroup wears a LibKa0s skin: the owner seam, the stored choice, the repaint flow, the popup's look, the first-run picker, the library surfaces, the gates and what stays Blizzard's. Tier 3, spilled from the hub's `## Skins` (WHG-14) |
 | `tooltips.md` | Every tooltip the popup shows and who places it: the teleport spell tooltip, the library-placed ones, and those outside standalone-windows' *Tooltip placement*. Tier 3, spilled from the hub's `## Tooltip placement` (WHG-14) |
 | `adoption-declines.md` | Every LibKa0s module or surface the addon declined, with its reason, date, source and revisit trigger. A new decline is a row there, never an issue. Tier 3 because the decisions are this addon's own (WHG-16) |

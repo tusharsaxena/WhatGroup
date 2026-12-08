@@ -267,6 +267,28 @@ There is intentionally no programmatic Hide method. The frame is closed by:
 
 `GetGroupTypeLabel` and the `PLAYSTYLE` enum→string table live on the shared `WhatGroup.Labels` namespace (filled in `core/Labels.lua`). Both `ShowNotification` (chat output) and `PopulateFields` (popup) read from the same source so a new playstyle enum or group-type rule lands in one place. `WhatGroup.lua` loads before `modules/Frame.lua` per the TOC, so `WhatGroup.Labels` exists by the time the popup file runs `PopulateFields`.
 
+## Frame layering
+
+The addon's one layers table is `NS.Constants.LAYERS` in `core/Constants.lua` (frame-layering-§5);
+its header comment holds the whole stack, library and Blizzard tiers included, and every
+`SetFrameStrata` reads it. The tiers the addon's own frames take:
+
+- **DIALOG (`MODAL`)**: the group info popup `WhatGroupFrame`, not toplevel, `Raise()`d on an
+  explicit show out of combat: frame-layering-§1's event-raised-notice exception (a ratified row in
+  [ARCHITECTURE.md → Documented deviations](./ARCHITECTURE.md#documented-deviations)). Its children inherit the strata at the popup's level + 1, with no explicit level, because
+  none of them overlap.
+- **Exempt (T0)**: the ESC proxy `WhatGroupFrameEscape` and the binding button
+  `WhatGroupTogglePopup`, with no visuals and no mouse.
+
+The popup body keeps the mouse, so a click on the visible popup stays on it. The combat soft hide
+makes the title bar, its two marks and the Close button mouse-dead and every show restores them
+(frame-layering-§4); the body and the teleport button are the soft-hide residual (a ratified row in
+[ARCHITECTURE.md → Documented deviations](./ARCHITECTURE.md#documented-deviations)). The addon sets no frame level, and
+`tests/test_frame_layers.lua` pins all of this.
+
+**The popup's title-bar marks** (**lock · settings · close**, `W.HeaderButtons`, AD-86-WG) join the
+combat soft hide's mouse-dead set: [Title-bar marks](#title-bar-marks).
+
 ## Frame dependencies
 
 - **`WhatGroup` addon object** (`NS.addon`, aliased file-locally as `local WhatGroup = NS.addon` — not a `_G.WhatGroup` global) — read at `PopulateFields` time for `WhatGroup.pendingInfo`, `WhatGroup:GetTeleportSpell`, and `WhatGroup.Labels.{GetGroupTypeLabel, PLAYSTYLE}`. Read at file-load time to attach the `ShowFrame` method. Also calls `NS.Debug("Frame", …)` (the on-screen debug console) and reads `WhatGroup._print` for the combat-deferred chat hint.
