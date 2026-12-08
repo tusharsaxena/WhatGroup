@@ -133,7 +133,7 @@ Total.
 - envsetup: the library-absent ladder has two rungs, Env then C_AddOns
 - envsetup: the ladder did not land in Compat either
 
-### test_util.lua (31)
+### test_util.lua (33)
 
 - util: SafeToString handles nil / booleans / strings / numbers
 - util: SafeToString yields <secret> for a value that raises in concat
@@ -160,6 +160,8 @@ Total.
 - util: Restore returns false for a frame that cannot be anchored
 - util: Restore is a no-op before the db is ready
 - util: Restore clears existing anchors before applying the saved one
+- util: Restore rejects a malformed saved point, clears it and never anchors (WHG-13)
+- util: Restore rejects a valid anchor name with non-numeric offsets (WHG-13)
 - util: a Save/Restore round trip survives through the real frame stub
 - util: FormatDuration renders hours, minutes and seconds
 - util: FormatDuration drops units above the largest non-zero one
@@ -1329,7 +1331,7 @@ Total.
 | test_surface_parity.lua | 10 |
 | test_mediasetup.lua | 14 |
 | test_envsetup.lua | 10 |
-| test_util.lua | 31 |
+| test_util.lua | 33 |
 | test_compat.lua | 47 |
 | test_database.lua | 12 |
 | test_settings.lua | 60 |
@@ -1377,4 +1379,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1155** |
+| **Total** | **1157** |

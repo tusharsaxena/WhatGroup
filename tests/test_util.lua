@@ -209,6 +209,28 @@ test("util: Restore clears existing anchors before applying the saved one", func
     assertTrue(cleared, "a stale anchor would otherwise fight the restored one")
 end)
 
+test("util: Restore rejects a malformed saved point, clears it and never anchors (WHG-13)", function()
+    -- red under: no validation (Restore applied the bogus point and returned true)
+    local NS = T.bootAddon()
+    NS.addon.db.global.windows.popup = { point = "BOGUS", x = "a" }
+    local setCalls = 0
+    local ok = NS.Windows.Restore("popup", {
+        ClearAllPoints = function() end,
+        SetPoint = function() setCalls = setCalls + 1 end,
+    })
+    assertFalse(ok, "a malformed point is not applied")
+    assertEqual(setCalls, 0, "SetPoint never sees the malformed point")
+    assertNil(NS.addon.db.global.windows.popup, "the malformed entry is dropped")
+end)
+
+test("util: Restore rejects a valid anchor name with non-numeric offsets (WHG-13)", function()
+    local NS = T.bootAddon()
+    NS.addon.db.global.windows.popup = { point = "TOP", relPoint = "TOP", x = 1, y = "2" }
+    assertFalse(NS.Windows.Restore("popup",
+        { ClearAllPoints = function() end, SetPoint = function() end }))
+    assertNil(NS.addon.db.global.windows.popup)
+end)
+
 test("util: a Save/Restore round trip survives through the real frame stub", function()
     local NS, env = T.bootAddon()
     local src = env.CreateFrame("Frame")

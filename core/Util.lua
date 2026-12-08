@@ -70,13 +70,35 @@ function NS.Windows.Save(name, frame)
     db.global.windows[name] = pt
 end
 
+-- The nine anchor names SetPoint accepts. A saved point naming anything else, or carrying a
+-- non-number offset, came from a hand-edited or corrupted SavedVariables file (Save only ever
+-- writes PointOf's own answer), and SetPoint would raise on it mid-build (WHG-13).
+local SETPOINT_NAMES = {
+    TOPLEFT = true, TOP = true, TOPRIGHT = true,
+    LEFT = true, CENTER = true, RIGHT = true,
+    BOTTOMLEFT = true, BOTTOM = true, BOTTOMRIGHT = true,
+}
+
+local function validPoint(saved)
+    return type(saved) == "table"
+        and SETPOINT_NAMES[saved.point] == true
+        and SETPOINT_NAMES[saved.relPoint] == true
+        and type(saved.x) == "number"
+        and type(saved.y) == "number"
+end
+
 -- Restore a saved point onto the frame. Returns true if a saved point was applied, false if none
--- exists (caller keeps its default point).
+-- exists or the saved one is malformed (caller keeps its default point). A malformed entry is
+-- dropped so the next drag writes a clean one.
 function NS.Windows.Restore(name, frame)
     if not (frame and frame.SetPoint and frame.ClearAllPoints) then return false end
     local db = NS.addon and NS.addon.db
     local saved = db and db.global and db.global.windows and db.global.windows[name]
     if not saved then return false end
+    if not validPoint(saved) then
+        db.global.windows[name] = nil
+        return false
+    end
     frame:ClearAllPoints()
     frame:SetPoint(saved.point, UIParent, saved.relPoint, saved.x, saved.y)
     return true
