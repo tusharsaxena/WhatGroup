@@ -19,7 +19,7 @@ number out of use rather than handing it to a new one.
 | PANEL-1 – PANEL-23 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording |
 | PROFILE-1 – PROFILE-14 | [Profiles](#profiles) | The Profiles page, `/wg profile`, persistence, what a switch leaves alone, the page in combat |
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
-| COMBAT-1 – COMBAT-14 | [Combat](#combat) | Reset popup and Settings registration in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual |
+| COMBAT-1 – COMBAT-15 | [Combat](#combat) | Reset popup and Settings registration in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
 | TEST-1 – TEST-13 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
@@ -385,6 +385,13 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   **Close**, still in combat, press the Show window key (or the launcher's Show window) → the popup
   is back and its **Close** button works on the first click. Drop combat → the title bar drags
   again. Result: pass (owner, 2026-10-24)
+- **COMBAT-15. A visible popup does not drag in combat (WHG-1).** **Lock frame** off, *General
+  visibility* = *Always*, `/wg debug on`. `/wg test notify` and leave the popup on screen, pull a
+  dummy, then press and drag the popup's title bar → it does not move, no error, nothing in
+  BugGrabber names WhatGroup (no `ADDON_ACTION_BLOCKED` on `WhatGroupFrame:StartMoving()`), and
+  the debug console shows `[Frame] popup drag refused: in combat`. Drop combat and drag again → the
+  popup moves; `/reload` keeps the new position. If the client turns out to permit the move in
+  combat, record that here: the guard is then only conservative. Result:
 
 ## The popup
 

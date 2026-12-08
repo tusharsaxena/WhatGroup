@@ -511,7 +511,7 @@ Total.
 - notify: the Role row is omitted when no role is known
 - notify: the Role row follows the Leader row
 
-### test_frame.lua (62)
+### test_frame.lua (63)
 
 - frame: nothing is created at addon load
 - frame: the first ShowFrame builds and shows the popup
@@ -564,6 +564,7 @@ Total.
 - frame: reconfiguring the teleport button in combat stashes and replays it
 - frame: a fresh profile leaves the popup at its default center anchor
 - frame: dragging the title bar persists the popup position
+- frame: a title-bar drag in combat is refused, never blocked, and the release still saves
 - frame: a saved position is restored on the next build
 - frame: the popup is built at the profile's width and height
 - frame: a stored size is honored on build
@@ -1332,7 +1333,7 @@ Total.
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
 | test_notify.lua | 55 |
-| test_frame.lua | 62 |
+| test_frame.lua | 63 |
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
@@ -1372,4 +1373,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1150** |
+| **Total** | **1151** |

@@ -787,6 +787,28 @@ test("frame: dragging the title bar persists the popup position", function()
     assertEqual(saved.y, -240)
 end)
 
+test("frame: a title-bar drag in combat is refused, never blocked, and the release still saves", function()
+    -- The popup parents the secure teleport button, so StartMoving on it is protected work during
+    -- lockdown, exactly as ApplyFrameSize / ApplyFrameScale / ResetFramePosition already treat it.
+    -- red under: drop the InCombatLockdown guard from the title bar's OnMouseDown.
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()          -- built and visible out of combat
+    local f = popup(mock)
+    local titleBar = dragHandle(mock)
+    mock.combat = true
+    titleBar.__fire("OnMouseDown")
+    assertEqual(#mock.blocked, 0, "no StartMoving reached the protected popup in combat")
+    assertFalse(f:IsMoving(), "the popup did not start moving")
+    titleBar.__fire("OnMouseUp")
+    assertEqual(#mock.blocked, 0, "the release is harmless in combat")
+    assertTrue(NS.addon.db.global.windows.popup ~= nil, "OnMouseUp still persists geometry")
+    mock.combat = false
+    titleBar.__fire("OnMouseDown")
+    assertTrue(f:IsMoving(), "out of combat the drag starts")
+    titleBar.__fire("OnMouseUp")
+end)
+
 test("frame: a saved position is restored on the next build", function()
     local NS, _, mock = T.bootAddon()
     NS.addon.db.global.windows = { popup = { point = "TOPRIGHT", relPoint = "TOPRIGHT", x = -40, y = -60 } }
