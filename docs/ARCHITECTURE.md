@@ -106,23 +106,17 @@ section carries no row counts, because a count restated in prose goes stale with
 | `skin.*` (eight rows) | string / bool | Skin — `source`, `skin`, the Scope's `ignorePanel` / `ignoreFonts`, the `font` / `texture` overrides, the Font outline `outline` and `pickerSeen`, all `skipRender` and drawn by the library's tab ([schema.md](./schema.md)) |
 
 Every path is **absolute**: there are no window-relative paths, there being no active-window state
-to be relative to. The account-wide `global` table carries `schemaVersion`, `windows` and `minimap`. **Exactly one
-schema row lives there** — `global.minimap.shown` (launcher-§3), stored at `db.global.minimap.hide` and inverted by the `get` / `set` `settings/Schema.lua`'s `GLOBAL` table stamps on the row, as `SESSION` does for the session paths; the other two keys are not rows.
+to be relative to. The account-wide `global` table carries `schemaVersion`, `windows`, `minimap` and `skinNotice`. **Exactly one
+schema row lives there** — `global.minimap.shown` (launcher-§3), stored at `db.global.minimap.hide` and inverted by the `get` / `set` `settings/Schema.lua`'s `GLOBAL` table stamps on the row, as `SESSION` does for the session paths; the other three keys are not rows.
 Every row reads and writes through **one schema runtime**, `NS.SchemaRuntime` over `LibKa0s-Schema-1.0` (`settings/SchemaSetup.lua` holds the library-absent stub), bound as `Helpers.Get` / `Helpers.Set`: `Set` is the single write-path (refuse a path no row declares → store → `[Set]` line → `onChange` → `RefreshAll`) and `Get` on an unknown path returns nil
 **without materializing parent tables**. Detail, including why the
 launcher's row is global: [docs/settings-panel.md](./settings-panel.md).
 
-**Named non-setting state (`architecture-§5`).** `db.global.windows`: the popup's position,
-`windows.popup = { point, relPoint, x, y }` (WG-26). Only a drag determines it; no control sets it
-and no row addresses it. **Owner:** `NS.Windows` (`core/Util.lua`), whose `Restore` reads it back on
-build. **Writers:** `NS.Windows.Save` on **drag-stop**, from the title bar's `OnMouseUp`, and
-`WhatGroup:ResetFramePosition()` from the **Reset position** button, which sets the entry to nil.
-`Settings.BuildDefaults` seeds the empty table. Detail: [docs/frame.md](./frame.md).
+**Named non-setting state (`architecture-§5`).** `db.global.windows`: the popup's position, `windows.popup = { point, relPoint, x, y }` (WG-26). Only a drag determines it; no control sets it and no row addresses it. **Owner:** `NS.Windows` (`core/Util.lua`), whose `Restore` reads it back on build. **Writers:** `NS.Windows.Save` on **drag-stop**, from the title bar's `OnMouseUp`, and `WhatGroup:ResetFramePosition()` from the **Reset position** button, which sets the entry to nil. `Settings.BuildDefaults` seeds the empty table. Detail: [docs/frame.md](./frame.md).
 
-**Named non-setting state, second entry.** `db.global.minimap.minimapPos`, the angle the player
-dragged the button to. **Owner:** LibDBIcon-1.0, handed the whole `db.global.minimap` table at
-`Register`. Its sibling `hide` IS a row, whose `set` moves that key rather than the section — which
-is what stops the dragged angle being flattened.
+**Named non-setting state, second entry.** `db.global.minimap.minimapPos`, the angle the player dragged the button to. **Owner:** LibDBIcon-1.0, handed the whole `db.global.minimap` table at `Register`. Its sibling `hide` IS a row, whose `set` moves that key rather than the section — which is what stops the dragged angle being flattened.
+
+**Named non-setting state, third entry.** `db.global.skinNotice`, the newest skin-notice version this account has recorded (a number; no row, no control). **Owner:** `core/SkinSetup.lua`'s `noticeStore`. **Writer:** `noticeStore.set`, called only by LibKa0s `O.SkinNotice` from `NS.MaybeShowSkinNotice`.
 
 **No structural registry (`architecture-§5`).** WhatGroup holds no collection whose members the
 player creates or deletes: every profile value is a fixed schema row, so there is no registry writer

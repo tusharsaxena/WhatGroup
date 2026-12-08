@@ -55,6 +55,7 @@ db.global = {
     hide = false,                 -- stores the ONE schema row outside db.profile: `global.minimap.shown`
     -- minimapPos = 0             -- LibDBIcon writes this when the player drags the button
   },
+  -- skinNotice = <number>       -- the skin-notice version this account recorded (core/SkinSetup.lua noticeStore), not seeded
 }
 ```
 
