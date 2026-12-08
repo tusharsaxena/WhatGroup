@@ -23,7 +23,7 @@ number out of use rather than handing it to a new one.
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
 | TEST-1 – TEST-13 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
-| LFG-1 – LFG-8 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role |
+| LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-33 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console |
 | SKIN-1 – SKIN-42 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
@@ -648,6 +648,13 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `<id>=invited role=TANK` (or `HEALER` / `DAMAGER`). Record exactly what `role=` shows: anything
   but one of the three tokens means `GetApplicationInfo`'s 5th return is not the role on this
   client, and the Role row is living on its other two sources. Result: pass (owner, 2026-10-02)
+- **LFG-9. A loading screen while an application is out (WHG-3).** Solo, `/wg debug on`, apply to
+  a dungeon listing whose teleport you know as one role (e.g. **Damage** only). Before the invite
+  arrives, take a portal or hearth (a loading screen). Then accept the invite → the popup and the
+  chat summary name that group, with `Role:` and the teleport filled in, not `No data`. Record
+  whether the console showed a `[Roster] inGroup=false wasInGroup=false` line across the loading
+  screen: that is the solo tick this row exists for, and it must not have dropped the capture.
+  Leave the group → `/wg show` answers `No group info available. …` (LFG-4). Result:
 
 ## The launcher
 

@@ -1009,7 +1009,7 @@ Total.
 - keybinds: in combat the tab refuses, and no binding is written or saved
 - keybinds: the cases hand the kit their mock, never through its private field
 
-### test_lifecycle.lua (46)
+### test_lifecycle.lua (49)
 
 - lifecycle: the addon exposes no public global (WG-01)
 - lifecycle: NS IS the addon object (AceAddon mixes into the namespace)
@@ -1040,6 +1040,9 @@ Total.
 - lifecycle: a roster tick while already grouped is not a transition
 - lifecycle: leaving the group wipes the capture
 - lifecycle: leaving the group cancels an in-flight notify
+- lifecycle: a roster tick while solo keeps an outstanding application's capture
+- lifecycle: a roster tick while solo still clears a stale accepted capture
+- lifecycle: leaving the group wipes outstanding applications too
 - lifecycle: rejoining after a leave fires a fresh notify
 - lifecycle: the retail ordering (ROSTER before inviteaccepted) still notifies
 - lifecycle: InitSummary reflects live runtime state
@@ -1354,7 +1357,7 @@ Total.
 | test_launcher.lua | 41 |
 | test_launcher_skin_entry.lua | 1 |
 | test_keybinds.lua | 9 |
-| test_lifecycle.lua | 46 |
+| test_lifecycle.lua | 49 |
 | test_debuglog.lua | 72 |
 | test_library_lines.lua | 8 |
 | test_docmap.lua | 1 |
@@ -1374,4 +1377,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1152** |
+| **Total** | **1155** |
