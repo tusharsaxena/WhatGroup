@@ -112,11 +112,17 @@ test("parity: the Slash stub carries the whole live surface", function()
     -- The live half is the LibKa0s-Slash-1.0 instance settings/Slash.lua:264 builds, registered
     -- under that name by tests/run.lua.
     --
-    -- Nothing is ignored, and the empty list is the assertion: slash-commands-§1 keeps every
-    -- host-owned verb working on the degraded path, so the CLI seam degrades in what it ANSWERS,
-    -- never in what it exposes.
+    -- One name is ignored, and the rest is the assertion: slash-commands-§1 keeps every host-owned
+    -- verb working on the degraded path, so the CLI seam degrades in what it ANSWERS, never in
+    -- what it exposes.
     local degraded = T.newAddon{ skip = NO_LIBKA0S }
-    T.assertSurfaceParity(degraded.SlashCommands, "LibKa0s-Slash-1.0")
+    T.assertSurfaceParity(degraded.SlashCommands, "LibKa0s-Slash-1.0", {
+        -- Slash minor 24 (LibKa0s v1.129.0, the perf-hold refusal): the perf line's answer. Live
+        -- only, because the stub may carry exactly one library string, DISABLED_LINE_FORMAT
+        -- (slash-commands-§1), and this addon declines Perf: no perf hold is ever taken, so no
+        -- caller asks for the line, degraded or live.
+        "PerfHeldLine",
+    })
 end)
 
 -- ---------------------------------------------------------------------------
@@ -167,6 +173,10 @@ test("parity: the Options helpers stub carries the whole live surface", function
         -- them, degraded or live, and the stub carries no chooser row.
         "IconChooser", "IconChooserLease", "IconChooserStandDown", "IconChooserStandUp",
         "IconChooserIsStoodDown",
+        -- OptionsSkinPickerQueue minor 2 (LibKa0s v1.129.0): the skin notice's combat retry. The
+        -- skin notice runs only through the library (NS.MaybeShowSkinNotice answers "unavailable"
+        -- without it), so no degraded caller reaches it; a stub copy would be a second retry timer.
+        "SkinNoticeArm",
     })
 end)
 

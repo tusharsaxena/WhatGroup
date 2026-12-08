@@ -46,6 +46,11 @@ local LIBKA0S = {
     -- New in LibKa0s v1.114.0: the ForeverDB major; in v1.119.0 the Verdict major with its ten
     -- peeled files. Nothing here adopts either; the client loads every file of the XML.
     "libs/LibKa0s/ForeverDB.lua",
+    -- New in LibKa0s v1.127.0: the Recipes major (Recipes, RecipesForever) and the gathering nodes
+    -- (GatherNodes). Nothing here adopts them; the client loads every file of the XML.
+    "libs/LibKa0s/Recipes.lua",
+    "libs/LibKa0s/RecipesForever.lua",
+    "libs/LibKa0s/GatherNodes.lua",
     "libs/LibKa0s/Verdict.lua",
     "libs/LibKa0s/VerdictConstants.lua",
     "libs/LibKa0s/VerdictClassData.lua",
@@ -133,6 +138,10 @@ local LIBKA0S = {
     -- New in LibKa0s v1.123.0: the DragHandle place spec (WidgetsDragPlace minor 1, LibKa0s#120).
     -- The popup is a title-bar-dragged window, not a DragHandle anchor; nothing here adopts it.
     "libs/LibKa0s/WidgetsDragPlace.lua",
+    -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
+    -- adopts it.
+    "libs/LibKa0s/Export.lua",
+    "libs/LibKa0s/ExportWindow.lua",
     "libs/LibKa0s/DebugLog.lua",
     -- New in LibKa0s v1.60.0: DebugLog's second file, the diagnostics report (debug-logging-§14).
     -- It attaches to the DebugLog shell, so it loads right after it, as the XML has it.
@@ -199,6 +208,9 @@ local LIBKA0S = {
     "libs/LibKa0s/IconBrowserSources.lua",
     "libs/LibKa0s/IconBrowserWindow.lua",
     "libs/LibKa0s/IconBrowser.lua",
+    -- New in LibKa0s v1.129.0: the stored pick and the lease peeled out of IconBrowser.lua
+    -- (IconBrowserLease minor 1, LibKa0s#128).
+    "libs/LibKa0s/IconBrowserLease.lua",
     "libs/LibKa0s/Perf.lua",
     -- New in LibKa0s v1.66.0: Perf's capture and its command surface peeled to two files of their
     -- own (PerfSampler minor 1, PerfCommands minor 1). Perf is declined here; the client loads

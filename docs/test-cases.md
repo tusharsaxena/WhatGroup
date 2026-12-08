@@ -772,7 +772,7 @@ Total.
 - panel: the Test notification button names its run and its preview (WHA-L08)
 - panel: the header Defaults tooltip is the library's Reset all settings wording (WHA-L12)
 
-### test_skinsetup.lua (18)
+### test_skinsetup.lua (19)
 
 - skin seam: the owner is the folder name, registered at file load, and NS.Skin is its facade
 - skin seam: the read answers Ka0s Default before the profile store exists
@@ -792,6 +792,7 @@ Total.
 - skin seam: the TOC loads the seam before the schema and lists EllesmereUI as optional
 - skin seam: the host copy of Ka0s Default equals the library's, token for token
 - skin seam: without the library the facade answers Ka0s Default and applies nothing
+- skin seam: the degraded Escape wraps text as the live facade does
 
 ### test_skin_outline.lua (10)
 
@@ -1348,7 +1349,7 @@ Total.
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_panel.lua | 63 |
-| test_skinsetup.lua | 18 |
+| test_skinsetup.lua | 19 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
 | test_skin_verb.lua | 7 |
@@ -1380,4 +1381,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1158** |
+| **Total** | **1159** |

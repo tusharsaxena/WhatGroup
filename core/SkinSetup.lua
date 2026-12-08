@@ -482,6 +482,15 @@ if not Skin then
 
     S.Token = function(name) return NS.SKIN_FALLBACK[name] end
     S.Color = color
+    -- LibKa0s v1.129.0 (Skin minor 19, LIB-TC-35): `text` wrapped in the token's escape, the
+    -- library's `|cffRRGGBB<text>|r` from the Ka0s Default copy, and tostring(text) alone for a
+    -- token with no copy, as the live facade answers a token the skin leaves alone.
+    S.Escape = function(token, text)
+        local r, g, b = color(token)
+        if r == nil then return tostring(text) end
+        local function byte(v) return math.floor(math.max(0, math.min(1, v)) * 255 + 0.5) end
+        return ("|cff%02x%02x%02x%s|r"):format(byte(r), byte(g), byte(b), tostring(text))
+    end
     S.Resolve = function(kind, value, fromSkin)
         if fromSkin or value == S.FROM_SKIN then return S.Token(kind) end
         return value

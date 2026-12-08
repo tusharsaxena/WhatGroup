@@ -372,3 +372,17 @@ test("skin seam: without the library the facade answers Ka0s Default and applies
     assertFalse(changed)
     assertFalse(reload)
 end)
+
+test("skin seam: the degraded Escape wraps text as the live facade does", function()
+    -- Skin minor 19 (LibKa0s v1.129.0) added S.Escape to the facade. The parity case sees the name
+    -- only, so this pins the bytes: the token's escape, the text, the reset, and the bare text for
+    -- a token with no copy. red under: a no-op stub, a missing |r, or nil for an unknown token.
+    local live = T.newAddon()
+    local degraded = T.newAddon{ skip = T.loadAddon.libFiles }
+    assertEqual(degraded.Skin.Escape("wg.label", "x"), "|cffffd700x|r", "the degraded label gold")
+    assertEqual(live.Skin.Escape("wg.label", "x"), live.SkinEscape("wg.label") .. "x|r",
+        "the live facade answers the same shape")
+    assertEqual(degraded.Skin.Escape("wg.label", "x"), live.Skin.Escape("wg.label", "x"),
+        "both arms agree under Ka0s Default")
+    assertEqual(degraded.Skin.Escape("wg.unknown", 7), "7", "no copy: the text alone")
+end)
