@@ -532,7 +532,7 @@ carries one `CLICK WhatGroupTogglePopup:LeftButton` line in the addon's own cate
 `BINDING_HEADER_WHATGROUP`, with no `header` and no default key, so it is listed in Options →
 Keybindings → **Ka0s WhatGroup** as **Toggle group popup**, and on General → **Keybindings** in
 this addon's settings ([The Keybindings tab](#the-keybindings-tab)). It clicks a plain hidden button
-`modules/Frame.lua` creates at load, whose `OnClick` runs the same `WhatGroup:ToggleFrame`. A key
+`modules/FrameBinding.lua` creates at load, whose `OnClick` runs the same `WhatGroup:ToggleFrame`. A key
 cannot be grayed, so while the addon is stood down the press asks `NS.StandDownRefusal` first and
 prints one line instead: the disabled line (naming `/wg enable`) under the `disabled` hold, or
 `Not available during a performance capture.` under the `perf` hold alone. It toggles nothing and

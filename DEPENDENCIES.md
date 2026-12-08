@@ -37,9 +37,9 @@ ships the repo as-is.
 
 ## 2. Development — what a contributor installs
 
-Five things. Lua 5.1, luacheck and ka0s-bounded are required to run the green gate, git is required for
-the vendor gate, and lizard is optional per commit and required at release. The gate's seed tests also
-need Python 3 (section 3).
+Six things. Lua 5.1, luacheck and ka0s-bounded are required to run the green gate, git is required for
+the vendor gate, Python 3 is required for the gate's seed tests (section 3), and lizard is optional per
+commit and required at release.
 
 ### 2.1 Lua 5.1 — **required, and the version is not negotiable**
 
@@ -137,8 +137,8 @@ lizard --version
 ```
 
 > `lizard` is written in Python, so installing it pulls in Python 3 as its host. The only other
-> reason Python appears in this file is the logo recipe in section 3; no script, test or build step
-> in this repo is written in Python.
+> places Python appears in this file are section 3's logo recipe and the seed validator under
+> `tools/seeds/` with its tests, which are Python 3 and run in the commit gate.
 
 ### 2.4 git and diff — **required for the vendor gate**
 
@@ -250,7 +250,7 @@ to fix a typo.
   `tools/seeds/teleports.py`, which re-checks `defaults/TeleportSpells.lua` against the Retail
   client's own DB2 tables (wago.tools product `wow`) and writes a frozen bundle under
   `docs/seed-research/`. `/dev-copilot:validate-seeds WhatGroup retail` drives it through
-  [`docs/validate-seeds.md`](docs/validate-seeds.md). Evidence: `tools/seeds/teleports.py:1` is
+  [`docs/validate-seeds.md`](docs/validate-seeds.md). Evidence: the shebang line of `tools/seeds/teleports.py` is
   `#!/usr/bin/env python3` and it imports only the standard library (`argparse`, `csv`, `gzip`,
   `json`, `urllib`, …); `from __future__ import annotations` sets the 3.8 floor. Network only on a
   run that is not `--replay`; downloads (about 93 MB a build) are cached in the git-ignored
