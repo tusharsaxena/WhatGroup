@@ -560,6 +560,9 @@ generated directories are named once each and never enumerated per run: `docs/au
 | `compat-layer.md` | Present | `core/Compat.lua` publishes nine addon-specific shims, the three role shims included, over the three-or-more threshold: `documentation-§3`'s count, `grep -cE '^\s*function\s+[A-Za-z_][A-Za-z0-9_]*\.' core/Compat.lua`, answers `9` |
 | `profiles.md` | Present | The Profiles sub-page (`settings/Profiles.lua`, AceDBOptions) is a profile control in the options UI |
 | `perf-analysis/README.md` | Not applicable | No performance harness is wired — see `performance.md` |
+| `known-limitations.md` | Not applicable | `## Known Limitations` is about 10 lines, under the roughly 60-line spill threshold, so it stays in the hub |
+| `taint.md` | Not applicable | `## Taint Notes` is about 40 lines, under the roughly 60-line spill threshold, so it stays in the hub |
+| `forever-probes.md` | Not applicable | Clients is `Retail`; the doc is required only while a Forever port carries an unanswered probe (from v2.127.0) |
 
 ### Verification and record
 
