@@ -29,26 +29,14 @@ LFG events ─▶ capture pipeline ─▶ pendingInfo
 
   Settings.Schema  ─►  panel widget + /wg list/get/set + AceDB defaults + /wg reset
   COMMANDS table   ─►  /wg help + /wg <verb> dispatch + the settings landing page
-
-  Eleven of those arrows are LibKa0s-owned. The addon supplies a descriptor per
-  module (or, for Compat, wires the library's members) and the library owns the rest:
-
-    core/CoreSetup.lua      ─►  LibKa0s-Core-1.0      printer, secret-safe seam, window skin
-    core/MediaSetup.lua     ─►  LibKa0s-Media-1.0     NS.Icon / NS.MediaFont over the shipped catalog
-    core/SkinSetup.lua      ─►  LibKa0s-Skin-1.0      the skin owner, its tokens, the first-run picker
-    core/EnvSetup.lua       ─►  LibKa0s-Env-1.0       the TOC-metadata reader (version, Notes)
-    core/Compat.lua         ─►  LibKa0s-Compat-1.0    the spell name, icon and cooldown readers
-    core/DebugLogSetup.lua  ─►  LibKa0s-DebugLog-1.0  the console, formatters, buffer, report frame
-    settings/SchemaSetup    ─►  LibKa0s-Schema-1.0    the schema runtime: path walk, write seam, bracket
-    settings/OptionsSetup   ─►  LibKa0s-Options-1.0   canvas shell, widget makers, flow engine
-    settings/Slash.lua      ─►  LibKa0s-Slash-1.0     dispatcher, help, the schema CLI
-    core/LauncherSetup.lua  ─►  LibKa0s-Launcher-1.0  the broker object + the minimap button
-    core/LifecycleSetup.lua ─►  LibKa0s-Lifecycle-1.0 the stand-down latch and its two named holds
 ```
+
+Eleven of those arrows are LibKa0s-owned: a wiring file per major supplies a descriptor and the
+library owns the rest ([module-map.md → Embedded libraries](./module-map.md#embedded-libraries)).
 
 | Subsystem | Lives in | Read |
 |-----------|----------|------|
-| Per-file responsibility map | `WhatGroup.toc`, `core/WhatGroup.lua`, `defaults/TeleportSpells.lua`, `settings/Schema.lua`, `settings/Panel.lua`, `modules/Frame.lua` | [docs/module-map.md](./module-map.md) |
+| Per-file responsibility map, and the per-client feature statement (Retail-only by owner decision, clients-§4) | `WhatGroup.toc`, `core/WhatGroup.lua`, `defaults/TeleportSpells.lua`, `settings/Schema.lua`, `settings/Panel.lua`, `modules/Frame.lua` | [docs/module-map.md](./module-map.md) |
 | Boundary decisions (in / out of scope, resolved choices) | — | [docs/scope.md](./scope.md) |
 | LFG capture pipeline + queue mechanics + the details chat link's click route | `core/WhatGroup.lua` | [docs/data-flow.md](./data-flow.md) |
 | Settings schema, panel wiring, helpers, db.profile shape | `settings/SchemaSetup.lua`, `settings/Schema.lua`, `settings/OptionsSetup.lua`, `settings/Panel.lua` | [docs/settings-panel.md](./settings-panel.md) |
@@ -61,7 +49,7 @@ LFG events ─▶ capture pipeline ─▶ pendingInfo
 | The Show window key binding (launcher-§6) and the General page's Keybindings tab (options-ui-§20) | `Bindings.xml` (root, not in the TOC), `modules/FrameBinding.lua` (the button, its labels and `NS.BINDINGS`), `settings/Panel.lua` (the tab, `Helpers.KeybindingsTab`), `core/LifecycleSetup.lua` (`NS.StandDownRefusal`) | this file (`## Invariants`); [docs/settings-panel.md → The Keybindings tab](./settings-panel.md#the-keybindings-tab); [docs/stand-down.md](./stand-down.md) |
 | The stand-down — what disabled means, the latch and its holds, what survives | `core/LifecycleSetup.lua`, `core/WhatGroup.lua`, `modules/Frame.lua` | [docs/stand-down.md](./stand-down.md) |
 | Popup dialog (`WhatGroupFrame`) | `modules/Frame.lua`, `modules/FrameLayout.lua` (its regions), `modules/FrameSkin.lua` (its look) | [docs/frame.md](./frame.md) |
-| Skins: the owner, its tokens, the Skin tab, the popup's look, the first-run picker, EllesmereUI | `core/SkinSetup.lua`, `modules/FrameSkin.lua`, `settings/Schema.lua` (the `skin.*` rows), `settings/Panel.lua` (the tab) | this file (`## Skins`); [docs/settings-panel.md → The Skin tab](./settings-panel.md#the-skin-tab) |
+| Skins: the owner, its tokens, the Skin tab, the popup's look, the first-run picker, EllesmereUI | `core/SkinSetup.lua`, `modules/FrameSkin.lua`, `settings/Schema.lua` (the `skin.*` rows), `settings/Panel.lua` (the tab) | [docs/skins.md](./skins.md); [docs/settings-panel.md → The Skin tab](./settings-panel.md#the-skin-tab) |
 | Frame layering: the one layers table, the popup's tier, the soft hide's mouse-dead controls and residual | `core/Constants.lua`, `modules/Frame.lua` | this file (`## Frame layering`) |
 | WoW API gotchas (hook discipline, Settings API, lazy panel build) | — | [docs/midnight-quirks.md](./midnight-quirks.md) |
 | Routine recipes (add a setting, add a command, refresh libs) | — | [docs/common-tasks.md](./common-tasks.md) |
@@ -106,23 +94,17 @@ section carries no row counts, because a count restated in prose goes stale with
 | `skin.*` (eight rows) | string / bool | Skin — `source`, `skin`, the Scope's `ignorePanel` / `ignoreFonts`, the `font` / `texture` overrides, the Font outline `outline` and `pickerSeen`, all `skipRender` and drawn by the library's tab ([schema.md](./schema.md)) |
 
 Every path is **absolute**: there are no window-relative paths, there being no active-window state
-to be relative to. The account-wide `global` table carries `schemaVersion`, `windows` and `minimap`. **Exactly one
-schema row lives there** — `global.minimap.shown` (launcher-§3), stored at `db.global.minimap.hide` and inverted by the `get` / `set` `settings/Schema.lua`'s `GLOBAL` table stamps on the row, as `SESSION` does for the session paths; the other two keys are not rows.
+to be relative to. The account-wide `global` table carries `schemaVersion`, `windows`, `minimap` and `skinNotice`. **Exactly one
+schema row lives there** — `global.minimap.shown` (launcher-§3), stored at `db.global.minimap.hide` and inverted by the `get` / `set` `settings/Schema.lua`'s `GLOBAL` table stamps on the row, as `SESSION` does for the session paths; the other three keys are not rows.
 Every row reads and writes through **one schema runtime**, `NS.SchemaRuntime` over `LibKa0s-Schema-1.0` (`settings/SchemaSetup.lua` holds the library-absent stub), bound as `Helpers.Get` / `Helpers.Set`: `Set` is the single write-path (refuse a path no row declares → store → `[Set]` line → `onChange` → `RefreshAll`) and `Get` on an unknown path returns nil
 **without materializing parent tables**. Detail, including why the
 launcher's row is global: [docs/settings-panel.md](./settings-panel.md).
 
-**Named non-setting state (`architecture-§5`).** `db.global.windows`: the popup's position,
-`windows.popup = { point, relPoint, x, y }` (WG-26). Only a drag determines it; no control sets it
-and no row addresses it. **Owner:** `NS.Windows` (`core/Util.lua`), whose `Restore` reads it back on
-build. **Writers:** `NS.Windows.Save` on **drag-stop**, from the title bar's `OnMouseUp`, and
-`WhatGroup:ResetFramePosition()` from the **Reset position** button, which sets the entry to nil.
-`Settings.BuildDefaults` seeds the empty table. Detail: [docs/frame.md](./frame.md).
+**Named non-setting state (`architecture-§5`).** `db.global.windows`: the popup's position, `windows.popup = { point, relPoint, x, y }` (WG-26). Only a drag determines it; no control sets it and no row addresses it. **Owner:** `NS.Windows` (`core/Util.lua`), whose `Restore` reads it back on build and applies it when it is well formed. **Writers:** `NS.Windows.Save` on **drag-stop**, from the title bar's `OnMouseUp`; `WhatGroup:ResetFramePosition()` from the **Reset position** button, which sets the entry to nil; and `NS.Windows.Restore` on build, which drops a malformed entry (an anchor name outside the nine, or a non-number offset) to nil and returns false so the frame keeps its default point (WHG-13). `Settings.BuildDefaults` seeds the empty table. Detail: [docs/frame.md](./frame.md).
 
-**Named non-setting state, second entry.** `db.global.minimap.minimapPos`, the angle the player
-dragged the button to. **Owner:** LibDBIcon-1.0, handed the whole `db.global.minimap` table at
-`Register`. Its sibling `hide` IS a row, whose `set` moves that key rather than the section — which
-is what stops the dragged angle being flattened.
+**Named non-setting state, second entry.** `db.global.minimap.minimapPos`, the angle the player dragged the button to. **Owner:** LibDBIcon-1.0, handed the whole `db.global.minimap` table at `Register`. Its sibling `hide` IS a row, whose `set` moves that key rather than the section — which is what stops the dragged angle being flattened.
+
+**Named non-setting state, third entry.** `db.global.skinNotice`, the newest skin-notice version this account has recorded (a number; no row, no control). **Owner:** `core/SkinSetup.lua`'s `noticeStore`. **Writer:** `noticeStore.set`, called only by LibKa0s `O.SkinNotice`, through the `O.SkinNoticeArm` handle `NS.MaybeShowSkinNotice` builds.
 
 **No structural registry (`architecture-§5`).** WhatGroup holds no collection whose members the
 player creates or deletes: every profile value is a fixed schema row, so there is no registry writer
@@ -182,7 +164,7 @@ protected `Hide` it owes. See `## The stand-down`.
 
 | Registered | Where | Handler does |
 |---|---|---|
-| `GROUP_ROSTER_UPDATE` | `core/WhatGroup.lua` `OnEnable` | Detects the not-in → in transition and calls `_TryFireJoinNotify("ROSTER transition")`; on leave, `WipeCapture()` |
+| `GROUP_ROSTER_UPDATE` | `core/WhatGroup.lua` `OnEnable` | Detects the not-in → in transition and calls `_TryFireJoinNotify("ROSTER transition")`; on the in → out edge, `WipeCapture()`; a tick while already solo clears only the accepted capture and its notify, never the outstanding applications |
 | `LFG_LIST_APPLICATION_STATUS_UPDATED` | `core/WhatGroup.lua` `OnEnable` | Advances the application queue; on `inviteaccepted` sets `pendingInfo` and calls `_TryFireJoinNotify("inviteaccepted")` |
 | `PLAYER_REGEN_DISABLED` + `PLAYER_REGEN_ENABLED` | `core/WhatGroup.lua` `OnEnable`, both to `OnCombatStateChanged` | On `PLAYER_REGEN_DISABLED`, first ends test mode if it is on (`WhatGroup:EndTestModeForCombat()`, one chat line), while secure writes are still allowed. Then re-asks the `visibility` gate on the transition and applies the answer — **asymmetrically, because the client makes it so**: it shows a popup the gate has just opened for when a capture is still pending, on either edge, but it can only *hide* on `PLAYER_REGEN_ENABLED`. `f` parents a secure child, so `Hide` is refused under lockdown; a gate that closes on the way in is honored one edge late, through the same `hidePopup()` seam that carries a `Close` pressed in combat (`M2-28`). The edge is taken from the **event name**, not from `InCombatLockdown()`, which can still read stale on the frame `PLAYER_REGEN_DISABLED` fires. On `PLAYER_REGEN_ENABLED` it first drains `modules/Frame.lua`'s **combat-end queue** (`NS.FrameDrainCombatEnd`): the deferred `ConfigureTeleportButton` write, then the deferred first show. `modules/Frame.lua` registers no event of its own; both replays are queued with `NS.FrameQueueForCombatEnd`, one slot per key |
 | `EventRegistry:RegisterCallback("SetItemRef", …, WhatGroup)` | `core/WhatGroup.lua`, file-load (`registerLinkCallback`); `NS.StandDown` unregisters it and `NS.StandUp` registers it again | Clicks on Blizzard's `addon` link type. Blizzard's registered handler raises this event and counts the link Handled, so `SetItemRef` never reaches its ItemRef-tooltip fallthrough. Filtered to `addon:WhatGroup:` links, it re-opens the popup, or prints the stale-link hint. It has a real unregister, so it is **gone while disabled**, not gated |
@@ -201,15 +183,11 @@ Both subscriptions are **installed at file load**, never through AceHook and nev
 the `ApplyToGroup` post-hook, and the chat-link callback (or, on a degraded client, its post-hook).
 The `EventRegistry` callback is not in the `grep` above; `grep -n "RegisterCallback" core/WhatGroup.lua`
 finds it beside AceDB's three profile callbacks.
-There is no `OnUpdate` handler anywhere in the addon, and exactly **one** repeating timer — the
-teleport cooldown countdown at the `cooldownTimer` arm in `applyTeleportNote` (`modules/Frame.lua`), a 1-second `ScheduleRepeatingTimer` added
-2026-08-06. The sweep behind both statements is in [`performance.md`](./performance.md), and the
-ticker is what ended the no-combat-path exemption; the wiring is still declined, now as a ratified
-deviation in its own right (see `## Documented deviations`).
-
-The teleport button's cooldown swipe is engine-driven and costs nothing; its countdown text ticks
-once a second and cannot outlive the popup that armed it (armed from `OnShow` under `f:IsShown()`,
-canceled from `OnHide`). Detail: [frame.md → Teleport button](./frame.md#teleport-button).
+There is no `OnUpdate` handler anywhere in the addon, and exactly **one** repeating timer: the
+teleport cooldown countdown (`cooldownTimer` in `applyTeleportNote`, `modules/Frame.lua`), armed from
+`OnShow` and canceled from `OnHide`, so it cannot outlive the popup; the cooldown swipe is
+engine-driven. The sweep is in [`performance.md`](./performance.md); the declined Perf wiring is a
+ratified deviation (`## Documented deviations`). Detail: [frame.md → Teleport button](./frame.md#teleport-button).
 
 ## The stand-down
 
@@ -267,200 +245,19 @@ is the conformance suite. Detail: [stand-down.md](./stand-down.md).
 
 ## Frame layering
 
-The addon's one layers table is `NS.Constants.LAYERS` in `core/Constants.lua` (frame-layering-§5);
-its header comment holds the whole stack, library and Blizzard tiers included, and every
-`SetFrameStrata` reads it. The tiers the addon's own frames take:
-
-- **DIALOG (`MODAL`)**: the group info popup `WhatGroupFrame`, not toplevel, `Raise()`d on an
-  explicit show out of combat: frame-layering-§1's event-raised-notice exception (register row
-  below). Its children inherit the strata at the popup's level + 1, with no explicit level, because
-  none of them overlap.
-- **Exempt (T0)**: the ESC proxy `WhatGroupFrameEscape` and the binding button
-  `WhatGroupTogglePopup`, with no visuals and no mouse.
-
-The popup body keeps the mouse, so a click on the visible popup stays on it. The combat soft hide
-makes the title bar, its two marks and the Close button mouse-dead and every show restores them
-(frame-layering-§4); the body and the teleport button are the soft-hide residual (register row
-below). The addon sets no frame level, and
-`tests/test_frame_layers.lua` pins all of this. Popup detail: [docs/frame.md](./frame.md).
-
-**The popup's title-bar marks (LibKa0s#86, AD-86-WG; standalone-windows, *Title-bar controls*).**
-The popup is the one window the addon owns, and its title bar reads **lock · settings · close**,
-right-aligned, built by `LibKa0s-Widgets-1.0`'s `W.HeaderButtons` in `modules/FrameLayout.lua`
-(`buildMarks`), so its marks share the size, pitch, paint path and tooltips of every Ka0s window:
-`icon.tint` at rest and `text.link` under the pointer, the close `close.hot`, settings saying
-"Open settings" and the close "Close". `owner` is the folder, which is the launcher descriptor's
-`name`, so the settings mark opens WhatGroup's settings through the opener
-`core/LauncherSetup.lua` registered (`Core.OpenSettings`). The close mark is built through
-`NS.MakeCloseButton`, the one close wrapper, and runs `dismissPopup`, the body the footer **Close**
-and Escape run: never the strip's default bare `f:Hide()`, which is refused in combat because `f`
-parents a secure button. No `hideOnSettings`, on purpose, though the popup does cover the top of the
-panel: it is the DIALOG-tier notice made to sit above the Settings panel it is previewed from, and the
-gear is the way to that panel's Width/Height sliders and Test mode, which preview the popup live and
-only work while it stays up. Combat does not enter into it: the opener refuses in combat on its own
-(`settings/Slash.lua`'s `OpenSettings`). The owner confirms or reverses this at POPUP-13; the reversal
-is a `settings` function that runs `dismissPopup` before the opener.
-The **lock** mark (AF-HDR-WG; standalone-windows, *Which marks a window owes*, v2.115.0: the
-popup is this addon's primary window, so it owes close, settings and lock) is the strip's one
-`extras` entry. It draws the catalog's `lock` while the popup is locked and `unlock` while it is
-not, its tooltip says what a click does ("Lock the popup in place" / "Unlock the popup so it can be
-dragged"), and its click runs `WhatGroup:SlashToggleLock`, the seam the launcher's *Locked* entry
-runs and `/wg lock` / `/wg unlock` write through. `W.HeaderButtons` reads a mark's art and tip once,
-so `FrameLayout.PaintLock` repaints both from `profile.locked` (the art through the mark's own
-`SetArt`, WidgetsHeader minor 3, RV124A-WG, so `GetArt` and the crop follow the face; `NS.Icon` and
-`SetTexture` when the mark has no `SetArt` or it resolves nothing), through `WhatGroup:RefreshLockMark`,
-from the `locked` row's `onChange` (`settings/Panel.lua`) and the profile reload
-(`core/WhatGroup.lua`): every surface that moves the lock moves the mark. It joins the combat soft
-hide's mouse-dead set with the other two.
-`modules/FrameSkin.lua`'s `TitleBar` hands the strip's `right` to `S.Header`, which lays the marks
-on the skin's band at the offsets they were laid at. The footer **Close** stays, by the owner's
-waiver of 2026-11-19 (its two register rows below). A library-less install has no Widgets and draws no marks. The addon builds no LibKa0s
-`DragHandle`, so the drag strip's settings mark has nothing to reach. The library's windows the
-addon opens (debug console, copy window, skin picker) carry their own strips from the re-vendor.
-`tests/test_frame_header.lua` pins the strip.
+The one layers table is `NS.Constants.LAYERS` in `core/Constants.lua` (frame-layering-§5), and every
+`SetFrameStrata` reads it. The tiers, the popup's mouse and the combat soft hide:
+[frame.md → Frame layering](./frame.md#frame-layering).
 
 ## Tooltip placement
 
-standalone-windows' *Tooltip placement* (v2.113.0; adopted by AD-92-WG, LibKa0s#92) binds every
-tooltip of the popup. The addon places **one tooltip of its own**, and no tooltip anywhere in
-`core/` or `modules/` is put on the cursor or at a corner offset; `tests/test_frame_tooltip.lua`
-pins both.
-
-- **The teleport button's spell tooltip: a body element, beside the popup.** The button sits in the
-  popup's content, so its tooltip (`GameTooltip:SetSpellByID`, the spell's own text, cooldown
-  included) opens beside the window group, outside the popup's outer edge: right when it fits,
-  otherwise left, its top level with the button's top, 2 px (`TIP_GAP`) off the edge.
-  `modules/Frame.lua`'s `onTeleportEnter` owns it at `ANCHOR_NONE`, fills and shows it, then places
-  it through `LibKa0s-Tooltip-1.0`'s `PlaceOr` (minor 2, RV124A-WG: `PlaceBeside` with the popup as
-  the group, since nothing docks to the popup, else `PlaceAttached`), and `FollowGrowth` re-places it
-  if the client refills it after Show. When nothing places it (geometry it cannot read, or the major
-  absent) the tooltip is attached centered above the button, 2 px up: never the cursor. The leave
-  hides it only while the button still owns it (`HideFor`, or `IsOwned` without the major). Before
-  AD-92-WG it was `SetOwner(self, "ANCHOR_RIGHT")`, the corner offset the rule names.
-- **Placed by the library, in scope and already compliant.** The title bar's settings and close
-  marks (`W.HeaderButtons` and `AttachTitleTip`, `PlaceAttached` above the mark; *The popup's
-  title-bar marks*, above); the minimap button's tooltip (`LibKa0s-Launcher-1.0` minor 11,
-  `PlaceLauncher`, toward the screen's center); and the library's own windows the addon opens (the
-  debug console and its copy window, the first-run skin picker's toolbar). The addon passes no
-  placement hook to any of them.
-
-**Left as they are, out of the rule's scope** (its *What it does not bind*):
-
-- **The settings panel's tooltips**: every row, button and tab under `settings/` (the Options
-  widgets' and AceGUI's, the Keybindings tab's `NS.BINDINGS` descriptions). They are pages inside
-  Blizzard's Settings canvas, which options-ui governs.
-- **The launcher's options menu**: the client's `MenuUtil.CreateContextMenu` menu (launcher-§2),
-  whose entries' tooltips the client's menu system places.
-- **A LibDataBroker display's bar** (Titan Panel and the like): the display places the tooltip, and
-  the launcher object only fills it (launcher-§1).
-- **The chat summary's spell link**: a click on the `Teleport:` row's spell link opens Blizzard's
-  `ItemRefTooltip`, which the client places. The details link (`addon:WhatGroup:show`) opens the
-  popup and shows no tooltip.
+The teleport button's spell tooltip goes beside the popup through `LibKa0s-Tooltip-1.0`'s `PlaceOr`
+(standalone-windows' *Tooltip placement*, AD-92-WG); the rest: [tooltips.md](./tooltips.md).
 
 ## Skins
 
-WhatGroup wears a LibKa0s skin (skinning-§1 to §3; Ka0sAddonsCommonTasks
-`docs/2026-10-29-SKINNING_ROLLOUT/`, items WG-01 to WG-04). Everything the addon draws paints
-through the `LibKa0s-Skin-1.0` facade with the folder name, `"WhatGroup"`, as its **owner**, and no
-surface carries a typed look value.
-
-- **The seam.** `core/SkinSetup.lua` registers the owner at **file load** (so the EllesmereUI
-  provider can offer it before EllesmereUI dispatches, skinning-§5), with the label `NS.BRAND_NAME`,
-  the read and write seams `NS.SkinChoice` / `NS.WriteSkinChoice` (both through `Helpers.Get` /
-  `Helpers.Set`, the one write seam) and three **owner tokens**: `wg.brand` and `wg.label` (the
-  popup's FFD700 gold, following `title.text` and `text.heading`) and `wg.placeholder` (its 888888
-  gray, following `text.disabled`). Each keeps Ka0s Default's exact pixel and follows its role token
-  under every other skin (the rollout's X1, X2 and X12). It publishes `NS.Skin` (the owner's facade),
-  `NS.SkinEscape`, `NS.SkinPaintAce` / `NS.SkinPaintAceTree`, and `NS.ApplySkinChoice` /
-  `NS.ApplySkinIgnore` / `NS.ApplySkinOverride` / `NS.ApplySkinOutline`. Its degraded arm answers
-  every facade name from `NS.SKIN_FALLBACK`, a host copy of the Ka0s Default tokens the addon reads,
-  which `tests/test_skinsetup.lua` holds to the library's values; `tests/test_surface_parity.lua`
-  holds the degraded facade to the live one key for key.
-- **The stored choice.** Eight profile keys under `skin.*` ([schema.md](./schema.md)): `source`
-  (`ka0s` or `eui`) and `skin`, whose default is `NS.DEFAULT_SKIN`, `Skin:DefaultSkin()` read once
-  at file load (skinning-§2: Ka0s Default on Retail, `ka0s` without the library), the Scope's `ignorePanel` (on in a new profile: the settings pages
-  stay the client's) and `ignoreFonts`, the two overrides `font` and `texture` (an LSM key each, `""`
-  for the skin's own), the Font outline `outline` (`all`, `hud` or `off`; LibKa0s v1.82.0) and
-  `pickerSeen`. All are `skipRender` schema rows on the **Appearance** group,
-  drawn by the library's **Skin** tab (`Helpers.AppearanceTab`, key `Appearance`) on the General page,
-  after Notifications and before Keybindings ([settings-panel.md](./settings-panel.md#the-skin-tab)).
-  New keys with defaults, so no migration is owed. WhatGroup has **no HUD**, so there are no style
-  settings, no `fromSkin` companions and no HUD style reset (owner ruling O2 has nothing to reset
-  here). For the same reason the font-setting minimum (size, color, flags, shadow; ruling D-07) and
-  the HUD size scale (`S.HudFontSize`, D-09) reach nothing here: the addon stores no font setting,
-  and the degraded facade's `FontFlags` and `HudFontSize` exist only to keep it whole.
-- **Repaint flow.** `NS.ApplySkinChoice` runs right after `AceDB:New` in `OnInitialize` and on every
-  profile event (`core/WhatGroup.lua`'s `reloadProfile`), applying the stored Scope, overrides and outline with
-  the stored skin, and from each Skin tab row with only its own half (the reason is in
-  `core/SkinSetup.lua`'s header). It calls `Skin:SetChoice`, which repaints every frame recorded for
-  this owner and then fires `NS.Skin.OnLooksChanged`. No reload, no OnUpdate, no events.
-- **The popup.** `modules/FrameSkin.lua` owns its look: the window through `NS.ApplySkin(f, nil,
-  addonName)` (the skin's Shell: body, edge, title color; no line under the title, R4-SEP), the title bar through
-  `S.TitleBar` (`title.bg`; the Shell then runs with `noTopBar`, so the band draws once), the
-  header through `S.Header` on the library's band (LibKa0s R5-L3: the bar takes the band's rect, in
-  by Shell's inset and `title.height` high, and the title is anchored by `title.align` to the band's
-  middle at y 0, in every skin), the teleport icon's edge through `S.IconBorder` with
-  `fromSkin` on the icon's Texture, which the library hangs on a plain child of the secure button, the labels in `wg.label`, the values in `text.highlight`, the placeholders and the teleport note in
-  `wg.placeholder`, and **Close** as the skin's `Button` (the flat control under Ka0s Default too,
-  inventory D4). Its `OnLooksChanged` hook does the two things the library cannot replay: it re-sets
-  the title, whose "WhatGroup" span is a `NS.SkinEscape("wg.brand")` escape, and it re-anchors the
-  **secure teleport button** beside its label, because a skin's font moves the label and the offset
-  is read from where the label renders. `SetPoint` on the secure button is refused in combat, so the
-  anchor waits on the popup's combat-end queue (key `teleportAnchor`). While the addon stands down
-  the re-anchor is skipped, because the stand-down wiped that queue and nothing drains it, and
-  `NS.StandUp` re-anchors once on the way back up. Nothing on a skin switch runs
-  `PopulateFields` or `ConfigureTeleportButton`.
-- **The first-run skin picker.** `NS.MaybeShowSkinPicker` shows the library's picker
-  (`Helpers.SkinPicker`, `NS.SkinPickerSpec`) while the profile's `skin.pickerSeen` is false (owner
-  ruling O3): two seconds after `OnEnable` through the addon's AceTimer, and after every profile
-  event. Never while the addon stands down; in combat it waits on the popup's combat-end queue (key
-  `skinPicker`). A pick previews; Apply, the gear and another addon's Apply to all save through
-  `NS.WriteSkinChoice`; the close mark and Escape put the stored skin back. Only the player's close
-  writes `pickerSeen`; `NS.HideSkinPicker` (the stand-down, and first on every profile event) takes
-  it down without writing. **The preview** (R6-PV; LibKa0s OptionsSkinPicker minor 11,
-  `spec.preview` with `mode = "test"`): a picker that shows while the popup is off screen and test
-  mode is off turns test mode on; the eye toggles it, lit while on and dimmed while off; every close
-  (Apply, the gear, the close mark, Escape, `NS.HideSkinPicker`) puts back the state it opened with.
-  Each enter and exit is the session row `/wg test on|off` writes (`Helpers.Set("state.testMode")`),
-  so the Master controls box and the launcher follow and the combat refusal still prints; a refused
-  enter moves nothing and leaves nothing to undo. A real popup up at open is left alone; if the eye
-  starts test mode over it, the exit shows it again, as `/wg show` does; every close drops that mark,
-  so a test mode combat or the popup's Close ended cannot hand a later picker's eye a real popup that
-  was never under it. The one-shot `onPreview`
-  is gone.
-  Since LibKa0s v1.81.0 the window is titled *Choose a skin*, and the addon's label (`NS.BRAND_NAME`,
-  given as `RegisterOwner`'s `label`) has its own line above the dropdown, `frame.ownerLabel`, never
-  cut off; `NS.SkinPickerSpec` passes no label of its own. Since LibKa0s v1.83.0 the window also
-  carries the Skin tab's rows (Font, Texture, Font outline, the Scope): a change previews and writes
-  nothing, Apply and the gear write what moved through the spec's `set`, `NS.WriteSkinChoice`, and a
-  dismissal puts back what the window opened with.
-- **Owners on every library surface.** The debug console and its copy window follow the owner
-  through the DebugLog descriptor's `addonName` (no `skin` or `applySkin` is passed). They are
-  windows, so they wear the skin whatever *Ignore settings panel* says; since LibKa0s v1.81.0
-  *Ignore fonts* reaches the console's title-bar labels too, and their resize grips take the
-  skin's `icon.grip` (the client's art under Ka0s Default and WoW Default). The settings
-  chrome through the Options instance's `addonName`; the **Test notification** button
-  (`settings/Panel.lua`) through `NS.SkinPaintAce`, and the Profiles page's AceConfigDialog tree
-  (`settings/Profiles.lua`) through `NS.SkinPaintAceTree` after every `Open`. The library's release
-  chain hands both back to AceGUI's pool stock; the addon sets no `OnRelease`.
-  `tests/test_skin_tools.lua` pins each.
-- **The EllesmereUI provider.** The library's (`SkinEUI.lua`); `EllesmereUI` is an `OptionalDeps`
-  entry. With source `eui` and its gate holding, EllesmereUI paints the vocabulary it has; otherwise
-  the addon wears its Ka0s skin and the Skin tab names the failing condition. Ka0s to EllesmereUI
-  applies live; EllesmereUI back to Ka0s asks for a reload.
-- **The gates.** The kit's `tests/_kit/test_skin_values.lua` (kit revision 50, anti-pattern #107)
-  fails on a typed color or texture outside its categories and the rows in `tests/run.lua`, each
-  naming a cause. Those rows are **chat output** only (cause L13): chat is not a skinned surface, so
-  the chat summary's spell-link fallback and teleport tag and the test-mode refusal stay as they are.
-  Its `tests/_kit/test_skin_switch.lua` fails a surface `tests/skin_surfaces.lua` declares that does
-  not change under a probe skin, each setter family on its own since kit revision 58. The popup's
-  window and its Close button draw skin art, so they declare `expect = "texture"`; no surface holds
-  a StatusBar or a family a ruling keeps fixed.
-- **What stays Blizzard's** (skinning-§7): the secure teleport button and its spell icon (no edge is
-  added to a protected frame, D5), the cooldown swipe, the spell tooltip, the StaticPopups, the
-  launcher's menu and the LibDBIcon button, and the `SettingsPanel` chrome. The library-absent path
-  draws the popup through `core/CoreSetup.lua`'s fallback, in the `win.bg` and `win.border` of
-  `NS.SKIN_FALLBACK` (`core/SkinSetup.lua`), the one host copy of Ka0s Default's tokens.
+Everything WhatGroup draws paints through the `LibKa0s-Skin-1.0` facade with the owner `"WhatGroup"`
+(skinning-§1 to §3), chosen by the eight `skin.*` rows on the Skin tab: [skins.md](./skins.md).
 
 ## Invariants worth not breaking
 
@@ -489,7 +286,7 @@ surface carries a typed look value.
 - **`Helpers.RestoreAllDefaults` deliberately OVERRIDES the library's, and is a profile reset.** `LibKa0s-Options-1.0` ships a member of that name and this addon's wins. It is now one `db:ResetProfile()` (`options-ui-§12`): AceDB empties the active profile **in place**, merges the defaults back, and fires `OnProfileReset`. The wipe-then-re-thread loop it replaced had the right instinct — a reset should yield a *pristine* profile rather than default-valued known keys, dropping any value from a removed or renamed schema row — and the wrong mechanism, because a row walk can only address rows and so can never restore a stored **array**. It logs **one** line, `[Set] reset profile '<name>' to defaults (N rows)`, and never a `[Set]` per row (debug-logging-§10). The line comes from the `OnProfileReset` handler, not from this function, because debug-logging-§10 has the profile-event handler log a wholesale replacement. What this function contributes is N, since only it runs before the reset: the profile rows whose stored value differs from the default just beforehand, which are the rows the reset actually changes. A row already at its default is not counted, and neither is an orphaned key that no row names. A reset driven straight at the db logs the same line without a count. If `db:ResetProfile()` raises before AceDB fires the event, the count is cleared all the same, so no later reset can claim it. The line is then logged once, from here, without a count and with ` (stopped by an error)` appended, and the error is re-raised. The library's per-page `RestoreDefaults(pageKey, ctx)` is a different verb with a different arity and is left alone. Copying the host's members onto the instance only where the instance was nil silently handed callers the library's row-by-row form — see [`LIBKA0S-08`](https://github.com/tusharsaxena/WhatGroup/issues/10).
 - **Profile callbacks, which this addon had none of.** `core/WhatGroup.lua` registers `OnProfileChanged` / `OnProfileCopied` / `OnProfileReset` right after `AceDB:New`; each re-runs the migrations (an incoming copied profile may predate the current schema version) and refreshes every open panel. `OnProfileReset` also logs the reset's one `[Set] reset profile '<name>' to defaults (N rows)` line first (debug-logging-§10). It takes N from `Settings.ConsumeResetCount`, and a reset that did not come through `RestoreAllDefaults` has no count and logs the line without one. A copy logs one `[Set] copied profile '<A>' → '<B>'` line from its handler, the `WhatGroup:OnProfileCopied` method, naming the source key AceDB passes and the active profile it landed in. A switch logs one `[Profile] switched to '<name>'` line from `WhatGroup:OnProfileChanged`, and every event also re-draws the Profiles page and re-applies the popup's size, scale, alpha and visibility from the incoming profile ([profiles.md](./profiles.md)). A reset that fires inside an open bulk bracket (the runtime's `BulkBegin` / `BulkEnd`) silences that bracket, so the act keeps its one line. It went unnoticed for as long as nothing switched profiles — until the global reset became a profile reset and started firing the same event; the Profiles page now puts all three events in the player's hands.
 - **`Settings.Helpers` IS the library instance** (options-ui-§1), decorated in place: `settings/Schema.lua`'s data seams move *onto* it, never the library's members into a host table. `RenderRows` resolves `RenderField` from the instance at call time, so a copy-across would give a test — and a host page helper — a member nobody calls.
-- **ONE launcher object, registered twice: left opens Settings, right opens the options menu.** `core/LauncherSetup.lua` builds a single LibDataBroker-1.1 object of `type = "launcher"` and hands THAT object to LibDBIcon-1.0 (launcher-§1): one `OnClick`, one icon, one label, one identity, so the minimap button and any broker display cannot drift apart. Both registrations use the addon's FOLDER name, because LibDBIcon keys the button's saved position by it; the object's **`label`** is the brand name in plain text, **`Ka0s WhatGroup`** (launcher-§1), which is what a broker display prints beside the other ten Ka0s rows — not the TOC `Title` and not the folder name. **Left-click opens the settings panel** through `WhatGroup:OpenSettings`, the `/wg config` body, in either state; **right-click opens the options menu** (`LibKa0s-Launcher-1.0` minor 4, launcher-§2, standard v2.67.0) — the client's own context menu, titled `Ka0s WhatGroup`, with four checkboxes, each wired to the body its verb runs: **Enabled** (`WhatGroup:SlashEnabled`, the `/wg enable` / `/wg disable` body), **Locked** (`WhatGroup:SlashToggleLock`, which is `/wg set locked toggle`, the seam that `/wg lock`, `/wg unlock` and the popup's header lock mark share), **Test mode** (`WhatGroup:SlashToggleTestMode`, bare `/wg test`) and **Show window** (`WhatGroup:ToggleFrame`, whose close arm is the same `dismissPopup` body the Close button and ESC run, with the checkmark read from `WhatGroup:IsFrameOnScreen`). While the addon is disabled the library grays all but Enabled. The launcher keeps no copy of any state, builds no menu of its own, and there is no setting that reassigns either button. Visibility is the one **global** schema row, `global.minimap.shown` (stored at `db.global.minimap.hide`; see `## Settings Schema`), and **it survives every reset this addon ships** — a property of the row rather than of its store (launcher-§3, standard v2.54.0), and true here without an exemption because all three reset surfaces land on one `db:ResetProfile()` body: see [docs/settings-panel.md → The minimap button row](./settings-panel.md#the-minimap-button-row). The broker object itself has no toggle, deliberately, because a display already offers the player one. **The hover tooltip is the library's** (`LibKa0s-Launcher-1.0` minor 3, launcher-§1): it draws the same block in every Ka0s addon, disabled or not — `Ka0s WhatGroup  v<TOC version>`, `Enabled`, `Locked` (the profile's `locked`, the Lock frame row), `Test mode` (`NS.State.testMode`), `Left-click: Open settings` and `Right-click: Options menu` — each state read on every hover. The descriptor only answers its questions (`version`, `isEnabled`, `isLocked`, `isTestMode`) and passes no `onTooltipShow`, since a host hook may only append lines of its own and this addon has none (anti-pattern #89). **The Show window key binding is a fourth surface onto the same handler** (launcher-§6): the root `Bindings.xml` (never in the TOC) carries one `CLICK WhatGroupTogglePopup:LeftButton` line in the addon's own category, `BINDING_HEADER_WHATGROUP` (titled with `NS.BRAND_NAME` on Options → Keybindings, no `header`), with no default key, naming a plain hidden non-secure button `modules/Frame.lua` creates at load and registers for `AnyDown`, whose `OnClick` runs `WhatGroup:ToggleFrame` after asking `NS.StandDownRefusal` (`core/LifecycleSetup.lua`), the one refusal helper, so a press while stood down prints one line by hold and toggles nothing; the button's name is permanent, because renaming it unbinds every player's key. The key is set on Options → Keybindings or on the General page's last tab, **Keybindings**, which the library draws from `NS.BINDINGS` (options-ui-§20) and which reads and writes the same client store.
+- **ONE launcher object, registered twice: left opens Settings, right opens the options menu.** `core/LauncherSetup.lua` builds a single LibDataBroker-1.1 object of `type = "launcher"` and hands THAT object to LibDBIcon-1.0 (launcher-§1): one `OnClick`, one icon, one label, one identity, so the minimap button and any broker display cannot drift apart. Both registrations use the addon's FOLDER name, because LibDBIcon keys the button's saved position by it; the object's **`label`** is the brand name in plain text, **`Ka0s WhatGroup`** (launcher-§1), which is what a broker display prints beside the other ten Ka0s rows — not the TOC `Title` and not the folder name. **Left-click opens the settings panel** through `WhatGroup:OpenSettings`, the `/wg config` body, in either state; **right-click opens the options menu** (`LibKa0s-Launcher-1.0` minor 4, launcher-§2, standard v2.67.0) — the client's own context menu, titled `Ka0s WhatGroup`, with four checkboxes, each wired to the body its verb runs: **Enabled** (`WhatGroup:SlashEnabled`, the `/wg enable` / `/wg disable` body), **Locked** (`WhatGroup:SlashToggleLock`, which is `/wg set locked toggle`, the seam that `/wg lock`, `/wg unlock` and the popup's header lock mark share), **Test mode** (`WhatGroup:SlashToggleTestMode`, bare `/wg test`) and **Show window** (`WhatGroup:ToggleFrame`, whose close arm is the same `dismissPopup` body the Close button and ESC run, with the checkmark read from `WhatGroup:IsFrameOnScreen`). While the addon is disabled the library grays all but Enabled. The launcher keeps no copy of any state, builds no menu of its own, and there is no setting that reassigns either button. Visibility is the one **global** schema row, `global.minimap.shown` (stored at `db.global.minimap.hide`; see `## Settings Schema`), and **it survives every reset this addon ships** — a property of the row rather than of its store (launcher-§3, standard v2.54.0), and true here without an exemption because all three reset surfaces land on one `db:ResetProfile()` body: see [docs/settings-panel.md → The minimap button row](./settings-panel.md#the-minimap-button-row). The broker object itself has no toggle, deliberately, because a display already offers the player one. **The hover tooltip is the library's** (`LibKa0s-Launcher-1.0` minor 3, launcher-§1): it draws the same block in every Ka0s addon, disabled or not — `Ka0s WhatGroup  v<TOC version>`, `Enabled`, `Locked` (the profile's `locked`, the Lock frame row), `Test mode` (`NS.State.testMode`), `Left-click: Open settings` and `Right-click: Options menu` — each state read on every hover. The descriptor only answers its questions (`version`, `isEnabled`, `isLocked`, `isTestMode`) and passes no `onTooltipShow`, since a host hook may only append lines of its own and this addon has none (anti-pattern #89). **The Show window key binding is a fourth surface onto the same handler** (launcher-§6): the root `Bindings.xml` (never in the TOC) carries one `CLICK WhatGroupTogglePopup:LeftButton` line in the addon's own category, `BINDING_HEADER_WHATGROUP` (titled with `NS.BRAND_NAME` on Options → Keybindings, no `header`), with no default key, naming a plain hidden non-secure button `modules/FrameBinding.lua` creates at load and registers for `AnyDown`, whose `OnClick` runs `WhatGroup:ToggleFrame` after asking `NS.StandDownRefusal` (`core/LifecycleSetup.lua`), the one refusal helper, so a press while stood down prints one line by hold and toggles nothing; the button's name is permanent, because renaming it unbinds every player's key. The key is set on Options → Keybindings or on the General page's last tab, **Keybindings**, which the library draws from `NS.BINDINGS` (options-ui-§20) and which reads and writes the same client store.
 - **Don't overwrite `category.ID`.** `Settings.OpenToCategory(category:GetID())` requires the auto-assigned integer ID. Stamping a string over it silently breaks the lookup.
 
 ## Working environment
@@ -507,7 +304,23 @@ mandated timer lib, WG-17 — `AceDB-3.0`, `AceGUI-3.0` via its `.xml`, and `Ace
 `AceDBOptions-3.0` for the Profiles page alone), `LibSharedMedia-3.0`,
 the launcher's `LibDataBroker-1.1` and `LibDBIcon-1.0` (`OptionalDeps`, `launcher-§1`), `EllesmereUI` (`OptionalDeps` only, never vendored: the skin source it offers, skinning-§5), and:
 
-- `LibKa0s` (loaded **last**, via its own `LibKa0s.xml`) — the shared Ka0s addon library. WhatGroup takes fourteen of its majors: **Core** (the prefixed secret-safe printer, `SafeToString`, the shared window skin, the close-button factory), **Skin** (the skin owner, its facade, the nine skins, the EllesmereUI provider and the AceGUI painters, wired in `core/SkinSetup.lua`; see `## Skins`), **Env** (the TOC-manifest reader behind `NS.Meta` / `NS.Version`), **Compat** (the spell name, icon and cooldown readers behind `NS.Compat`, since v1.55.0, and the `IsSecret` guard the cooldown reader tests before it compares), **Media** (the icon catalog and the monospace face), **DebugLog** (the on-screen console), **Options** (the settings-canvas shell, the widget makers and the two-column flow engine), **Schema** (the settings schema's runtime — the path walk, the row index, the single write seam, the bulk bracket and the reset count — as `NS.SchemaRuntime`, wired in `settings/SchemaSetup.lua` and `settings/Schema.lua`, [#22](https://github.com/tusharsaxena/WhatGroup/issues/22)), **Slash** (the dispatcher, the help renderer and the schema CLI), **Launcher** (the one LibDataBroker object, both registrations and the click dispatch), **Lifecycle** (the stand-down latch and its two named holds), **Tooltip** (`PlaceOr`, `FollowGrowth` and `HideFor` for the teleport spell tooltip; see `## Tooltip placement`), **Widgets** (`W.HeaderButtons` for the popup's title-bar marks, and the lock mark's `SetArt`, in `modules/FrameLayout.lua`; see *The popup's title-bar marks*) and **Sim**, for its data alone: `Sim.Sample("retail")` names the sample group's leader (`core/TestPreview.lua`, preview-mode *Sample characters*, LibKa0s#87; the addon keeps no copy of a library name, so a load without the major shows `Unknown`, LibKa0s#104), and no Sim session, seam or panel is built. **Perf is declined** on structural grounds — no hot path, and `suspend` would stop a capture addon capturing ([`LIBKA0S-15`](https://github.com/tusharsaxena/WhatGroup/issues/7)) — and so is **Bus**, because there is no bus ([#21](https://github.com/tusharsaxena/WhatGroup/issues/21)). Schema's seam refuses a write to a path with no row, and on a library-absent load `enabled` and `state.testMode` have none; no `writeThrough` list is passed, so there `/wg enable`, `/wg disable` and `/wg test` print the library-absent line instead of writing (`/wg skin` prints the same line by another route: the Options stub's `SkinVerb` returns `nil, "absent"`, and `NS.RunSkinVerb` prints it, never through the Schema seam) — `options-ui-§1` route (b), the owner's ruling on #22, recorded in `## Documented deviations`. The folder is vendored whole regardless, because the other majors sit on `Core` and a hand-picked subset is anti-pattern #48.
+- `LibKa0s` (loaded **last**, via its own `LibKa0s.xml`) — the shared Ka0s addon library. WhatGroup takes fourteen of its majors:
+  - **Core** (the prefixed secret-safe printer, `SafeToString`, the shared window skin, the close-button factory)
+  - **Skin** (the skin owner, its facade, the nine skins, the EllesmereUI provider and the AceGUI painters, wired in `core/SkinSetup.lua`; see `## Skins`)
+  - **Env** (the TOC-manifest reader behind `NS.Meta` / `NS.Version`)
+  - **Compat** (the spell name, icon and cooldown readers behind `NS.Compat`, since v1.55.0, and the `IsSecret` guard the cooldown reader tests before it compares)
+  - **Media** (the icon catalog and the monospace face)
+  - **DebugLog** (the on-screen console)
+  - **Options** (the settings-canvas shell, the widget makers and the two-column flow engine)
+  - **Schema** (the settings schema's runtime — the path walk, the row index, the single write seam, the bulk bracket and the reset count — as `NS.SchemaRuntime`, wired in `settings/SchemaSetup.lua` and `settings/Schema.lua`, [#22](https://github.com/tusharsaxena/WhatGroup/issues/22))
+  - **Slash** (the dispatcher, the help renderer and the schema CLI)
+  - **Launcher** (the one LibDataBroker object, both registrations and the click dispatch)
+  - **Lifecycle** (the stand-down latch and its two named holds)
+  - **Tooltip** (`PlaceOr`, `FollowGrowth` and `HideFor` for the teleport spell tooltip; see [tooltips.md](./tooltips.md))
+  - **Widgets** (`W.HeaderButtons` for the popup's title-bar marks, and the lock mark's `SetArt`, in `modules/FrameLayout.lua`; see [frame.md → Title-bar marks](./frame.md#title-bar-marks))
+  - **Sim**, for its data alone: `Sim.Sample("retail")` names the sample group's leader (`core/TestPreview.lua`, preview-mode *Sample characters*, LibKa0s#87; the addon keeps no copy of a library name, so a load without the major shows `Unknown`, LibKa0s#104), and no Sim session, seam or panel is built
+
+  **Perf is declined** on structural grounds — no hot path, and `suspend` would stop a capture addon capturing ([`LIBKA0S-15`](https://github.com/tusharsaxena/WhatGroup/issues/7)) — and so is **Bus**, because there is no bus ([#21](https://github.com/tusharsaxena/WhatGroup/issues/21)). Every decline, with its revisit trigger, is a row in [adoption-declines.md](./adoption-declines.md). Schema's seam refuses a write to a path with no row, and on a library-absent load `enabled` and `state.testMode` have none; no `writeThrough` list is passed, so there `/wg enable`, `/wg disable` and `/wg test` print the library-absent line instead of writing (`/wg skin` prints the same line by another route: the Options stub's `SkinVerb` returns `nil, "absent"`, and `NS.RunSkinVerb` prints it, never through the Schema seam) — `options-ui-§1` route (b), the owner's ruling on #22, recorded in `## Documented deviations`. The folder is vendored whole regardless, because the other majors sit on `Core` and a hand-picked subset is anti-pattern #48.
 
 WoW retail APIs the addon depends on: `C_LFGList.ApplyToGroup` / `GetSearchResultInfo` / `GetApplicationInfo` / `GetActivityInfoTable`, `C_Spell.GetSpellName` / `GetSpellTexture` / `GetSpellLink` / `GetSpellCooldown` (the legacy `GetSpell*` globals are the fallback rung for all but `GetSpellLink`, which degrades straight to `nil` — `Compat.GetSpellLink` in `core/Compat.lua`; the name, texture and cooldown ladders are `LibKa0s-Compat-1.0`'s), `C_SpellBook.IsSpellKnown` (the `IsSpellKnown` global is its fallback rung), `C_Timer.After`, `GetTime`, `IsInGroup`, and, for the details chat link, `LinkTypes.AddOn` plus `EventRegistry:RegisterCallback("SetItemRef", …)` (both detected in `NS.Compat.AddOnLinkType`; `SetItemRef` is post-hooked only when either is missing). Teleport casting goes through a `SecureActionButtonTemplate` `macrotext` (`/cast <SpellName>`) — **not** `CastSpellByID`, which a non-secure addon click would trip `ADDON_ACTION_FORBIDDEN` on. Settings API: `Settings.RegisterCanvasLayoutCategory`, `Settings.RegisterCanvasLayoutSubcategory`, `Settings.RegisterAddOnCategory`, `Settings.OpenToCategory`. Frame chrome: `BackdropTemplate`, `SecureActionButtonTemplate`, `UISpecialFrames`.
 
@@ -566,6 +379,9 @@ generated directories are named once each and never enumerated per run: `docs/au
 | `compat-layer.md` | Present | `core/Compat.lua` publishes nine addon-specific shims, the three role shims included, over the three-or-more threshold: `documentation-§3`'s count, `grep -cE '^\s*function\s+[A-Za-z_][A-Za-z0-9_]*\.' core/Compat.lua`, answers `9` |
 | `profiles.md` | Present | The Profiles sub-page (`settings/Profiles.lua`, AceDBOptions) is a profile control in the options UI |
 | `perf-analysis/README.md` | Not applicable | No performance harness is wired — see `performance.md` |
+| `known-limitations.md` | Not applicable | `## Known Limitations` is about 10 lines, under the roughly 60-line spill threshold, so it stays in the hub |
+| `taint.md` | Not applicable | `## Taint Notes` is about 40 lines, under the roughly 60-line spill threshold, so it stays in the hub |
+| `forever-probes.md` | Not applicable | Clients is `Retail`; the doc is required only while a Forever port carries an unanswered probe (from v2.127.0) |
 
 ### Verification and record
 
@@ -582,7 +398,10 @@ generated directories are named once each and never enumerated per run: `docs/au
 
 | Doc | Covers |
 |---|---|
-| `frame.md` | The popup frame: layout, rows, and the teleport buttons |
+| `frame.md` | The popup frame: layout, rows, the title-bar marks, the teleport buttons and its frame layering |
+| `skins.md` | How WhatGroup wears a LibKa0s skin: the owner seam, the stored choice, the repaint flow, the popup's look, the first-run picker, the library surfaces, the gates and what stays Blizzard's. Tier 3, spilled from the hub's `## Skins` (WHG-14) |
+| `tooltips.md` | Every tooltip the popup shows and who places it: the teleport spell tooltip, the library-placed ones, and those outside standalone-windows' *Tooltip placement*. Tier 3, spilled from the hub's `## Tooltip placement` (WHG-14) |
+| `adoption-declines.md` | Every LibKa0s module or surface the addon declined, with its reason, date, source and revisit trigger. A new decline is a row there, never an issue. Tier 3 because the decisions are this addon's own (WHG-16) |
 | `stand-down.md` | What disabled means here: the one latch and its two holds, what goes down and what survives, the combat-owed `Hide`, the launcher click. Tier 3 because the stand-down is this addon's wiring of `slash-commands-§7`, not a Tier 1 or Tier 2 subject |
 | `validate-seeds.md` | The seed-validation contract `/dev-copilot:validate-seeds WhatGroup retail` runs: `tools/seeds/teleports.py`'s steps, the ruling precedent for `defaults/TeleportSpells.lua` and the gate. Tier 3 because the seed list and its tool are this addon's own |
 | `debug-content.md` | What WhatGroup feeds the LibKa0s console: the descriptor, the tag vocabulary, the session flag, `/wg debug`. Tier 3 because it is the console's addon-owned content, while the Tier 2 `debug.md` covers the diagnostics report |

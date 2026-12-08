@@ -23,14 +23,14 @@ Four module-locals in `WhatGroup.lua` plus two fields on the addon table:
 
 | State | Shape | Lifetime |
 |---|---|---|
-| `capturesByResult` | `{ [searchResultID] = capture }` | session; entries move to `pendingApplications` on `applied` and are dropped on a decline or cancel; wiped on group-leave (via `WipeCapture`), master-switch off-flip, or after `inviteaccepted` |
-| `pendingApplications` | `{ [appID] = capture }` | session; the entry is dropped on a decline or cancel; wiped on group-leave (via `WipeCapture`), master-switch off-flip, or after `inviteaccepted` |
+| `capturesByResult` | `{ [searchResultID] = capture }` | session; entries move to `pendingApplications` on `applied` and are dropped on a decline or cancel; wiped on the group-leave edge (via `WipeCapture`), master-switch off-flip, or after `inviteaccepted`; a solo roster tick that is not a leave leaves it alone |
+| `pendingApplications` | `{ [appID] = capture }` | session; the entry is dropped on a decline or cancel; wiped on the group-leave edge (via `WipeCapture`), master-switch off-flip, or after `inviteaccepted`; a solo roster tick that is not a leave leaves it alone |
 | `wasInGroup` | bool | session; tracks `IsInGroup()`, seeded in `OnEnable` |
 | `notifiedFor` | the `pendingInfo` table reference that already triggered notify+popup | session; cleared on `inviteaccepted` (new pendingInfo) and on group-leave / master-switch off-flip |
 | `self.notifyTimer` | AceTimer handle (or nil) | session; the scheduled one-shot notify; `WipeCapture` `CancelTimer`s it so a scheduled callback can't fire after the capture is gone |
-| `WhatGroup.pendingInfo` | single capture table (the active one) | session; cleared on group-leave / master-switch off-flip |
+| `WhatGroup.pendingInfo` | single capture table (the active one) | session; cleared on group-leave / master-switch off-flip, and by any roster tick while solo |
 
-None of these are persisted — capture state is recomputed from live LFG events every session. `WhatGroup:WipeCapture()` is the consolidated reset: it nils `pendingInfo`, nils `notifiedFor`, `self:CancelTimer(self.notifyTimer)`s any in-flight notify (AceTimer-3.0, WG-17), and wipes both capture tables. Both the `GROUP_ROSTER_UPDATE` leave-branch and the `enabled` schema row's `onChange` (when flipped to `false`) route through it.
+None of these are persisted — capture state is recomputed from live LFG events every session. `WhatGroup:WipeCapture()` is the consolidated reset: it nils `pendingInfo`, nils `notifiedFor`, `self:CancelTimer(self.notifyTimer)`s any in-flight notify (AceTimer-3.0, WG-17), and wipes both capture tables. Both the `GROUP_ROSTER_UPDATE` leave edge (in a group on the previous tick, out of one now) and the `enabled` schema row's `onChange` (when flipped to `false`) route through it. A roster tick while already solo is not a leave: it runs only the first half (`clearAccepted`: `pendingInfo`, `notifiedFor`, the notify timer) and leaves the outstanding applications in both tables to their own end of life, a decline, a cancel or `inviteaccepted` (WHG-3). Before 2026-12-08 every ungrouped tick ran the whole wipe, so a zone change or hearth during an outstanding application dropped its capture.
 
 ## Flow
 
@@ -93,12 +93,14 @@ GROUP_ROSTER_UPDATE  (transition: inGroup ∧ ¬wasInGroup)
            end, notify.delay)
         │
         ▼
-GROUP_ROSTER_UPDATE  ¬inGroup
+GROUP_ROSTER_UPDATE  wasInGroup ∧ ¬inGroup   (the leave edge)
         └─ self:WipeCapture()
-              ├─ pendingInfo = nil
-              ├─ notifiedFor = nil
-              ├─ CancelTimer(self.notifyTimer)   (cancels any in-flight notify timer)
+              ├─ clearAccepted(): pendingInfo = nil, notifiedFor = nil,
+              │                   CancelTimer(self.notifyTimer)   (cancels any in-flight notify timer)
               └─ wipe(capturesByResult) + wipe(pendingApplications)
+
+GROUP_ROSTER_UPDATE  ¬wasInGroup ∧ ¬inGroup   (a solo tick: zoning, a hearth)
+        └─ clearAccepted()   (outstanding applications kept, WHG-3)
 
   Master-switch off-flip (enabled.onChange with v=false):
         └─ self:WipeCapture()   (same reset)

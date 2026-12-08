@@ -80,6 +80,14 @@ local function colorOf(fs)
 end
 local function tokenColor(NS, name) return rgb(NS.Skin.Color(name)) end
 
+--- A token's color as the |cffrrggbb escape the library writes, each channel rounded to the byte:
+--- computed here from the token, so the title cases pin bytes without asking the code under test.
+local function escapeOf(NS, name)
+    local r, g, b = NS.Skin.Color(name)
+    local function byte(v) return math.floor(v * 255 + 0.5) end
+    return ("|cff%02x%02x%02x"):format(byte(r), byte(g), byte(b))
+end
+
 -- ── Ka0s Default: today's pixels, through tokens ─────────────────────────────────────────────
 
 test("popup skin: the title's brand span reads wg.brand, FFD700 byte for byte on Ka0s Default", function()
@@ -87,8 +95,17 @@ test("popup skin: the title's brand span reads wg.brand, FFD700 byte for byte on
     local NS, _, mock = T.bootAddon()
     NS.addon:ShowFrame()
     local title = popup(mock).title
-    assertEqual(title:GetText(), NS.SkinEscape("wg.brand") .. "WhatGroup|r — Group Info")
+    assertEqual(title:GetText(), "|cffffd700WhatGroup|r — Group Info")
     assertEqual(title:GetText():sub(1, 10), "|cffffd700", "the brand gold, byte for byte")
+end)
+
+test("popup skin: without the library the title carries the same bytes", function()
+    -- The degraded facade answers Ka0s Default from NS.SKIN_FALLBACK, so the library-absent popup's
+    -- title is byte for byte the live one. red under: an escape the degraded arm cannot build (the
+    -- brand span uncolored, or a stray |r with no opening escape).
+    local NS, _, mock = T.bootAddon{ skip = T.loadAddon.libFiles }
+    NS.addon:ShowFrame()
+    assertEqual(popup(mock).title:GetText(), "|cffffd700WhatGroup|r — Group Info")
 end)
 
 test("popup skin: every field label is painted in wg.label, with no inline color", function()
@@ -174,7 +191,7 @@ test("popup skin: a skin switch repaints the labels, values, note and brand span
     assertEqual(colorOf(s.values[1]), tokenColor(NS, "text.highlight"), "a value under " .. OTHER)
     assertEqual(colorOf(s.note), tokenColor(NS, "text.disabled"), "the note under " .. OTHER)
     local title = popup(mock).title
-    assertEqual(title:GetText(), NS.SkinEscape("title.text") .. "WhatGroup|r — Group Info",
+    assertEqual(title:GetText(), escapeOf(NS, "title.text") .. "WhatGroup|r — Group Info",
         "the brand span follows title.text under " .. OTHER)
     quietly(NS, function() NS.ApplySkinChoice("ka0s", "ka0s") end)
     assertEqual(title:GetText():sub(1, 10), "|cffffd700", "and is FFD700 again on Ka0s Default")

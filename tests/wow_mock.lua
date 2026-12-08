@@ -130,7 +130,7 @@ local function build()
     mock.prints        = {}   -- captured chat output lines
     mock.hooks         = {}   -- [name] -> { fn, ... } recorded by hooksecurefunc
     mock.frames        = {}   -- every CreateFrame'd stub, creation order (+ keyed by name)
-    mock.blocked       = {}   -- "<frame>:Hide()" per call the client would have refused in combat,
+    mock.blocked       = {}   -- "<frame>:<Verb>()" per call the client would have refused in combat,
                               -- i.e. every ADDON_ACTION_BLOCKED this addon would have raised
     mock.fontStrings   = {}   -- every CreateFontString'd stub, creation order
     mock.fontFetchFails = {}  -- [fontPath] = true -> SetFont answers false, as the client does
@@ -264,11 +264,32 @@ local function build()
         api.IsVisible = function() return f.__shown end
 
         -- geometry
+        --
+        -- GEOMETRY ON A PROTECTED SUBTREE IS REFUSED IN COMBAT, as visibility is above. The client
+        -- blocks moving, anchoring, sizing or scaling a frame that is protected or holds a
+        -- protected descendant once lockdown starts, and raises ADDON_ACTION_BLOCKED naming it.
+        -- Until 2026-12-08 only Show/Hide modeled that, so a suite could not see a combat drag of
+        -- the popup (which parents the secure teleport button) or pin the existing refusals in
+        -- ApplyFrameSize / ApplyFrameScale / ResetFramePosition. `blockedIn(verb)` records and
+        -- answers true when the call must be refused.
+        local function blockedIn(verb)
+            if mock.combat and holdsProtected(f) then
+                mock.blocked[#mock.blocked + 1] =
+                    (f.__name or "<anonymous>") .. ":" .. verb .. "()"
+                return true
+            end
+            return false
+        end
         api.SetPoint = function(_, point, ...)
+            if blockedIn("SetPoint") then return f end
             f.__points[#f.__points + 1] = recordPoint(point, ...)
             return f
         end
-        api.ClearAllPoints = function() f.__points = {}; return f end
+        api.ClearAllPoints = function()
+            if blockedIn("ClearAllPoints") then return f end
+            f.__points = {}
+            return f
+        end
         -- Two anchors on `rel`'s corners, as the client lays them (LibKa0s R5-L3's S.Header gives a
         -- drag strip the band's rect this way), so a case can read where a bar was hung.
         api.SetAllPoints = function(_, rel)
@@ -286,9 +307,21 @@ local function build()
             return pt.point, pt.relativeTo, pt.relativePoint, pt.x, pt.y
         end
         api.GetNumPoints = function() return #f.__points end
-        api.SetSize   = function(_, w, h) f.__w, f.__h = w, h; return f end
-        api.SetWidth  = function(_, w) f.__w = w; return f end
-        api.SetHeight = function(_, h) f.__h = h; return f end
+        api.SetSize   = function(_, w, h)
+            if blockedIn("SetSize") then return f end
+            f.__w, f.__h = w, h
+            return f
+        end
+        api.SetWidth  = function(_, w)
+            if blockedIn("SetWidth") then return f end
+            f.__w = w
+            return f
+        end
+        api.SetHeight = function(_, h)
+            if blockedIn("SetHeight") then return f end
+            f.__h = h
+            return f
+        end
         api.GetWidth  = function() return f.__w end
         api.GetHeight = function() return f.__h end
         api.GetName   = function() return f.__name end
@@ -391,11 +424,19 @@ local function build()
         -- and non-numeric, so "the master scale reached the popup" and "SetScale was never called"
         -- are the same assertion, and a lock that never stops a drag looks exactly like one that
         -- does (options-ui-§15).
-        api.SetScale        = function(_, s) f.__scale = s; return f end
+        api.SetScale        = function(_, s)
+            if blockedIn("SetScale") then return f end
+            f.__scale = s
+            return f
+        end
         api.GetScale        = function() return f.__scale end
         api.SetMovable      = function(_, v) f.__movable = v and true or false; return f end
         api.IsMovable       = function() return f.__movable end
-        api.StartMoving     = function() f.__moving = true; return f end
+        api.StartMoving     = function()
+            if blockedIn("StartMoving") then return f end
+            f.__moving = true
+            return f
+        end
         api.StopMovingOrSizing = function() f.__moving = false; return f end
         api.IsMoving        = function() return f.__moving end
 

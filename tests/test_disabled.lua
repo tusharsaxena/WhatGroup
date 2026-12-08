@@ -232,6 +232,38 @@ test("disabled 4: no timer, ticker or OnUpdate survives, and none is armed after
     assertEqual(#mock.__timers(), 0, "and none was armed by anything that arrived afterwards")
 end)
 
+test("disabled 4: the skin notice's combat retry is canceled by the stand-down and writes nothing", function()
+    -- core/SkinSetup.lua's MaybeShowSkinNotice (O.SkinNoticeArm) asks again every 5 s while the
+    -- library answers "combat". That retry is the other thing this addon can leave armed: if it
+    -- outlived the stand-down, its record-only branch could write db.global.skinNotice.
+    -- red under: arming the notice retry with C_Timer.After (no handle the stand-down can cancel).
+    local NS, mock = up()
+    local O = NS.addon.Settings.Helpers
+    local real = O.SkinNotice
+    -- Combat on a running addon; once stood down, another addon has claimed the notice, so the
+    -- record-only call writes -- the library's "claimed" path.
+    O.SkinNotice = function(_, store, recordOnly)
+        if recordOnly then store.set(999); return nil, "claimed" end
+        return nil, "combat"
+    end
+    local cBefore, aceBefore = #mock.timers, #mock.__timers()
+    local _, why = NS.MaybeShowSkinNotice()
+    assertEqual(why, "combat")
+    assertTrue(#mock.timers + #mock.__timers() > cBefore + aceBefore, "a notice retry is armed")
+
+    switchOff(NS)
+    mock.__resetSvWrites()
+    assertEqual(#mock.__timers(), 0, "no AceTimer is still going to wake up")
+    assertEqual(#mock.timers, cBefore, "and no raw C_Timer retry is queued")
+
+    mock.fireCTimers()
+    mock.__fireTimers()
+    local paths = {}
+    for _, w in ipairs(mock.__svWrites()) do paths[#paths + 1] = w.path end
+    O.SkinNotice = real
+    assertEqual(#paths, 0, "zero SavedVariables writes, got: " .. joined(paths))
+end)
+
 -- ---------------------------------------------------------------------------
 -- 5. Every frame that was shown is hidden
 -- ---------------------------------------------------------------------------
@@ -301,9 +333,12 @@ function()
     end
 
     -- Now reach the handlers the client can no longer reach, and the two one-way hooks with them.
-    mock.__fireUnconditional(NS.addon, "GROUP_ROSTER_UPDATE", "GROUP_ROSTER_UPDATE")
-    mock.__fireUnconditional(NS.addon, "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_DISABLED")
-    mock.__fireUnconditional(NS.addon, "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_ENABLED")
+    -- Each fire must REACH a handler: the kit answers 0 when it had nothing to fire at, and the
+    -- zero-write assertions below would then be measuring the harness's silence, not the addon's.
+    -- red under: rename OnCombatStateChanged (the fire reaches nothing).
+    for _, ev in ipairs({ "GROUP_ROSTER_UPDATE", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
+        assertTrue(mock.__fireUnconditional(NS.addon, ev, ev) >= 1, ev .. " reached a handler")
+    end
     NS.addon:OnApplyToGroup(100)
     NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "applied")
     NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "inviteaccepted")

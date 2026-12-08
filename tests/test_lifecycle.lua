@@ -363,6 +363,55 @@ test("lifecycle: leaving the group cancels an in-flight notify", function()
     assertEqual(mock.__fireTimers(), 0)
 end)
 
+-- An outstanding application, applied while solo: the queued capture is the only copy once the
+-- fresh fetch at "inviteaccepted" comes back empty, so whether it survived is readable on pendingInfo.
+local function applySolo(NS, mock)
+    mock.searchResults[100] = { name = "Queued Group", leaderName = "L", numMembers = 3,
+        voiceChat = "", generalPlaystyle = 0, playstyleString = "", age = 0, activityIDs = { 500 } }
+    mock.activities[500] = { fullName = "Q", mapID = 111 }
+    NS.addon:OnApplyToGroup(100, false, false, true)
+    NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "applied")
+    mock.searchResults[100] = nil   -- the fresh re-fetch at accept time finds nothing
+end
+
+test("lifecycle: a roster tick while solo keeps an outstanding application's capture", function()
+    -- GROUP_ROSTER_UPDATE can arrive while ungrouped (a zone change, a hearth) with an application
+    -- still out. Its capture ends through APPLICATION_ENDED or "inviteaccepted", not through a
+    -- roster tick: only the in-group -> out-of-group edge is a group leave.
+    -- red under: wipe the whole capture on every ungrouped tick.
+    local NS, _, mock = enableAddon()
+    mock.inGroup = false
+    NS.addon:GROUP_ROSTER_UPDATE()
+    applySolo(NS, mock)
+    NS.addon:GROUP_ROSTER_UPDATE()   -- still solo: not a leave
+    NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "inviteaccepted")
+    assertTrue(NS.addon.pendingInfo ~= nil, "the queued capture survived the solo tick")
+    assertEqual(NS.addon.pendingInfo.title, "Queued Group")
+    assertTrue(NS.addon.pendingInfo.appliedRoles.damage, "with the roles it was applied as")
+end)
+
+test("lifecycle: a roster tick while solo still clears a stale accepted capture", function()
+    -- An accepted invite that never turned into a group leaves pendingInfo behind; a solo tick
+    -- drops it (and its notify) as it always did. Only the outstanding applications are spared.
+    local NS, _, mock = enableAddon()
+    mock.inGroup = false
+    NS.addon:GROUP_ROSTER_UPDATE()
+    NS.addon.pendingInfo = pending()
+    NS.addon:GROUP_ROSTER_UPDATE()
+    assertNil(NS.addon.pendingInfo)
+end)
+
+test("lifecycle: leaving the group wipes outstanding applications too", function()
+    local NS, _, mock = enableAddon()
+    mock.inGroup = true
+    NS.addon:GROUP_ROSTER_UPDATE()
+    applySolo(NS, mock)
+    mock.inGroup = false
+    NS.addon:GROUP_ROSTER_UPDATE()   -- the leave edge
+    NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "inviteaccepted")
+    assertNil(NS.addon.pendingInfo, "the leave dropped the queued capture")
+end)
+
 test("lifecycle: rejoining after a leave fires a fresh notify", function()
     local NS, _, mock = enableAddon()
     mock.inGroup = true

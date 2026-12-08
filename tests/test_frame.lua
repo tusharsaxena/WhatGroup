@@ -660,6 +660,34 @@ test("frame: the deferred show restores a pendingInfo cleared during the wait", 
     assertEqual(fields(mock).group:GetText(), "Group Before Combat")
 end)
 
+test("frame: size, scale and reset position are refused in combat, never blocked", function()
+    -- The popup parents the secure teleport button, so the client refuses geometry on it during
+    -- lockdown. The mock models that refusal (tests/wow_mock.lua `blockedIn`); this pins the three
+    -- combat guards in modules/Frame.lua against it.
+    -- red under: drop the InCombatLockdown guard from ApplyFrameSize, ApplyFrameScale or
+    -- ResetFramePosition.
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()          -- built out of combat
+    local f = popup(mock)
+    local w, h, scale, points = f:GetWidth(), f:GetHeight(), f:GetScale(), f:GetNumPoints()
+    mock.combat = true
+    NS.addon.db.profile.scale = 1.5
+    NS.addon:ApplyFrameSize()
+    NS.addon:ApplyFrameScale()
+    NS.addon:ResetFramePosition()
+    assertEqual(#mock.blocked, 0, "no geometry call reached the protected subtree in combat")
+    assertEqual(f:GetWidth(), w)
+    assertEqual(f:GetHeight(), h)
+    assertEqual(f:GetScale(), scale)
+    assertEqual(f:GetNumPoints(), points)
+
+    -- The mock does see a geometry call that is not guarded, so the zero above means something.
+    f:SetSize(10, 10)
+    assertEqual(mock.blocked[1], "WhatGroupFrame:SetSize()", "the mock records an unguarded resize")
+    mock.combat = false
+end)
+
 test("frame: repeated in-combat shows queue exactly one deferred show", function()
     local NS, _, mock = T.enableAddon()
     mock.combat = true
@@ -757,6 +785,28 @@ test("frame: dragging the title bar persists the popup position", function()
     assertEqual(saved.point, "TOPLEFT")
     assertEqual(saved.x, 120)
     assertEqual(saved.y, -240)
+end)
+
+test("frame: a title-bar drag in combat is refused, never blocked, and the release still saves", function()
+    -- The popup parents the secure teleport button, so StartMoving on it is protected work during
+    -- lockdown, exactly as ApplyFrameSize / ApplyFrameScale / ResetFramePosition already treat it.
+    -- red under: drop the InCombatLockdown guard from the title bar's OnMouseDown.
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()          -- built and visible out of combat
+    local f = popup(mock)
+    local titleBar = dragHandle(mock)
+    mock.combat = true
+    titleBar.__fire("OnMouseDown")
+    assertEqual(#mock.blocked, 0, "no StartMoving reached the protected popup in combat")
+    assertFalse(f:IsMoving(), "the popup did not start moving")
+    titleBar.__fire("OnMouseUp")
+    assertEqual(#mock.blocked, 0, "the release is harmless in combat")
+    assertTrue(NS.addon.db.global.windows.popup ~= nil, "OnMouseUp still persists geometry")
+    mock.combat = false
+    titleBar.__fire("OnMouseDown")
+    assertTrue(f:IsMoving(), "out of combat the drag starts")
+    titleBar.__fire("OnMouseUp")
 end)
 
 test("frame: a saved position is restored on the next build", function()

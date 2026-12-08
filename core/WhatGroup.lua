@@ -149,7 +149,9 @@ else
     hooksecurefunc("SetItemRef", onDetailsLinkClick)
 end
 
--- Session-only state. Cleared on group leave; never persisted.
+-- Session-only state, never persisted. Cleared on the group-leave edge and by the master switch;
+-- one entry also ends with its own application (APPLICATION_ENDED, "inviteaccepted"), and a solo
+-- roster tick leaves both tables alone (WHG-3).
 -- Keyed by SEARCH-RESULT id, not by arrival order (WG-R-07). The apply hook knows the
 -- search-result id and nothing else; the status event knows the application id and nothing
 -- else. The only thing that joins them is C_LFGList.GetApplicationInfo, so that is what the
@@ -1026,22 +1028,30 @@ function WhatGroup:_TryFireJoinNotify(reason)
     end, delay)
 end
 
--- Capture-state wipe used by group-leave (GROUP_ROSTER_UPDATE) and by
--- the master-switch off-flip (enabled.onChange). Cancels any in-flight notify
--- timer so a scheduled callback can't fire after the capture it belonged to is
--- gone. `reason` (optional) turns on a one-line material-effect log (debug-logging-§10): only the
--- caller that wipes for a *reason the reader can't infer from context* (the
--- master-switch off-flip) passes one, and only when something was actually in
--- flight. Group-leave passes nothing — the [Roster] line already tells that story.
-function WhatGroup:WipeCapture(reason)
-    local hadInFlight = self.pendingInfo ~= nil
-        or next(capturesByResult) ~= nil or next(pendingApplications) ~= nil
+-- Drop the accepted capture and its notify, and nothing else. A solo GROUP_ROSTER_UPDATE that is
+-- not a leave runs this alone: an accepted invite that never became a group leaves pendingInfo
+-- behind, but the outstanding applications have their own end of life (APPLICATION_ENDED and
+-- "inviteaccepted"), so a solo tick -- a zone change, a hearth -- must not take them (WHG-3).
+-- Cancels any in-flight notify timer so a scheduled callback can't fire after its capture is gone.
+local function clearAccepted(self)
     self.pendingInfo = nil
     notifiedFor      = nil
     if self.notifyTimer then
         self:CancelTimer(self.notifyTimer)
         self.notifyTimer = nil
     end
+end
+
+-- Capture-state wipe used by group-leave (GROUP_ROSTER_UPDATE's in -> out edge) and by
+-- the master-switch off-flip (enabled.onChange): the accepted capture and every outstanding
+-- application. `reason` (optional) turns on a one-line material-effect log (debug-logging-§10): only the
+-- caller that wipes for a *reason the reader can't infer from context* (the
+-- master-switch off-flip) passes one, and only when something was actually in
+-- flight. Group-leave passes nothing — the [Roster] line already tells that story.
+function WhatGroup:WipeCapture(reason)
+    local hadInFlight = self.pendingInfo ~= nil
+        or next(capturesByResult) ~= nil or next(pendingApplications) ~= nil
+    clearAccepted(self)
     wipe(capturesByResult)
     wipe(pendingApplications)
     if reason and hadInFlight then
@@ -1088,10 +1098,15 @@ function WhatGroup:GROUP_ROSTER_UPDATE()
     if inGroup and not wasInGroup then
         self:_TryFireJoinNotify("ROSTER transition")
     end
+    local wasIn = wasInGroup
     wasInGroup = inGroup
 
-    if not inGroup then
+    -- Only the leave EDGE wipes everything. A tick while already solo drops a stale accepted
+    -- capture but leaves outstanding applications to their own end of life (WHG-3).
+    if wasIn and not inGroup then
         self:WipeCapture()
+    elseif not inGroup then
+        clearAccepted(self)
     end
 end
 
@@ -1114,9 +1129,10 @@ local APPLICATION_ENDED = {
     failed            = true,
 }
 
--- The two short status arms live out here rather than inline. The handler is the file's most
--- complex function and sits at the CCN 15 ceiling (`automated-tests-§3`, `performance-§10`); the "inviteaccepted" arm is the
--- one that has to be read as a whole, so the other two pay for it by being named instead.
+-- The two short status arms live out here rather than inline. The handler is among the file's most
+-- complex functions, near the CCN 15 ceiling (`automated-tests-§3`, `performance-§10`); the
+-- "inviteaccepted" arm is the one that has to be read as a whole, so the other two pay for it by
+-- being named instead.
 
 -- Move the capture off its search-result key and onto the application id the server has just
 -- minted for it. Nothing under that key is not an error: the apply may have happened with the

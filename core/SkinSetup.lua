@@ -40,8 +40,6 @@ local addonName, NS = ...
 --   NS.SKIN_SOURCE_OPTIONS  the source row's values, and NS.SKIN_OPTIONS the skin row's (every
 --   NS.SKIN_OPTIONS         registered skin, in the library's order). settings/Schema.lua reads both.
 --   NS.SKIN_FALLBACK        the host copy of the Ka0s Default tokens the degraded facade answers.
---   NS.SkinEscape(name)     a color token as a "|cffrrggbb" escape, rounded to the byte, so markup
---                           written as a literal keeps its bytes on Ka0s Default (|cffffd700).
 --   NS.SkinPaintAce(w)      an AceGUI widget this addon acquired itself, painted for this owner:
 --   NS.SkinPaintAceTree(c)  `Skin:PaintAce` / `Skin:PaintAceTree` with the owner bound (the facade
 --                           carries neither). Release restores stock. The addon sets no
@@ -120,16 +118,6 @@ NS.SKIN_FALLBACK = {
     ["text.highlight"] = { 1, 1, 1, 1 },             -- the popup's field values (modules/FrameSkin.lua)
 }
 for name, def in pairs(NS.SKIN_TOKENS) do NS.SKIN_FALLBACK[name] = def.default end
-
---- A color token as a "|cffrrggbb" escape, each channel rounded to the nearest byte, so markup a
---- call site wrote as a literal keeps its bytes on Ka0s Default. nil for a token the skin leaves
---- alone. Read at call time: a cached escape would stay in the old skin after a switch.
-function NS.SkinEscape(name)
-    local r, g, b = NS.Skin.Color(name)
-    if r == nil then return nil end
-    local function byte(v) return math.floor(v * 255 + 0.5) end
-    return ("|cff%02x%02x%02x"):format(byte(r), byte(g), byte(b))
-end
 
 -- The Font outline modes (LibKa0s-Skin-1.0 minor 9's OUTLINE_MODES), with the Skin tab's words.
 NS.SKIN_OUTLINE_OPTIONS = {
@@ -245,6 +233,7 @@ local PICKER_PATH, TEST_MODE_PATH = "skin.pickerSeen", "state.testMode"
 local pickerHeld = false   -- true while a start made in combat waits on the combat-end queue
 local quietClose = false   -- true while NS.HideSkinPicker takes the picker down
 local loginTimer           -- the AceTimer handle of the login start, until it fires
+local notice               -- the library's skin-notice handle (O.SkinNoticeArm), built on the first ask
 
 --- THE PREVIEW (R6-PV; LibKa0s OptionsSkinPicker minor 11, spec.preview; the round 6 mode table:
 --- WhatGroup is a test host). The library enters the mode when the picker shows over a hidden
@@ -337,6 +326,7 @@ function NS.HideSkinPicker()
     pickerHeld = false
     if loginTimer and NS.addon and NS.addon.CancelTimer then NS.addon:CancelTimer(loginTimer) end
     loginTimer = nil
+    if notice then notice.Cancel() end
     local O = optionsInstance()
     if not (O and type(O.HideSkinPicker) == "function") then return end
     quietClose = true
@@ -373,9 +363,14 @@ end
 -- A release that wants every account to learn skins exist raises lib.SKIN_NOTICE_VERSION. The first
 -- addon to ask in a session claims the notice and shows the picker; every other addon records the
 -- version and stays quiet. The record is `db.global.skinNotice`, a number: account-wide, so a profile
--- switch never shows it twice. In combat nothing is claimed; it asks again every NOTICE_RETRY seconds until combat ends.
-local NOTICE_RETRY = 5   -- seconds between asks while the player is in combat
-local noticeWaiting = false
+-- switch never shows it twice. In combat nothing is claimed; it asks again every 5 seconds until combat ends.
+-- Since LibKa0s v1.129.0 the library owns that retry: O.SkinNoticeArm (OptionsSkinPickerQueue minor 2,
+-- LIB-PCS-25) replaces the block this file hand-rolled. The handle (`notice`, declared with loginTimer
+-- above) arms the retry through this addon's AceTimer, so NS.HideSkinPicker, which the stand-down calls,
+-- puts it out with notice.Cancel() (WHG-2), and a retry that fires while stood down does nothing at all.
+-- It is not replaced by the combat-end queue because pickerFirstRun queues the picker only while this
+-- profile has not seen it, and a profile that has seen the picker can still owe a newer
+-- SKIN_NOTICE_VERSION.
 
 local function noticeGlobal()
     local d = NS.db or (NS.addon and NS.addon.db)
@@ -387,24 +382,20 @@ local noticeStore = {
     set = function(v) local g = noticeGlobal(); if g then g.skinNotice = v end end,
 }
 
+--- Ask for the notice. A stood-down addon shows nothing, but a seen record still silences the rest
+--- (SG-L3): the library records a notice another addon claimed and answers nil, "standdown".
 function NS.MaybeShowSkinNotice()
     local O = optionsInstance()
-    if not (O and type(O.SkinNotice) == "function" and noticeGlobal()) then return nil, "unavailable" end
-    if NS.IsStoodDown and NS.IsStoodDown() then
-        -- A stood-down addon shows nothing, but a seen record still silences the rest (SG-L3).
-        O.SkinNotice(nil, noticeStore, true)
-        return nil, "standdown"
-    end
-    local spec = NS.SkinPickerSpec()
-    local frame, why = O.SkinNotice(spec, noticeStore)
-    if why == "combat" and not noticeWaiting and type(_G.C_Timer) == "table" and _G.C_Timer.After then
-        noticeWaiting = true
-        _G.C_Timer.After(NOTICE_RETRY, function()
-            noticeWaiting = false
-            NS.MaybeShowSkinNotice()
-        end)
-    end
-    return frame, why
+    if not (O and type(O.SkinNoticeArm) == "function" and noticeGlobal()) then return nil, "unavailable" end
+    notice = notice or O.SkinNoticeArm(function() return NS.SkinPickerSpec() end, noticeStore, {
+        isStoodDown = function() return (NS.IsStoodDown and NS.IsStoodDown()) and true or false end,
+        schedule = function(delay, fn)
+            local a = NS.addon
+            return a and a.ScheduleTimer and a:ScheduleTimer(fn, delay) or nil
+        end,
+        cancel = function(h) if NS.addon and NS.addon.CancelTimer then NS.addon:CancelTimer(h) end end,
+    })
+    return notice.Ask()
 end
 
 local pickerFirstRun = NS.MaybeShowSkinPicker
@@ -476,6 +467,15 @@ if not Skin then
 
     S.Token = function(name) return NS.SKIN_FALLBACK[name] end
     S.Color = color
+    -- LibKa0s v1.129.0 (Skin minor 19, LIB-TC-35): `text` wrapped in the token's escape, the
+    -- library's `|cffRRGGBB<text>|r` from the Ka0s Default copy, and tostring(text) alone for a
+    -- token with no copy, as the live facade answers a token the skin leaves alone.
+    S.Escape = function(token, text)
+        local r, g, b = color(token)
+        if r == nil then return tostring(text) end
+        local function byte(v) return math.floor(math.max(0, math.min(1, v)) * 255 + 0.5) end
+        return ("|cff%02x%02x%02x%s|r"):format(byte(r), byte(g), byte(b), tostring(text))
+    end
     S.Resolve = function(kind, value, fromSkin)
         if fromSkin or value == S.FROM_SKIN then return S.Token(kind) end
         return value

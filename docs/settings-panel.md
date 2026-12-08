@@ -532,7 +532,7 @@ carries one `CLICK WhatGroupTogglePopup:LeftButton` line in the addon's own cate
 `BINDING_HEADER_WHATGROUP`, with no `header` and no default key, so it is listed in Options →
 Keybindings → **Ka0s WhatGroup** as **Toggle group popup**, and on General → **Keybindings** in
 this addon's settings ([The Keybindings tab](#the-keybindings-tab)). It clicks a plain hidden button
-`modules/Frame.lua` creates at load, whose `OnClick` runs the same `WhatGroup:ToggleFrame`. A key
+`modules/FrameBinding.lua` creates at load, whose `OnClick` runs the same `WhatGroup:ToggleFrame`. A key
 cannot be grayed, so while the addon is stood down the press asks `NS.StandDownRefusal` first and
 prints one line instead: the disabled line (naming `/wg enable`) under the `disabled` hold, or
 `Not available during a performance capture.` under the `perf` hold alone. It toggles nothing and
@@ -571,7 +571,7 @@ only its own half (`core/SkinSetup.lua` says why). The same rows answer `/wg get
 (`/wg set skin.skin obsidian` repaints live) and *Reset all settings* returns them to Ka0s Default.
 The first-run skin picker's gear opens this tab (`page = "general"`, `tab = "Appearance"`), and the
 picker carries the tab's Font, Texture, Font outline and Scope rows itself (LibKa0s v1.83.0), which
-preview until Apply ([ARCHITECTURE.md → Skins](./ARCHITECTURE.md#skins)).
+preview until Apply ([skins.md](./skins.md)).
 
 **What the tab skins when the Scope lets it.** With **Ignore settings panel** off, the library paints
 the settings chrome for this owner, and the addon paints the two AceGUI acquisitions the library

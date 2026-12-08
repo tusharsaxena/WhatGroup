@@ -133,7 +133,7 @@ Total.
 - envsetup: the library-absent ladder has two rungs, Env then C_AddOns
 - envsetup: the ladder did not land in Compat either
 
-### test_util.lua (31)
+### test_util.lua (33)
 
 - util: SafeToString handles nil / booleans / strings / numbers
 - util: SafeToString yields <secret> for a value that raises in concat
@@ -160,6 +160,8 @@ Total.
 - util: Restore returns false for a frame that cannot be anchored
 - util: Restore is a no-op before the db is ready
 - util: Restore clears existing anchors before applying the saved one
+- util: Restore rejects a malformed saved point, clears it and never anchors (WHG-13)
+- util: Restore rejects a valid anchor name with non-numeric offsets (WHG-13)
 - util: a Save/Restore round trip survives through the real frame stub
 - util: FormatDuration renders hours, minutes and seconds
 - util: FormatDuration drops units above the largest non-zero one
@@ -295,7 +297,7 @@ Total.
 - settings: the Role label string is in the locale
 - settings: the layout pass moved no key, default, range or section (item 020)
 
-### test_slash.lua (66)
+### test_slash.lua (67)
 
 - slash: the library-absent stub's help rows are plain `cmd  desc`, no em dash
 - slash: COMMANDS has a standalone version verb (WG-29)
@@ -305,6 +307,7 @@ Total.
 - slash: whitespace-only input is treated as bare /wg
 - slash: nil input is tolerated
 - slash: help lists one row per COMMANDS entry, plus the header
+- slash: the debug help row names the `debug diagnostics` sub-word (WHG-18)
 - slash: every COMMANDS row carries a verb, a description and a handler
 - slash: an unknown verb says so and then prints the help index
 - slash: the verb is case-insensitive
@@ -511,7 +514,7 @@ Total.
 - notify: the Role row is omitted when no role is known
 - notify: the Role row follows the Leader row
 
-### test_frame.lua (61)
+### test_frame.lua (63)
 
 - frame: nothing is created at addon load
 - frame: the first ShowFrame builds and shows the popup
@@ -557,12 +560,14 @@ Total.
 - frame: a first show in combat defers the build and says so
 - frame: leaving combat builds the deferred popup
 - frame: the deferred show restores a pendingInfo cleared during the wait
+- frame: size, scale and reset position are refused in combat, never blocked
 - frame: repeated in-combat shows queue exactly one deferred show
 - frame: a show requested in combat is deferred, not forced
 - frame: a popup held at alpha 0 comes back in combat without a Show
 - frame: reconfiguring the teleport button in combat stashes and replays it
 - frame: a fresh profile leaves the popup at its default center anchor
 - frame: dragging the title bar persists the popup position
+- frame: a title-bar drag in combat is refused, never blocked, and the release still saves
 - frame: a saved position is restored on the next build
 - frame: the popup is built at the profile's width and height
 - frame: a stored size is honored on build
@@ -636,9 +641,10 @@ Total.
 - layers: the owed Hide at combat end leaves the controls ready for the next show
 - layers: no SetFrameStrata literal and no absolute SetFrameLevel in core, modules or settings
 
-### test_frame_skin.lua (26)
+### test_frame_skin.lua (27)
 
 - popup skin: the title's brand span reads wg.brand, FFD700 byte for byte on Ka0s Default
+- popup skin: without the library the title carries the same bytes
 - popup skin: every field label is painted in wg.label, with no inline color
 - popup skin: values read text.highlight, and every placeholder wg.placeholder
 - popup skin: the teleport note is painted in wg.placeholder, its text plain
@@ -767,7 +773,7 @@ Total.
 - panel: the Test notification button names its run and its preview (WHA-L08)
 - panel: the header Defaults tooltip is the library's Reset all settings wording (WHA-L12)
 
-### test_skinsetup.lua (18)
+### test_skinsetup.lua (23)
 
 - skin seam: the owner is the folder name, registered at file load, and NS.Skin is its facade
 - skin seam: the read answers Ka0s Default before the profile store exists
@@ -787,6 +793,11 @@ Total.
 - skin seam: the TOC loads the seam before the schema and lists EllesmereUI as optional
 - skin seam: the host copy of Ka0s Default equals the library's, token for token
 - skin seam: without the library the facade answers Ka0s Default and applies nothing
+- skin seam: the degraded Escape wraps text as the live facade does
+- skin notice: repeated combat asks arm one AceTimer retry, which asks again
+- skin notice: the retry stops once the ask no longer answers combat
+- skin notice: NS.HideSkinPicker puts out the armed retry
+- skin notice: stood down, the ask records only, answers standdown and arms nothing
 
 ### test_skin_outline.lua (10)
 
@@ -1007,7 +1018,7 @@ Total.
 - keybinds: in combat the tab refuses, and no binding is written or saved
 - keybinds: the cases hand the kit their mock, never through its private field
 
-### test_lifecycle.lua (46)
+### test_lifecycle.lua (49)
 
 - lifecycle: the addon exposes no public global (WG-01)
 - lifecycle: NS IS the addon object (AceAddon mixes into the namespace)
@@ -1038,6 +1049,9 @@ Total.
 - lifecycle: a roster tick while already grouped is not a transition
 - lifecycle: leaving the group wipes the capture
 - lifecycle: leaving the group cancels an in-flight notify
+- lifecycle: a roster tick while solo keeps an outstanding application's capture
+- lifecycle: a roster tick while solo still clears a stale accepted capture
+- lifecycle: leaving the group wipes outstanding applications too
 - lifecycle: rejoining after a leave fires a fresh notify
 - lifecycle: the retail ordering (ROSTER before inviteaccepted) still notifies
 - lifecycle: InitSummary reflects live runtime state
@@ -1171,13 +1185,14 @@ Total.
 
 - every evidence id the register cites is assigned by its bundle in docs/audits/ or docs/reviews/
 
-### test_disabled.lua (22)
+### test_disabled.lua (23)
 
 - disabled 1: enabled, the addon holds a NON-EMPTY registration set
 - disabled 3: the registration set is EMPTY, by count and by name
 - disabled 3: the write seam is the route — the checkbox and the verb reach the same latch
 - disabled: no raw frame registration exists at any point, in combat or out
 - disabled 4: no timer, ticker or OnUpdate survives, and none is armed afterwards
+- disabled 4: the skin notice's combat retry is canceled by the stand-down and writes nothing
 - disabled 5: every frame shown while enabled is hidden, and the show ladder answers no
 - disabled 6: firing every event it used to watch writes nothing, says nothing, shows nothing
 - disabled 7: every reserved verb answers normally, and the bare /wg opens the panel
@@ -1323,23 +1338,23 @@ Total.
 | test_surface_parity.lua | 10 |
 | test_mediasetup.lua | 14 |
 | test_envsetup.lua | 10 |
-| test_util.lua | 31 |
+| test_util.lua | 33 |
 | test_compat.lua | 47 |
 | test_database.lua | 12 |
 | test_settings.lua | 60 |
-| test_slash.lua | 66 |
+| test_slash.lua | 67 |
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
 | test_notify.lua | 55 |
-| test_frame.lua | 61 |
+| test_frame.lua | 63 |
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
-| test_frame_skin.lua | 26 |
+| test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_panel.lua | 63 |
-| test_skinsetup.lua | 18 |
+| test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
 | test_skin_verb.lua | 7 |
@@ -1351,14 +1366,14 @@ Total.
 | test_launcher.lua | 41 |
 | test_launcher_skin_entry.lua | 1 |
 | test_keybinds.lua | 9 |
-| test_lifecycle.lua | 46 |
+| test_lifecycle.lua | 49 |
 | test_debuglog.lua | 72 |
 | test_library_lines.lua | 8 |
 | test_docmap.lua | 1 |
 | test_lintconfig.lua | 6 |
 | test_doc_structure.lua | 9 |
 | test_register.lua | 1 |
-| test_disabled.lua | 22 |
+| test_disabled.lua | 23 |
 | test_vendor_sync.lua | 3 |
 | test_glyphs.lua | 1 |
 | test_eol.lua | 2 |
@@ -1371,4 +1386,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1149** |
+| **Total** | **1164** |

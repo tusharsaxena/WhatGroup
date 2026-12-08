@@ -119,9 +119,17 @@ function FrameLayout.Build(f, dismissPopup)
     -- StopMovingOrSizing and the save still run unconditionally; both are harmless on a frame that
     -- never started moving, and guarding them would leave a drag that began before the lock was
     -- ticked stuck to the cursor.
+    --
+    -- REFUSED IN COMBAT, as ApplyFrameSize, ApplyFrameScale and ResetFramePosition are: the popup
+    -- parents the secure teleport button, so moving it moves a protected child (WHG-1). The release
+    -- stays unconditional for the reason above.
     titleBar:SetScript("OnMouseDown", function()
         local pr = WhatGroup.db and WhatGroup.db.profile
         if pr and pr.locked then return end
+        if InCombatLockdown() then
+            NS.Debug("Frame", "popup drag refused: in combat")
+            return
+        end
         f:StartMoving()
     end)
     titleBar:SetScript("OnMouseUp",   function()
