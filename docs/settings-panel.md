@@ -571,7 +571,7 @@ only its own half (`core/SkinSetup.lua` says why). The same rows answer `/wg get
 (`/wg set skin.skin obsidian` repaints live) and *Reset all settings* returns them to Ka0s Default.
 The first-run skin picker's gear opens this tab (`page = "general"`, `tab = "Appearance"`), and the
 picker carries the tab's Font, Texture, Font outline and Scope rows itself (LibKa0s v1.83.0), which
-preview until Apply ([ARCHITECTURE.md → Skins](./ARCHITECTURE.md#skins)).
+preview until Apply ([skins.md](./skins.md)).
 
 **What the tab skins when the Scope lets it.** With **Ignore settings panel** off, the library paints
 the settings chrome for this owner, and the addon paints the two AceGUI acquisitions the library
