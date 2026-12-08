@@ -156,7 +156,7 @@ Anything the addon does not recognize — a hand-edited SavedVariable, a profile
 
 The player therefore gets what they asked for in both directions: **Close works in combat**, and `outOfCombat` takes the popup off screen on the pull rather than a fight later and **puts it back by itself when combat ends**.
 
-What alpha does not buy is the frame leaving hit-testing. Alpha 0 is invisible, not absent: until the lockdown lifts the body and the teleport button still take a click, which the teleport cannot act on — a teleport cannot be cast in combat anyway. That residue is why `pendingHide` exists and why the soft state is never a resting one.
+What alpha does not buy is the frame leaving hit-testing. Alpha 0 is invisible, not absent. The soft hide makes the title bar, its settings and close marks and the Close button mouse-dead (`setControlsMouse(false)` in `hidePopup`'s combat branch, so nothing drags; COMBAT-13), but until the lockdown lifts the body and the secure teleport button still take a click, which the teleport cannot act on — a teleport cannot be cast in combat anyway. That residue is why `pendingHide` exists and why the soft state is never a resting one.
 
 **Show is protected too, and this document said otherwise until 2026-09-09.** The rule is about changing a protected frame's visibility, and showing an ancestor changes it exactly as hiding one does; `/wg test` during a lockdown raised `ADDON_ACTION_BLOCKED` on `WhatGroupFrame:Show()`. So `ShowFrame` now refuses in combat and defers to `PLAYER_REGEN_ENABLED`, with the one exception that needs no protected call: a popup still shown at alpha 0 comes back on its alpha alone, which is what makes closing in combat reversible rather than one-way.
 
