@@ -297,7 +297,7 @@ Total.
 - settings: the Role label string is in the locale
 - settings: the layout pass moved no key, default, range or section (item 020)
 
-### test_slash.lua (66)
+### test_slash.lua (67)
 
 - slash: the library-absent stub's help rows are plain `cmd  desc`, no em dash
 - slash: COMMANDS has a standalone version verb (WG-29)
@@ -307,6 +307,7 @@ Total.
 - slash: whitespace-only input is treated as bare /wg
 - slash: nil input is tolerated
 - slash: help lists one row per COMMANDS entry, plus the header
+- slash: the debug help row names the `debug diagnostics` sub-word (WHG-18)
 - slash: every COMMANDS row carries a verb, a description and a handler
 - slash: an unknown verb says so and then prints the help index
 - slash: the verb is case-insensitive
@@ -1335,7 +1336,7 @@ Total.
 | test_compat.lua | 47 |
 | test_database.lua | 12 |
 | test_settings.lua | 60 |
-| test_slash.lua | 66 |
+| test_slash.lua | 67 |
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
 | test_notify.lua | 55 |
@@ -1379,4 +1380,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1157** |
+| **Total** | **1158** |

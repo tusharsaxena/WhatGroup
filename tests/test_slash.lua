@@ -125,6 +125,14 @@ test("slash: help lists one row per COMMANDS entry, plus the header", function()
     assertEqual(#lines, #NS.addon.COMMANDS + 1)
 end)
 
+test("slash: the debug help row names the `debug diagnostics` sub-word (WHG-18)", function()
+    -- red under: the row only mentioned `/wg debug on|off`, hiding the mandated second form
+    -- of the diagnostics report (debug-logging-§14).
+    local NS, _, mock = T.bootAddon()
+    local lines = capture(mock, function() NS.addon:OnSlashCommand("help") end)
+    assertTrue(anyLine(lines, "debug diagnostics"), "the help index names `/wg debug diagnostics`")
+end)
+
 test("slash: every COMMANDS row carries a verb, a description and a handler", function()
     local NS = T.bootAddon()
     for _, entry in ipairs(NS.addon.COMMANDS) do

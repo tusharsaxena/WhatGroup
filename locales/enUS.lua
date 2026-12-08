@@ -129,8 +129,8 @@ L["Reset one setting to its default — `/wg reset <path>`"] =
 L["Reset this profile to defaults"] = "Reset this profile to defaults"
 L["List profiles, or switch to one: profile <name>"] =
     "List profiles, or switch to one: profile <name>"
-L["Open/close the debug window — `/wg debug on|off` toggles logging"] =
-    "Open/close the debug window — `/wg debug on|off` toggles logging"
+L["Open/close the debug window — `/wg debug on|off` toggles logging, `/wg debug diagnostics` writes the report"] =
+    "Open/close the debug window — `/wg debug on|off` toggles logging, `/wg debug diagnostics` writes the report"
 L["Write the diagnostics report to the debug console"] =
     "Write the diagnostics report to the debug console"
 

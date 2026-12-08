@@ -86,7 +86,7 @@ local COMMANDS = {
     -- switch fires; the verb logs nothing of its own. Live while disabled (below).
     {"profile",  L["List profiles, or switch to one: profile <name>"],
         function(rest) Sl:CliProfile(rest) end},
-    {"debug",    L["Open/close the debug window — `/wg debug on|off` toggles logging"],
+    {"debug",    L["Open/close the debug window — `/wg debug on|off` toggles logging, `/wg debug diagnostics` writes the report"],
         function(rest) runDebug(rest) end},
     -- The diagnostics dump (debug-logging-§14): one of exactly two forms, the other being
     -- `/wg debug diagnostics`. Reserved and on the library's live list (Slash 16), so it answers
