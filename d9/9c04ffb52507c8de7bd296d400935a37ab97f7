@@ -1,0 +1,1 @@
+M6 review r1: pass; luacheck 0/0 in 79 files; tests 1164 passed / 0 failed / 1 skipped (1165); seeds 26 OK; Retail-only (no Forever run); payload and kit byte-identical to v1.129.0 minus declared prune
