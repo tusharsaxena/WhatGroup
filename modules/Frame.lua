@@ -865,7 +865,10 @@ local function buildFrame()
 
     -- Every region inside the window (modules/FrameLayout.lua).
     local titleBar, closeBtn, marks
-    titleBar, closeBtn, fields, marks = Layout.Build(f, dismissPopup)
+    -- The test strip's right-click ends test mode as the checkbox's untick does (TS-1).
+    titleBar, closeBtn, fields, marks = Layout.Build(f, dismissPopup, function()
+        if endTestMode("strip") then NS.Print(L["Test mode off"]); refreshPanel() end
+    end)
 
     -- The plain controls the combat soft hide makes mouse-dead (setControlsMouse, above): the title
     -- bar, the Close button and the title bar's marks (lock, settings, close; AD-86-WG, AF-HDR-WG).
@@ -1028,16 +1031,22 @@ end
 
 local GRAY = "|cff808080%s|r"
 
+-- The held state word (`/wg test sparse`, TS-2): which sample test mode holds, nil for the default.
+-- Session-only like the mode; cleared when the mode ends or its start is refused.
+local testSample
+
 local function startTestMode()
     if NS.State.testMode then return true end
     if InCombatLockdown() then
+        testSample = nil
         NS.Debug("Test", "test mode refused: in combat")
         NS.Print(GRAY:format(L["cannot start test mode during combat"]))
         return false
     end
     NS.State.testMode = true
-    previewInfo = WhatGroup:SampleInfo()
+    previewInfo = WhatGroup:SampleInfo(testSample)
     preparePopup()
+    Layout.MarkTest(f, true)   -- the amber strip under the title bar (modules/FrameLayout.lua)
     showPopup()
     NS.Debug("Test", "test mode on")
     NS.Print(L["Test mode on — the popup shows sample group info. Drag its title bar to place it."])
@@ -1050,7 +1059,8 @@ end
 function endTestMode(why)
     if not NS.State.testMode then return false end
     NS.State.testMode = false
-    previewInfo = nil
+    previewInfo, testSample = nil, nil
+    Layout.MarkTest(f, false)   -- before the hide: a strip on a popup off screen fires no OnHide
     hidePopup()
     gateWithheld = false
     -- Not in combat: the refill is owed by the next show anyway, since a popup ended by combat is
@@ -1078,6 +1088,17 @@ local TEST_MODE_CHECKBOX = {
 }
 
 function WhatGroup:TestModeCheckbox() return TEST_MODE_CHECKBOX end
+
+-- Hold `word`'s sample (settings/Slash.lua's `/wg test sparse`): the next start shows it, and a mode
+-- already on swaps to it through the same render path. Test mode is never on in combat, so the
+-- refill here is out of it.
+function WhatGroup:HoldTestSample(word)
+    testSample = word
+    if not NS.State.testMode then return end
+    previewInfo = WhatGroup:SampleInfo(word)
+    PopulateFields()
+    NS.Debug("Test", "test mode holds the %s sample", tostring(word))
+end
 
 -- PLAYER_REGEN_DISABLED's half: on that frame secure writes are still allowed, so the popup comes
 -- down with a real Hide wherever the client permits it.

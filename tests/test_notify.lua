@@ -517,6 +517,31 @@ test("notify: every summary line carries the shared [WG] prefix", function()
     end
 end)
 
+-- The same path with the kit's own secret simulator (client-quirks' secret values; TS-5 of
+-- docs/test-sim/2026-12-09/). A plain table stands in for a secret only as far as `..`; a Kit.secret
+-- wrapper also traps indexing, arithmetic and `==` between wrappers, so the join's chat summary and
+-- the popup it opens, with debug logging on, are pinned against every operation a refactor might
+-- reach for on the title. A characterization of existing behavior, so it passed on arrival.
+-- red under: the Group line built as `.. info.title` at the call site, or the popup's shown-line
+-- formatting the title itself (both raise "secret value" here).
+test("notify: a Kit.secret title prints <secret> and raises nothing", function()
+    local restore = T.installSecretValue()
+    local ok, err = pcall(function()
+        local NS, _, mock = T.enableAddon()
+        NS.State.debug = true
+        NS.addon.pendingInfo = pending({ title = T.secret("Stonevault Speedrun") })
+        local mark = #mock.prints
+        NS.addon:ShowNotification()
+        NS.addon:ShowFrame()
+        local lines = linesSince(mock, mark)
+        assertTrue(anyLine(lines, "<secret>"), "the Group line degrades to the sentinel")
+        assertFalse(anyLine(lines, "Stonevault Speedrun"), "the secret's plain text never prints")
+        assertTrue(anyLine(lines, "Instance:"), "and the rows after it still print")
+    end)
+    restore()
+    if not ok then error(err, 0) end
+end)
+
 test("notify: a secret-like title degrades in place instead of raising", function()
     local NS, _, mock = T.bootAddon()
     -- A table stands in for a combat-protected value: it raises in any naive

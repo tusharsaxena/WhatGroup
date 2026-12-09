@@ -114,10 +114,8 @@ _G.WHATGROUP_TEST = Kit.expose{
     quietPicker = quietPicker,
     root        = root,
     LibStub     = surfaceMock.LibStub,
-    -- The secret-value simulator (kit revision 38): a case that reads secrets installs the global
-    -- `issecretvalue` with this and restores it with the function it returns (WG-01).
-    installSecretValue = Kit.installSecretValue,
-    isSecret    = Kit.isSecret,
+    -- No secret-simulator keys: since kit revision 73 Kit.expose publishes `installSecretValue`,
+    -- `isSecret`, `secret` and the rest itself (WG-01's secret cooldown reads, TS-5's secret title).
 }
 
 -- The diagnostics-dump contract's consumer facts (debug-logging-§14, kit revision 27). The kit case

@@ -109,8 +109,8 @@ L["all settings reset to defaults"] = "all settings reset to defaults"
 -- decision for a translator to take, not a string this file can hold.
 L["List available commands"]  = "List available commands"
 L["Show the group info popup again"] = "Show the group info popup again"
-L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test notify` runs the join notice + popup once"] =
-    "Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test notify` runs the join notice + popup once"
+L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test notify [sparse]` runs the join notice + popup once"] =
+    "Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test notify [sparse]` runs the join notice + popup once"
 L["Lock the group info popup in place"] = "Lock the group info popup in place"
 L["Unlock the group info popup so it can be dragged"] = "Unlock the group info popup so it can be dragged"
 L["Open the Ka0s WhatGroup settings"] = "Open the Ka0s WhatGroup settings"
@@ -176,3 +176,12 @@ L["Test mode on — the popup shows sample group info. Drag its title bar to pla
 L["Test mode off"] = "Test mode off"
 L["Test mode off — combat started"] = "Test mode off — combat started"
 L["cannot start test mode during combat"] = "cannot start test mode during combat"
+
+-- Test mode's marker (modules/FrameLayout.lua, preview-mode): the amber strip's line, the strip's
+-- right-click row, and the title word a load with no Widgets library shows instead.
+L["TEST MODE: sample group info, not a real group."] = "TEST MODE: sample group info, not a real group."
+L["End test mode"] = "End test mode"
+L["Test mode"] = "Test mode"
+-- `/wg test sparse` (settings/Slash.lua, TS-2): the held state word's one line.
+L["Test mode holds the sparse sample: the rows a capture can leave empty."] =
+    "Test mode holds the sparse sample: the rows a capture can leave empty."

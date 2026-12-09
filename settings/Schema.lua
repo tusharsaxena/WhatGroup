@@ -87,8 +87,7 @@ end
 --     <afterGroup: Reset position | Reset all settings>
 --
 --   --- Notifications ---      the join flow: when it fires, what chat says, how the popup opens
---   -- Timing --
---   [Delay after joining (seconds)]            solo, on its own line
+--   [Delay after joining (seconds)]            unheaded, solo: the tab's governing row (U-05b(c))
 --   -- Chat summary --
 --   [Print to chat]                            master toggle, on its own line
 --   [Instance]            | [Type]
@@ -150,13 +149,20 @@ local function add(t) Schema[#Schema + 1] = t end
 -- EDITED ON NOTIFICATIONS, STORED UNDER `notify`. It headed the Notify section once, then sat on
 -- the old General tab with the master switch, then on Chat. Neither General nor Chat survives:
 -- General is options-ui-§15's Master controls tab, and this row is not one of its canonical rows.
--- It delays the chat summary and the popup alike, so it stands above both subsections under its
--- own heading, and its label names the event it waits on rather than one of its two consumers.
+-- It delays the chat summary and the popup alike, so it stands above both subsections, and its
+-- label names the event it waits on rather than one of its two consumers.
+--
+-- UNHEADED, THE TAB'S ONE GOVERNING ROW (options-ui-§7 U-05b(c), standard v2.129.0). A shared input
+-- whose value applies to every subsection below it leads the tab with no heading of its own; its
+-- tooltip names those subsections. It used to sit under a one-row *Timing* subsection, kept
+-- against U-05c's merge SHOULD because merging would file it under one of the two things it delays
+-- (settings rework 2026-12-09, C3); the standard's answer to that gap (G-08) is this shape. Every
+-- other rendered row on the tab carries a subgroup, so OptionsFlow minor 4 has nothing to report.
 --
 -- `solo` survives the move for the reason it always had: a half-width slider paired against a
 -- checkbox reads as though the checkbox gated it.
 add{
-    section = "notify",  group = "Notifications",  subgroup = "Timing",
+    section = "notify",  group = "Notifications",
     path    = "notify.delay",  type = "number",
     label   = "Delay after joining (seconds)",
     tooltip = "Applies to both the chat summary and the popup. Seconds to wait after joining before printing the notification and showing the popup. Lets the zone-in settle.",
@@ -181,6 +187,17 @@ add{
 --
 -- The chat-only rule is stated ONCE, on the master: every `notify.show*` row gates the chat
 -- summary, and the popup always draws every field.
+--
+-- Each of the seven ends `Needs Print to chat.` (options-ui-§21, dependent rows): the master sits
+-- on the same tab, so the tail names it without a location.
+--
+-- AND THE PANEL SAYS IT TOO (options-ui-§22, `disabledIf` for a row that only matters while a
+-- boolean is on): core/WhatGroup.lua returns before it reads a single `notify.show*` value when
+-- `notify.enabled` is off, so the seven gray out with it. A PREDICATE, not the bare path: a path
+-- dims while its value is true, which is backwards here. It reads through Helpers.Get at every
+-- refresh, never a captured value, so a `/wg set notify.enabled off` dims them too. The tooltips
+-- still show on a dimmed row, and the tail says why it is dimmed.
+local function printToChatOff() return not Helpers.Get("notify.enabled") end
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
@@ -195,24 +212,27 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showInstance",  type = "bool",
     label   = "Instance",
-    tooltip = "Include the Instance line in the chat summary.",
+    tooltip = "Include the Instance line in the chat summary. Needs Print to chat.",
     default = C.notify.showInstance,
+    disabledIf = printToChatOff,
 }
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showType",  type = "bool",
     label   = "Type",
-    tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary.",
+    tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary. Needs Print to chat.",
     default = C.notify.showType,
+    disabledIf = printToChatOff,
 }
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showLeader",  type = "bool",
     label   = "Leader",
-    tooltip = "Include the Leader line in the chat summary.",
+    tooltip = "Include the Leader line in the chat summary. Needs Print to chat.",
     default = C.notify.showLeader,
+    disabledIf = printToChatOff,
 }
 
 -- IN PRINT ORDER (item 020, WHA-L03): the summary prints Group, Instance, Type, Leader, Role,
@@ -224,32 +244,36 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showRole",  type = "bool",
     label   = "Role",
-    tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary.",
+    tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary. Needs Print to chat.",
     default = C.notify.showRole,
+    disabledIf = printToChatOff,
 }
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showPlaystyle",  type = "bool",
     label   = "Playstyle",
-    tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary.",
+    tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary. Needs Print to chat.",
     default = C.notify.showPlaystyle,
+    disabledIf = printToChatOff,
 }
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showTeleport",  type = "bool",
     label   = "Teleport spell",
-    tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport.",
+    tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport. Needs Print to chat.",
     default = C.notify.showTeleport,
+    disabledIf = printToChatOff,
 }
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showClickLink",  type = "bool",
     label   = "Details link",
-    tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines.",
+    tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines. Needs Print to chat.",
     default = C.notify.showClickLink,
+    disabledIf = printToChatOff,
 }
 
 -- ONE HEADING OVER THE WINDOW (item 020, WHA-L04). "Behavior" over one checkbox and "Layout" over
@@ -280,12 +304,16 @@ add{
 --
 -- The tooltips point at Test mode because the popup is usually not on screen while a slider is
 -- dragged; it stays above the Settings panel at DIALOG strata, so the preview is visible.
+--
+-- Each ends by naming its multiplier (options-ui-§21, rows a Master row multiplies): the popup is
+-- drawn at width x Master scale (modules/Frame.lua), and Master scale lives on another tab, so a
+-- window that comes out a different size from the number set points the player at the reason.
 
 add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.width",  type = "number",
     label   = "Width (px)",
-    tooltip = "Width of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it.",
+    tooltip = "Width of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Multiplied by Master scale on General > Master controls.",
     default = C.frame.width,
     min = 320, max = 700, step = 10, fmt = "%d px",
     onChange = function() if WhatGroup.ApplyFrameSize then WhatGroup:ApplyFrameSize() end end,
@@ -295,7 +323,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.height",  type = "number",
     label   = "Height (px)",
-    tooltip = "Height of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it.",
+    tooltip = "Height of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Multiplied by Master scale on General > Master controls.",
     default = C.frame.height,
     min = 200, max = 520, step = 10, fmt = "%d px",
     onChange = function() if WhatGroup.ApplyFrameSize then WhatGroup:ApplyFrameSize() end end,
@@ -748,6 +776,8 @@ end
 -- guard below. Assigning the global is precisely the write the paragraph
 -- above exists to avoid, and it guards nothing: every retail client has
 -- the table built long before an addon file runs. Only the key is set.
+local RESET_KIND, RESET_SUBJECT = "reset", "all settings"
+
 function Settings.EnsureResetPopup()
     if Settings._resetPopupRegistered then return end
     Settings._resetPopupRegistered = true
@@ -762,8 +792,26 @@ function Settings.EnsureResetPopup()
         whileDead    = true,
         hideOnEscape = true,
         OnAccept     = function()
+            -- The accept half of the combat refusal (options-ui-§2): a popup opened before a pull
+            -- can be accepted during one, past the page's cover, so it asks again here and writes
+            -- nothing when refused. Settings.Helpers is resolved at CALL time, because it is the
+            -- options instance only once settings/OptionsSetup.lua has run (the stub answers false).
+            if Settings.Helpers.RefuseInCombat(RESET_KIND, RESET_SUBJECT) then return end
             Helpers.RestoreAllDefaults()
             pout(L["all settings reset to defaults"])
         end,
     }
+end
+
+-- The press half: what the Master controls *Reset all settings* button and the page's Defaults
+-- button (settings/Panel.lua) both run. The library already refuses those two controls in combat
+-- before reaching here; the host asks anyway, because options-ui-§2 puts the check on every
+-- press that opens a host confirmation and a future caller need not be a library control. One
+-- kind and subject for both halves, so the act writes one `Cfg` refusal line per combat. `/wg
+-- resetall` opens the popup itself: a slash verb keeps the slash surface's rule, and still meets
+-- the accept half above.
+function Settings.ConfirmResetAll()
+    if Settings.Helpers.RefuseInCombat(RESET_KIND, RESET_SUBJECT) then return end
+    Settings.EnsureResetPopup()
+    StaticPopup_Show("WHATGROUP_RESET_ALL")
 end

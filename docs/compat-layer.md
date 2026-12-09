@@ -21,7 +21,7 @@ role shims included): entry points this file defines on the addon's own `Compat`
 is three. `NS.Compat.GetSpellName` and
 `NS.Compat.GetSpellTexture` are the library's own members, wired by identity, so they are not counted
 and not documented here: their ladders, degrade values and secret handling are LibKa0s
-`docs/api/Compat/version-1-docs.md`.
+`docs/api/Compat/version-6-docs.md`.
 
 | Group | Shim | Ladder | Answers with, where the API is absent |
 |---|---|---|---|
@@ -59,7 +59,7 @@ you. Capability is probed by presence, never by asking which client this is: the
 The two library members are wired in one line each (`CompatLib and CompatLib.GetSpellName or
 function() return nil end`). **Without the library** (a load missing `libs/LibKa0s`) they, and the
 `GetSpellCooldown` read the two cooldown shims sit on, take the reader arm of LibKa0s
-`docs/api/Compat/version-1-docs.md`, *Degradation*, and copy none of its ladder. A degraded install
+`docs/api/Compat/version-6-docs.md`, *Degradation*, and copy none of its ladder. A degraded install
 draws the teleport button with the question-mark icon, no spell name and no cooldown, and never
 raises. `tests/test_compat.lua`'s degraded case pins it with the library's files skipped, and
 `tests/test_surface_parity.lua` holds `NS.Compat` to the library's member set, less the members this

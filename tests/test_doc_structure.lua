@@ -130,7 +130,8 @@ end
 --- `git ls-files` rather than a directory walk: Lua 5.1 has no directory API, and the tracked set is
 --- the right set anyway. `libs/` and `tests/_kit/` are vendored whole and byte-pinned by
 --- tests/test_vendor_sync.lua; the dated bundles under `docs/audits/`, `docs/reviews/`,
---- `docs/automated-tests/`, `docs/revendor/`, `docs/perf-analysis/` and `docs/superpowers/` are
+--- `docs/automated-tests/`, `docs/revendor/`, `docs/perf-analysis/`, `docs/superpowers/`, `docs/test-sim/` and
+--- `docs/settings-rework/` (both named frozen by documentation-§3 at standard v2.129.0) are
 --- frozen records of the tree as it stood on their stamp, so a heading this repository no longer
 --- carries is history inside one of them rather than a defect.
 local function trackedMarkdown()
@@ -149,6 +150,7 @@ local function trackedMarkdown()
             or path:match("^docs/audits/") or path:match("^docs/reviews/")
             or path:match("^docs/automated%-tests/") or path:match("^docs/revendor/")
             or path:match("^docs/perf%-analysis/") or path:match("^docs/superpowers/")
+            or path:match("^docs/test%-sim/") or path:match("^docs/settings%-rework/")
         if not frozen then out[#out + 1] = path end
     end
     p:close()

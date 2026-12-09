@@ -28,7 +28,7 @@ Total.
 - degraded: the Core stub's SafeRegisterEvent survives a bad name
 - events: a stand-up after a rejection records the name once
 
-### test_libka0s.lua (59)
+### test_libka0s.lua (60)
 
 - libka0s: every vendored major registers under LibStub
 - libka0s: MODULES names every file of every major, at a positive integer minor
@@ -75,6 +75,7 @@ Total.
 - degraded: the STORED profile is the same shape with the library absent
 - degraded: `/wg disable` and `/wg enable` print the library-absent line and write nothing (options-ui-§1, WhatGroup#22)
 - degraded: `/wg test on|off` print the library-absent line and move nothing
+- degraded: `/wg test` with an unknown word prints its usage, not the library-absent line
 - degraded: `/wg profile`, CliProfile and ProfileSwitch print the library-absent line and switch nothing (Slash 17)
 - degraded: Reset all settings still resets the profile (options-ui-§1)
 - degraded: the settings stub carries no widget maker and no layout constant
@@ -456,7 +457,7 @@ Total.
 - capture: a table-shaped GetApplicationInfo still resolves both the id and the role
 - capture: a role that is not one of the three tokens is refused
 
-### test_notify.lua (55)
+### test_notify.lua (56)
 
 - notify: no pendingInfo schedules no timer
 - notify: out of a group schedules no timer even with pendingInfo
@@ -505,6 +506,7 @@ Total.
 - notify: an unlearned teleport outranks a cooldown in chat too
 - notify: a ready teleport carries neither tag
 - notify: every summary line carries the shared [WG] prefix
+- notify: a Kit.secret title prints <secret> and raises nothing
 - notify: a secret-like title degrades in place instead of raising
 - notify: the Leader row still prints when leaderName is nil
 - notify: Playstyle and Teleport drop their rows while Leader keeps its own
@@ -707,7 +709,7 @@ Total.
 - teleport tooltip: the leave leaves a tooltip another frame owns
 - teleport tooltip: no cursor or corner anchor in the addon's own placing code
 
-### test_panel.lua (63)
+### test_panel.lua (69)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -724,6 +726,9 @@ Total.
 - panel: clicking Defaults raises the confirmation popup rather than resetting
 - panel: confirming the popup restores defaults
 - panel: the reset dialog is not registered before it is needed (taint)
+- panel: in combat the reset press opens no popup and the library says why, once
+- panel: a popup opened before combat and accepted in it resets nothing
+- panel: both reset presses go through the one combat-gated opener
 - panel: every schema row renders a widget, on its own tab
 - panel: the strip draws one tab per schema group, in declaration order
 - panel: bool rows render checkboxes, number rows sliders, enum rows dropdowns
@@ -765,9 +770,12 @@ Total.
 - panel: a dirty landing page re-renders in place instead of stacking a second copy
 - panel: the landing page is drawn by the library's BuildLandingPage, logo and commands
 - panel: the Notifications tab declares the join flow in print order (WHA-L01..L04)
+- panel: the delay leads Notifications unheaded, the one governing row (U-05b)
 - panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)
 - panel: the delay and size sliders name their units (options-ui-§21, WG-OC3)
 - panel: one noun per output -- chat summary, group info popup (WHA-L06, L09, L13, L15)
+- panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
+- panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
 - panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)
 - panel: Master controls draws no Sim mode row, because WhatGroup has no simulation (R6-RV2)
 - panel: the Test notification button names its run and its preview (WHA-L08)
@@ -888,7 +896,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (31)
+### test_testmode.lua (41)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -905,10 +913,15 @@ Total.
 - testmode: the popup's Close button ends test mode and unticks the box
 - testmode: ESC ends test mode and unticks the box
 - testmode: the lock is honored while it is up
+- testmode: test mode shows the amber strip under the title bar, and every end hides it
+- testmode: the strip's right-click ends test mode and unticks the box
+- testmode: the strip is built on test mode's first start, not with the popup (AT-SF-1)
+- testmode: a load with no Widgets library marks test mode in the title
 - testmode: a start in combat from the checkbox is refused by the library's lock, box unticked
 - testmode: combat starting ends it, says so once, and unticks the box
 - testmode: combat with test mode off prints nothing about it
 - testmode: Reset all settings ends it
+- testmode: the reset sweep's default write while it is off leaves it off, silently
 - testmode: /wg test notify is the one-shot notify + popup flow, and ends test mode
 - testmode: /wg test notify previews without replacing the real capture
 - testmode: the preview is one-shot under ESC and the launcher's Show window too
@@ -917,6 +930,11 @@ Total.
 - testmode: a preview the gate hides with no real capture leaves nothing withheld
 - testmode: /wg show ends it and shows the real capture
 - testmode: the join popup does NOT end it; the capture waits for the chat link
+- testmode: /wg test sparse holds the sparse sample
+- testmode: /wg test sparse while test mode is on swaps the held sample
+- testmode: /wg test sparse in combat is refused, and the next start holds the default
+- testmode: /wg test notify sparse prints the sparse summary
+- testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable
 - testmode: the sample capture is a fresh table each time
 - testmode: the sample leader is the shared set's tank, on a fictional realm (LibKa0s#87)
 - testmode: without the Sim major the sample leader is Unknown, never a copied name (LibKa0s#104)
@@ -1226,7 +1244,7 @@ Total.
 - eol: every tracked file carries the terminator .gitattributes declares for it
 - eol: .gitattributes is line-endings-§5's canonical body for this repo kind
 
-### test_prose.lua (15)
+### test_prose.lua (16)
 
 - prose: no authored file carries a British spelling from localization-§5's published list
 - prose: the gate carries localization-§5's two lists whole, and nothing of its own
@@ -1242,6 +1260,7 @@ Total.
 - prose self-test: the scan and the refusals read the added exclusions through one reader
 - prose self-test: a narrowing is refused by what it suppresses, not by how it is written
 - prose self-test: the disclosure names what each entry suppressed, and says when it is bounded
+- prose self-test: the seed-research, test-sim and settings-rework bundles are skipped, docs/testing.md is not
 - prose self-test: a malformed waived is a failure, not a silence
 
 ### test_layout_cap.lua (13)
@@ -1334,7 +1353,7 @@ Total.
 | Suite | Cases |
 |-------|------:|
 | test_harness.lua | 17 |
-| test_libka0s.lua | 59 |
+| test_libka0s.lua | 60 |
 | test_surface_parity.lua | 10 |
 | test_mediasetup.lua | 14 |
 | test_envsetup.lua | 10 |
@@ -1345,7 +1364,7 @@ Total.
 | test_slash.lua | 67 |
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
-| test_notify.lua | 55 |
+| test_notify.lua | 56 |
 | test_frame.lua | 63 |
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
@@ -1353,14 +1372,14 @@ Total.
 | test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
-| test_panel.lua | 63 |
+| test_panel.lua | 69 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 31 |
+| test_testmode.lua | 41 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
 | test_launcher.lua | 41 |
@@ -1377,7 +1396,7 @@ Total.
 | test_vendor_sync.lua | 3 |
 | test_glyphs.lua | 1 |
 | test_eol.lua | 2 |
-| test_prose.lua | 15 |
+| test_prose.lua | 16 |
 | test_layout_cap.lua | 13 |
 | test_diagnostics_contract.lua | 8 |
 | test_lizard_sighted.lua | 8 |
@@ -1386,4 +1405,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1164** |
+| **Total** | **1183** |

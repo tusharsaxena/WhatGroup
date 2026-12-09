@@ -159,6 +159,7 @@ test("testmode: /wg test with an unknown word prints usage and changes nothing",
     assertFalse(isOn(NS))
     assertNil(NS.addon.pendingInfo, "and no one-shot flow ran either")
     assertTrue(printedSince(mock, mark, "/wg test"), "the usage names the verb")
+    assertTrue(printedSince(mock, mark, "/wg test sparse"), "and the sparse state word (TS-2)")
 end)
 
 test("testmode: the COMMANDS row describes the mode and the notify sub-word", function()
@@ -299,9 +300,11 @@ test("testmode: the lock is honored while it is up", function()
     local NS, _, mock = T.enableAddon()
     NS.addon.Settings.Helpers.Set("locked", true)
     on(NS)
+    -- The FIRST frame with an OnMouseUp is the title bar (tests/frame_fixture.lua's dragHandle): the
+    -- test strip, built after it, carries one too for its right-click menu (TS-1).
     local handle
     for _, fr in ipairs(mock.frames) do
-        if fr.__scripts.OnMouseUp then handle = fr end
+        if fr.__scripts.OnMouseUp then handle = fr; break end
     end
     local started = false
     local f = popup(mock)
@@ -312,6 +315,121 @@ test("testmode: the lock is honored while it is up", function()
     NS.addon.Settings.Helpers.Set("locked", false)
     handle.__scripts.OnMouseDown(handle)
     assertTrue(started, "unlocked, it drags")
+end)
+
+-- ---------------------------------------------------------------------------
+-- The marker (preview-mode, *Where the strip sits*; anti-pattern #97; TS-1 of
+-- docs/test-sim/2026-12-09/)
+-- ---------------------------------------------------------------------------
+
+local function contentFrame(mock)
+    local content, most = nil, 0
+    for _, kid in ipairs(popup(mock).__children or {}) do
+        local n = #(kid.__fontStrings or {})
+        if n > most then content, most = kid, n end
+    end
+    return content
+end
+
+-- The body's top offset under the title bar: content's TOPLEFT y (FrameLayout.Build's -8, less the
+-- strip's offset while it shows), and the frame it hangs off.
+local function bodyTop(mock)
+    local point, rel, relPoint, _, y = contentFrame(mock):GetPoint(1)
+    assertEqual(point, "TOPLEFT")
+    assertEqual(relPoint, "BOTTOMLEFT", "content hangs off the title bar")
+    return y, rel
+end
+
+local function testStrip(mock)
+    local f = popup(mock)
+    return f and f.testStrip
+end
+
+test("testmode: test mode shows the amber strip under the title bar, and every end hides it", function()
+    -- red under: the popup drawing the sample with no strip (before TS-1).
+    local NS, env, mock = openGeneral()
+    local H = env.LibStub("LibKa0s-Widgets-1.0").TEST_STRIP.HEIGHT
+    local ends = {
+        { "/wg test off", function() wgTest(NS, "off") end },
+        { "Close",        function() local b = closeButton(mock); b.__scripts.OnClick(b) end },
+        { "ESC",          function() pressEscape(mock) end },
+        { "combat start", function()
+            mock.combat = true
+            mock.__fireEvent("PLAYER_REGEN_DISABLED")
+        end },
+    }
+    for _, e in ipairs(ends) do
+        mock.combat = false
+        mock.__fireEvent("PLAYER_REGEN_ENABLED")
+        on(NS)
+        local s = testStrip(mock)
+        assertTrue(s ~= nil and s:IsShown(), "the strip shows in test mode (" .. e[1] .. ")")
+        assertEqual(s.kind, "test", "the amber flavor")
+        assertEqual(s.text:GetText(), NS.L["TEST MODE: sample group info, not a real group."])
+        local point, rel, relPoint = s:GetPoint(1)
+        local top, bar = bodyTop(mock)
+        assertEqual(point, "TOPLEFT")
+        assertTrue(rel == bar, "docked to the title bar")
+        assertEqual(relPoint, "BOTTOMLEFT", "directly under it")
+        assertEqual(s:BodyOffset(), H, "the dock reports its height")
+        assertEqual(top, -8 - H, "the body moved down by TEST_STRIP.HEIGHT")
+        assertFalse((popup(mock).title:GetText() or ""):find("Test", 1, true) ~= nil,
+            "one marker per mode: no title word while the strip shows")
+        local blocked = #mock.blocked
+        e[2]()
+        assertFalse(isOn(NS), e[1] .. " ended test mode")
+        assertFalse(s:IsShown(), "the strip hides on " .. e[1])
+        assertEqual(bodyTop(mock), -8, "and the body moves back up on " .. e[1])
+        assertEqual(#mock.blocked, blocked, "no protected write on " .. e[1])
+    end
+end)
+
+test("testmode: the strip's right-click ends test mode and unticks the box", function()
+    -- red under: a strip built with no onEnd (its menu has no row to end the mode).
+    local NS, env, mock = openGeneral()
+    checkbox(mock, "Test mode"):Fire("OnValueChanged", true)
+    local s = testStrip(mock)
+    local rows
+    env.LibStub("LibKa0s-Widgets-1.0").ContextMenu = function(_, r) rows = r end
+    assertTrue(s.__scripts.OnMouseUp ~= nil, "the strip takes the right-click")
+    s.__scripts.OnMouseUp(s, "RightButton")
+    assertTrue(rows ~= nil and rows[1] ~= nil, "the right-click opens a menu")
+    rows[1].onClick()
+    assertFalse(isOn(NS), "its first row ended test mode")
+    assertFalse(s:IsShown())
+    assertEqual(checkbox(mock, "Test mode"):GetValue(), false, "and the box follows")
+end)
+
+test("testmode: the strip is built on test mode's first start, not with the popup (AT-SF-1)", function()
+    -- red under: buildStrip in FrameLayout.Build, whose library dock watch re-anchors the hidden
+    -- strip on every popup show and hide with test mode off (tests/perf.lua, combatGateFlipping).
+    local NS, _, mock = openGeneral()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()
+    assertTrue(onScreen(mock), "the real capture is on screen")
+    assertNil(testStrip(mock), "no strip until test mode first starts")
+    on(NS)
+    local s = testStrip(mock)
+    assertTrue(s ~= nil and s:IsShown(), "the first start builds the strip and shows it")
+    assertEqual(bodyTop(mock), -8 - s:BodyOffset(), "and the body moves down under it")
+    wgTest(NS, "off")
+    assertFalse(s:IsShown(), "the end hides it")
+    on(NS)
+    assertTrue(testStrip(mock) == s and s:IsShown(), "a later start shows the same strip")
+end)
+
+test("testmode: a load with no Widgets library marks test mode in the title", function()
+    -- preview-mode, *One marker per mode on screen*: the header word stays the marker on a load with
+    -- no Widgets library. red under: startTestMode leaving the title as it is.
+    local NS, _, mock = T.enableAddon{ skip = { "libs/LibKa0s/Widgets.lua" } }
+    on(NS)
+    assertTrue(onScreen(mock))
+    assertNil(testStrip(mock), "no strip without the library")
+    local word = NS.L["Test mode"]
+    assertTrue((popup(mock).title:GetText() or ""):find(word, 1, true) ~= nil,
+        "the title carries the mode word: " .. tostring(popup(mock).title:GetText()))
+    wgTest(NS, "off")
+    assertFalse((popup(mock).title:GetText() or ""):find(word, 1, true) ~= nil, "and loses it at the end")
 end)
 
 -- ---------------------------------------------------------------------------
@@ -379,6 +497,24 @@ test("testmode: Reset all settings ends it", function()
     NS.addon.Settings.Helpers.RestoreAllDefaults()
     assertFalse(isOn(NS), "the sessionOnly sweep turned it off")
     assertFalse(onScreen(mock), "and the popup went with it")
+end)
+
+-- The composed row's own `default = false` (OptionsComposeMaster minor 2, LibKa0s v1.130.0) reaches
+-- the bound set on every reset's session sweep, so the set must take a VALUE: the sweep's write of
+-- that default while test mode is already off ends nothing and says nothing (G-11 of
+-- Ka0sAddonsCommonTasks docs/2026-12-09-ADDON_POLISH/). Driven through the runtime's ApplyDefault,
+-- the one call the sweep makes per row, so the profile reset's own side effects stay out of it.
+-- red under: the set toggling instead of taking its argument, or printing "Test mode off" unasked.
+test("testmode: the reset sweep's default write while it is off leaves it off, silently", function()
+    local NS, _, mock = T.enableAddon()
+    local row = NS.addon.Settings.Helpers.FindSchema("state.testMode")
+    assertEqual(row.default, false, "the composed row carries the default the sweep writes")
+    assertFalse(isOn(NS), "off to begin with")
+    local mark = #mock.prints
+    NS.SchemaRuntime.ApplyDefault(row)
+    assertFalse(isOn(NS), "still off")
+    assertFalse(onScreen(mock), "no popup")
+    assertFalse(printedSince(mock, mark, "Test mode"), "no test-mode line for a mode that was not on")
 end)
 
 test("testmode: /wg test notify is the one-shot notify + popup flow, and ends test mode", function()
@@ -508,6 +644,100 @@ test("testmode: the join popup does NOT end it; the capture waits for the chat l
     NS.addon:OnSetItemRef()
     assertFalse(isOn(NS), "the details link is an explicit show, and ends it")
     assertEqual(groupText(mock), "Stonevault Speedrun")
+end)
+
+-- ---------------------------------------------------------------------------
+-- The held state word `sparse` (TS-2 of docs/test-sim/2026-12-09/): the sample with every row a
+-- live capture can leave empty, so a player sees those rows before meeting them.
+-- ---------------------------------------------------------------------------
+
+local function rowValues(mock)
+    local fs = contentFrame(mock).__fontStrings
+    return { instance = fs[4]:GetText(), type = fs[6]:GetText(), role = fs[10]:GetText(),
+             playstyle = fs[12]:GetText(), note = fs[14] }
+end
+
+local function teleportButton(mock)
+    for _, fr in ipairs(mock.frames) do
+        if fr.__template == "SecureActionButtonTemplate" then return fr end
+    end
+end
+
+test("testmode: /wg test sparse holds the sparse sample", function()
+    -- red under: the word falling through to the usage lines (before TS-2).
+    local NS, _, mock = openGeneral()
+    NS.addon.pendingInfo = pending()
+    wgTest(NS, "sparse")
+    assertTrue(isOn(NS), "the word turns test mode on")
+    assertTrue(onScreen(mock))
+    assertEqual(checkbox(mock, "Test mode"):GetValue(), true, "the box follows")
+    local v = rowValues(mock)
+    assertEqual(groupText(mock), NS.addon:SampleInfo("sparse").title)
+    assertEqual(v.instance, NS.L["Unknown"], "an empty instance path reads Unknown")
+    assertEqual(v.type, NS.L["Dungeon"], "an empty short name reads the derived label")
+    assertEqual(v.role, "—", "no role reads the dim dash")
+    assertEqual(v.playstyle, "—", "no playstyle reads the dim dash")
+    assertFalse(teleportButton(mock):IsShown(), "no teleport: the button is hidden")
+    assertFalse(v.note:IsShown(), "and no note beside it")
+    assertEqual(NS.addon.pendingInfo.title, "Stonevault Speedrun", "the real capture is untouched")
+    assertTrue(popup(mock).testStrip:IsShown(), "the strip marks it like any test mode")
+
+    wgTest(NS, "")
+    assertFalse(isOn(NS), "bare /wg test ends it")
+    wgTest(NS, "")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title, "and the next start holds the default")
+    assertEqual(rowValues(mock).instance, NS.addon:SampleInfo().fullName)
+end)
+
+test("testmode: /wg test sparse while test mode is on swaps the held sample", function()
+    -- red under: the word ignored once the mode is on (H.Set of an unchanged value redraws nothing).
+    local NS, _, mock = T.enableAddon()
+    wgTest(NS, "on")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title)
+    wgTest(NS, "sparse")
+    assertTrue(isOn(NS), "still on")
+    assertEqual(groupText(mock), NS.addon:SampleInfo("sparse").title, "now holding the sparse sample")
+    assertFalse(teleportButton(mock):IsShown(), "and its empty Teleport row")
+end)
+
+test("testmode: /wg test sparse in combat is refused, and the next start holds the default", function()
+    -- red under: a refused start leaving the word held for the next bare /wg test.
+    local NS, _, mock = T.enableAddon()
+    mock.combat = true
+    local mark = #mock.prints
+    wgTest(NS, "sparse")
+    assertFalse(isOn(NS), "refused")
+    assertTrue(printedSince(mock, mark, "cannot start test mode during combat"))
+    assertEqual(#mock.blocked, 0)
+    mock.combat = false
+    mock.__fireEvent("PLAYER_REGEN_ENABLED")
+    wgTest(NS, "")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title, "the default sample")
+end)
+
+test("testmode: /wg test notify sparse prints the sparse summary", function()
+    -- red under: the notify form ignoring its word (the default sample prints Role and Teleport).
+    local NS, _, mock = T.enableAddon()
+    local mark = #mock.prints
+    wgTest(NS, "notify sparse")
+    assertTrue(printedSince(mock, mark, NS.addon:SampleInfo("sparse").title), "the sparse sample")
+    assertTrue(printedSince(mock, mark, "Unknown"), "Instance: Unknown")
+    assertFalse(printedSince(mock, mark, "Role:"), "no Role row: an unknown role is an absent row")
+    assertFalse(printedSince(mock, mark, "Playstyle:"), "no Playstyle row")
+    assertFalse(printedSince(mock, mark, "Teleport:"), "no Teleport row")
+    assertFalse(isOn(NS), "the one-shot preview, not test mode")
+    assertNil(NS.addon.pendingInfo, "never the pending capture")
+    assertEqual(groupText(mock), NS.addon:SampleInfo("sparse").title, "the popup previews it too")
+end)
+
+test("testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable", function()
+    local NS = T.newAddon()
+    local a, b = NS.addon:SampleInfo("sparse"), NS.addon:SampleInfo("sparse")
+    assertTrue(a ~= b, "a fresh table each time")
+    assertEqual(a.title, b.title)
+    assertNil(a.mapID, "no map, so nothing resolves a teleport")
+    assertNil(NS.addon:GetTeleportSpell(a.activityID, a.mapID), "the synthetic activityID resolves nothing")
+    assertEqual(a.leaderName, NS.addon:SampleInfo().leaderName, "the same shared-set leader")
 end)
 
 test("testmode: the sample capture is a fresh table each time", function()

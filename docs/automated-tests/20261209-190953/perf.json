@@ -1,0 +1,71 @@
+{
+  "addon": "WhatGroup",
+  "buckets": {
+    "applyAlpha": {
+      "apiPerIter": 1,
+      "bytesPerIter": 0,
+      "calls": 500,
+      "maxMs": 0.0005,
+      "totalMs": 0.2360
+    },
+    "applyScale": {
+      "apiPerIter": 1,
+      "bytesPerIter": 0,
+      "calls": 500,
+      "maxMs": 0.0004,
+      "totalMs": 0.2100
+    },
+    "combatGateFlipping": {
+      "apiPerIter": 10,
+      "bytesPerIter": 1712.0375,
+      "calls": 2000,
+      "maxMs": 0.0158,
+      "totalMs": 31.6040
+    },
+    "combatGateSteady": {
+      "apiPerIter": 0,
+      "bytesPerIter": 0,
+      "calls": 2000,
+      "maxMs": 0.0003,
+      "totalMs": 0.5470
+    },
+    "cooldownTick": {
+      "apiPerIter": 2,
+      "bytesPerIter": 240.4215,
+      "calls": 2000,
+      "maxMs": 0.0026,
+      "totalMs": 5.1560
+    },
+    "formatDurationLong": {
+      "apiPerIter": 0,
+      "bytesPerIter": 34.5310,
+      "calls": 2000,
+      "maxMs": 0.0007,
+      "totalMs": 1.4450
+    },
+    "formatDurationShort": {
+      "apiPerIter": 0,
+      "bytesPerIter": 0.8215,
+      "calls": 2000,
+      "maxMs": 0.0007,
+      "totalMs": 1.3040
+    },
+    "showFrameRepeat": {
+      "apiPerIter": 19,
+      "bytesPerIter": 1648.1500,
+      "calls": 500,
+      "maxMs": 0.0206,
+      "totalMs": 10.2990
+    }
+  },
+  "failures": [
+    "a flipping combat transition made 10.0 API calls/edge, over its measured 7 (+1)",
+    "combatGateFlipping allocated 1712.0 bytes/iter, over its 936-byte ceiling"
+  ],
+  "interface": 0,
+  "label": "offline",
+  "schema": 1,
+  "source": "offline",
+  "timestamp": 1796823635,
+  "version": "1.6.0"
+}

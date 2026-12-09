@@ -100,7 +100,6 @@ end
 -- installed under another folder name still finds its own logo (library-stack-§8).
 local MAIN_LOGO_TEXTURE   = ("Interface\\AddOns\\%s\\media\\logos\\%s.logo.tga")
     :format(addonName, addonName:lower())
-local MAIN_LOGO_SIZE      = 300
 
 -- The landing page body, through the library's builder. It replaced a private copy that drew the
 -- logo as a texture straight on a pooled AceGUI SimpleGroup frame and never took it off: AceGUI
@@ -114,10 +113,12 @@ local MAIN_LOGO_SIZE      = 300
 -- the rows are functions, read at RENDER time. The heading is routed through NS.L because it is
 -- pure chrome the addon authors — it carries no structural role, unlike "General", which is
 -- simultaneously this page's id, its schema `group` key and its subcategory label.
+--
+-- No `logoSize`: the logo's size is the library's `LAYOUT.LANDING_LOGO`, and a host copy of a
+-- landing constant is the copy that goes stale (options-ui-§5, options-ui-§8).
 function Helpers.BuildMainContent(ctx)
     Helpers.BuildLandingPage(ctx, {
         logo     = MAIN_LOGO_TEXTURE,
-        logoSize = MAIN_LOGO_SIZE,
         notes    = function() return NS.Meta("Notes") or "" end,
         sections = { {
             heading = NS.L["Slash Commands"],
@@ -144,7 +145,7 @@ end
 -- WhatGroup is NOT frameless: modules/Frame.lua's popup is SetMovable(true) and drag-persisted
 -- (WG-26), so all four frame rows apply and all four are wired there.
 --
--- `defaults` is passed for every leaf so the composer stores THIS addon's values, and
+-- `defaults` is passed for every stored leaf so the composer stores THIS addon's values, and
 -- `debugConsolePath` is the collection's verbatim `state.debugConsole` — a path
 -- settings/Schema.lua's SESSION table gives its own get/set, which is what keeps the console
 -- session-only now that it is a schema row (WG-12).
@@ -179,9 +180,10 @@ local MASTER_ROWS, MASTER_TAIL = Helpers.MasterControls{
         -- The console starts closed at every login, and `/wg resetall` closes it again
         -- (options-ui-§12 sweeps the session-only rows a profile reset cannot reach).
         debugConsole = false,
-        -- The composer emits the test-mode row with no default; this one is what lets Reset all
-        -- settings end test mode in the same sessionOnly sweep that closes the console.
-        testMode     = false,
+        -- No `testMode` leaf: since OptionsComposeMaster minor 2 (LibKa0s v1.130.0) the composed Test
+        -- mode row declares `default = false` itself, so Reset all settings ends test mode in the
+        -- same sessionOnly sweep that closes the console (options-ui-§15). This file passed that
+        -- default by hand until then.
     },
     -- What the composed words mean HERE (compose minor 9, options-ui-§15, XC-04): one sentence per
     -- leaf, appended after the canonical tooltip by the composer, which stays the only writer of
@@ -201,11 +203,9 @@ local MASTER_ROWS, MASTER_TAIL = Helpers.MasterControls{
     onResetPosition  = function() WhatGroup:ResetFramePosition() end,
     -- The SAME body the header Defaults button parks below, and the same one `/wg resetall`
     -- reaches: options-ui-§12 puts all three behind one implementation, and this addon's is
-    -- confirmation-gated because the act is irreversible.
-    onResetAll       = function()
-        Settings.EnsureResetPopup()
-        StaticPopup_Show("WHATGROUP_RESET_ALL")
-    end,
+    -- confirmation-gated because the act is irreversible. Settings.ConfirmResetAll refuses in combat
+    -- before it opens the popup (options-ui-§2).
+    onResetAll       = function() Settings.ConfirmResetAll() end,
 }
 
 -- What the composer does not emit, because it cannot know it: `/wg list`'s grouping key, and the
@@ -347,10 +347,7 @@ local function buildGeneralPage(parentCategory)
     -- Parked, not wired: the button itself does not exist until the panel's first OnShow. The
     -- library's CreatePanel also forwards Blizzard's own footer Defaults control here, so the two
     -- controls are one implementation (options-ui-§1).
-    ctx.panel.defaultsOnClick = function()
-        Settings.EnsureResetPopup()
-        StaticPopup_Show("WHATGROUP_RESET_ALL")
-    end
+    ctx.panel.defaultsOnClick = function() Settings.ConfirmResetAll() end
 
     Helpers.SetRenderer(ctx, function(c)
         Helpers.ClearScroll(c)

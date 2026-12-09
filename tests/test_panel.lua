@@ -232,6 +232,57 @@ test("panel: the reset dialog is not registered before it is needed (taint)", fu
         "writing to StaticPopupDialogs at load taints GameMenu callbacks")
 end)
 
+-- A HOST CONFIRMATION IS REFUSED IN COMBAT TOO (options-ui-§2, LibKa0s v1.130.0, anti-pattern #132).
+-- The popup sits at DIALOG above the page's combat cover, so it can be opened before a pull and
+-- accepted during one, where the library's write seam never sees it. Both halves ask the options
+-- instance's O.RefuseInCombat: the press before StaticPopup_Show, and OnAccept before it writes.
+local function countPrinted(mock, mark, needle)
+    local n = 0
+    for i = mark + 1, #mock.prints do
+        if mock.prints[i]:find(needle, 1, true) then n = n + 1 end
+    end
+    return n
+end
+
+-- red under: Settings.ConfirmResetAll showing the popup without asking RefuseInCombat first.
+test("panel: in combat the reset press opens no popup and the library says why, once", function()
+    local NS, env, mock = openGeneral()
+    local notice = env.LibStub("LibKa0s-Options-1.0").STRINGS.COMBAT_LOCKED_NOTICE
+    local shown = #mock.popups
+    mock.combat = true
+    local mark = #mock.prints
+    NS.addon.Settings.ConfirmResetAll()
+    NS.addon.Settings.ConfirmResetAll()
+    assertEqual(#mock.popups, shown, "no popup opened in combat")
+    assertEqual(countPrinted(mock, mark, notice), 1, "the library's gray notice, once per combat")
+    mock.combat = false
+end)
+
+-- red under: OnAccept resetting without asking RefuseInCombat first.
+test("panel: a popup opened before combat and accepted in it resets nothing", function()
+    local NS, env, mock = openGeneral()
+    NS.addon.Settings.Helpers.Set("notify.delay", 6)
+    NS.addon.Settings.ConfirmResetAll()
+    assertEqual(mock.popups[#mock.popups], "WHATGROUP_RESET_ALL", "opened out of combat")
+    mock.combat = true
+    local mark = #mock.prints
+    env.StaticPopupDialogs["WHATGROUP_RESET_ALL"].OnAccept()
+    assertEqual(NS.addon.Settings.Helpers.Get("notify.delay"), 6, "the profile is untouched")
+    assertEqual(countPrinted(mock, mark, "all settings reset to defaults"), 0,
+        "no acknowledgment for a reset that did not happen")
+    mock.combat = false
+    env.StaticPopupDialogs["WHATGROUP_RESET_ALL"].OnAccept()
+    assertEqual(NS.addon.Settings.Helpers.Get("notify.delay"), 0, "out of combat it resets as before")
+end)
+
+test("panel: both reset presses go through the one combat-gated opener", function()
+    local src = assert(io.open((T.root or ".") .. "/settings/Panel.lua", "r")):read("*a")
+    local _, opener = src:gsub("Settings%.ConfirmResetAll%(%)", "")
+    local _, bare = src:gsub("StaticPopup_Show%(", "")
+    assertEqual(opener, 2, "onResetAll and the page's defaultsOnClick both call the opener")
+    assertEqual(bare, 0, "no press shows the popup around the gate")
+end)
+
 -- ---------------------------------------------------------------------------
 -- Schema → widget rendering
 -- ---------------------------------------------------------------------------
@@ -332,10 +383,11 @@ test("panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)", func
     -- red under: dropping `subgroup` from a row, or the flow engine suppressing it with the group.
     local _, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    assertTrue(widget(mock, "Heading", "Timing") ~= nil, "the delay's own heading")
-    assertTrue(widget(mock, "Heading", "Chat summary") ~= nil, "and the include-toggles'")
+    assertTrue(widget(mock, "Heading", "Chat summary") ~= nil, "the include-toggles' heading")
     assertTrue(widget(mock, "Heading", "Popup window") ~= nil, "and the popup's three rows'")
-    for _, gone in ipairs({ "Text", "Behavior", "Layout" }) do
+    -- The delay governs both subsections, so it leads the tab unheaded (options-ui-§7 U-05b(c),
+    -- standard v2.129.0, G-08): no one-row Timing subsection.
+    for _, gone in ipairs({ "Timing", "Text", "Behavior", "Layout" }) do
         assertNil(widget(mock, "Heading", gone), "the retired " .. gone .. " heading")
     end
 end)
@@ -807,7 +859,9 @@ test("panel: the landing page is drawn by the library's BuildLandingPage, logo a
     -- red under: the private addLogo / addCommandRows body in settings/Panel.lua
     assertTrue(seen ~= nil, "BuildMainContent delegates to the library")
     assertTrue(seen.logo:find("media\\logos\\whatgroup.logo.tga", 1, true) ~= nil, seen.logo)
-    assertEqual(seen.logoSize, 300)
+    -- red under: a host passes its own logoSize (options-ui-§5 omits it; options-ui-§8 forbids
+    -- a host copy of the library's LAYOUT.LANDING_LOGO).
+    assertNil(seen.logoSize, "the landing logo takes the library's size")
     assertEqual(#seen.sections, 1)
     assertEqual(seen.sections[1].heading, "Slash Commands")
     assertEqual(#seen.sections[1].rows(), #NS.addon.COMMANDS)
@@ -836,11 +890,11 @@ test("panel: the Notifications tab declares the join flow in print order (WHA-L0
     local got = {}
     for _, row in ipairs(NS.addon.Settings.Schema) do
         if row.group == "Notifications" then
-            got[#got + 1] = row.subgroup .. ": " .. row.path
+            got[#got + 1] = (row.subgroup or "(unheaded)") .. ": " .. row.path
         end
     end
     assertEqual(table.concat(got, "\n"), table.concat({
-        "Timing: notify.delay",
+        "(unheaded): notify.delay",
         "Chat summary: notify.enabled",
         "Chat summary: notify.showInstance",
         "Chat summary: notify.showType",
@@ -855,6 +909,27 @@ test("panel: the Notifications tab declares the join flow in print order (WHA-L0
     }, "\n"))
     local H = NS.addon.Settings.Helpers
     assertTrue(H.FindSchema("frame.autoShow").solo, "Open on join stays on a line of its own")
+end)
+
+-- A GOVERNING ROW LEADS UNHEADED (options-ui-§7 U-05b(c), standard v2.129.0; G-08 of Ka0sAddonsCommonTasks
+-- docs/2026-12-09-ADDON_POLISH/). The delay applies to the chat summary and the popup alike, so it
+-- is a shared input: it sits above the first subsection with no heading of its own, its tooltip
+-- names both subsections, and it is the tab's only unheaded setting row. OptionsFlow minor 4
+-- reports a no-subgroup row only AFTER a subsection, never a leading one.
+-- red under: `subgroup = "Timing"` back on the row, or a second row losing its subgroup.
+test("panel: the delay leads Notifications unheaded, the one governing row (U-05b)", function()
+    local NS = T.enableAddon()
+    local rows = {}
+    for _, row in ipairs(NS.addon.Settings.Schema) do
+        if row.group == "Notifications" and not row.skipRender then rows[#rows + 1] = row end
+    end
+    assertEqual(rows[1].path, "notify.delay", "the delay is the tab's first row")
+    assertNil(rows[1].subgroup, "with no heading of its own")
+    assertTrue(rows[1].tooltip:find("both the chat summary and the popup", 1, true) ~= nil,
+        "its tooltip names the two subsections it governs")
+    for i = 2, #rows do
+        assertTrue(rows[i].subgroup ~= nil, rows[i].path .. " sits under a subsection heading")
+    end
 end)
 
 test("panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)", function()
@@ -897,8 +972,80 @@ test("panel: one noun per output -- chat summary, group info popup (WHA-L06, L09
     assertTrue(H.FindSchema("frame.autoShow").tooltip:find("the chat summary still prints", 1, true)
         ~= nil)
     for _, path in ipairs({ "frame.width", "frame.height" }) do
-        assertTrue(endsWith(H.FindSchema(path).tooltip,
-            "Tick Test mode on General > Master controls to see the popup while you size it."), path)
+        assertTrue(H.FindSchema(path).tooltip:find(
+            "Tick Test mode on General > Master controls to see the popup while you size it.", 1, true)
+            ~= nil, path)
+    end
+end)
+
+test("panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)", function()
+    -- red under: a line toggle's tooltip not ending "Needs Print to chat.", a size slider's not ending
+    -- on Master scale's location, or either tail reworded. Whole tooltips, so a tail cannot pass by
+    -- appearing mid-sentence.
+    local NS = T.enableAddon()
+    local H = NS.addon.Settings.Helpers
+    local want = {
+        ["notify.showInstance"] = "Include the Instance line in the chat summary. Needs Print to chat.",
+        ["notify.showType"] = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary."
+            .. " Needs Print to chat.",
+        ["notify.showLeader"] = "Include the Leader line in the chat summary. Needs Print to chat.",
+        ["notify.showRole"] = "Include the Role line (the role you signed up as: the one the leader"
+            .. " assigned, else the one your application carried, else the roles you offered) in the"
+            .. " chat summary. Needs Print to chat.",
+        ["notify.showPlaystyle"] = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious)"
+            .. " / Expert) in the chat summary. Needs Print to chat.",
+        ["notify.showTeleport"] = "Include a Teleport line in the chat summary, with the dungeon's"
+            .. " teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently"
+            .. " when the dungeon has no known teleport. Needs Print to chat.",
+        ["notify.showClickLink"] = "Include the clickable \"Click here to view details\" link in the"
+            .. " chat summary; it re-opens the popup. Disable if you only want the summary lines."
+            .. " Needs Print to chat.",
+        ["frame.width"] = "Width of the group info popup, in pixels. Tick Test mode on General >"
+            .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
+            .. " General > Master controls.",
+        ["frame.height"] = "Height of the group info popup, in pixels. Tick Test mode on General >"
+            .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
+            .. " General > Master controls.",
+    }
+    for _, path in ipairs({ "notify.showInstance", "notify.showType", "notify.showLeader",
+        "notify.showRole", "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink",
+        "frame.width", "frame.height" }) do
+        assertEqual(H.FindSchema(path).tooltip, want[path], path)
+    end
+    -- The master and the popup's own switch are not dependents: no tail on either.
+    assertNil(H.FindSchema("notify.enabled").tooltip:find("Needs Print to chat.", 1, true))
+    assertNil(H.FindSchema("frame.autoShow").tooltip:find("Multiplied by", 1, true))
+end)
+
+test("panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)", function()
+    -- red under: a line toggle without the predicate, a bare `disabledIf = "notify.enabled"` (which
+    -- dims them while the master is ON), a predicate reading a captured value, or Print to chat or a
+    -- Popup window row dimmed along with them.
+    local NS = T.enableAddon()
+    local H = NS.addon.Settings.Helpers
+    local lines = { "notify.showInstance", "notify.showType", "notify.showLeader", "notify.showRole",
+        "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink" }
+    local pred = H.FindSchema(lines[1]).disabledIf
+    assertEqual(type(pred), "function", "a predicate, not a path")
+    for _, path in ipairs(lines) do
+        local row = H.FindSchema(path)
+        assertTrue(row.disabledIf == pred, path .. " shares the Print to chat predicate")
+        assertTrue(row.tooltip:sub(-#"Needs Print to chat.") == "Needs Print to chat.", path)
+    end
+    H.Set("notify.enabled", true)
+    for _, path in ipairs(lines) do
+        local row = H.FindSchema(path)
+        assertFalse(row.disabledIf(row), path .. " is live while Print to chat is on")
+    end
+    H.Set("notify.enabled", false)
+    for _, path in ipairs(lines) do
+        local row = H.FindSchema(path)
+        assertTrue(row.disabledIf(row), path .. " is dimmed while Print to chat is off")
+    end
+    H.Set("notify.enabled", true)
+    assertFalse(pred(H.FindSchema(lines[1])), "read at call time, so it follows the setting back")
+    for _, path in ipairs({ "notify.enabled", "frame.autoShow", "frame.width", "frame.height" }) do
+        assertNil(H.FindSchema(path).disabledIf, path .. " carries no disabledIf")
     end
 end)
 
