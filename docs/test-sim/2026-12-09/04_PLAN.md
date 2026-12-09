@@ -48,6 +48,6 @@ needs no action. SF-3 is closed by TS-1.
 |---|---|---|
 | TS-1 | done (TEST-14 owed; SF-3 closed) | this commit |
 | TS-2 | done (TEST-15 owed; TEST-4 re-opened) | this commit |
-| TS-4 | pending | |
+| TS-4 | done (smoke row TEST-16, not the fix list's TEST-17: TS-3 and its TEST-16 are deferred, so no number is left unused) | this commit |
 | TS-5 | done (falsified by a call-site `..` mutation, reverted) | this commit |
 | TS-6 | pending | |

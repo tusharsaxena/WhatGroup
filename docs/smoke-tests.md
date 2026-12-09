@@ -21,7 +21,7 @@ number out of use rather than handing it to a new one.
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-15 | [Combat](#combat) | Reset popup and Settings registration in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
-| TEST-1 – TEST-15 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample |
+| TEST-1 – TEST-16 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
@@ -565,6 +565,12 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   the sparse sample without closing the popup. `/wg test notify sparse` prints the summary with
   `Instance: Unknown` and no Role, Playstyle or Teleport line. In a group where the leader assigned
   you a role, Role shows that role instead of the dash. Result:
+- **TEST-16. The sample's game content is current (TS-4).** On the client the TOC's `## Interface`
+  names, `/wg test` → the Instance row reads `Dungeons > Mythic+ > Windrunner Spire`, and the
+  Teleport icon is *Path of the Windrunners* (hover it, or the note if unlearned), never
+  *Unknown spell*, a question mark or a blank icon. Check that Windrunner Spire is in this season's
+  Mythic+ rotation (the sample's title says `+12`). If it is not, record that here: the sample moves
+  to a rotation dungeon from `defaults/TeleportSpells.lua` in a follow-up. Result:
 
 ## The teleport button
 
@@ -1499,3 +1505,6 @@ sample, its title and every way test mode ends keep their checks (TEST-2 to TEST
 Owed from the same re-look (TS-2): the new TEST-15, the held state word `/wg test sparse` and
 `/wg test notify sparse`. TEST-4 is amended to the four-line usage that names the word, its pass
 mark off.
+
+Owed from the same re-look (TS-4): the new TEST-16, the sample's dungeon and teleport spell read
+on the live client, and the season check that keeps the `+12` sample current.
