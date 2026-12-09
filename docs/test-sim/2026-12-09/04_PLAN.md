@@ -42,12 +42,23 @@ SF-1 is recorded in the run's side findings
 (`Ka0sAddonsCommonTasks/docs/2026-12-09-ADDON_POLISH/plan-data/side-findings/WhatGroup.md`). SF-2
 needs no action. SF-3 is closed by TS-1.
 
+## Matrix totals, before and after
+
+| | Rows | Covered by T or P | M only | K only | Not covered (—) | n/a |
+|---|---|---|---|---|---|---|
+| Before (`02_COVERAGE.md`) | 50 | 28 | 5 | 14 | 3 | 0 |
+| After | 50 | 37 | 5 | 6 | 2 | 0 |
+
+Row 3 is now T (the strip); rows 13, 16, 21, 24 and 29 are T (`/wg test sparse`); rows 40, 42 and 43
+are P (`/wg test notify sparse`). Row 47 stays K, now driven with the kit's secret wrapper (TS-5).
+The two rows left uncovered are 11 and 14, the overflow rows TS-3 would close.
+
 ## Ledger
 
 | Row | Status | Commit |
 |---|---|---|
-| TS-1 | done (TEST-14 owed; SF-3 closed) | this commit |
-| TS-2 | done (TEST-15 owed; TEST-4 re-opened) | this commit |
-| TS-4 | done (smoke row TEST-16, not the fix list's TEST-17: TS-3 and its TEST-16 are deferred, so no number is left unused) | this commit |
-| TS-5 | done (falsified by a call-site `..` mutation, reverted) | this commit |
-| TS-6 | pending | |
+| TS-1 | done (TEST-14 owed; SF-3 closed) | `4dc5bf8` |
+| TS-2 | done (TEST-15 owed; TEST-4 re-opened) | `69b8c5c` |
+| TS-4 | done (smoke row TEST-16, not the fix list's TEST-17: TS-3 and its TEST-16 are deferred, so no number is left unused) | `e392d6c` |
+| TS-5 | done (falsified by a call-site `..` mutation, reverted) | `b4e4682` |
+| TS-6 | done (frame.md's marker bullet rewritten: it called the sample title the marker) | this commit |
