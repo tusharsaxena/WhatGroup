@@ -22,8 +22,8 @@ local VENDORED = "Interface\\AddOns\\WhatGroup\\libs\\LibKa0s\\media\\"
 --   close  Core.MakeCloseButton given the folder name (libs/LibKa0s/Core.lua, Media.Icon(addonName,
 --          "close")): the debug console and its copy window, because core/DebugLogSetup.lua passes
 --          addonName; and NS.MakeCloseButton (core/CoreSetup.lua), which has no caller today.
---   copy   the debug console's title bar (libs/LibKa0s/DebugLog.lua, makeIconButton "copy").
---   clear  the debug console's title bar (libs/LibKa0s/DebugLog.lua, makeIconButton "clear").
+--   copy   the debug console's title bar (libs/LibKa0s/DebugLogWindow.lua, header "copy").
+--   clear  the debug console's title bar (libs/LibKa0s/DebugLogWindow.lua, header "clear").
 --   chevron-down, chevron-up, confirm, info, move, reset, volume-high  the library's marks beside
 --          skinned controls, owed by every host with a list (LibKa0s v1.85.0, docs/releasing.md,
 --          VendorSync.LIBRARY_MARKS, kit revision 49). This addon wires few of them today; the
