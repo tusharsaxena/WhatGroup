@@ -58,10 +58,10 @@ None beyond those the approval rules on. S2 stays as the localization-§1 regist
 
 | # | Step | Status | Commit |
 |---|---|---|---|
-| 1 | Branch and plan (no branch: the run's fence) | done | this plan's commit |
-| 2 | S1: drop the host `logoSize` copy, test pins `nil` (amendment 2) | pending | |
-| 3 | Words: nine tooltip tails, exact-tail case (D1, amendment 3) | pending | |
-| 4 | Rows: seven `disabledIf` predicates, case (D2, amendment 1) | pending | |
-| 5 | Tests: case inventory and badge regenerated with each step (amendment 4) | pending | |
-| 6 | Docs: settings-panel.md, schema comments, smoke PANEL-21 and its owed note | pending | |
-| 7 | Gate: luacheck 0/0, `lua tests/run.lua` green, seed tests, line cap, eol | pending | |
+| 1 | Branch and plan (no branch: the run's fence) | done | `db7c05f` |
+| 2 | S1: drop the host `logoSize` copy, test pins `nil` (amendment 2) | done | `db4ec21` |
+| 3 | Words: nine tooltip tails, exact-tail case (D1, amendment 3) | done | `ae56ff4` |
+| 4 | Rows: seven `disabledIf` predicates, case (D2, amendment 1) | done | `32b3995` |
+| 5 | Tests: case inventory and badge regenerated with each step (amendment 4): 1164, then 1165, then 1166 | done | `ae56ff4`, `32b3995` |
+| 6 | Docs: settings-panel.md, ARCHITECTURE.md, schema comments, smoke PANEL-21 (re-opened, owes a sign-off) and its owed note | done | `db4ec21`, `ae56ff4`, `32b3995` |
+| 7 | Gate: luacheck 0/0 in 79 files, `lua tests/run.lua` 1166 passed, 0 failed, 1 skipped; seed tests 26 OK; no file near the 1500-line cap; CRLF kept on every touched file | done | every commit |
