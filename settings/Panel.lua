@@ -145,7 +145,7 @@ end
 -- WhatGroup is NOT frameless: modules/Frame.lua's popup is SetMovable(true) and drag-persisted
 -- (WG-26), so all four frame rows apply and all four are wired there.
 --
--- `defaults` is passed for every leaf so the composer stores THIS addon's values, and
+-- `defaults` is passed for every stored leaf so the composer stores THIS addon's values, and
 -- `debugConsolePath` is the collection's verbatim `state.debugConsole` — a path
 -- settings/Schema.lua's SESSION table gives its own get/set, which is what keeps the console
 -- session-only now that it is a schema row (WG-12).
@@ -180,9 +180,10 @@ local MASTER_ROWS, MASTER_TAIL = Helpers.MasterControls{
         -- The console starts closed at every login, and `/wg resetall` closes it again
         -- (options-ui-§12 sweeps the session-only rows a profile reset cannot reach).
         debugConsole = false,
-        -- The composer emits the test-mode row with no default; this one is what lets Reset all
-        -- settings end test mode in the same sessionOnly sweep that closes the console.
-        testMode     = false,
+        -- No `testMode` leaf: since OptionsComposeMaster minor 2 (LibKa0s v1.130.0) the composed Test
+        -- mode row declares `default = false` itself, so Reset all settings ends test mode in the
+        -- same sessionOnly sweep that closes the console (options-ui-§15). This file passed that
+        -- default by hand until then.
     },
     -- What the composed words mean HERE (compose minor 9, options-ui-§15, XC-04): one sentence per
     -- leaf, appended after the canonical tooltip by the composer, which stays the only writer of

@@ -481,6 +481,24 @@ test("testmode: Reset all settings ends it", function()
     assertFalse(onScreen(mock), "and the popup went with it")
 end)
 
+-- The composed row's own `default = false` (OptionsComposeMaster minor 2, LibKa0s v1.130.0) reaches
+-- the bound set on every reset's session sweep, so the set must take a VALUE: the sweep's write of
+-- that default while test mode is already off ends nothing and says nothing (G-11 of
+-- Ka0sAddonsCommonTasks docs/2026-12-09-ADDON_POLISH/). Driven through the runtime's ApplyDefault,
+-- the one call the sweep makes per row, so the profile reset's own side effects stay out of it.
+-- red under: the set toggling instead of taking its argument, or printing "Test mode off" unasked.
+test("testmode: the reset sweep's default write while it is off leaves it off, silently", function()
+    local NS, _, mock = T.enableAddon()
+    local row = NS.addon.Settings.Helpers.FindSchema("state.testMode")
+    assertEqual(row.default, false, "the composed row carries the default the sweep writes")
+    assertFalse(isOn(NS), "off to begin with")
+    local mark = #mock.prints
+    NS.SchemaRuntime.ApplyDefault(row)
+    assertFalse(isOn(NS), "still off")
+    assertFalse(onScreen(mock), "no popup")
+    assertFalse(printedSince(mock, mark, "Test mode"), "no test-mode line for a mode that was not on")
+end)
+
 test("testmode: /wg test notify is the one-shot notify + popup flow, and ends test mode", function()
     local NS, _, mock = T.enableAddon()
     on(NS)

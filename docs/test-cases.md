@@ -895,7 +895,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (39)
+### test_testmode.lua (40)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -919,6 +919,7 @@ Total.
 - testmode: combat starting ends it, says so once, and unticks the box
 - testmode: combat with test mode off prints nothing about it
 - testmode: Reset all settings ends it
+- testmode: the reset sweep's default write while it is off leaves it off, silently
 - testmode: /wg test notify is the one-shot notify + popup flow, and ends test mode
 - testmode: /wg test notify previews without replacing the real capture
 - testmode: the preview is one-shot under ESC and the launcher's Show window too
@@ -1376,7 +1377,7 @@ Total.
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 39 |
+| test_testmode.lua | 40 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
 | test_launcher.lua | 41 |
@@ -1402,4 +1403,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1180** |
+| **Total** | **1181** |
