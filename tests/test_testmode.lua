@@ -400,6 +400,24 @@ test("testmode: the strip's right-click ends test mode and unticks the box", fun
     assertEqual(checkbox(mock, "Test mode"):GetValue(), false, "and the box follows")
 end)
 
+test("testmode: the strip is built on test mode's first start, not with the popup (AT-SF-1)", function()
+    -- red under: buildStrip in FrameLayout.Build, whose library dock watch re-anchors the hidden
+    -- strip on every popup show and hide with test mode off (tests/perf.lua, combatGateFlipping).
+    local NS, _, mock = openGeneral()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()
+    assertTrue(onScreen(mock), "the real capture is on screen")
+    assertNil(testStrip(mock), "no strip until test mode first starts")
+    on(NS)
+    local s = testStrip(mock)
+    assertTrue(s ~= nil and s:IsShown(), "the first start builds the strip and shows it")
+    assertEqual(bodyTop(mock), -8 - s:BodyOffset(), "and the body moves down under it")
+    wgTest(NS, "off")
+    assertFalse(s:IsShown(), "the end hides it")
+    on(NS)
+    assertTrue(testStrip(mock) == s and s:IsShown(), "a later start shows the same strip")
+end)
+
 test("testmode: a load with no Widgets library marks test mode in the title", function()
     -- preview-mode, *One marker per mode on screen*: the header word stays the marker on a load with
     -- no Widgets library. red under: startTestMode leaving the title as it is.

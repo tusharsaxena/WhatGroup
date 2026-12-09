@@ -12,8 +12,8 @@ local addonName, NS = ...
 -- The returns are the title bar and the Close button, two of the plain controls the combat soft hide
 -- makes mouse-dead, `fields`, the table PopulateFields and the teleport configure write to, and
 -- `marks`, the title bar's header marks (lock, settings, close), the rest of that mouse-dead set.
--- It also builds test mode's amber strip, hidden, as `f.testStrip` (buildStrip, below), which
--- modules/Frame.lua shows and hides through FrameLayout.MarkTest.
+-- Test mode's amber strip, `f.testStrip` (buildStrip, below), is built by FrameLayout.MarkTest on
+-- test mode's first start, which modules/Frame.lua shows and hides it through.
 
 local WhatGroup = NS.addon
 local L         = NS.L
@@ -108,6 +108,11 @@ end
 -- only; the one-shot preview's sample title names the test and ends with the popup. Its right-click
 -- runs `endTest`, the same end the checkbox's untick runs. A load with no Widgets library has no
 -- strip, so MarkTest puts the mode word in the title instead (*One marker per mode on screen*).
+--
+-- BUILT ON TEST MODE'S FIRST START, not with the popup (AT-SF-1): the library's title dock watches
+-- the window's OnShow and OnHide and re-anchors the strip on each, shown or not, so a strip built
+-- with the popup charged every show and hide (the combat gate's flips included) three anchor calls
+-- in a session that never used test mode (tests/perf.lua, combatGateFlipping).
 local BODY_TOP = -8   -- content's gap under the title bar
 
 local function placeBody(f)
@@ -121,21 +126,23 @@ local function placeBody(f)
     Look.AnchorTeleport()
 end
 
-local function buildStrip(f, titleBar, endTest)
+local function buildStrip(f)
     local W = LibStub and LibStub("LibKa0s-Widgets-1.0", true)
-    if not (W and type(W.TestStrip) == "function") then return end
+    local titleBar = rawget(f, "wgTitleBar")
+    if not (W and type(W.TestStrip) == "function" and titleBar) then return nil end
     f.testStrip = W.TestStrip(f, {
         kind = "test", text = L["TEST MODE: sample group info, not a real group."],
-        owner = addonName, onEnd = endTest, L = { END_TEST = L["End test mode"] },
+        owner = addonName, onEnd = rawget(f, "wgEndTest"), L = { END_TEST = L["End test mode"] },
         dock = "title", titleBar = titleBar, window = f, onOffset = function() placeBody(f) end,
     })
+    return f.testStrip
 end
 
 --- Show or hide test mode's marker on `f`: the strip, or with no Widgets library the title word.
 --- The body is re-placed here as well as on the strip's own show and hide, because a strip on a
 --- popup already off screen fires no OnHide.
 function FrameLayout.MarkTest(f, on)
-    local s = f and rawget(f, "testStrip")
+    local s = f and (rawget(f, "testStrip") or (on and buildStrip(f)))
     if s then
         s:SetShown(on and true or false)
         placeBody(f)
@@ -202,7 +209,7 @@ function FrameLayout.Build(f, dismissPopup, endTest)
     local content = CreateFrame("Frame", nil, f)
     content:SetPoint("TOPLEFT",     titleBar, "BOTTOMLEFT", 14, BODY_TOP)
     content:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 44)
-    f.wgContent, f.wgTitleBar = content, titleBar
+    f.wgContent, f.wgTitleBar, f.wgEndTest = content, titleBar, endTest
 
     -- Label builder
     local function MakeLabel(parent, anchor, yOffset, labelText, valueText)
@@ -307,8 +314,6 @@ function FrameLayout.Build(f, dismissPopup, endTest)
     -- the moment the lockdown lifts, which is the closest thing to "close" the client permits.
     closeBtn:SetScript("OnClick", dismissPopup)
     Look.Button(closeBtn)   -- after the script: the primitive HookScripts its hover pair
-
-    buildStrip(f, titleBar, endTest)
 
     local marks = {}
     if hb then
