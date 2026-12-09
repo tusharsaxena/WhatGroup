@@ -232,6 +232,57 @@ test("panel: the reset dialog is not registered before it is needed (taint)", fu
         "writing to StaticPopupDialogs at load taints GameMenu callbacks")
 end)
 
+-- A HOST CONFIRMATION IS REFUSED IN COMBAT TOO (options-ui-§2, LibKa0s v1.130.0, anti-pattern #132).
+-- The popup sits at DIALOG above the page's combat cover, so it can be opened before a pull and
+-- accepted during one, where the library's write seam never sees it. Both halves ask the options
+-- instance's O.RefuseInCombat: the press before StaticPopup_Show, and OnAccept before it writes.
+local function countPrinted(mock, mark, needle)
+    local n = 0
+    for i = mark + 1, #mock.prints do
+        if mock.prints[i]:find(needle, 1, true) then n = n + 1 end
+    end
+    return n
+end
+
+-- red under: Settings.ConfirmResetAll showing the popup without asking RefuseInCombat first.
+test("panel: in combat the reset press opens no popup and the library says why, once", function()
+    local NS, env, mock = openGeneral()
+    local notice = env.LibStub("LibKa0s-Options-1.0").STRINGS.COMBAT_LOCKED_NOTICE
+    local shown = #mock.popups
+    mock.combat = true
+    local mark = #mock.prints
+    NS.addon.Settings.ConfirmResetAll()
+    NS.addon.Settings.ConfirmResetAll()
+    assertEqual(#mock.popups, shown, "no popup opened in combat")
+    assertEqual(countPrinted(mock, mark, notice), 1, "the library's gray notice, once per combat")
+    mock.combat = false
+end)
+
+-- red under: OnAccept resetting without asking RefuseInCombat first.
+test("panel: a popup opened before combat and accepted in it resets nothing", function()
+    local NS, env, mock = openGeneral()
+    NS.addon.Settings.Helpers.Set("notify.delay", 6)
+    NS.addon.Settings.ConfirmResetAll()
+    assertEqual(mock.popups[#mock.popups], "WHATGROUP_RESET_ALL", "opened out of combat")
+    mock.combat = true
+    local mark = #mock.prints
+    env.StaticPopupDialogs["WHATGROUP_RESET_ALL"].OnAccept()
+    assertEqual(NS.addon.Settings.Helpers.Get("notify.delay"), 6, "the profile is untouched")
+    assertEqual(countPrinted(mock, mark, "all settings reset to defaults"), 0,
+        "no acknowledgment for a reset that did not happen")
+    mock.combat = false
+    env.StaticPopupDialogs["WHATGROUP_RESET_ALL"].OnAccept()
+    assertEqual(NS.addon.Settings.Helpers.Get("notify.delay"), 0, "out of combat it resets as before")
+end)
+
+test("panel: both reset presses go through the one combat-gated opener", function()
+    local src = assert(io.open((T.root or ".") .. "/settings/Panel.lua", "r")):read("*a")
+    local _, opener = src:gsub("Settings%.ConfirmResetAll%(%)", "")
+    local _, bare = src:gsub("StaticPopup_Show%(", "")
+    assertEqual(opener, 2, "onResetAll and the page's defaultsOnClick both call the opener")
+    assertEqual(bare, 0, "no press shows the popup around the gate")
+end)
+
 -- ---------------------------------------------------------------------------
 -- Schema → widget rendering
 -- ---------------------------------------------------------------------------

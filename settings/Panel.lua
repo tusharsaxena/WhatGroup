@@ -202,11 +202,9 @@ local MASTER_ROWS, MASTER_TAIL = Helpers.MasterControls{
     onResetPosition  = function() WhatGroup:ResetFramePosition() end,
     -- The SAME body the header Defaults button parks below, and the same one `/wg resetall`
     -- reaches: options-ui-§12 puts all three behind one implementation, and this addon's is
-    -- confirmation-gated because the act is irreversible.
-    onResetAll       = function()
-        Settings.EnsureResetPopup()
-        StaticPopup_Show("WHATGROUP_RESET_ALL")
-    end,
+    -- confirmation-gated because the act is irreversible. Settings.ConfirmResetAll refuses in combat
+    -- before it opens the popup (options-ui-§2).
+    onResetAll       = function() Settings.ConfirmResetAll() end,
 }
 
 -- What the composer does not emit, because it cannot know it: `/wg list`'s grouping key, and the
@@ -348,10 +346,7 @@ local function buildGeneralPage(parentCategory)
     -- Parked, not wired: the button itself does not exist until the panel's first OnShow. The
     -- library's CreatePanel also forwards Blizzard's own footer Defaults control here, so the two
     -- controls are one implementation (options-ui-§1).
-    ctx.panel.defaultsOnClick = function()
-        Settings.EnsureResetPopup()
-        StaticPopup_Show("WHATGROUP_RESET_ALL")
-    end
+    ctx.panel.defaultsOnClick = function() Settings.ConfirmResetAll() end
 
     Helpers.SetRenderer(ctx, function(c)
         Helpers.ClearScroll(c)

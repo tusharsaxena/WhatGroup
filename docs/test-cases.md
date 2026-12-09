@@ -708,7 +708,7 @@ Total.
 - teleport tooltip: the leave leaves a tooltip another frame owns
 - teleport tooltip: no cursor or corner anchor in the addon's own placing code
 
-### test_panel.lua (65)
+### test_panel.lua (68)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -725,6 +725,9 @@ Total.
 - panel: clicking Defaults raises the confirmation popup rather than resetting
 - panel: confirming the popup restores defaults
 - panel: the reset dialog is not registered before it is needed (taint)
+- panel: in combat the reset press opens no popup and the library says why, once
+- panel: a popup opened before combat and accepted in it resets nothing
+- panel: both reset presses go through the one combat-gated opener
 - panel: every schema row renders a widget, on its own tab
 - panel: the strip draws one tab per schema group, in declaration order
 - panel: bool rows render checkboxes, number rows sliders, enum rows dropdowns
@@ -1365,7 +1368,7 @@ Total.
 | test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
-| test_panel.lua | 65 |
+| test_panel.lua | 68 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
@@ -1398,4 +1401,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1176** |
+| **Total** | **1179** |

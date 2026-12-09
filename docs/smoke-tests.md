@@ -19,7 +19,7 @@ number out of use rather than handing it to a new one.
 | PANEL-1 – PANEL-23 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording |
 | PROFILE-1 – PROFILE-14 | [Profiles](#profiles) | The Profiles page, `/wg profile`, persistence, what a switch leaves alone, the page in combat |
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
-| COMBAT-1 – COMBAT-15 | [Combat](#combat) | Reset popup and Settings registration in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
+| COMBAT-1 – COMBAT-16 | [Combat](#combat) | Reset popup and Settings registration in combat, the reset refused when accepted in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
 | TEST-1 – TEST-16 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
@@ -327,11 +327,12 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **COMBAT-1. The reset popup in and out of combat (critical).** `/reload`, so nothing has raised
   the popup this session. Pull a dummy and, in combat, `/wg resetall` → **Yes**. The verb is not
   combat-refused, so this first raise makes `Settings.EnsureResetPopup`'s one `StaticPopupDialogs`
-  write happen in combat (the **Defaults** button sits under the combat cover, COMBAT-4). Drop
-  combat, then **General** → **Defaults** → **Yes** → the popup shows and accepts both times. Out
-  of combat, ESC → **Logout** → cancel → no "Interface action failed because of an AddOn" and no
-  `ADDON_ACTION_FORBIDDEN` at any step. `Settings.EnsureResetPopup` writes one key into
-  `StaticPopupDialogs` and never assigns the table itself. Result: pass (owner-marked 2026-10-10)
+  write happen in combat (the **Defaults** button sits under the combat cover, COMBAT-4). The
+  **Yes** is refused (COMBAT-16): at most one gray `settings are locked during combat` line, and
+  nothing is reset. Drop combat, then **General** → **Defaults** → **Yes** → the popup shows and
+  this time accepts. Out of combat, ESC → **Logout** → cancel → no "Interface action failed because
+  of an AddOn" and no `ADDON_ACTION_FORBIDDEN` at any step. `Settings.EnsureResetPopup` writes one
+  key into `StaticPopupDialogs` and never assigns the table itself. Result:
 - **COMBAT-2. A `/reload` in combat registers Settings at combat end.** Pull a dummy, `/reload`
   mid-fight, and open Settings → AddOns while still in combat → **Ka0s WhatGroup** is missing.
   Leave combat and look again without running `/wg config` → it is there, with its **General**
@@ -397,6 +398,13 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   the debug console shows `[Frame] popup drag refused: in combat`. Drop combat and drag again → the
   popup moves; `/reload` keeps the new position. If the client turns out to permit the move in
   combat, record that here: the guard is then only conservative. Result:
+- **COMBAT-16. The reset popup accepted in combat resets nothing (options-ui-§2).** Out of combat,
+  change *Delay after joining (seconds)*, then **General** → **Defaults** → the confirmation shows;
+  leave it up. Pull a dummy and click **Yes** → nothing is reset (the delay keeps its value), no
+  `[WG] all settings reset to defaults` line, and at most one gray `settings are locked during
+  combat` line this combat. With `/wg debug on`, the console shows one `[Cfg] reset all settings
+  refused (in combat)`. Drop combat, **Defaults** → **Yes** → the reset runs and prints its line.
+  Result:
 
 ## The popup
 
@@ -1508,3 +1516,8 @@ mark off.
 
 Owed from the same re-look (TS-4): the new TEST-16, the sample's dungeon and teleport spell read
 on the live client, and the season check that keeps the `+12` sample current.
+
+Owed from the LibKa0s v1.130.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-09-ADDON_POLISH/`,
+`docs/revendor/2026-12-09-v1.130.0/`, B1): the new COMBAT-16, the reset popup's accept refused in
+combat through `O.RefuseInCombat`, and COMBAT-1, amended so its in-combat **Yes** is refused, its
+pass mark off.

@@ -770,6 +770,8 @@ end
 -- guard below. Assigning the global is precisely the write the paragraph
 -- above exists to avoid, and it guards nothing: every retail client has
 -- the table built long before an addon file runs. Only the key is set.
+local RESET_KIND, RESET_SUBJECT = "reset", "all settings"
+
 function Settings.EnsureResetPopup()
     if Settings._resetPopupRegistered then return end
     Settings._resetPopupRegistered = true
@@ -784,8 +786,26 @@ function Settings.EnsureResetPopup()
         whileDead    = true,
         hideOnEscape = true,
         OnAccept     = function()
+            -- The accept half of the combat refusal (options-ui-§2): a popup opened before a pull
+            -- can be accepted during one, past the page's cover, so it asks again here and writes
+            -- nothing when refused. Settings.Helpers is resolved at CALL time, because it is the
+            -- options instance only once settings/OptionsSetup.lua has run (the stub answers false).
+            if Settings.Helpers.RefuseInCombat(RESET_KIND, RESET_SUBJECT) then return end
             Helpers.RestoreAllDefaults()
             pout(L["all settings reset to defaults"])
         end,
     }
+end
+
+-- The press half: what the Master controls *Reset all settings* button and the page's Defaults
+-- button (settings/Panel.lua) both run. The library already refuses those two controls in combat
+-- before reaching here; the host asks anyway, because options-ui-§2 puts the check on every
+-- press that opens a host confirmation and a future caller need not be a library control. One
+-- kind and subject for both halves, so the act writes one `Cfg` refusal line per combat. `/wg
+-- resetall` opens the popup itself: a slash verb keeps the slash surface's rule, and still meets
+-- the accept half above.
+function Settings.ConfirmResetAll()
+    if Settings.Helpers.RefuseInCombat(RESET_KIND, RESET_SUBJECT) then return end
+    Settings.EnsureResetPopup()
+    StaticPopup_Show("WHATGROUP_RESET_ALL")
 end
