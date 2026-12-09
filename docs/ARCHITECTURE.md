@@ -354,7 +354,7 @@ Things the addon does not do, and the reason each is a boundary rather than a bu
 ## Documentation map
 
 Every `.md` under `docs/` appears in exactly one table below (`documentation-§3`). Frozen and
-generated directories are named once each and never enumerated per run: `docs/audits/`, `docs/reviews/`, `docs/automated-tests/`, `docs/revendor/`, `docs/seed-research/`, `docs/superpowers/`, and `docs/test-sim/` (the frozen test and sim mode re-looks, `/dev-copilot:wow-test-sim-mode-data`).
+generated directories are named once each and never enumerated per run: `docs/audits/`, `docs/reviews/`, `docs/automated-tests/`, `docs/revendor/`, `docs/seed-research/`, `docs/superpowers/`, `docs/test-sim/` (the frozen test and sim mode re-looks, `/dev-copilot:wow-test-sim-mode-data`), and `docs/settings-rework/` (the frozen settings-panel reworks, `/dev-copilot:wow-settings-rework`), as documentation-§3 names them (standard v2.129.0). The kit's prose gate skips the last three by name from kit revision 73.
 
 ### Required (documentation-§3, Tier 1)
 
