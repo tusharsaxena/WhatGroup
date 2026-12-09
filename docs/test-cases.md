@@ -708,7 +708,7 @@ Total.
 - teleport tooltip: the leave leaves a tooltip another frame owns
 - teleport tooltip: no cursor or corner anchor in the addon's own placing code
 
-### test_panel.lua (68)
+### test_panel.lua (69)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -769,6 +769,7 @@ Total.
 - panel: a dirty landing page re-renders in place instead of stacking a second copy
 - panel: the landing page is drawn by the library's BuildLandingPage, logo and commands
 - panel: the Notifications tab declares the join flow in print order (WHA-L01..L04)
+- panel: the delay leads Notifications unheaded, the one governing row (U-05b)
 - panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)
 - panel: the delay and size sliders name their units (options-ui-§21, WG-OC3)
 - panel: one noun per output -- chat summary, group info popup (WHA-L06, L09, L13, L15)
@@ -1368,7 +1369,7 @@ Total.
 | test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
-| test_panel.lua | 68 |
+| test_panel.lua | 69 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
@@ -1401,4 +1402,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1179** |
+| **Total** | **1180** |

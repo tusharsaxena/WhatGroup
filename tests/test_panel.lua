@@ -383,10 +383,11 @@ test("panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)", func
     -- red under: dropping `subgroup` from a row, or the flow engine suppressing it with the group.
     local _, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    assertTrue(widget(mock, "Heading", "Timing") ~= nil, "the delay's own heading")
-    assertTrue(widget(mock, "Heading", "Chat summary") ~= nil, "and the include-toggles'")
+    assertTrue(widget(mock, "Heading", "Chat summary") ~= nil, "the include-toggles' heading")
     assertTrue(widget(mock, "Heading", "Popup window") ~= nil, "and the popup's three rows'")
-    for _, gone in ipairs({ "Text", "Behavior", "Layout" }) do
+    -- The delay governs both subsections, so it leads the tab unheaded (options-ui-§7 U-05b(c),
+    -- standard v2.129.0, G-08): no one-row Timing subsection.
+    for _, gone in ipairs({ "Timing", "Text", "Behavior", "Layout" }) do
         assertNil(widget(mock, "Heading", gone), "the retired " .. gone .. " heading")
     end
 end)
@@ -889,11 +890,11 @@ test("panel: the Notifications tab declares the join flow in print order (WHA-L0
     local got = {}
     for _, row in ipairs(NS.addon.Settings.Schema) do
         if row.group == "Notifications" then
-            got[#got + 1] = row.subgroup .. ": " .. row.path
+            got[#got + 1] = (row.subgroup or "(unheaded)") .. ": " .. row.path
         end
     end
     assertEqual(table.concat(got, "\n"), table.concat({
-        "Timing: notify.delay",
+        "(unheaded): notify.delay",
         "Chat summary: notify.enabled",
         "Chat summary: notify.showInstance",
         "Chat summary: notify.showType",
@@ -908,6 +909,27 @@ test("panel: the Notifications tab declares the join flow in print order (WHA-L0
     }, "\n"))
     local H = NS.addon.Settings.Helpers
     assertTrue(H.FindSchema("frame.autoShow").solo, "Open on join stays on a line of its own")
+end)
+
+-- A GOVERNING ROW LEADS UNHEADED (options-ui-§7 U-05b(c), standard v2.129.0; G-08 of Ka0sAddonsCommonTasks
+-- docs/2026-12-09-ADDON_POLISH/). The delay applies to the chat summary and the popup alike, so it
+-- is a shared input: it sits above the first subsection with no heading of its own, its tooltip
+-- names both subsections, and it is the tab's only unheaded setting row. OptionsFlow minor 4
+-- reports a no-subgroup row only AFTER a subsection, never a leading one.
+-- red under: `subgroup = "Timing"` back on the row, or a second row losing its subgroup.
+test("panel: the delay leads Notifications unheaded, the one governing row (U-05b)", function()
+    local NS = T.enableAddon()
+    local rows = {}
+    for _, row in ipairs(NS.addon.Settings.Schema) do
+        if row.group == "Notifications" and not row.skipRender then rows[#rows + 1] = row end
+    end
+    assertEqual(rows[1].path, "notify.delay", "the delay is the tab's first row")
+    assertNil(rows[1].subgroup, "with no heading of its own")
+    assertTrue(rows[1].tooltip:find("both the chat summary and the popup", 1, true) ~= nil,
+        "its tooltip names the two subsections it governs")
+    for i = 2, #rows do
+        assertTrue(rows[i].subgroup ~= nil, rows[i].path .. " sits under a subsection heading")
+    end
 end)
 
 test("panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)", function()

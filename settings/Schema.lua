@@ -150,13 +150,20 @@ local function add(t) Schema[#Schema + 1] = t end
 -- EDITED ON NOTIFICATIONS, STORED UNDER `notify`. It headed the Notify section once, then sat on
 -- the old General tab with the master switch, then on Chat. Neither General nor Chat survives:
 -- General is options-ui-§15's Master controls tab, and this row is not one of its canonical rows.
--- It delays the chat summary and the popup alike, so it stands above both subsections under its
--- own heading, and its label names the event it waits on rather than one of its two consumers.
+-- It delays the chat summary and the popup alike, so it stands above both subsections, and its
+-- label names the event it waits on rather than one of its two consumers.
+--
+-- UNHEADED, THE TAB'S ONE GOVERNING ROW (options-ui-§7 U-05b(c), standard v2.129.0). A shared input
+-- whose value applies to every subsection below it leads the tab with no heading of its own; its
+-- tooltip names those subsections. It used to sit under a one-row *Timing* subsection, kept
+-- against U-05c's merge SHOULD because merging would file it under one of the two things it delays
+-- (settings rework 2026-12-09, C3); the standard's answer to that gap (G-08) is this shape. Every
+-- other rendered row on the tab carries a subgroup, so OptionsFlow minor 4 has nothing to report.
 --
 -- `solo` survives the move for the reason it always had: a half-width slider paired against a
 -- checkbox reads as though the checkbox gated it.
 add{
-    section = "notify",  group = "Notifications",  subgroup = "Timing",
+    section = "notify",  group = "Notifications",
     path    = "notify.delay",  type = "number",
     label   = "Delay after joining (seconds)",
     tooltip = "Applies to both the chat summary and the popup. Seconds to wait after joining before printing the notification and showing the popup. Lets the zone-in settle.",

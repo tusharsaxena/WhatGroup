@@ -127,15 +127,16 @@ number out of use rather than handing it to a new one.
   headings; **Defaults** in the top-right corner; hovering any widget shows its tooltip. **Master
   controls** reads, in order, *Enable WhatGroup | General visibility*, *Master scale | Master
   opacity*, *Lock frame | Debug console*, *Minimap button | Test mode*, then the **Reset position |
-  Reset all settings** buttons. **Notifications**: a **Timing** heading over *Delay after joining (seconds)*
-  alone; a **Chat summary** heading over *Print to chat* alone, then *Instance | Type*, *Leader |
+  Reset all settings** buttons. **Notifications**: *Delay after joining (seconds)* alone at the top,
+  with no heading over it; a **Chat summary** heading over *Print to chat* alone, then *Instance | Type*, *Leader |
   Role*, *Playstyle | Teleport spell*, *Details link* alone; a **Popup window** heading over *Open on
-  join* alone, then *Width (px) | Height (px)*; then the **Test notification** button. No **Chat**, **Popup**,
-  **Text**, **Behavior** or **Layout** label is left anywhere. Each tab swaps the content rather
+  join* alone, then *Width (px) | Height (px)*; then the **Test notification** button. No **Timing**, **Chat**,
+  **Popup**, **Text**, **Behavior** or **Layout** label is left anywhere. Each tab swaps the content rather
   than scrolling; clicking the current tab does nothing; the **Test notification** button shows on
   Notifications only and the reset pair on Master controls only. **Skin** is the library's tab
   (SKIN-2 walks it). (Amended by WG-05, 2026-10-29, the skinning rollout: the Skin tab; the
-  2026-10-24 pass covered three tabs.) Result: pass (owner-marked 2026-10-30)
+  2026-10-24 pass covered three tabs. Amended at the LibKa0s v1.130.0 re-vendor, 2026-12-09: the
+  delay leads Notifications unheaded.) Result:
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
   slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
@@ -1521,3 +1522,6 @@ Owed from the LibKa0s v1.130.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-09
 `docs/revendor/2026-12-09-v1.130.0/`, B1): the new COMBAT-16, the reset popup's accept refused in
 combat through `O.RefuseInCombat`, and COMBAT-1, amended so its in-combat **Yes** is refused, its
 pass mark off.
+
+From the same re-vendor (B3, options-ui-§7 U-05b(c), G-08): PANEL-2, amended so the delay leads
+*Notifications* with no **Timing** heading over it, its pass mark off.

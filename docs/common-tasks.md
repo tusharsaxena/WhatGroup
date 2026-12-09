@@ -10,7 +10,7 @@ One row to `Settings.Schema` in `settings/Schema.lua`. The UI, CLI, defaults, an
 
 **Do not add a row to `Master controls`.** That tab is `options-ui-§15`'s canonical block, composed by `Helpers.MasterControls` in `settings/Panel.lua` and spliced at the head of the array; a new master control is a change to `LibKa0s`'s composer, not to this addon. `tests/test_settings.lua` reads `settings/Schema.lua` and fails a hand-written declaration of any of its paths.
 
-**If the tab you file under mixes control kinds, give the row a `subgroup`** (`options-ui-§7`) — the kind of control, never a repeat of the tab's own name. Notifications uses `Timing`, `Chat summary` and `Popup window`.
+**If the tab you file under mixes control kinds, give the row a `subgroup`** (`options-ui-§7`) — the kind of control, never a repeat of the tab's own name. Notifications uses `Chat summary` and `Popup window`. The one exception is a governing row, a row whose value applies to every subsection below it: it leads the tab with no `subgroup` (options-ui-§7 U-05b), as *Delay after joining (seconds)* does, and a tab has at most one.
 
 The value itself goes in `defaults/Profile.lua` as `NS.C.<path>`, and the row references it as `default = C.<path>` — two literals for one value is the shape that drifts.
 
@@ -32,7 +32,7 @@ add{
 
 ```lua
 add{
-    section = "notify",  group = "Notifications",  subgroup = "Timing",
+    section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.someValue",  type = "number",
     label   = "Some value",
     tooltip = "What this value controls.",
