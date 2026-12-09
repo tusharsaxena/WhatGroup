@@ -184,6 +184,14 @@ add{
 --
 -- Each of the seven ends `Needs Print to chat.` (options-ui-§21, dependent rows): the master sits
 -- on the same tab, so the tail names it without a location.
+--
+-- AND THE PANEL SAYS IT TOO (options-ui-§22, `disabledIf` for a row that only matters while a
+-- boolean is on): core/WhatGroup.lua returns before it reads a single `notify.show*` value when
+-- `notify.enabled` is off, so the seven gray out with it. A PREDICATE, not the bare path: a path
+-- dims while its value is true, which is backwards here. It reads through Helpers.Get at every
+-- refresh, never a captured value, so a `/wg set notify.enabled off` dims them too. The tooltips
+-- still show on a dimmed row, and the tail says why it is dimmed.
+local function printToChatOff() return not Helpers.Get("notify.enabled") end
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
@@ -200,6 +208,7 @@ add{
     label   = "Instance",
     tooltip = "Include the Instance line in the chat summary. Needs Print to chat.",
     default = C.notify.showInstance,
+    disabledIf = printToChatOff,
 }
 
 add{
@@ -208,6 +217,7 @@ add{
     label   = "Type",
     tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary. Needs Print to chat.",
     default = C.notify.showType,
+    disabledIf = printToChatOff,
 }
 
 add{
@@ -216,6 +226,7 @@ add{
     label   = "Leader",
     tooltip = "Include the Leader line in the chat summary. Needs Print to chat.",
     default = C.notify.showLeader,
+    disabledIf = printToChatOff,
 }
 
 -- IN PRINT ORDER (item 020, WHA-L03): the summary prints Group, Instance, Type, Leader, Role,
@@ -229,6 +240,7 @@ add{
     label   = "Role",
     tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary. Needs Print to chat.",
     default = C.notify.showRole,
+    disabledIf = printToChatOff,
 }
 
 add{
@@ -237,6 +249,7 @@ add{
     label   = "Playstyle",
     tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary. Needs Print to chat.",
     default = C.notify.showPlaystyle,
+    disabledIf = printToChatOff,
 }
 
 add{
@@ -245,6 +258,7 @@ add{
     label   = "Teleport spell",
     tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport. Needs Print to chat.",
     default = C.notify.showTeleport,
+    disabledIf = printToChatOff,
 }
 
 add{
@@ -253,6 +267,7 @@ add{
     label   = "Details link",
     tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines. Needs Print to chat.",
     default = C.notify.showClickLink,
+    disabledIf = printToChatOff,
 }
 
 -- ONE HEADING OVER THE WINDOW (item 020, WHA-L04). "Behavior" over one checkbox and "Layout" over

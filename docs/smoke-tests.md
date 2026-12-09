@@ -210,9 +210,12 @@ number out of use rather than handing it to a new one.
   `chat notification` and ends `Needs Print to chat.`; *Width (px)* and *Height (px)* say `Tick Test
   mode on General > Master controls to see the popup while you size it.` and end `Multiplied by Master
   scale on General > Master controls.`; **Test notification**'s tooltip names `/wg test notify` and
-  Test mode. Now `/reload` and `/wg list` again → the same paths, in the same sections, with the same
-  values as before the change: no setting lost, no key moved, no default changed. (Amended by the
-  settings rework 2026-12-09: the two tails; the 2026-10-24 pass covered the wording before them.)
+  Test mode. Untick *Print to chat* → the seven line toggles gray out at once and each still shows its
+  tooltip on hover; *Delay after joining (seconds)*, *Open on join*, *Width (px)* and *Height (px)* stay
+  live. Tick it → the seven come back, holding the values they had. Now `/reload` and `/wg list` again
+  → the same paths, in the same sections, with the same values as before the change: no setting lost, no key moved, no default changed. (Amended by the
+  settings rework 2026-12-09: the two tails and the dimmed line toggles; the 2026-10-24 pass covered
+  the wording before them.)
   Result:
 - **PANEL-22. The landing page's command words (SM-WG-LY).** `/wg config` → the landing list reads
   `/wg show — Show the group info popup again`, `/wg config — Open the Ka0s WhatGroup settings`
@@ -1464,6 +1467,7 @@ with the same bytes (SKIN-1 and the skin-switch title checks cover it).
 
 Owed from the settings rework (`docs/settings-rework/2026-12-09/`, Ka0sAddonsCommonTasks
 `docs/2026-12-09-ADDON_POLISH/`): PANEL-21, re-opened for the tooltip tails (`Needs Print to chat.`
-on the seven line toggles, the Master scale location on *Width (px)* and *Height (px)*). No row
+on the seven line toggles, the Master scale location on *Width (px)* and *Height (px)*) and the new
+step that grays out the seven line toggles while *Print to chat* is off. No row
 moved and no label changed, so PANEL-2 keeps its pass. The landing page's logo now takes the
 library's size, the same 300 it passed before, so PANEL-1 keeps its pass.

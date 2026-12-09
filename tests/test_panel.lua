@@ -944,6 +944,38 @@ test("panel: the nine dependent tooltips end on their parent, exactly (options-u
     assertNil(H.FindSchema("frame.autoShow").tooltip:find("Multiplied by", 1, true))
 end)
 
+test("panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)", function()
+    -- red under: a line toggle without the predicate, a bare `disabledIf = "notify.enabled"` (which
+    -- dims them while the master is ON), a predicate reading a captured value, or Print to chat or a
+    -- Popup window row dimmed along with them.
+    local NS = T.enableAddon()
+    local H = NS.addon.Settings.Helpers
+    local lines = { "notify.showInstance", "notify.showType", "notify.showLeader", "notify.showRole",
+        "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink" }
+    local pred = H.FindSchema(lines[1]).disabledIf
+    assertEqual(type(pred), "function", "a predicate, not a path")
+    for _, path in ipairs(lines) do
+        local row = H.FindSchema(path)
+        assertTrue(row.disabledIf == pred, path .. " shares the Print to chat predicate")
+        assertTrue(row.tooltip:sub(-#"Needs Print to chat.") == "Needs Print to chat.", path)
+    end
+    H.Set("notify.enabled", true)
+    for _, path in ipairs(lines) do
+        local row = H.FindSchema(path)
+        assertFalse(row.disabledIf(row), path .. " is live while Print to chat is on")
+    end
+    H.Set("notify.enabled", false)
+    for _, path in ipairs(lines) do
+        local row = H.FindSchema(path)
+        assertTrue(row.disabledIf(row), path .. " is dimmed while Print to chat is off")
+    end
+    H.Set("notify.enabled", true)
+    assertFalse(pred(H.FindSchema(lines[1])), "read at call time, so it follows the setting back")
+    for _, path in ipairs({ "notify.enabled", "frame.autoShow", "frame.width", "frame.height" }) do
+        assertNil(H.FindSchema(path).disabledIf, path .. " carries no disabledIf")
+    end
+end)
+
 test("panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)",
 function()
     -- red under: a host-side `row.tooltip =` stamp, which replaces the canonical words (XC-04),

@@ -707,7 +707,7 @@ Total.
 - teleport tooltip: the leave leaves a tooltip another frame owns
 - teleport tooltip: no cursor or corner anchor in the addon's own placing code
 
-### test_panel.lua (64)
+### test_panel.lua (65)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -769,6 +769,7 @@ Total.
 - panel: the delay and size sliders name their units (options-ui-§21, WG-OC3)
 - panel: one noun per output -- chat summary, group info popup (WHA-L06, L09, L13, L15)
 - panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
+- panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
 - panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)
 - panel: Master controls draws no Sim mode row, because WhatGroup has no simulation (R6-RV2)
 - panel: the Test notification button names its run and its preview (WHA-L08)
@@ -1354,7 +1355,7 @@ Total.
 | test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
-| test_panel.lua | 64 |
+| test_panel.lua | 65 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 33 |
@@ -1387,4 +1388,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1165** |
+| **Total** | **1166** |

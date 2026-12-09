@@ -81,7 +81,7 @@ section carries no row counts, because a count restated in prose goes stale with
 | `state.testMode` | bool | Master controls — **session-only**; the popup's test mode: sample group info on the popup until it is turned off, closed, asked to show the real capture, or combat starts (`modules/Frame.lua`) |
 | `notify.delay` | number | Notifications — seconds to wait before notify **and** popup (`0` = instant) |
 | `notify.enabled` | bool | Notifications — print the chat summary on join; the master for the seven below |
-| `notify.showInstance` | bool | Notifications — line toggles |
+| `notify.showInstance` | bool | Notifications — line toggles; the seven gray out while `notify.enabled` is off (`disabledIf`) |
 | `notify.showType` | bool | Notifications |
 | `notify.showLeader` | bool | Notifications |
 | `notify.showPlaystyle` | bool | Notifications |
