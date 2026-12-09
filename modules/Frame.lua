@@ -1031,15 +1031,20 @@ end
 
 local GRAY = "|cff808080%s|r"
 
+-- The held state word (`/wg test sparse`, TS-2): which sample test mode holds, nil for the default.
+-- Session-only like the mode; cleared when the mode ends or its start is refused.
+local testSample
+
 local function startTestMode()
     if NS.State.testMode then return true end
     if InCombatLockdown() then
+        testSample = nil
         NS.Debug("Test", "test mode refused: in combat")
         NS.Print(GRAY:format(L["cannot start test mode during combat"]))
         return false
     end
     NS.State.testMode = true
-    previewInfo = WhatGroup:SampleInfo()
+    previewInfo = WhatGroup:SampleInfo(testSample)
     preparePopup()
     Layout.MarkTest(f, true)   -- the amber strip under the title bar (modules/FrameLayout.lua)
     showPopup()
@@ -1054,7 +1059,7 @@ end
 function endTestMode(why)
     if not NS.State.testMode then return false end
     NS.State.testMode = false
-    previewInfo = nil
+    previewInfo, testSample = nil, nil
     Layout.MarkTest(f, false)   -- before the hide: a strip on a popup off screen fires no OnHide
     hidePopup()
     gateWithheld = false
@@ -1083,6 +1088,17 @@ local TEST_MODE_CHECKBOX = {
 }
 
 function WhatGroup:TestModeCheckbox() return TEST_MODE_CHECKBOX end
+
+-- Hold `word`'s sample (settings/Slash.lua's `/wg test sparse`): the next start shows it, and a mode
+-- already on swaps to it through the same render path. Test mode is never on in combat, so the
+-- refill here is out of it.
+function WhatGroup:HoldTestSample(word)
+    testSample = word
+    if not NS.State.testMode then return end
+    previewInfo = WhatGroup:SampleInfo(word)
+    PopulateFields()
+    NS.Debug("Test", "test mode holds the %s sample", tostring(word))
+end
 
 -- PLAYER_REGEN_DISABLED's half: on that frame secure writes are still allowed, so the popup comes
 -- down with a real Hide wherever the client permits it.

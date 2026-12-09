@@ -1,7 +1,9 @@
 local _, NS = ...
 
--- core/TestPreview.lua -- the sample capture and the one-shot notify + popup preview, peeled out of
--- core/WhatGroup.lua (WHATGROUP-R-14).
+-- core/TestPreview.lua -- the sample captures and the one-shot notify + popup preview, peeled out of
+-- core/WhatGroup.lua (WHATGROUP-R-14). Two samples: the default, a full Mythic+ capture, and the
+-- `sparse` one (`/wg test sparse`, TS-2 of docs/test-sim/2026-12-09/), every row a live capture can
+-- leave empty. Both are deterministic, with no PRNG, and neither is ever stored.
 
 local WhatGroup = NS.addon
 
@@ -31,10 +33,37 @@ local function sampleLeader()
     return NS.L["Unknown"]
 end
 
+-- THE SPARSE SAMPLE, the held state word `sparse`: what a capture looks like when the listing left
+-- its optional fields empty. An empty fullName reads `Unknown`, an empty shortName the label derived
+-- from size (Dungeon), no role and no playstyle the dim dash (and absent rows in the chat summary),
+-- and no mapID with the synthetic activityID 990001, which TeleportSpells does not key, so no
+-- teleport resolves and the button hides. A leader-assigned role in a real group still wins.
+local function sparseSample()
+    return {
+        title             = "Test Group — sparse listing",
+        leaderName        = sampleLeader(),
+        numMembers        = 2,
+        voiceChat         = "",
+        age               = 0,
+        activityIDs       = {990001},
+        activityID        = 990001,
+        fullName          = "",
+        activityName      = "",
+        maxNumPlayers     = 5,
+        isMythicPlus      = false,
+        isCurrentRaid     = false,
+        isHeroicRaid      = false,
+        playstyleString   = "",
+        shortName         = "",
+    }
+end
+
 -- The sample capture: a fresh table on every call, so no caller hands another one it then mutates.
 -- Neither `/wg test notify` (RunTest, below) nor test mode (modules/Frame.lua, bare `/wg test`)
--- ever makes it the pending capture: both show it WITHOUT touching pendingInfo.
-function WhatGroup:SampleInfo()
+-- ever makes it the pending capture: both show it WITHOUT touching pendingInfo. `variant` is the
+-- held state word: "sparse" answers the sparse sample, anything else the default.
+function WhatGroup:SampleInfo(variant)
+    if variant == "sparse" then return sparseSample() end
     -- mapID 2805 is Windrunner Spire — exercises the mapID-keyed teleport
     -- lookup (1254400, Path of the Windrunners). generalPlaystyle exercises
     -- the enum-based label path; leave playstyleString empty so the lookup
@@ -71,7 +100,8 @@ function WhatGroup:SampleInfo()
 end
 
 -- Public method so the Settings panel's Test notification button can invoke the
--- same code path as /wg test notify without going through the slash dispatch.
+-- same code path as /wg test notify without going through the slash dispatch. `variant` is
+-- `/wg test notify sparse`'s word (SampleInfo, above); the button passes none.
 -- One-shot: the full notify + popup flow runs once ON THE SAMPLE, which is passed to both halves
 -- and never written to pendingInfo, so a real capture the player is holding is what `/wg show`, the
 -- details link and the launcher's Show window open afterwards (WG-R-03). The popup renders it as a
@@ -82,8 +112,8 @@ end
 -- addon off, and a popup built then would add the secure teleport button and the UISpecialFrames
 -- proxy to a disabled addon's session, be withheld by the gate, and come back unasked on the
 -- re-enable (WG-R-04). So no frame is built, shown or withheld.
-function WhatGroup:RunTest()
-    local sample = self:SampleInfo()
+function WhatGroup:RunTest(variant)
+    local sample = self:SampleInfo(variant)
     NS.Debug("Test", 'synthetic capture previewed "%s"', sample.title)
     self:ShowNotification(sample)
     if NS.IsStoodDown() then

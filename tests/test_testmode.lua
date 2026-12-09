@@ -159,6 +159,7 @@ test("testmode: /wg test with an unknown word prints usage and changes nothing",
     assertFalse(isOn(NS))
     assertNil(NS.addon.pendingInfo, "and no one-shot flow ran either")
     assertTrue(printedSince(mock, mark, "/wg test"), "the usage names the verb")
+    assertTrue(printedSince(mock, mark, "/wg test sparse"), "and the sparse state word (TS-2)")
 end)
 
 test("testmode: the COMMANDS row describes the mode and the notify sub-word", function()
@@ -607,6 +608,100 @@ test("testmode: the join popup does NOT end it; the capture waits for the chat l
     NS.addon:OnSetItemRef()
     assertFalse(isOn(NS), "the details link is an explicit show, and ends it")
     assertEqual(groupText(mock), "Stonevault Speedrun")
+end)
+
+-- ---------------------------------------------------------------------------
+-- The held state word `sparse` (TS-2 of docs/test-sim/2026-12-09/): the sample with every row a
+-- live capture can leave empty, so a player sees those rows before meeting them.
+-- ---------------------------------------------------------------------------
+
+local function rowValues(mock)
+    local fs = contentFrame(mock).__fontStrings
+    return { instance = fs[4]:GetText(), type = fs[6]:GetText(), role = fs[10]:GetText(),
+             playstyle = fs[12]:GetText(), note = fs[14] }
+end
+
+local function teleportButton(mock)
+    for _, fr in ipairs(mock.frames) do
+        if fr.__template == "SecureActionButtonTemplate" then return fr end
+    end
+end
+
+test("testmode: /wg test sparse holds the sparse sample", function()
+    -- red under: the word falling through to the usage lines (before TS-2).
+    local NS, _, mock = openGeneral()
+    NS.addon.pendingInfo = pending()
+    wgTest(NS, "sparse")
+    assertTrue(isOn(NS), "the word turns test mode on")
+    assertTrue(onScreen(mock))
+    assertEqual(checkbox(mock, "Test mode"):GetValue(), true, "the box follows")
+    local v = rowValues(mock)
+    assertEqual(groupText(mock), NS.addon:SampleInfo("sparse").title)
+    assertEqual(v.instance, NS.L["Unknown"], "an empty instance path reads Unknown")
+    assertEqual(v.type, NS.L["Dungeon"], "an empty short name reads the derived label")
+    assertEqual(v.role, "—", "no role reads the dim dash")
+    assertEqual(v.playstyle, "—", "no playstyle reads the dim dash")
+    assertFalse(teleportButton(mock):IsShown(), "no teleport: the button is hidden")
+    assertFalse(v.note:IsShown(), "and no note beside it")
+    assertEqual(NS.addon.pendingInfo.title, "Stonevault Speedrun", "the real capture is untouched")
+    assertTrue(popup(mock).testStrip:IsShown(), "the strip marks it like any test mode")
+
+    wgTest(NS, "")
+    assertFalse(isOn(NS), "bare /wg test ends it")
+    wgTest(NS, "")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title, "and the next start holds the default")
+    assertEqual(rowValues(mock).instance, NS.addon:SampleInfo().fullName)
+end)
+
+test("testmode: /wg test sparse while test mode is on swaps the held sample", function()
+    -- red under: the word ignored once the mode is on (H.Set of an unchanged value redraws nothing).
+    local NS, _, mock = T.enableAddon()
+    wgTest(NS, "on")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title)
+    wgTest(NS, "sparse")
+    assertTrue(isOn(NS), "still on")
+    assertEqual(groupText(mock), NS.addon:SampleInfo("sparse").title, "now holding the sparse sample")
+    assertFalse(teleportButton(mock):IsShown(), "and its empty Teleport row")
+end)
+
+test("testmode: /wg test sparse in combat is refused, and the next start holds the default", function()
+    -- red under: a refused start leaving the word held for the next bare /wg test.
+    local NS, _, mock = T.enableAddon()
+    mock.combat = true
+    local mark = #mock.prints
+    wgTest(NS, "sparse")
+    assertFalse(isOn(NS), "refused")
+    assertTrue(printedSince(mock, mark, "cannot start test mode during combat"))
+    assertEqual(#mock.blocked, 0)
+    mock.combat = false
+    mock.__fireEvent("PLAYER_REGEN_ENABLED")
+    wgTest(NS, "")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title, "the default sample")
+end)
+
+test("testmode: /wg test notify sparse prints the sparse summary", function()
+    -- red under: the notify form ignoring its word (the default sample prints Role and Teleport).
+    local NS, _, mock = T.enableAddon()
+    local mark = #mock.prints
+    wgTest(NS, "notify sparse")
+    assertTrue(printedSince(mock, mark, NS.addon:SampleInfo("sparse").title), "the sparse sample")
+    assertTrue(printedSince(mock, mark, "Unknown"), "Instance: Unknown")
+    assertFalse(printedSince(mock, mark, "Role:"), "no Role row: an unknown role is an absent row")
+    assertFalse(printedSince(mock, mark, "Playstyle:"), "no Playstyle row")
+    assertFalse(printedSince(mock, mark, "Teleport:"), "no Teleport row")
+    assertFalse(isOn(NS), "the one-shot preview, not test mode")
+    assertNil(NS.addon.pendingInfo, "never the pending capture")
+    assertEqual(groupText(mock), NS.addon:SampleInfo("sparse").title, "the popup previews it too")
+end)
+
+test("testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable", function()
+    local NS = T.newAddon()
+    local a, b = NS.addon:SampleInfo("sparse"), NS.addon:SampleInfo("sparse")
+    assertTrue(a ~= b, "a fresh table each time")
+    assertEqual(a.title, b.title)
+    assertNil(a.mapID, "no map, so nothing resolves a teleport")
+    assertNil(NS.addon:GetTeleportSpell(a.activityID, a.mapID), "the synthetic activityID resolves nothing")
+    assertEqual(a.leaderName, NS.addon:SampleInfo().leaderName, "the same shared-set leader")
 end)
 
 test("testmode: the sample capture is a fresh table each time", function()

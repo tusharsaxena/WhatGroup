@@ -42,7 +42,7 @@ local COMMANDS = {
         function() Sl:PrintHelp() end},
     {"show",     L["Show the group info popup again"],
         function() runShow() end},
-    {"test",     L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test notify` runs the join notice + popup once"],
+    {"test",     L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test notify [sparse]` runs the join notice + popup once"],
         function(rest) runTest(rest) end},
     -- The reserved lock pair (slash-commands-§8, AF-HDR-WG): ALIASES for the Lock frame checkbox,
     -- as `enable` / `disable` are for Enable WhatGroup. Both write the `locked` row through the
@@ -351,7 +351,9 @@ end
 -- by startTestMode's one gray line (the guard that serves this verb; the checkbox itself is
 -- refused first by LibKa0s's combat lock, options-ui-§2), and the [Set] trace logs. Bare toggles it; `on|off` sets it.
 -- `notify` keeps the one-shot join notice + popup flow, WhatGroup:RunTest, which the panel's Test
--- button also runs.
+-- button also runs. `sparse` is the held state word (TS-2 of docs/test-sim/2026-12-09/): it turns
+-- test mode on through the same row, holding the sample with the rows a capture can leave empty, and
+-- `/wg test notify sparse` runs the one-shot flow on that sample.
 local TEST_MODE_PATH = "state.testMode"
 
 -- THE LIBRARY-ABSENT LINE (options-ui-§1 route (b); the owner's ruling on WhatGroup#22). The rows
@@ -364,21 +366,27 @@ local function libraryAbsent(verb)
 end
 
 function runTest(rest)
-    local sub = (rest or ""):match("^(%S+)")
+    local sub, word = (rest or ""):match("^(%S+)%s*(%S*)")
     sub = sub and sub:lower() or ""
-    if sub == "notify" then return WhatGroup:RunTest() end
+    if sub == "notify" then return WhatGroup:RunTest(word and word:lower()) end
     local H = helpers()
-    if (sub == "" or sub == "on" or sub == "off") and not H.FindSchema(TEST_MODE_PATH) then
+    if (sub == "" or sub == "on" or sub == "off" or sub == "sparse")
+        and not H.FindSchema(TEST_MODE_PATH) then
         return libraryAbsent("/wg test")
     end
     if sub == "" then
         H.Set(TEST_MODE_PATH, not H.Get(TEST_MODE_PATH))
     elseif sub == "on" or sub == "off" then
         H.Set(TEST_MODE_PATH, sub == "on")
+    elseif sub == "sparse" then
+        WhatGroup:HoldTestSample(sub)
+        if not H.Get(TEST_MODE_PATH) then H.Set(TEST_MODE_PATH, true) end
+        if H.Get(TEST_MODE_PATH) then NS.Print(L["Test mode holds the sparse sample: the rows a capture can leave empty."]) end
     else
         NS.Print("Usage: /wg test          (toggle test mode)")
         NS.Print("       /wg test on|off   (turn it on or off)")
-        NS.Print("       /wg test notify   (run the join notice + popup once)")
+        NS.Print("       /wg test sparse   (hold the sample with the rows a capture can leave empty)")
+        NS.Print("       /wg test notify [sparse]   (run the join notice + popup once)")
     end
 end
 

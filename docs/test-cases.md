@@ -890,7 +890,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (34)
+### test_testmode.lua (39)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -922,6 +922,11 @@ Total.
 - testmode: a preview the gate hides with no real capture leaves nothing withheld
 - testmode: /wg show ends it and shows the real capture
 - testmode: the join popup does NOT end it; the capture waits for the chat link
+- testmode: /wg test sparse holds the sparse sample
+- testmode: /wg test sparse while test mode is on swaps the held sample
+- testmode: /wg test sparse in combat is refused, and the next start holds the default
+- testmode: /wg test notify sparse prints the sparse summary
+- testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable
 - testmode: the sample capture is a fresh table each time
 - testmode: the sample leader is the shared set's tank, on a fictional realm (LibKa0s#87)
 - testmode: without the Sim major the sample leader is Unknown, never a copied name (LibKa0s#104)
@@ -1365,7 +1370,7 @@ Total.
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 34 |
+| test_testmode.lua | 39 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
 | test_launcher.lua | 41 |
@@ -1391,4 +1396,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1169** |
+| **Total** | **1174** |

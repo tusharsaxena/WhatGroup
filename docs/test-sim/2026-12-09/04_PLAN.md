@@ -47,7 +47,7 @@ needs no action. SF-3 is closed by TS-1.
 | Row | Status | Commit |
 |---|---|---|
 | TS-1 | done (TEST-14 owed; SF-3 closed) | this commit |
-| TS-2 | pending | |
+| TS-2 | done (TEST-15 owed; TEST-4 re-opened) | this commit |
 | TS-4 | pending | |
 | TS-5 | pending | |
 | TS-6 | pending | |
