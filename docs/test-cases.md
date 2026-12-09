@@ -456,7 +456,7 @@ Total.
 - capture: a table-shaped GetApplicationInfo still resolves both the id and the role
 - capture: a role that is not one of the three tokens is refused
 
-### test_notify.lua (55)
+### test_notify.lua (56)
 
 - notify: no pendingInfo schedules no timer
 - notify: out of a group schedules no timer even with pendingInfo
@@ -505,6 +505,7 @@ Total.
 - notify: an unlearned teleport outranks a cooldown in chat too
 - notify: a ready teleport carries neither tag
 - notify: every summary line carries the shared [WG] prefix
+- notify: a Kit.secret title prints <secret> and raises nothing
 - notify: a secret-like title degrades in place instead of raising
 - notify: the Leader row still prints when leaderName is nil
 - notify: Playstyle and Teleport drop their rows while Leader keeps its own
@@ -1355,7 +1356,7 @@ Total.
 | test_slash.lua | 67 |
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
-| test_notify.lua | 55 |
+| test_notify.lua | 56 |
 | test_frame.lua | 63 |
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
@@ -1396,4 +1397,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1174** |
+| **Total** | **1175** |

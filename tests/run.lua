@@ -118,6 +118,7 @@ _G.WHATGROUP_TEST = Kit.expose{
     -- `issecretvalue` with this and restores it with the function it returns (WG-01).
     installSecretValue = Kit.installSecretValue,
     isSecret    = Kit.isSecret,
+    secret      = Kit.secret,   -- mints a secret wrapper (tests/test_notify.lua's secret title, TS-5)
 }
 
 -- The diagnostics-dump contract's consumer facts (debug-logging-§14, kit revision 27). The kit case
