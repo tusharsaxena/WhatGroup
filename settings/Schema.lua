@@ -87,8 +87,7 @@ end
 --     <afterGroup: Reset position | Reset all settings>
 --
 --   --- Notifications ---      the join flow: when it fires, what chat says, how the popup opens
---   -- Timing --
---   [Delay after joining (seconds)]            solo, on its own line
+--   [Delay after joining (seconds)]            unheaded, solo: the tab's governing row (U-05b(c))
 --   -- Chat summary --
 --   [Print to chat]                            master toggle, on its own line
 --   [Instance]            | [Type]
