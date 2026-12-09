@@ -9,6 +9,9 @@ local _, NS = ...
 --   Title(fs)            the header text: the "WhatGroup" span in `wg.brand`, the rest in the
 --                        title color the window's Shell gives `f.title`. Re-run on every skin
 --                        change, because an escape is baked into the string.
+--   MarkTest(on)         the title's test-mode word, for a load with no Widgets library and so no
+--                        test strip (preview-mode, *One marker per mode on screen*); repaints the
+--                        title. modules/FrameLayout.lua's MarkTest calls it only when no strip exists.
 --   Label(fs)            a field label in `wg.label`, in the body font.
 --   Value(fs, text, dim) a field value: the text, in `text.highlight`, or with `dim` in
 --                        `wg.placeholder` (the "No data" and em-dash placeholders).
@@ -63,12 +66,20 @@ NS.FrameSkin = FrameSkin
 -- first show a no-op (the popup is lazy for taint reasons, modules/Frame.lua's header).
 local parts
 local anchored = {}   -- the x, y last applied, so a switch that moved nothing queues nothing
+local testWord = false   -- MarkTest's flag: the title carries the test-mode word
 local painted = {}    -- [fs] = the token a value string last took (FrameSkin.Value)
 
 function FrameSkin.Title(fs)
     -- The brand span in wg.brand through the facade's S.Escape (LibKa0s Skin minor 19), which the
     -- degraded facade answers too. Read at call time: a cached escape would keep the old skin.
-    fs:SetText(NS.Skin.Escape("wg.brand", L["WhatGroup"]) .. " — " .. L["Group Info"])
+    local text = NS.Skin.Escape("wg.brand", L["WhatGroup"]) .. " — " .. L["Group Info"]
+    if testWord then text = text .. " — " .. L["Test mode"] end
+    fs:SetText(text)
+end
+
+function FrameSkin.MarkTest(on)
+    testWord = on and true or false
+    if parts then FrameSkin.Title(parts.title) end
 end
 
 function FrameSkin.Label(fs) NS.Skin.Text(fs, "wg.label") end

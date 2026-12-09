@@ -865,7 +865,10 @@ local function buildFrame()
 
     -- Every region inside the window (modules/FrameLayout.lua).
     local titleBar, closeBtn, marks
-    titleBar, closeBtn, fields, marks = Layout.Build(f, dismissPopup)
+    -- The test strip's right-click ends test mode as the checkbox's untick does (TS-1).
+    titleBar, closeBtn, fields, marks = Layout.Build(f, dismissPopup, function()
+        if endTestMode("strip") then NS.Print(L["Test mode off"]); refreshPanel() end
+    end)
 
     -- The plain controls the combat soft hide makes mouse-dead (setControlsMouse, above): the title
     -- bar, the Close button and the title bar's marks (lock, settings, close; AD-86-WG, AF-HDR-WG).
@@ -1038,6 +1041,7 @@ local function startTestMode()
     NS.State.testMode = true
     previewInfo = WhatGroup:SampleInfo()
     preparePopup()
+    Layout.MarkTest(f, true)   -- the amber strip under the title bar (modules/FrameLayout.lua)
     showPopup()
     NS.Debug("Test", "test mode on")
     NS.Print(L["Test mode on — the popup shows sample group info. Drag its title bar to place it."])
@@ -1051,6 +1055,7 @@ function endTestMode(why)
     if not NS.State.testMode then return false end
     NS.State.testMode = false
     previewInfo = nil
+    Layout.MarkTest(f, false)   -- before the hide: a strip on a popup off screen fires no OnHide
     hidePopup()
     gateWithheld = false
     -- Not in combat: the refill is owed by the next show anyway, since a popup ended by combat is

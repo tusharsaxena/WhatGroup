@@ -12,6 +12,8 @@ local addonName, NS = ...
 -- The returns are the title bar and the Close button, two of the plain controls the combat soft hide
 -- makes mouse-dead, `fields`, the table PopulateFields and the teleport configure write to, and
 -- `marks`, the title bar's header marks (lock, settings, close), the rest of that mouse-dead set.
+-- It also builds test mode's amber strip, hidden, as `f.testStrip` (buildStrip, below), which
+-- modules/Frame.lua shows and hides through FrameLayout.MarkTest.
 
 local WhatGroup = NS.addon
 local L         = NS.L
@@ -96,8 +98,55 @@ function FrameLayout.PaintLock(f)
     end
 end
 
---- f is the popup, dismissPopup what the Close button runs.
-function FrameLayout.Build(f, dismissPopup)
+-- THE TEST STRIP (preview-mode, *Where the strip sits*; anti-pattern #97; TS-1 of
+-- docs/test-sim/2026-12-09/): LibKa0s-Widgets-1.0's amber TestStrip, docked by the library directly
+-- under the title bar (dock = "title"), never anchored here. While it shows, the body moves down by
+-- strip:BodyOffset(), its height: placeBody re-hangs `content` off the bar, and the secure teleport
+-- button follows its label through Look.AnchorTeleport, which queues itself to combat end (the
+-- strip comes down at PLAYER_REGEN_DISABLED, when test mode ends). `content` is a plain frame with
+-- no secure child, so its own re-anchor is legal in combat. The strip marks the explicit test mode
+-- only; the one-shot preview's sample title names the test and ends with the popup. Its right-click
+-- runs `endTest`, the same end the checkbox's untick runs. A load with no Widgets library has no
+-- strip, so MarkTest puts the mode word in the title instead (*One marker per mode on screen*).
+local BODY_TOP = -8   -- content's gap under the title bar
+
+local function placeBody(f)
+    local content, bar = rawget(f, "wgContent"), rawget(f, "wgTitleBar")
+    if not (content and bar) then return end
+    local s = rawget(f, "testStrip")
+    local offset = s and s:BodyOffset() or 0
+    content:ClearAllPoints()
+    content:SetPoint("TOPLEFT",     bar, "BOTTOMLEFT", 14, BODY_TOP - offset)
+    content:SetPoint("BOTTOMRIGHT", f,   "BOTTOMRIGHT", -14, 44)
+    Look.AnchorTeleport()
+end
+
+local function buildStrip(f, titleBar, endTest)
+    local W = LibStub and LibStub("LibKa0s-Widgets-1.0", true)
+    if not (W and type(W.TestStrip) == "function") then return end
+    f.testStrip = W.TestStrip(f, {
+        kind = "test", text = L["TEST MODE: sample group info, not a real group."],
+        owner = addonName, onEnd = endTest, L = { END_TEST = L["End test mode"] },
+        dock = "title", titleBar = titleBar, window = f, onOffset = function() placeBody(f) end,
+    })
+end
+
+--- Show or hide test mode's marker on `f`: the strip, or with no Widgets library the title word.
+--- The body is re-placed here as well as on the strip's own show and hide, because a strip on a
+--- popup already off screen fires no OnHide.
+function FrameLayout.MarkTest(f, on)
+    local s = f and rawget(f, "testStrip")
+    if s then
+        s:SetShown(on and true or false)
+        placeBody(f)
+    else
+        Look.MarkTest(on)
+    end
+end
+
+--- f is the popup, dismissPopup what the Close button runs, endTest what the test strip's
+--- right-click runs.
+function FrameLayout.Build(f, dismissPopup, endTest)
     -- The whole look comes from the owner's skin (skinning-§3): the window through NS.ApplySkin
     -- with the owner, which hands it to the skin's Shell, and every string and control through
     -- modules/FrameSkin.lua, which also repaints the title and re-anchors the secure button on a
@@ -151,8 +200,9 @@ function FrameLayout.Build(f, dismissPopup)
 
     -- Content frame (plain, no scroll). Hung off the bar, so title.height moves it.
     local content = CreateFrame("Frame", nil, f)
-    content:SetPoint("TOPLEFT",     titleBar, "BOTTOMLEFT", 14, -8)
+    content:SetPoint("TOPLEFT",     titleBar, "BOTTOMLEFT", 14, BODY_TOP)
     content:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 44)
+    f.wgContent, f.wgTitleBar = content, titleBar
 
     -- Label builder
     local function MakeLabel(parent, anchor, yOffset, labelText, valueText)
@@ -257,6 +307,8 @@ function FrameLayout.Build(f, dismissPopup)
     -- the moment the lockdown lifts, which is the closest thing to "close" the client permits.
     closeBtn:SetScript("OnClick", dismissPopup)
     Look.Button(closeBtn)   -- after the script: the primitive HookScripts its hover pair
+
+    buildStrip(f, titleBar, endTest)
 
     local marks = {}
     if hb then

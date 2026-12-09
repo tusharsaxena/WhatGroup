@@ -21,7 +21,7 @@ number out of use rather than handing it to a new one.
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-15 | [Combat](#combat) | Reset popup and Settings registration in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
-| TEST-1 – TEST-13 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader |
+| TEST-1 – TEST-14 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
@@ -546,6 +546,16 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `Leader:` row reads `Mockshield-Mockrealm`, and `/wg test notify` prints
   `Leader: Mockshield-Mockrealm` in the summary. No real realm name (never `Silvermoon`) appears
   anywhere on the popup or in the summary. Result:
+- **TEST-14. The amber strip (preview-mode, TS-1).** Tick *Test mode* → an amber strip reading
+  `TEST MODE: sample group info, not a real group.` spans the popup directly under the title bar.
+  The rows sit below it, nothing is covered, the title reads `WhatGroup — Group Info` with no mode
+  word, and the teleport icon stays beside its `Teleport:` label. Right-click the strip → a menu
+  with **End test mode**; click it → test mode ends, `Test mode off` prints and the box unticks.
+  Tick it again and untick it → the strip is gone and the rows move back up. Repeat at
+  `/wg set frame.height 200`: the Teleport row and the Close button do not overlap. Tick it and pull
+  a dummy → the strip goes with the popup and there is no `ADDON_ACTION_BLOCKED`; after combat
+  `/wg show` opens the real popup with the rows at their normal place and the icon beside its label.
+  Result:
 
 ## The teleport button
 
@@ -1471,3 +1481,8 @@ on the seven line toggles, the Master scale location on *Width (px)* and *Height
 step that grays out the seven line toggles while *Print to chat* is off. No row
 moved and no label changed, so PANEL-2 keeps its pass. The landing page's logo now takes the
 library's size, the same 300 it passed before, so PANEL-1 keeps its pass.
+
+Owed from the test and sim mode re-look (`docs/test-sim/2026-12-09/`, Ka0sAddonsCommonTasks
+`docs/2026-12-09-ADDON_POLISH/`, TS-1): the new TEST-14, test mode's amber strip docked under the
+title bar, its right-click end and the rows moved down while it shows. No other check changed: the
+sample, its title and every way test mode ends keep their checks (TEST-2 to TEST-11).

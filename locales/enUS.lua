@@ -176,3 +176,9 @@ L["Test mode on — the popup shows sample group info. Drag its title bar to pla
 L["Test mode off"] = "Test mode off"
 L["Test mode off — combat started"] = "Test mode off — combat started"
 L["cannot start test mode during combat"] = "cannot start test mode during combat"
+
+-- Test mode's marker (modules/FrameLayout.lua, preview-mode): the amber strip's line, the strip's
+-- right-click row, and the title word a load with no Widgets library shows instead.
+L["TEST MODE: sample group info, not a real group."] = "TEST MODE: sample group info, not a real group."
+L["End test mode"] = "End test mode"
+L["Test mode"] = "Test mode"
