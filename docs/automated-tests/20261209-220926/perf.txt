@@ -1,0 +1,14 @@
+Ka0s WhatGroup — offline perf  (v1.6.0, label 'release gate')
+
+scenario                iters     ms/iter  api/iter  bytes/iter
+cooldownTick             2000     0.00174       2.0       240.4
+formatDurationLong       2000     0.00049       0.0        34.5
+formatDurationShort      2000     0.00040       0.0         0.8
+combatGateSteady         2000     0.00024       0.0         0.0
+combatGateFlipping       2000     0.00583       7.0       912.0
+showFrameRepeat           500     0.01231      19.0      1648.2
+applyScale                500     0.00051       1.0         0.0
+applyAlpha                500     0.00030       1.0         0.0
+
+timings are for orientation only — compare scenarios within a run, never across machines
+wrote docs/automated-tests/20261209-220926/perf.json
