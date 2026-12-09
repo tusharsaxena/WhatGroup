@@ -899,9 +899,49 @@ test("panel: one noun per output -- chat summary, group info popup (WHA-L06, L09
     assertTrue(H.FindSchema("frame.autoShow").tooltip:find("the chat summary still prints", 1, true)
         ~= nil)
     for _, path in ipairs({ "frame.width", "frame.height" }) do
-        assertTrue(endsWith(H.FindSchema(path).tooltip,
-            "Tick Test mode on General > Master controls to see the popup while you size it."), path)
+        assertTrue(H.FindSchema(path).tooltip:find(
+            "Tick Test mode on General > Master controls to see the popup while you size it.", 1, true)
+            ~= nil, path)
     end
+end)
+
+test("panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)", function()
+    -- red under: a line toggle's tooltip not ending "Needs Print to chat.", a size slider's not ending
+    -- on Master scale's location, or either tail reworded. Whole tooltips, so a tail cannot pass by
+    -- appearing mid-sentence.
+    local NS = T.enableAddon()
+    local H = NS.addon.Settings.Helpers
+    local want = {
+        ["notify.showInstance"] = "Include the Instance line in the chat summary. Needs Print to chat.",
+        ["notify.showType"] = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary."
+            .. " Needs Print to chat.",
+        ["notify.showLeader"] = "Include the Leader line in the chat summary. Needs Print to chat.",
+        ["notify.showRole"] = "Include the Role line (the role you signed up as: the one the leader"
+            .. " assigned, else the one your application carried, else the roles you offered) in the"
+            .. " chat summary. Needs Print to chat.",
+        ["notify.showPlaystyle"] = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious)"
+            .. " / Expert) in the chat summary. Needs Print to chat.",
+        ["notify.showTeleport"] = "Include a Teleport line in the chat summary, with the dungeon's"
+            .. " teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently"
+            .. " when the dungeon has no known teleport. Needs Print to chat.",
+        ["notify.showClickLink"] = "Include the clickable \"Click here to view details\" link in the"
+            .. " chat summary; it re-opens the popup. Disable if you only want the summary lines."
+            .. " Needs Print to chat.",
+        ["frame.width"] = "Width of the group info popup, in pixels. Tick Test mode on General >"
+            .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
+            .. " General > Master controls.",
+        ["frame.height"] = "Height of the group info popup, in pixels. Tick Test mode on General >"
+            .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
+            .. " General > Master controls.",
+    }
+    for _, path in ipairs({ "notify.showInstance", "notify.showType", "notify.showLeader",
+        "notify.showRole", "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink",
+        "frame.width", "frame.height" }) do
+        assertEqual(H.FindSchema(path).tooltip, want[path], path)
+    end
+    -- The master and the popup's own switch are not dependents: no tail on either.
+    assertNil(H.FindSchema("notify.enabled").tooltip:find("Needs Print to chat.", 1, true))
+    assertNil(H.FindSchema("frame.autoShow").tooltip:find("Multiplied by", 1, true))
 end)
 
 test("panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)",

@@ -207,11 +207,13 @@ number out of use rather than handing it to a new one.
   `Untick Lock frame first if you want to move it.` Notifications: *Delay after joining (seconds)* opens
   `Applies to both the chat summary and the popup.`; *Print to chat* ends `The popup always shows
   every line; these choose the chat summary only.`; every line toggle says `chat summary`, never
-  `chat notification`; *Width (px)* and *Height (px)* end `Tick Test mode on General > Master controls to
-  see the popup while you size it.`; **Test notification**'s tooltip names `/wg test notify` and
+  `chat notification` and ends `Needs Print to chat.`; *Width (px)* and *Height (px)* say `Tick Test
+  mode on General > Master controls to see the popup while you size it.` and end `Multiplied by Master
+  scale on General > Master controls.`; **Test notification**'s tooltip names `/wg test notify` and
   Test mode. Now `/reload` and `/wg list` again → the same paths, in the same sections, with the same
-  values as before the change: no setting lost, no key moved, no default changed.
-  Result: pass (owner, 2026-10-24)
+  values as before the change: no setting lost, no key moved, no default changed. (Amended by the
+  settings rework 2026-12-09: the two tails; the 2026-10-24 pass covered the wording before them.)
+  Result:
 - **PANEL-22. The landing page's command words (SM-WG-LY).** `/wg config` → the landing list reads
   `/wg show — Show the group info popup again`, `/wg config — Open the Ka0s WhatGroup settings`
   and `/wg resetall — Reset this profile to defaults`; `/wg help` prints the same three lines. The
@@ -1459,3 +1461,9 @@ item RV-WhatGroup): the new SKIN-44, the skin notice's combat retry now armed by
 hygiene: no member it calls changed shape, the popup's header marks draw as before (no tint is set),
 and no pass mark came off. The popup title's brand span is now built by the facade's `S.Escape`
 with the same bytes (SKIN-1 and the skin-switch title checks cover it).
+
+Owed from the settings rework (`docs/settings-rework/2026-12-09/`, Ka0sAddonsCommonTasks
+`docs/2026-12-09-ADDON_POLISH/`): PANEL-21, re-opened for the tooltip tails (`Needs Print to chat.`
+on the seven line toggles, the Master scale location on *Width (px)* and *Height (px)*). No row
+moved and no label changed, so PANEL-2 keeps its pass. The landing page's logo now takes the
+library's size, the same 300 it passed before, so PANEL-1 keeps its pass.
