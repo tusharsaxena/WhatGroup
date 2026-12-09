@@ -187,6 +187,10 @@ if not lib then
     -- the library-absent line.
     H.SkinVerb             = function() return nil, "absent" end
     H.SkinNotice = function() return nil, "unavailable" end
+    -- O.RefuseInCombat (Options minor 41, LibKa0s v1.130.0): the combat refusal a host-confirmed act
+    -- asks for (options-ui-§2). Without the library there is no page and no combat lock, so it
+    -- answers false, the live member's answer while no lock is up, and prints nothing.
+    H.RefuseInCombat       = function() return false end
     H.SetRenderer          = function() end
     H.RegisterOptionsPage  = function() end
     H.RefreshAllPanels     = function() end
