@@ -28,7 +28,7 @@ Total.
 - degraded: the Core stub's SafeRegisterEvent survives a bad name
 - events: a stand-up after a rejection records the name once
 
-### test_libka0s.lua (59)
+### test_libka0s.lua (60)
 
 - libka0s: every vendored major registers under LibStub
 - libka0s: MODULES names every file of every major, at a positive integer minor
@@ -75,6 +75,7 @@ Total.
 - degraded: the STORED profile is the same shape with the library absent
 - degraded: `/wg disable` and `/wg enable` print the library-absent line and write nothing (options-ui-§1, WhatGroup#22)
 - degraded: `/wg test on|off` print the library-absent line and move nothing
+- degraded: `/wg test` with an unknown word prints its usage, not the library-absent line
 - degraded: `/wg profile`, CliProfile and ProfileSwitch print the library-absent line and switch nothing (Slash 17)
 - degraded: Reset all settings still resets the profile (options-ui-§1)
 - degraded: the settings stub carries no widget maker and no layout constant
@@ -1352,7 +1353,7 @@ Total.
 | Suite | Cases |
 |-------|------:|
 | test_harness.lua | 17 |
-| test_libka0s.lua | 59 |
+| test_libka0s.lua | 60 |
 | test_surface_parity.lua | 10 |
 | test_mediasetup.lua | 14 |
 | test_envsetup.lua | 10 |
@@ -1404,4 +1405,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1182** |
+| **Total** | **1183** |

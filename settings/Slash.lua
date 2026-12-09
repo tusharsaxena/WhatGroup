@@ -365,29 +365,36 @@ local function libraryAbsent(verb)
     NS.Print(L["%s is unavailable: the LibKa0s library did not load."]:format(verb))
 end
 
+-- The verbs that write the test-mode row, each handed the schema helpers. A table rather than an
+-- if-chain (AT-SF-2): the library-absent guard reads this set, so a new mode verb is one row here
+-- and cannot be left out of the guard. `notify` is not one: it runs the one-shot flow, no row.
+local TEST_MODE_VERBS = {
+    [""]   = function(H) H.Set(TEST_MODE_PATH, not H.Get(TEST_MODE_PATH)) end,
+    on     = function(H) H.Set(TEST_MODE_PATH, true) end,
+    off    = function(H) H.Set(TEST_MODE_PATH, false) end,
+    sparse = function(H)
+        WhatGroup:HoldTestSample("sparse")
+        if not H.Get(TEST_MODE_PATH) then H.Set(TEST_MODE_PATH, true) end
+        if H.Get(TEST_MODE_PATH) then NS.Print(L["Test mode holds the sparse sample: the rows a capture can leave empty."]) end
+    end,
+}
+
+local function testUsage()
+    NS.Print("Usage: /wg test          (toggle test mode)")
+    NS.Print("       /wg test on|off   (turn it on or off)")
+    NS.Print("       /wg test sparse   (hold the sample with the rows a capture can leave empty)")
+    NS.Print("       /wg test notify [sparse]   (run the join notice + popup once)")
+end
+
 function runTest(rest)
     local sub, word = (rest or ""):match("^(%S+)%s*(%S*)")
     sub = sub and sub:lower() or ""
     if sub == "notify" then return WhatGroup:RunTest(word and word:lower()) end
+    local verb = TEST_MODE_VERBS[sub]
+    if not verb then return testUsage() end
     local H = helpers()
-    if (sub == "" or sub == "on" or sub == "off" or sub == "sparse")
-        and not H.FindSchema(TEST_MODE_PATH) then
-        return libraryAbsent("/wg test")
-    end
-    if sub == "" then
-        H.Set(TEST_MODE_PATH, not H.Get(TEST_MODE_PATH))
-    elseif sub == "on" or sub == "off" then
-        H.Set(TEST_MODE_PATH, sub == "on")
-    elseif sub == "sparse" then
-        WhatGroup:HoldTestSample(sub)
-        if not H.Get(TEST_MODE_PATH) then H.Set(TEST_MODE_PATH, true) end
-        if H.Get(TEST_MODE_PATH) then NS.Print(L["Test mode holds the sparse sample: the rows a capture can leave empty."]) end
-    else
-        NS.Print("Usage: /wg test          (toggle test mode)")
-        NS.Print("       /wg test on|off   (turn it on or off)")
-        NS.Print("       /wg test sparse   (hold the sample with the rows a capture can leave empty)")
-        NS.Print("       /wg test notify [sparse]   (run the join notice + popup once)")
-    end
+    if not H.FindSchema(TEST_MODE_PATH) then return libraryAbsent("/wg test") end
+    verb(H)
 end
 
 -- ON THE ADDON, not a file-local, because `/wg config` is no longer the only caller: the launcher's

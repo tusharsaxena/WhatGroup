@@ -770,7 +770,7 @@ test("degraded: `/wg test on|off` print the library-absent line and move nothing
     NS.addon:OnInitialize()
     NS.addon:OnEnable()
     assertNil(NS.addon.Settings.Helpers.FindSchema("state.testMode"), "the composed row is absent here")
-    for _, verb in ipairs({ "test on", "test off", "test" }) do
+    for _, verb in ipairs({ "test on", "test off", "test", "test sparse", "test SPARSE" }) do
         local ok, err = pcall(NS.addon.OnSlashCommand, NS.addon, verb)
         assertTrue(ok, "/wg " .. verb .. " raised: " .. tostring(err))
         local last = mock.prints[#mock.prints] or ""
@@ -779,6 +779,24 @@ test("degraded: `/wg test on|off` print the library-absent line and move nothing
         assertTrue(NS.State.testMode ~= true, "test mode did not start")
         assertNil(mock.frames["WhatGroupFrame"], "the popup was not built")
     end
+end)
+
+test("degraded: `/wg test` with an unknown word prints its usage, not the library-absent line", function()
+    -- AT-SF-2 pins the dispatch's order: an unknown word is answered with the usage before the
+    -- library-absent guard is read, as it was before `runTest` took its verb table.
+    local NS, _, mock = T.newAddon{ skip = NO_LIBKA0S }
+    NS.addon:OnInitialize()
+    NS.addon:OnEnable()
+    local mark = #mock.prints
+    local ok, err = pcall(NS.addon.OnSlashCommand, NS.addon, "test bogus")
+    assertTrue(ok, "/wg test bogus raised: " .. tostring(err))
+    assertTrue(#mock.prints > mark, "something was printed")
+    local first = mock.prints[mark + 1] or ""
+    assertTrue(first:find("Usage: /wg test", 1, true) ~= nil, "the usage leads: " .. first)
+    for i = mark + 1, #mock.prints do
+        assertTrue(mock.prints[i]:find(ABSENT, 1, true) == nil, "no library-absent line")
+    end
+    assertTrue(NS.State.testMode ~= true, "test mode did not start")
 end)
 
 -- Slash minor 17 put CliProfile and ProfileSwitch on the live instance, so the stub owes both
