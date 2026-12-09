@@ -100,7 +100,6 @@ end
 -- installed under another folder name still finds its own logo (library-stack-§8).
 local MAIN_LOGO_TEXTURE   = ("Interface\\AddOns\\%s\\media\\logos\\%s.logo.tga")
     :format(addonName, addonName:lower())
-local MAIN_LOGO_SIZE      = 300
 
 -- The landing page body, through the library's builder. It replaced a private copy that drew the
 -- logo as a texture straight on a pooled AceGUI SimpleGroup frame and never took it off: AceGUI
@@ -114,10 +113,12 @@ local MAIN_LOGO_SIZE      = 300
 -- the rows are functions, read at RENDER time. The heading is routed through NS.L because it is
 -- pure chrome the addon authors — it carries no structural role, unlike "General", which is
 -- simultaneously this page's id, its schema `group` key and its subcategory label.
+--
+-- No `logoSize`: the logo's size is the library's `LAYOUT.LANDING_LOGO`, and a host copy of a
+-- landing constant is the copy that goes stale (options-ui-§5, options-ui-§8).
 function Helpers.BuildMainContent(ctx)
     Helpers.BuildLandingPage(ctx, {
         logo     = MAIN_LOGO_TEXTURE,
-        logoSize = MAIN_LOGO_SIZE,
         notes    = function() return NS.Meta("Notes") or "" end,
         sections = { {
             heading = NS.L["Slash Commands"],

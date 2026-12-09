@@ -182,7 +182,7 @@ Pairing rules:
 
 The hook fires **once per render**, and the library tracks that in a call-local set rather than by consuming the caller's table — which is why `AFTER_GROUP` can be a file-scope constant and still survive a re-render.
 
-Layout constants are the library's (`lib.LAYOUT`: `PADDING_X`, `HEADER_TOP`, `HEADER_HEIGHT`, `DEFAULTS_W`, `ROW_VSPACER`, `SECTION_TOP_SPACER`, `SECTION_BOTTOM_SPACER`, `SECTION_HEADING_H`, `BUTTON_PAIR_REL`), and three of them are re-published on the instance for host use (`Helpers.ROW_VSPACER`, `Helpers.SECTION_HEADING_H`, `Helpers.BUTTON_PAIR_REL`). There is deliberately **no host copy of any of them** — options-ui-§8, because a host copy is the copy that goes stale. The only constants in `settings/Panel.lua` are the landing page's own: `MAIN_LOGO_TEXTURE` and `MAIN_LOGO_SIZE`; its gaps are the library's (`LANDING_GAP_*`).
+Layout constants are the library's (`lib.LAYOUT`: `PADDING_X`, `HEADER_TOP`, `HEADER_HEIGHT`, `DEFAULTS_W`, `ROW_VSPACER`, `SECTION_TOP_SPACER`, `SECTION_BOTTOM_SPACER`, `SECTION_HEADING_H`, `BUTTON_PAIR_REL`), and three of them are re-published on the instance for host use (`Helpers.ROW_VSPACER`, `Helpers.SECTION_HEADING_H`, `Helpers.BUTTON_PAIR_REL`). There is deliberately **no host copy of any of them** — options-ui-§8, because a host copy is the copy that goes stale. The only constant in `settings/Panel.lua` is the landing page's own logo path, `MAIN_LOGO_TEXTURE`; the logo's size and the gaps are the library's (`LANDING_LOGO`, `LANDING_GAP_*`), so `BuildMainContent` passes no `logoSize` (options-ui-§5).
 
 ### Landing page body
 

@@ -807,7 +807,9 @@ test("panel: the landing page is drawn by the library's BuildLandingPage, logo a
     -- red under: the private addLogo / addCommandRows body in settings/Panel.lua
     assertTrue(seen ~= nil, "BuildMainContent delegates to the library")
     assertTrue(seen.logo:find("media\\logos\\whatgroup.logo.tga", 1, true) ~= nil, seen.logo)
-    assertEqual(seen.logoSize, 300)
+    -- red under: a host passes its own logoSize (options-ui-§5 omits it; options-ui-§8 forbids
+    -- a host copy of the library's LAYOUT.LANDING_LOGO).
+    assertNil(seen.logoSize, "the landing logo takes the library's size")
     assertEqual(#seen.sections, 1)
     assertEqual(seen.sections[1].heading, "Slash Commands")
     assertEqual(#seen.sections[1].rows(), #NS.addon.COMMANDS)
