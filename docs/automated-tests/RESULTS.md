@@ -32,6 +32,7 @@ archaeology, for the same reason a skip is never a pass (`automated-tests-§4`).
 
 | Run | Commit | Tree | Version | Lint w/e | Files | Tests | Perf | NLOC | Funcs | Avg NLOC | Avg CCN | Max CCN | CCN warn | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [`20261209-190953`](20261209-190953/) | `ef36a91` | clean | 1.6.0 | 0/0 | 79 | 1181/1/1182 | fail | 18239 | 2459 | 7.0 | 1.9 | 17 | 1 | **amber** |
 | [`20261104-042405`](20261104-042405/) | `a76ac32` | clean | 1.6.0 | 0/0 | 77 | 1099/1/1100 | pass | 16733 | 2275 | 6.9 | 1.9 | 15 | 0 | **green** |
 | [`20261101-203232`](20261101-203232/) | `ff48679` | clean | 1.6.0 | 0/0 | 76 | 1082/1/1083 | pass | 16422 | 2228 | 6.9 | 1.9 | 15 | 0 | **green** |
 | [`20261101-142923`](20261101-142923/) | `677fa0a` | clean | 1.6.0 | 0/0 | 76 | 1053/1/1054 | pass | 16325 | 2189 | 7.0 | 1.9 | 15 | 0 | **green** |
@@ -60,18 +61,18 @@ archaeology, for the same reason a skip is never a pass (`automated-tests-§4`).
 
 ## Test suite
 
-**1100 cases** — 1099 passed, 0 failed, 1 skipped. The generated inventory
-[`20261104-042405/test-cases.md`](20261104-042405/test-cases.md) is the authority on which cases existed at this run;
+**1182 cases** — 1181 passed, 0 failed, 1 skipped. The generated inventory
+[`20261209-190953/test-cases.md`](20261209-190953/test-cases.md) is the authority on which cases existed at this run;
 `docs/test-cases.md` is that same list at HEAD.
 
-Moved **1083 → 1100** since the previous run.
+Moved **1100 → 1182** since the previous run.
 
 **1 case(s) reported a `skip`.** A skip is counted in the total and never in `passed`, and at
 the release gate it is NOT EVALUATED rather than passed (`automated-tests-§3`).
 
 ## Lint
 
-**0 warnings / 0 errors over 77 files** (`luacheck .`).
+**0 warnings / 0 errors over 79 files** (`luacheck .`).
 
 Read that figure with its scope attached: `.luacheckrc` excludes 6 path(s) from it — `libs/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `_dev/`, `tests/_kit/` —
 so nothing under them is in the count above. A `0/0` that never moves is partly a statement about
@@ -81,26 +82,26 @@ to whoever thinks to open `.luacheckrc`.
 ## Perf
 
 **8 scenarios** from `tests/perf.lua`; the measurements are in
-[`20261104-042405/perf.json`](20261104-042405/perf.json).
+[`20261209-190953/perf.json`](20261209-190953/perf.json).
 
 | `scenario` | `iters` | `ms/iter` | `api/iter` | `bytes/iter` |
 |---|---|---|---|---|
-| `cooldownTick` | 2000 | 0.00289 | 2.0 | 240.4 |
-| `formatDurationLong` | 2000 | 0.00069 | 0.0 | 34.5 |
-| `formatDurationShort` | 2000 | 0.00062 | 0.0 | 0.8 |
-| `combatGateSteady` | 2000 | 0.00034 | 0.0 | 0.0 |
-| `combatGateFlipping` | 2000 | 0.00450 | 7.0 | 912.0 |
-| `showFrameRepeat` | 500 | 0.01057 | 19.0 | 1648.2 |
-| `applyScale` | 500 | 0.00026 | 1.0 | 0.0 |
-| `applyAlpha` | 500 | 0.00022 | 1.0 | 0.0 |
+| `cooldownTick` | 2000 | 0.00258 | 2.0 | 240.4 |
+| `formatDurationLong` | 2000 | 0.00072 | 0.0 | 34.5 |
+| `formatDurationShort` | 2000 | 0.00065 | 0.0 | 0.8 |
+| `combatGateSteady` | 2000 | 0.00027 | 0.0 | 0.0 |
+| `combatGateFlipping` | 2000 | 0.01580 | 10.0 | 1712.0 |
+| `showFrameRepeat` | 500 | 0.02060 | 19.0 | 1648.2 |
+| `applyScale` | 500 | 0.00042 | 1.0 | 0.0 |
+| `applyAlpha` | 500 | 0.00047 | 1.0 | 0.0 |
 
 `perf` never fails a run and never blocks a commit — it is recorded, read and compared, not
 thresholded (`performance-§9`). It does gate the **tag** (`automated-tests-§3`).
 
 ## Complexity watch list
 
-Current as of [`20261104-042405`](20261104-042405/) — **this run's measurement, not its diff.** Max CCN **15** across 2275
-functions, **0** of them warned on; 3 file(s) in the 1000–1500 band and 0 over the 1500 cap
+Current as of [`20261209-190953`](20261209-190953/) — **this run's measurement, not its diff.** Max CCN **17** across 2459
+functions, **1** of them warned on; 4 file(s) in the 1000–1500 band and 0 over the 1500 cap
 (`layout-§1`).
 
 Every row below is generated from this run's own `lizard` output. **The `Disposition` column is
@@ -112,16 +113,16 @@ cell is this file saying something crossed and nobody has ruled on it yet.
 
 | Function | CCN | Location | Disposition |
 |---|---|---|---|
-
-None.
+| `runTest` | 17 | `settings/Slash.lua` | **Peel next — newly crossed.** CCN 12 at `20261104-042405` (`runTest@352-369`), 17 here (`runTest@368-391`): TS-2 (`69b8c5c`, the `/wg test sparse` state word) added a fourth verb arm and a fourth `or` to the library-absent guard. Verb dispatch plus an `or`-chain guard, not tangled control flow. The release gate wants zero functions above CCN 15, so it is owed before the next tag: a verb table, or the guard read from a set of mode verbs, takes it under. |
 
 ### Files by `layout-§1` band
 
 | Band | File | LOC | Disposition |
 |---|---|---|---|
-| 1000–1500 (on notice) | `core/WhatGroup.lua` | 1233 | **Accepted, with a trigger — carried.** First recorded at 1143 in `20260924-111851` (it was 1099 when the 2026-09-23 review found it undispositioned, `WHATGROUP-R-14`; the stand-down, combat-end replay and status-handler work of that plan's WG-01..WG-29 added the rest); 1161 at `20260926-160442` (+18, `c0ce81c` DR-WG-02's read-only capture snapshot accessor); **1161 unchanged at `20260926-193120`** — the automated-tests sweep touched nothing in the file. **1161 unchanged at the 1.5.0 release run `20260927-030357`**, the first release run to carry it: 1 of 3 against `automated-tests-§4`'s shelf life. Length, not tangle: 47 functions at avg CCN 4.5, the worst the capture-status handler `WhatGroup@1035-1103` at CCN 13, none warned. No seam is split along today — the file is the AceAddon shell plus the capture pipeline it drives. **Re-check at 1450**, or on the first function in the file above CCN 15, whichever comes first; at 1450 the answer is a split (capture pipeline out of the shell), not another carry. **1161 unchanged at `20260927-031637`** (`62680d3`, the `tests/test_frame.lua` split, touched no production file): still 1 of 3, since that run is not a release run. **1340 at the 1.6.0 release run `20261009-191829`** (+179: the signed-up role, GI-WG-01, +73 net; the debug-coverage fill, DL-WG-02, +63; the profile callbacks, SP-WG-01, +21; the test-preview fix, WG-02, +15). This is the first sighted run (kit revision 35+), so the function figures above are superseded: 59 functions at avg CCN 4.3, the worst `WhatGroup.LFG_LIST_APPLICATION_STATUS_UPDATED@1199-1267` and `WhatGroup.ShowNotification@884-920` at CCN 13, none warned. **2 of 3** release runs against the shelf life, 110 lines under the 1450 trigger: at the next release it is owed the split (capture pipeline out of the shell) or a tracked deviation ID, not a third carry. **1367 at `20261031-202312`** (+27, the skin seam and picker's hooks, `1bb9555` and `6ad1367`, and `a2a3aab`'s teleport re-anchor fix): 59 functions at avg CCN 4.5, the worst `reloadProfile@246-290`, `WhatGroup.ShowNotification@911-947` and `WhatGroup.LFG_LIST_APPLICATION_STATUS_UPDATED@1226-1294` at CCN 13, none warned. Not a release run, so still 2 of 3; 83 lines under the 1450 trigger. **Peeled 2026-10-31 (FX-WG-SIZE):** 1233 after `core/Labels.lua` and `core/TestPreview.lua` left by pure moves. The capture pipeline shares its file-locals with the stand-down and the event handlers, so it stays, under the `layout-§1`, `automated-tests-§4` row in `docs/ARCHITECTURE.md`'s `## Documented deviations`. That row is this file's tracked deviation for the next release. |
-| 1000–1500 (on notice) | `modules/Frame.lua` | 1256 | **Accepted, with a trigger — re-stated.** 1063 at `20260916-184548`, 1173 at `20260924-111851` (+110, the teleport-deferral, soft-hide alpha and combat-end replay work of the 2026-09-23 plan), 1206 at `20260926-160442` (+33: `c0ce81c` DR-WG-02's `NS.FrameSnapshot` +24, `1ee4b86` M6-WG's launcher-click change +9 net), **1211 at `20260926-193120`** (+5, `a6e144b` WG-ATS-01's `isShownFlag` helper). Shape unchanged: small local functions plus one long flat builder (`buildFrame@619-883`, CCN 2 over 265 lines); 56 functions at avg CCN 3.8. The at-the-threshold note this cell carried is retired: WG-ATS-01 routed `NS.FrameSnapshot`'s two visibility coercions through `isShownFlag@1166-1168` (CCN 4), so `NS.FrameSnapshot@1173-1192` is down from **CCN 15 to 9**, and the file's worst function is now `WhatGroup:ShowFrame@1038-1091` at CCN 13, none warned. A new snapshot field still goes through a helper rather than another `and ... or false`. **Re-check at 1450** (`WHATGROUP-R-14`), or when `buildFrame` is peeled out, whichever comes first. **1211 unchanged at the 1.5.0 release run `20260927-030357`**, the first release run to carry it: 1 of 3 against `automated-tests-§4`'s shelf life. **1211 unchanged at `20260927-031637`** (`62680d3`, the `tests/test_frame.lua` split, touched no production file): still 1 of 3, since that run is not a release run. **1384 at the 1.6.0 release run `20261009-191829`** (+173: the debug-coverage fill, DL-WG-02, +96 net; the one-shot test preview, WG-02, +50; the secret-cooldown state, WG-01, +15). The line numbers above are superseded by this first sighted run: 64 functions at avg CCN 4.1, `buildFrame@742-1012` still CCN 2 over 271 lines, the worst `WhatGroup.ShowFrame@1207-1257` at CCN 11, none warned. **2 of 3** release runs against the shelf life, 66 lines under the 1450 trigger: the next release is owed the `buildFrame` peel or a tracked deviation ID, not a third carry. **1467 at `20261031-202312`** (+83: the Show window key binding, `e09af6f` and `a736bfc`, +54; the layers table and soft hide, `27befff` and `f664624`, +34; the skin paint, `116b5a8`, -5). **Peel next: this is past the 1450 trigger** (`WHATGROUP-R-14`) and 33 lines under the 1500 cap, so the file has no room for another feature. Still length, not tangle: 66 functions at avg CCN 4.1, the worst at CCN 11, none warned. `buildFrame@771-1040`, CCN 2 over 270 lines, is the seam to peel. Not a release run, so still 2 of 3. **Peeled 2026-10-31 (FX-WG-SIZE):** 1256 after `modules/FrameLayout.lua` (`buildFrame`'s regions) and `modules/FrameBinding.lua` (the key binding) left by pure moves, so the 1450 trigger is cleared. What is left shares `f`, `fields` and the soft-hide flags, and stays under the `layout-§1`, `automated-tests-§4` row in `docs/ARCHITECTURE.md`'s `## Documented deviations`. |
-| 1000–1500 (on notice) | `tests/test_libka0s.lua` | 1070 | **Accepted — newly crossed.** 978 at the 1.5.0 release, **1037 at the 1.6.0 release run `20261009-191829`** (+59: the wiring cases for `/wg profile` via CliProfile, SP-WG-02; the library's debug sinks, DG-WG-01; the Options `addonName`, CA-WG-NM). Case count, not tangle: 69 functions at avg CCN 2.0. 1 of 3 release runs. Re-check at 1300, or split it by LibKa0s module the next time an adoption adds cases here. **1066 at `20261031-202312`** (+29, the LibKa0s re-vendors' wiring cases, mostly `08dd668` and `058a033`). Still case count, not tangle: 69 functions at avg CCN 2.1. Not a release run, so still 1 of 3; re-check at 1300. |
+| 1000–1500 (on notice) | `core/WhatGroup.lua` | 1251 | **Accepted, with a trigger — carried.** First recorded at 1143 in `20260924-111851` (it was 1099 when the 2026-09-23 review found it undispositioned, `WHATGROUP-R-14`; the stand-down, combat-end replay and status-handler work of that plan's WG-01..WG-29 added the rest); 1161 at `20260926-160442` (+18, `c0ce81c` DR-WG-02's read-only capture snapshot accessor); **1161 unchanged at `20260926-193120`** — the automated-tests sweep touched nothing in the file. **1161 unchanged at the 1.5.0 release run `20260927-030357`**, the first release run to carry it: 1 of 3 against `automated-tests-§4`'s shelf life. Length, not tangle: 47 functions at avg CCN 4.5, the worst the capture-status handler `WhatGroup@1035-1103` at CCN 13, none warned. No seam is split along today — the file is the AceAddon shell plus the capture pipeline it drives. **Re-check at 1450**, or on the first function in the file above CCN 15, whichever comes first; at 1450 the answer is a split (capture pipeline out of the shell), not another carry. **1161 unchanged at `20260927-031637`** (`62680d3`, the `tests/test_frame.lua` split, touched no production file): still 1 of 3, since that run is not a release run. **1340 at the 1.6.0 release run `20261009-191829`** (+179: the signed-up role, GI-WG-01, +73 net; the debug-coverage fill, DL-WG-02, +63; the profile callbacks, SP-WG-01, +21; the test-preview fix, WG-02, +15). This is the first sighted run (kit revision 35+), so the function figures above are superseded: 59 functions at avg CCN 4.3, the worst `WhatGroup.LFG_LIST_APPLICATION_STATUS_UPDATED@1199-1267` and `WhatGroup.ShowNotification@884-920` at CCN 13, none warned. **2 of 3** release runs against the shelf life, 110 lines under the 1450 trigger: at the next release it is owed the split (capture pipeline out of the shell) or a tracked deviation ID, not a third carry. **1367 at `20261031-202312`** (+27, the skin seam and picker's hooks, `1bb9555` and `6ad1367`, and `a2a3aab`'s teleport re-anchor fix): 59 functions at avg CCN 4.5, the worst `reloadProfile@246-290`, `WhatGroup.ShowNotification@911-947` and `WhatGroup.LFG_LIST_APPLICATION_STATUS_UPDATED@1226-1294` at CCN 13, none warned. Not a release run, so still 2 of 3; 83 lines under the 1450 trigger. **Peeled 2026-10-31 (FX-WG-SIZE):** 1233 after `core/Labels.lua` and `core/TestPreview.lua` left by pure moves. The capture pipeline shares its file-locals with the stand-down and the event handlers, so it stays, under the `layout-§1`, `automated-tests-§4` row in `docs/ARCHITECTURE.md`'s `## Documented deviations`. That row is this file's tracked deviation for the next release. |
+| 1000–1500 (on notice) | `modules/Frame.lua` | 1320 | **Accepted, with a trigger — re-stated.** 1063 at `20260916-184548`, 1173 at `20260924-111851` (+110, the teleport-deferral, soft-hide alpha and combat-end replay work of the 2026-09-23 plan), 1206 at `20260926-160442` (+33: `c0ce81c` DR-WG-02's `NS.FrameSnapshot` +24, `1ee4b86` M6-WG's launcher-click change +9 net), **1211 at `20260926-193120`** (+5, `a6e144b` WG-ATS-01's `isShownFlag` helper). Shape unchanged: small local functions plus one long flat builder (`buildFrame@619-883`, CCN 2 over 265 lines); 56 functions at avg CCN 3.8. The at-the-threshold note this cell carried is retired: WG-ATS-01 routed `NS.FrameSnapshot`'s two visibility coercions through `isShownFlag@1166-1168` (CCN 4), so `NS.FrameSnapshot@1173-1192` is down from **CCN 15 to 9**, and the file's worst function is now `WhatGroup:ShowFrame@1038-1091` at CCN 13, none warned. A new snapshot field still goes through a helper rather than another `and ... or false`. **Re-check at 1450** (`WHATGROUP-R-14`), or when `buildFrame` is peeled out, whichever comes first. **1211 unchanged at the 1.5.0 release run `20260927-030357`**, the first release run to carry it: 1 of 3 against `automated-tests-§4`'s shelf life. **1211 unchanged at `20260927-031637`** (`62680d3`, the `tests/test_frame.lua` split, touched no production file): still 1 of 3, since that run is not a release run. **1384 at the 1.6.0 release run `20261009-191829`** (+173: the debug-coverage fill, DL-WG-02, +96 net; the one-shot test preview, WG-02, +50; the secret-cooldown state, WG-01, +15). The line numbers above are superseded by this first sighted run: 64 functions at avg CCN 4.1, `buildFrame@742-1012` still CCN 2 over 271 lines, the worst `WhatGroup.ShowFrame@1207-1257` at CCN 11, none warned. **2 of 3** release runs against the shelf life, 66 lines under the 1450 trigger: the next release is owed the `buildFrame` peel or a tracked deviation ID, not a third carry. **1467 at `20261031-202312`** (+83: the Show window key binding, `e09af6f` and `a736bfc`, +54; the layers table and soft hide, `27befff` and `f664624`, +34; the skin paint, `116b5a8`, -5). **Peel next: this is past the 1450 trigger** (`WHATGROUP-R-14`) and 33 lines under the 1500 cap, so the file has no room for another feature. Still length, not tangle: 66 functions at avg CCN 4.1, the worst at CCN 11, none warned. `buildFrame@771-1040`, CCN 2 over 270 lines, is the seam to peel. Not a release run, so still 2 of 3. **Peeled 2026-10-31 (FX-WG-SIZE):** 1256 after `modules/FrameLayout.lua` (`buildFrame`'s regions) and `modules/FrameBinding.lua` (the key binding) left by pure moves, so the 1450 trigger is cleared. What is left shares `f`, `fields` and the soft-hide flags, and stays under the `layout-§1`, `automated-tests-§4` row in `docs/ARCHITECTURE.md`'s `## Documented deviations`. |
+| 1000–1500 (on notice) | `tests/test_libka0s.lua` | 1117 | **Accepted — newly crossed.** 978 at the 1.5.0 release, **1037 at the 1.6.0 release run `20261009-191829`** (+59: the wiring cases for `/wg profile` via CliProfile, SP-WG-02; the library's debug sinks, DG-WG-01; the Options `addonName`, CA-WG-NM). Case count, not tangle: 69 functions at avg CCN 2.0. 1 of 3 release runs. Re-check at 1300, or split it by LibKa0s module the next time an adoption adds cases here. **1066 at `20261031-202312`** (+29, the LibKa0s re-vendors' wiring cases, mostly `08dd668` and `058a033`). Still case count, not tangle: 69 functions at avg CCN 2.1. Not a release run, so still 1 of 3; re-check at 1300. |
+| 1000–1500 (on notice) | `tests/test_panel.lua` | 1107 | **Accepted — newly crossed.** 960 at `20261104-042405`, 1107 here (+147 over five commits: the settings rework, `db4ec21`, `ae56ff4` and `32b3995`, and the LibKa0s v1.130.0 consumer work, `97693c9` and `015ecbc`). Case count, not tangle: 95 functions at avg CCN 1.8 (`complexity.txt`). 0 of 3 release runs. Re-check at 1300, or split it by panel page the next time a settings change adds cases here. |
 
 `lizard` counts every `and`/`or` short-circuit as a decision, so in Lua a run of
 `t.k = rec.k or D.k` defaulting lines scores high with no visible branching at all: a large CCN
