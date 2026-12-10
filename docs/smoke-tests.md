@@ -136,7 +136,7 @@ number out of use rather than handing it to a new one.
   Notifications only and the reset pair on Master controls only. **Skin** is the library's tab
   (SKIN-2 walks it). (Amended by WG-05, 2026-10-29, the skinning rollout: the Skin tab; the
   2026-10-24 pass covered three tabs. Amended at the LibKa0s v1.130.0 re-vendor, 2026-12-09: the
-  delay leads Notifications unheaded.) Result:
+  delay leads Notifications unheaded.) Result: pass (owner-marked 2026-12-10)
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
   slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
@@ -217,7 +217,7 @@ number out of use rather than handing it to a new one.
   → the same paths, in the same sections, with the same values as before the change: no setting lost, no key moved, no default changed. (Amended by the
   settings rework 2026-12-09: the two tails and the dimmed line toggles; the 2026-10-24 pass covered
   the wording before them.)
-  Result:
+  Result: pass (owner-marked 2026-12-10)
 - **PANEL-22. The landing page's command words (SM-WG-LY).** `/wg config` → the landing list reads
   `/wg show — Show the group info popup again`, `/wg config — Open the Ka0s WhatGroup settings`
   and `/wg resetall — Reset this profile to defaults`; `/wg help` prints the same three lines. The
@@ -333,7 +333,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   nothing is reset. Drop combat, then **General** → **Defaults** → **Yes** → the popup shows and
   this time accepts. Out of combat, ESC → **Logout** → cancel → no "Interface action failed because
   of an AddOn" and no `ADDON_ACTION_FORBIDDEN` at any step. `Settings.EnsureResetPopup` writes one
-  key into `StaticPopupDialogs` and never assigns the table itself. Result:
+  key into `StaticPopupDialogs` and never assigns the table itself. Result: pass (owner-marked 2026-12-10)
 - **COMBAT-2. A `/reload` in combat registers Settings at combat end.** Pull a dummy, `/reload`
   mid-fight, and open Settings → AddOns while still in combat → **Ka0s WhatGroup** is missing.
   Leave combat and look again without running `/wg config` → it is there, with its **General**
@@ -405,7 +405,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `[WG] all settings reset to defaults` line, and at most one gray `settings are locked during
   combat` line this combat. With `/wg debug on`, the console shows one `[Cfg] reset all settings
   refused (in combat)`. Drop combat, **Defaults** → **Yes** → the reset runs and prints its line.
-  Result:
+  Result: pass (owner-marked 2026-12-10)
 
 ## The popup
 
@@ -531,7 +531,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **TEST-4. The verb.** With the panel open, `/wg test` → the box ticks and the sample opens;
   `/wg test` again → it unticks and closes. `/wg test on` twice leaves it on; `/wg test off` turns
   it off; `/wg test sideways` prints a four-line usage naming `on|off`, `sparse` and
-  `notify [sparse]`. Result:
+  `notify [sparse]`. Result: pass (owner-marked 2026-12-10)
 - **TEST-5. It overrides the gates.** *General visibility* → *Never* and **Notifications** → *Open
   on join* off, then tick *Test mode* → the popup opens anyway. Untick and restore both.
   Result: pass (owner-marked 2026-10-10)
@@ -565,7 +565,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `/wg set frame.height 200`: the Teleport row and the Close button do not overlap. Tick it and pull
   a dummy → the strip goes with the popup and there is no `ADDON_ACTION_BLOCKED`; after combat
   `/wg show` opens the real popup with the rows at their normal place and the icon beside its label.
-  Result:
+  Result: pass (owner-marked 2026-12-10)
 - **TEST-15. The sparse sample (TS-2).** Out of a group, `/wg test sparse` → test mode turns on
   (the box ticks, the amber strip shows) on *Test Group — sparse listing*, one chat line says it holds
   the sparse sample, and the popup reads `Instance: Unknown`, `Type: Dungeon`, the dim `—` for Role
@@ -573,13 +573,13 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `/wg test` shows the usual Windrunner Spire sample. With test mode on, `/wg test sparse` swaps to
   the sparse sample without closing the popup. `/wg test notify sparse` prints the summary with
   `Instance: Unknown` and no Role, Playstyle or Teleport line. In a group where the leader assigned
-  you a role, Role shows that role instead of the dash. Result:
+  you a role, Role shows that role instead of the dash. Result: pass (owner-marked 2026-12-10)
 - **TEST-16. The sample's game content is current (TS-4).** On the client the TOC's `## Interface`
   names, `/wg test` → the Instance row reads `Dungeons > Mythic+ > Windrunner Spire`, and the
   Teleport icon is *Path of the Windrunners* (hover it, or the note if unlearned), never
   *Unknown spell*, a question mark or a blank icon. Check that Windrunner Spire is in this season's
   Mythic+ rotation (the sample's title says `+12`). If it is not, record that here: the sample moves
-  to a rotation dungeon from `defaults/TeleportSpells.lua` in a follow-up. Result:
+  to a rotation dungeon from `defaults/TeleportSpells.lua` in a follow-up. Result: pass (owner-marked 2026-12-10)
 
 ## The teleport button
 
@@ -1525,3 +1525,9 @@ pass mark off.
 
 From the same re-vendor (B3, options-ui-§7 U-05b(c), G-08): PANEL-2, amended so the delay leads
 *Notifications* with no **Timing** heading over it, its pass mark off.
+
+On 2026-12-10 the owner reported that every WhatGroup check on the addon polish smoke list
+(Ka0sAddonsCommonTasks `docs/2026-12-09-ADDON_POLISH/SMOKE.md`) passed: PANEL-2, PANEL-21, COMBAT-1,
+COMBAT-16, TEST-4, TEST-14, TEST-15 and TEST-16, each recorded on its `Result:` line as
+`pass (owner-marked 2026-12-10)`. TEST-16's pass confirms Windrunner Spire in this season's Mythic+
+rotation.
