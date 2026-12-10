@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## AllowLoadGameType: standard
 ## ExcludeLoadGameType: camelot
 ## Title: Ka0s WhatGroup
