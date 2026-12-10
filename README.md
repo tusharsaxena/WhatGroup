@@ -1,4 +1,4 @@
-# WhatGroup
+# WhatGroup (Retail)
 
 ![WoW](https://img.shields.io/badge/WoW-Midnight_12.1.5-purple)
 ![CurseForge Version](https://img.shields.io/curseforge/v/1489907)
@@ -6,9 +6,11 @@
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
 ![Tests](https://img.shields.io/badge/Tests-1183%2F1183_passing-green)
 
-Retail only, because the Premade Group Finder it watches is a Retail feature. WhatGroup remembers the group you signed up for through the Group Finder tool. You get accepted, you shut the LFG window, and the details are still in front of you: the group's name, the instance, the type (Mythic+, Raid, Dungeon, PvP and the rest), who's leading, and the playstyle.
+WhatGroup remembers the group you signed up for through the Group Finder tool. You get accepted, you shut the LFG window, and the details are still in front of you: the group's name, the instance, the type (Mythic+, Raid, Dungeon, PvP and the rest), who's leading, and the playstyle.
 
 It tells you twice, on purpose. A moment after you join, a chat line appears with a cyan `[WG]` tag in front and a "view details" link at the end. A popup window shows the same fields, plus a teleport button for the dungeon. You can trim the chat line down to the fields you care about. The popup always shows everything.
+
+Retail only. The Premade Group Finder it watches is a Retail feature.
 
 ## Screenshots
 
@@ -89,7 +91,7 @@ The report is added after the debug trace in the same window, so one copy carrie
 
 ## Issues and feature requests
 
-Bugs, feature requests and outstanding work are all tracked at [https://github.com/tusharsaxena/WhatGroup/issues](https://github.com/tusharsaxena/WhatGroup/issues). Please file new reports there rather than as comments. The issue tracker is the one place the project's backlog is kept.
+Bugs, feature requests and planned work are tracked in the [GitHub issues](https://github.com/tusharsaxena/WhatGroup/issues). Please file new reports there rather than as comments, since that list is the addon's whole backlog.
 
 ## Version History
 
@@ -106,7 +108,7 @@ Bugs, feature requests and outstanding work are all tracked at [https://github.c
 
 ## Credits
 
-**Open Iconic** icons, by Waybury, MIT license (<https://github.com/iconic/open-iconic>): the debug
-console's copy, clear and close marks, the first-run skin picker's preview eye and settings gear,
-the padlock in the popup's title bar, and the small marks LibKa0s draws beside skinned controls. Only the icons the addon draws are shipped. The icons are bundled inside the LibKa0s payload,
-with their license text beside them.
+The debug console's copy, clear and close marks, the skin picker's preview eye and settings gear,
+the padlock in the popup's title bar and the small marks beside skinned controls come from
+[Open Iconic](https://github.com/iconic/open-iconic) by Waybury, under the MIT license. Only the
+icons the addon draws are shipped, with their license text beside them.
