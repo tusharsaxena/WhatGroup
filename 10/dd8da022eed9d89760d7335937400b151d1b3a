@@ -1,0 +1,13 @@
+Independent review of WhatGroup feat/2026-12-10-v1131-revendor (10dd8da, one commit, RV-WG) against master: APPROVE, no defects found.
+
+Checked:
+- Payload: libs/LibKa0s and tests/_kit match the v1.131.0 archive when diffed ignoring CR. The only "Only in" lines are under the tag's media/icons (213, the pruned ones) and media/sounds. No extra files on the addon side, and the kit (revision 74) is byte-identical to the tag. libs/LibKa0s/media/icons keeps exactly the 14 declared icons plus CREDITS.txt and the license.
+- CLAUDE.md: the provenance line moved from v1.130.1 to v1.131.0, and the `LibKa0s icons:` line still sits directly under it, unchanged.
+- Bundle docs/revendor/2026-12-10-v1.131.0/ (01 to 05) is present and accurate. It records the four moved minors (TooltipBlock 2->3, OptionsSkinPicker 12->13, OptionsSkinPickerQueue 2->3, Perf 17->18), which match the diffstat.
+- CHANGELOG v1.131.0 obligations:
+  - PF-LK-01: nothing in code; WhatGroup declines Perf.
+  - PF-LK-02: the adopters named are Item Search, Loot History and Trade Craft. WhatGroup builds no TooltipBlock, so the decline is justified, and it is recorded in 03_DECISIONS and as a new row in docs/adoption-declines.md.
+  - PF-LK-04: nothing in code. I confirmed that NS.SkinChoice (core/SkinSetup.lua:153-157) always returns the stored skin or DEFAULT, so the new default-on-close behavior never fires here. The host-owned "preset half" of the ruling does not apply, because WhatGroup has no preset picker (grep finds none outside libs/).
+  - No suite pins a moved minor, so no re-pins are owed.
+- Line endings: git ls-files --eol shows no mismatches against .gitattributes, and the working tree is clean.
+- Gate rerun: ka0s-bounded lua tests/run.lua gives 1183 passed, 0 failed, 1 skipped (1184 total), the same as the claim. ka0s-bounded luacheck . gives 0 warnings / 0 errors in 79 files.
