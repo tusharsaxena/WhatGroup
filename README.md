@@ -1,7 +1,8 @@
 # WhatGroup (Retail)
 
-![WoW](https://img.shields.io/badge/WoW-Midnight_12.1.7-purple)
+![Interface](https://img.shields.io/badge/Midnight-12.1.7-purple)
 ![CurseForge Version](https://img.shields.io/curseforge/v/1489907)
+<br>
 ![License](https://img.shields.io/badge/License-MIT-orange)
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
 ![Tests](https://img.shields.io/badge/Tests-1183%2F1183_passing-green)
