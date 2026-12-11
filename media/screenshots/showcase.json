@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "addon": {
+    "name": "WhatGroup",
+    "tagline": "Remember the group you joined",
+    "accent": "#3a8dde"
+  },
+  "shots": [
+    {
+      "id": "01-popup",
+      "file": "01-popup.png",
+      "skin": "ka0s",
+      "setup": [
+        "Hide player names (/console UnitNameOwn 0, UnitNameFriendlyPlayerName 0) and the chat frame",
+        "/wg test"
+      ],
+      "shows": "The popup with the sample group (its leader is a built-in sample character), the amber test strip, every row filled and the teleport button"
+    },
+    {
+      "id": "02-chat",
+      "file": "02-chat.png",
+      "skin": "ka0s",
+      "setup": [
+        "Leave test mode (/wg test) so the popup closes",
+        "Clear the chat frame (/run DEFAULT_CHAT_FRAME:Clear()) so no other chat is in frame",
+        "/wg test notify",
+        "Capture once the chat line and the popup are both up"
+      ],
+      "shows": "The chat frame holding only the cyan [WG] summary line with its view details link, and the popup it opened; no other chat lines in the crop"
+    }
+  ],
+  "slides": [
+    {
+      "id": "01-hero",
+      "layout": "title",
+      "shot": "01-popup",
+      "crop": "auto",
+      "kicker": "GROUP FINDER",
+      "headline": [
+        "Know what",
+        "you joined"
+      ],
+      "body": "Close the Group Finder and the details stay with you: the group,\nthe instance, the leader, your role and a teleport to the dungeon."
+    },
+    {
+      "id": "02-popup",
+      "layout": "callouts",
+      "shot": "01-popup",
+      "crop": "auto",
+      "kicker": "THE POPUP",
+      "headline": [
+        "Every detail",
+        "in one window"
+      ],
+      "body": "Read the moment you apply, so it still knows which group is which\nwith several applications out. It forgets the group when you leave.",
+      "callouts": [
+        {
+          "title": "Group and instance",
+          "text": "The listing's name and where it goes",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Type and leader",
+          "text": "Mythic+, Raid, Dungeon, PvP and the rest",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Your role",
+          "text": "The one the leader gave you, else your sign-up",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Teleport",
+          "text": "A real spell button, with its cooldown",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Title bar",
+          "text": "Lock, settings and close",
+          "target": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-chat",
+      "layout": "callouts",
+      "shot": "02-chat",
+      "crop": "auto",
+      "kicker": "CHAT SUMMARY",
+      "headline": [
+        "Told twice,",
+        "on purpose"
+      ],
+      "body": "A chat line with the same fields lands a moment after you join.\nTrim it to the lines you care about; the popup always shows everything.",
+      "callouts": [
+        {
+          "title": "[WG] line",
+          "text": "Instance, type, leader, role and playstyle",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "View details",
+          "text": "Opens the popup again while you're in the group",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "The popup",
+          "text": "Opens with it, or waits until combat ends",
+          "target": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04-skins",
+      "layout": "skins",
+      "kicker": "SKINS",
+      "headline": [
+        "Nine skins,",
+        "one click"
+      ],
+      "body": "The popup and the debug console follow the skin you pick.\nPreview each one on the sample group with /wg skin."
+    }
+  ],
+  "skins": {
+    "surface": "the test-mode popup (/wg test), each skin applied through /wg skin and the picker closed",
+    "shots": {
+      "ka0s": "skin-ka0s.png",
+      "obsidian": "skin-obsidian.png",
+      "azeroth": "skin-azeroth.png",
+      "glass": "skin-glass.png",
+      "contrast": "skin-contrast.png",
+      "ember": "skin-ember.png",
+      "wow": "skin-wow.png",
+      "midnight": "skin-midnight.png",
+      "forever": "skin-forever.png"
+    }
+  }
+}
