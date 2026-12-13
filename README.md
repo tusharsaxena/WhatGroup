@@ -7,6 +7,8 @@
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
 ![Tests](https://img.shields.io/badge/Tests-1183%2F1183_passing-green)
 
+![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2390/723/whatgroup-showcase-gif.gif)
+
 WhatGroup remembers the group you signed up for through the Group Finder tool. You get accepted, you shut the LFG window, and the details are still in front of you: the group's name, the instance, the type (Mythic+, Raid, Dungeon, PvP and the rest), who's leading, and the playstyle.
 
 It tells you twice, on purpose. A moment after you join, a chat line appears with a cyan `[WG]` tag in front and a "view details" link at the end. A popup window shows the same fields, plus a teleport button for the dungeon. You can trim the chat line down to the fields you care about. The popup always shows everything.
@@ -15,13 +17,21 @@ Retail only. The Premade Group Finder it watches is a Retail feature.
 
 ## Screenshots
 
-**_Popup dialog_**
+**_Know the group you just joined_**
 
-![Popup dialog](https://media.forgecdn.net/attachments/1936/728/whatgroup-screenshot-01-png.png)
+![Know the group you just joined](https://media.forgecdn.net/attachments/2390/724/whatgroup-showcase-01-jpg.jpg)
 
-**_Chat message with clickable link_**
+**_Every detail, one window_**
 
-![Chat message with clickable link](https://media.forgecdn.net/attachments/1936/729/whatgroup-screenshot-02-png.png)
+![Every detail, one window](https://media.forgecdn.net/attachments/2390/725/whatgroup-showcase-02-jpg.jpg)
+
+**_A summary in chat, too_**
+
+![A summary in chat, too](https://media.forgecdn.net/attachments/2390/726/whatgroup-showcase-03-jpg.jpg)
+
+**_Nine skins, one click_**
+
+![Nine skins, one click](https://media.forgecdn.net/attachments/2390/727/whatgroup-showcase-04-jpg.jpg)
 
 ## Usage
 
