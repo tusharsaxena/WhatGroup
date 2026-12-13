@@ -109,8 +109,8 @@ L["all settings reset to defaults"] = "all settings reset to defaults"
 -- decision for a translator to take, not a string this file can hold.
 L["List available commands"]  = "List available commands"
 L["Show the group info popup again"] = "Show the group info popup again"
-L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test notify [sparse]` runs the join notice + popup once"] =
-    "Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test notify [sparse]` runs the join notice + popup once"
+L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test notify [sparse|long]` runs the join notice + popup once"] =
+    "Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test notify [sparse|long]` runs the join notice + popup once"
 L["Lock the group info popup in place"] = "Lock the group info popup in place"
 L["Unlock the group info popup so it can be dragged"] = "Unlock the group info popup so it can be dragged"
 L["Open the Ka0s WhatGroup settings"] = "Open the Ka0s WhatGroup settings"
@@ -185,3 +185,5 @@ L["Test mode"] = "Test mode"
 -- `/wg test sparse` (settings/Slash.lua, TS-2): the held state word's one line.
 L["Test mode holds the sparse sample: the rows a capture can leave empty."] =
     "Test mode holds the sparse sample: the rows a capture can leave empty."
+L["Test mode holds the long sample: the longest title and instance path, to check where they cut off."] =
+    "Test mode holds the long sample: the longest title and instance path, to check where they cut off."

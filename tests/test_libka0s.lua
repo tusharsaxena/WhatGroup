@@ -770,7 +770,7 @@ test("degraded: `/wg test on|off` print the library-absent line and move nothing
     NS.addon:OnInitialize()
     NS.addon:OnEnable()
     assertNil(NS.addon.Settings.Helpers.FindSchema("state.testMode"), "the composed row is absent here")
-    for _, verb in ipairs({ "test on", "test off", "test", "test sparse", "test SPARSE" }) do
+    for _, verb in ipairs({ "test on", "test off", "test", "test sparse", "test SPARSE", "test long" }) do
         local ok, err = pcall(NS.addon.OnSlashCommand, NS.addon, verb)
         assertTrue(ok, "/wg " .. verb .. " raised: " .. tostring(err))
         local last = mock.prints[#mock.prints] or ""

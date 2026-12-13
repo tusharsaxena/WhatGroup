@@ -160,6 +160,7 @@ test("testmode: /wg test with an unknown word prints usage and changes nothing",
     assertNil(NS.addon.pendingInfo, "and no one-shot flow ran either")
     assertTrue(printedSince(mock, mark, "/wg test"), "the usage names the verb")
     assertTrue(printedSince(mock, mark, "/wg test sparse"), "and the sparse state word (TS-2)")
+    assertTrue(printedSince(mock, mark, "/wg test long"), "and the long state word (TS-3)")
 end)
 
 test("testmode: the COMMANDS row describes the mode and the notify sub-word", function()
@@ -492,7 +493,10 @@ end)
 -- ---------------------------------------------------------------------------
 
 test("testmode: Reset all settings ends it", function()
+    -- The sweep's end of the player's test mode, not the picker the reset re-offers afterwards,
+    -- whose preview starts it again (tests/test_skin_picker.lua, RV130-SF-1).
     local NS, _, mock = T.enableAddon()
+    T.quietPicker(NS)
     on(NS)
     NS.addon.Settings.Helpers.RestoreAllDefaults()
     assertFalse(isOn(NS), "the sessionOnly sweep turned it off")
@@ -738,6 +742,35 @@ test("testmode: the sparse sample is deterministic and leaves the teleport keys 
     assertNil(a.mapID, "no map, so nothing resolves a teleport")
     assertNil(NS.addon:GetTeleportSpell(a.activityID, a.mapID), "the synthetic activityID resolves nothing")
     assertEqual(a.leaderName, NS.addon:SampleInfo().leaderName, "the same shared-set leader")
+end)
+
+-- The held state word `long` (TS-3 of docs/test-sim/2026-12-09/, unblocked by LibKa0s#135 TS-SF-1):
+-- the longest title and instance path, so the popup's truncation at width 320 can be checked.
+test("testmode: /wg test long holds the long sample, the longest title and instance path", function()
+    -- red under: no such word (the usage lines print instead).
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    local mark = #mock.prints
+    wgTest(NS, "long")
+    assertTrue(isOn(NS), "the word turns test mode on")
+    assertTrue(onScreen(mock))
+    local long, default = NS.addon:SampleInfo("long"), NS.addon:SampleInfo()
+    assertEqual(groupText(mock), long.title)
+    assertEqual(rowValues(mock).instance, long.fullName)
+    assertTrue(#long.title > #default.title and #long.fullName > #default.fullName, "longer than the default")
+    assertEqual(long.mapID, default.mapID, "the teleport row still resolves")
+    assertTrue(printedSince(mock, mark, "long sample"), "the word is acknowledged")
+    assertEqual(NS.addon.pendingInfo.title, "Stonevault Speedrun", "the real capture is untouched")
+    wgTest(NS, "")
+    assertFalse(isOn(NS), "bare /wg test ends it")
+end)
+
+test("testmode: /wg test notify long prints the long summary", function()
+    local NS, _, mock = T.enableAddon()
+    local mark = #mock.prints
+    wgTest(NS, "notify long")
+    assertTrue(printedSince(mock, mark, NS.addon:SampleInfo("long").title), "the long sample")
+    assertEqual(groupText(mock), NS.addon:SampleInfo("long").title, "the popup previews it too")
 end)
 
 test("testmode: the sample capture is a fresh table each time", function()

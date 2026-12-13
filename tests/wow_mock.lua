@@ -336,6 +336,11 @@ local function build()
         -- text (FontStrings, Buttons, EditBoxes)
         api.SetText = function(_, t) f.__text = t; return f end
         api.GetText = function() return f.__text end
+        -- Word wrap is RECORDED (LibKa0s#135 TS-SF-1): a popup value is one line that truncates at
+        -- the content frame's right edge, and a catch-all no-op would make "set false" and "never
+        -- set" the same answer.
+        api.SetWordWrap = function(_, v) f.__wordWrap = v; return f end
+        api.GetWordWrap = function() return f.__wordWrap ~= false end
         -- The text color is RECORDED (WG-02): the popup's labels, values and note take it from
         -- the skin's tokens, and a catch-all no-op would make "painted in wg.label" and "never
         -- painted" identical. Unset, the getter answers the gold it always did.

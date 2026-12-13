@@ -714,7 +714,12 @@ end
 function Helpers.RestoreAllDefaults()
     local db = WhatGroup.db
     if db and db.ResetProfile then
+        -- Held while the reset runs, so the OnProfileReset handler (core/WhatGroup.lua's
+        -- reloadProfile) leaves the skin picker's re-offer to the end of this function, after the
+        -- session sweep (LibKa0s#135 RV130-SF-1).
+        Settings.resetAllRunning = true
         local ok, err = pcall(S.ResetCounted, function() db:ResetProfile() end, notGlobal)
+        Settings.resetAllRunning = nil
         if not ok then
             -- The act still gets its one line, once, saying it did not finish. The reset raised
             -- before AceDB fired OnProfileReset, so the handler never logged; it is logged here, with
@@ -740,6 +745,9 @@ function Helpers.RestoreAllDefaults()
             if not Settings.VetoedFromResetAll(def) then S.ApplyDefault(def) end
         end
     end)
+    -- The first-run skin picker's re-offer, held back from the reset above: after the sweep, so the
+    -- test mode its preview starts is not ended by state.testMode's default (RV130-SF-1).
+    if NS.MaybeShowSkinPicker then NS.MaybeShowSkinPicker() end
 end
 
 -- Re-sync every open panel widget against the current db.profile value. Called
