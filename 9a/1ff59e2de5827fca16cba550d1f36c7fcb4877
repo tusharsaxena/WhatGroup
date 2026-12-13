@@ -1,0 +1,17 @@
+WG-REV independent review of feat/2026-12-13-issue-batch (RV-WG: ba3dcf6, 3d9cafc, 9a1ff59). Verdict: APPROVED, no confirmed defects, no fixes needed.
+
+Payload: libs/LibKa0s identical to LibKa0s archive v1.132.0 (0c70eaf4, includes LK-REV af5e44a2) apart from the declared icon prune (14 icons + CREDITS/LICENSE kept) and media/sounds (absent on master too); tests/_kit byte-identical to testkit (rev 75). CLAUDE.md provenance v1.132.0, icon declaration unchanged; WidgetsFramePick.lua added to tests/loader.lua in XML order; no suite pins a moved minor.
+
+Checked, dismissed:
+- RV130-SF-1 guard reads NS.Settings.resetAllRunning while Schema sets WhatGroup.Settings: same table (NewAddon(NS,...) makes NS the addon). Mutation in a scratch copy (guard removed) turns the new skin_picker case red: the test is falsifiable.
+- RestoreAllDefaults: flag cleared after pcall on both paths; picker re-offer after the sweep only; degraded path guarded by optionsInstance(); MaybeShowSkinPicker holds in combat; reset accept refused in combat.
+- TS-SF-1: RIGHT anchor to content + SetWordWrap(false) on all six values; nothing else re-anchors them (only content and the secure button are ClearAllPoints'd); build-time only, no combat/taint exposure. Truncated text has no tooltip: as the issue's fix specifies (nit, not a defect).
+- TS-3 /wg test long matches docs/test-sim/2026-12-09/03_FIX_LIST.md; lowercased verb; usage now five lines (TEST-4 amended).
+- LK-138: no player name on any test-mode path; tests/test_real_name.lua guards before load and has a planted-leak falsifiability case. SampleYou not needed (documented in adoption-declines.md).
+- Retail-only addon: no Forever surface. No new event handlers or OnUpdate. No SavedVariables change. US English prose gate green.
+- docs/smoke-tests.md 1559 lines: the cap is .lua-only (was 1533 on master).
+- Bundle 06_SMOKE_TESTS.md does not exist yet: M4 lead item, not a WG defect.
+
+Smoke rows on the branch: TEST-17, TEST-18, SKIN-45 (new, Result empty); TEST-4, TEST-10 amended (pass marks removed).
+
+Gate (reviewer run at 9a1ff59): ka0s-bounded lua tests/run.lua 1191 passed, 0 failed, 1 skipped (1192); ka0s-bounded luacheck . 0 warnings / 0 errors in 80 files; seeds unittest 26 OK; docs/test-cases.md matches --list; README badge 1191/1191; no authored .lua over 1500 lines.
