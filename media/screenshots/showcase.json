@@ -112,9 +112,9 @@
       "shot": "02-chat-notify",
       "crop": [
         48,
-        1252,
+        1282,
         424,
-        152
+        122
       ],
       "kicker": "IN CHAT",
       "headline": [
@@ -128,7 +128,7 @@
           "text": "Printed the moment you join, or after a delay you set",
           "target": [
             0.559,
-            0.289
+            0.114
           ]
         },
         {
@@ -136,7 +136,7 @@
           "text": "Turn each field on or off under Notifications",
           "target": [
             0.467,
-            0.526
+            0.409
           ]
         },
         {
@@ -144,7 +144,7 @@
           "text": "Click to reopen the popup while you are in the group",
           "target": [
             0.639,
-            0.928
+            0.91
           ]
         }
       ]
@@ -231,7 +231,7 @@
     }
   },
   "capture": {
-    "commit": "167fc63ddc5a661e7348c0333856586e7b754704",
+    "commit": "ccfb2444db3ffe0fd99f78952a96758afc705305",
     "date": "2026-12-13"
   }
 }
