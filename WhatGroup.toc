@@ -120,14 +120,14 @@ modules\Diagnostics.lua
 # file scope and core\CoreSetup.lua:41 publishes it)
 # Directly above settings\Schema.lua: this file publishes Settings.SchemaLib (LibKa0s-Schema-1.0,
 # or the host's degradation stub), and Schema.lua calls its :New at file scope
-# (settings/Schema.lua:520). Above it that member does not exist yet. Load-bearing.
+# (settings/Schema.lua:548). Above it that member does not exist yet. Load-bearing.
 settings\SchemaSetup.lua
 # Before settings\Panel.lua: this file creates Settings.Schema and its runtime NS.SchemaRuntime,
 # which Panel splices its master rows into at file scope (settings/Panel.lua:261). Load-bearing.
 settings\Schema.lua
 # Before settings\Panel.lua: this file publishes the LibKa0s-Options instance as Settings.Helpers
-# (settings/OptionsSetup.lua:379), and Panel calls Helpers.MasterControls at file scope
-# (settings/Panel.lua:151). Above it that member does not exist yet. Load-bearing.
+# (settings/OptionsSetup.lua:383), and Panel calls Helpers.MasterControls at file scope
+# (settings/Panel.lua:152). Above it that member does not exist yet. Load-bearing.
 settings\OptionsSetup.lua
 settings\Panel.lua
 settings\Slash.lua
