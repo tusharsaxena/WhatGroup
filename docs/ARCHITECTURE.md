@@ -405,6 +405,7 @@ generated directories are named once each and never enumerated per run: `docs/au
 | `stand-down.md` | What disabled means here: the one latch and its two holds, what goes down and what survives, the combat-owed `Hide`, the launcher click. Tier 3 because the stand-down is this addon's wiring of `slash-commands-§7`, not a Tier 1 or Tier 2 subject |
 | `validate-seeds.md` | The seed-validation contract `/dev-copilot:validate-seeds WhatGroup retail` runs: `tools/seeds/teleports.py`'s steps, the ruling precedent for `defaults/TeleportSpells.lua` and the gate. Tier 3 because the seed list and its tool are this addon's own |
 | `debug-content.md` | What WhatGroup feeds the LibKa0s console: the descriptor, the tag vocabulary, the session flag, `/wg debug`. Tier 3 because it is the console's addon-owned content, while the Tier 2 `debug.md` covers the diagnostics report |
+| `curseforge.json` | The CurseForge-only project settings (categories, flags, relations, logo hash) that `/dev-copilot:wow-update-curseforge-project` manages; absent keys are unmanaged |
 
 ## Documented deviations
 
