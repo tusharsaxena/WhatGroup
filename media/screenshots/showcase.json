@@ -233,5 +233,43 @@
   "capture": {
     "commit": "ccfb2444db3ffe0fd99f78952a96758afc705305",
     "date": "2026-12-13"
+  },
+  "published": {
+    "curseforge": {
+      "projectId": 1489907,
+      "date": "2026-12-13",
+      "images": [
+        {
+          "id": 2390723,
+          "file": "showcase.gif",
+          "title": "WhatGroup: The group you just joined, remembered after the Group Finder closes",
+          "url": "https://media.forgecdn.net/attachments/2390/723/whatgroup-showcase-gif.gif"
+        },
+        {
+          "id": 2390724,
+          "file": "01-hero.jpg",
+          "title": "Know the group you just joined",
+          "url": "https://media.forgecdn.net/attachments/2390/724/whatgroup-showcase-01-jpg.jpg"
+        },
+        {
+          "id": 2390725,
+          "file": "02-popup.jpg",
+          "title": "Every detail, one window",
+          "url": "https://media.forgecdn.net/attachments/2390/725/whatgroup-showcase-02-jpg.jpg"
+        },
+        {
+          "id": 2390726,
+          "file": "03-chat.jpg",
+          "title": "A summary in chat, too",
+          "url": "https://media.forgecdn.net/attachments/2390/726/whatgroup-showcase-03-jpg.jpg"
+        },
+        {
+          "id": 2390727,
+          "file": "04-skins.jpg",
+          "title": "Nine skins, one click",
+          "url": "https://media.forgecdn.net/attachments/2390/727/whatgroup-showcase-04-jpg.jpg"
+        }
+      ]
+    }
   }
 }
