@@ -221,9 +221,12 @@ to fix a typo.
   and its header comment records that there is **no `externals:` block** because every
   library is vendored.
   There is nothing to install locally for this.
-- **Media** — `media/logos` and `media/screenshots` are **committed binary assets**,
-  not build outputs. `media/screenshots` and the landing-page logo `media/logos/whatgroup.logo.tga`
-  have no regeneration step; no font tooling is required.
+- **Media** — `media/logos` and `media/screenshots` are **committed binary assets**.
+  The landing-page logo `media/logos/whatgroup.logo.tga` has no regeneration step, and no font
+  tooling is required. `media/screenshots/` is the CurseForge showcase: `showcase.json` (the shot
+  list and slide copy), the captures under `captures/` and the rendered deck under `showcase/`.
+  The dev-copilot plugin's `/dev-copilot:wow-screenshot-showcase` builds the deck with its own
+  toolchain, so nothing in this repo needs one.
 - **Python 3 + Pillow** — regenerate `media/logos/whatgroup.logo.128.tga` (the `## IconTexture`,
   minimap and broker icon) from the committed source `media/logos/whatgroup.logo.png` with the fixed
   recipe in layout-§4 (`Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS)
