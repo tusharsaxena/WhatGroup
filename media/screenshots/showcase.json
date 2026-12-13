@@ -34,7 +34,12 @@
       "id": "01-hero",
       "layout": "title",
       "shot": "01-popup",
-      "crop": "auto",
+      "crop": [
+        1449,
+        316,
+        504,
+        336
+      ],
       "kicker": "GROUP FINDER",
       "headline": [
         "Know the group",
@@ -46,7 +51,12 @@
       "id": "02-popup",
       "layout": "callouts",
       "shot": "01-popup",
-      "crop": "auto",
+      "crop": [
+        1449,
+        316,
+        504,
+        336
+      ],
       "kicker": "THE POPUP",
       "headline": [
         "Every detail,",
@@ -58,40 +68,40 @@
           "title": "Group and instance",
           "text": "The listing's title and where it is going",
           "target": [
-            0.5,
-            0.5
+            0.738,
+            0.235
           ]
         },
         {
           "title": "Leader",
           "text": "Who is running the group",
           "target": [
-            0.5,
-            0.5
+            0.605,
+            0.557
           ]
         },
         {
           "title": "Your role",
           "text": "Assigned by the leader, else the one you applied as",
           "target": [
-            0.5,
-            0.5
+            0.397,
+            0.664
           ]
         },
         {
           "title": "Dungeon teleport",
           "text": "Click to cast; gray until learned or while it recharges",
           "target": [
-            0.5,
-            0.5
+            0.302,
+            0.833
           ]
         },
         {
           "title": "Lock, settings, close",
           "text": "Pin the popup, open settings or put it away",
           "target": [
-            0.5,
-            0.5
+            0.986,
+            0.054
           ]
         }
       ]
@@ -100,7 +110,12 @@
       "id": "03-chat",
       "layout": "callouts",
       "shot": "02-chat-notify",
-      "crop": "auto",
+      "crop": [
+        48,
+        1252,
+        424,
+        152
+      ],
       "kicker": "IN CHAT",
       "headline": [
         "A summary",
@@ -112,24 +127,24 @@
           "title": "Join summary",
           "text": "Printed the moment you join, or after a delay you set",
           "target": [
-            0.5,
-            0.5
+            0.559,
+            0.289
           ]
         },
         {
           "title": "Lines you choose",
           "text": "Turn each field on or off under Notifications",
           "target": [
-            0.5,
-            0.5
+            0.467,
+            0.526
           ]
         },
         {
           "title": "View details",
           "text": "Click to reopen the popup while you are in the group",
           "target": [
-            0.5,
-            0.5
+            0.639,
+            0.928
           ]
         }
       ]
@@ -157,6 +172,66 @@
       "wow": "skin-wow.png",
       "midnight": "skin-midnight.png",
       "forever": "skin-forever.png"
+    },
+    "crop": {
+      "ka0s": [
+        1449,
+        316,
+        504,
+        336
+      ],
+      "obsidian": [
+        1449,
+        316,
+        504,
+        336
+      ],
+      "azeroth": [
+        1449,
+        316,
+        504,
+        336
+      ],
+      "glass": [
+        1451,
+        318,
+        500,
+        332
+      ],
+      "contrast": [
+        1450,
+        317,
+        502,
+        334
+      ],
+      "ember": [
+        1449,
+        316,
+        504,
+        336
+      ],
+      "wow": [
+        1445,
+        313,
+        513,
+        342
+      ],
+      "midnight": [
+        1449,
+        316,
+        504,
+        336
+      ],
+      "forever": [
+        1449,
+        316,
+        504,
+        336
+      ]
     }
+  },
+  "capture": {
+    "commit": "167fc63ddc5a661e7348c0333856586e7b754704",
+    "date": "2026-12-13"
   }
 }
