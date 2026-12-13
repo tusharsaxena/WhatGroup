@@ -516,7 +516,7 @@ Total.
 - notify: the Role row is omitted when no role is known
 - notify: the Role row follows the Leader row
 
-### test_frame.lua (63)
+### test_frame.lua (64)
 
 - frame: nothing is created at addon load
 - frame: the first ShowFrame builds and shows the popup
@@ -572,6 +572,7 @@ Total.
 - frame: a title-bar drag in combat is refused, never blocked, and the release still saves
 - frame: a saved position is restored on the next build
 - frame: the popup is built at the profile's width and height
+- frame: every value ends at the content frame's right edge on one line, at width 320 (TS-SF-1)
 - frame: a stored size is honored on build
 - frame: a size change re-sizes a popup that is already open
 - frame: a size hand-edited past the clamp is drawn at the nearest legal value
@@ -820,7 +821,7 @@ Total.
 - outline: a stored mode the library does not know applies its default
 - outline: without the skin engine the apply is a quiet no-op
 
-### test_skin_picker.lua (33)
+### test_skin_picker.lua (34)
 
 - skin picker: pickerSeen defaults to false, a skip-render row on the Appearance group
 - skin picker: the spec names this owner, its seams, General's Skin tab and the eye
@@ -849,6 +850,7 @@ Total.
 - skin picker: a real popup already shown is left alone, before and after
 - skin picker: the eye over a real popup, then the close, gives the real popup back
 - skin picker: a profile reset shows it over the hidden popup and enters test mode
+- skin picker: Reset all settings re-offers it after the session sweep, so its test mode stays on (RV130-SF-1)
 - skin picker: a refused enter in combat moves nothing, and the close undoes nothing
 - skin picker: a real popup the eye covered and combat ended is not shown by a later eye
 - skin picker: a profile switch with a preview pending wears the new profile's skin
@@ -896,7 +898,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (41)
+### test_testmode.lua (43)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -935,10 +937,19 @@ Total.
 - testmode: /wg test sparse in combat is refused, and the next start holds the default
 - testmode: /wg test notify sparse prints the sparse summary
 - testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable
+- testmode: /wg test long holds the long sample, the longest title and instance path
+- testmode: /wg test notify long prints the long summary
 - testmode: the sample capture is a fresh table each time
 - testmode: the sample leader is the shared set's tank, on a fictional realm (LibKa0s#87)
 - testmode: without the Sim major the sample leader is Unknown, never a copied name (LibKa0s#104)
 - testmode: no sample person name literal lives outside tests/ (LibKa0s#104)
+
+### test_real_name.lua (4)
+
+- real name: the check is live on this host, a planted line and a planted row are caught
+- real name: test mode's default sample never names the player
+- real name: test mode's sparse and long samples never name the player
+- real name: /wg test notify, the join notice and the popup, never names the player
 
 ### test_snapshot.lua (10)
 
@@ -1365,7 +1376,7 @@ Total.
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
 | test_notify.lua | 56 |
-| test_frame.lua | 63 |
+| test_frame.lua | 64 |
 | test_frame_visibility.lua | 36 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
@@ -1375,11 +1386,12 @@ Total.
 | test_panel.lua | 69 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
-| test_skin_picker.lua | 33 |
+| test_skin_picker.lua | 34 |
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 41 |
+| test_testmode.lua | 43 |
+| test_real_name.lua | 4 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
 | test_launcher.lua | 41 |
@@ -1405,4 +1417,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1183** |
+| **Total** | **1191** |

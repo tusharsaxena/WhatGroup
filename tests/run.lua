@@ -212,6 +212,8 @@ Kit.run{
         "test_skin_tools",
         "test_profiles",
         "test_testmode",
+        -- Test mode never draws the player's real name (LibKa0s#138, kit revision 75).
+        "test_real_name",
         "test_snapshot",
         "test_diagnostics",
         "test_launcher",

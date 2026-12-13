@@ -21,12 +21,12 @@ number out of use rather than handing it to a new one.
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-16 | [Combat](#combat) | Reset popup and Settings registration in combat, the reset refused when accepted in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
-| TEST-1 – TEST-16 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client |
+| TEST-1 – TEST-18 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client, the long sample cut off at the popup's edge, no real character name |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-33 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console |
-| SKIN-1 – SKIN-44 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
+| SKIN-1 – SKIN-45 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
 | LOC-1 – LOC-6 | [Non-English client](#non-english-client) | A deDE or frFR client, and the `IsSpellKnown` readers |
 
@@ -530,8 +530,8 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `Test mode off` prints. `/wg test notify` opens it where you left it. Result: pass (owner-marked 2026-10-10)
 - **TEST-4. The verb.** With the panel open, `/wg test` → the box ticks and the sample opens;
   `/wg test` again → it unticks and closes. `/wg test on` twice leaves it on; `/wg test off` turns
-  it off; `/wg test sideways` prints a four-line usage naming `on|off`, `sparse` and
-  `notify [sparse]`. Result: pass (owner-marked 2026-12-10)
+  it off; `/wg test sideways` prints a five-line usage naming `on|off`, `sparse`, `long` and
+  `notify [sparse|long]`. Result:
 - **TEST-5. It overrides the gates.** *General visibility* → *Never* and **Notifications** → *Open
   on join* off, then tick *Test mode* → the popup opens anyway. Untick and restore both.
   Result: pass (owner-marked 2026-10-10)
@@ -544,8 +544,10 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   combat`, no popup, box unticked. Result: pass (owner-marked 2026-10-10)
 - **TEST-9. `/wg test notify` takes over.** Tick it, then `/wg test notify` → the box unticks and
   the one-shot flow runs: the chat summary, then the popup showing that capture. Result: pass (owner-marked 2026-10-10)
-- **TEST-10. Resets and reloads end it.** Tick it, `/wg resetall` → **Yes** → test mode ends. Tick
-  it, `/reload` → unticked afterwards, and `WhatGroupDB` has no `state` table. Result: pass (owner-marked 2026-10-10)
+- **TEST-10. Resets and reloads end it.** Close the skin picker if it is up, tick *Test mode*,
+  `/wg resetall` → **Yes** → your test mode ends, and the skin picker the reset re-offers opens with
+  its own preview over the popup (SKIN-45). Close the picker → test mode is off. Tick it, `/reload` →
+  unticked afterwards, and `WhatGroupDB` has no `state` table. Result:
 - **TEST-11. A real join during test mode.** Tick it, then join a group through the Group Finder
   → the chat summary prints, the popup keeps the sample, and the box stays ticked. Click the
   summary's details link → the real group's popup replaces the sample and the box unticks. Result: pass (owner-marked 2026-10-10)
@@ -580,6 +582,17 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   *Unknown spell*, a question mark or a blank icon. Check that Windrunner Spire is in this season's
   Mythic+ rotation (the sample's title says `+12`). If it is not, record that here: the sample moves
   to a rotation dungeon from `defaults/TeleportSpells.lua` in a follow-up. Result: pass (owner-marked 2026-12-10)
+- **TEST-17. The long sample, cut off at the popup's edge (TS-3, LibKa0s#135 TS-SF-1).** Out of a
+  group, `/wg set frame.width 320`, then `/wg test long` → test mode turns on, one chat line says it
+  holds the long sample, and the popup's Group and Instance rows each stay on one line and end in
+  `...` at the popup's right edge, inside its border; no text runs past the edge or onto a second
+  line. Every other value (Type, Leader, Role, Playstyle) still reads in full. `/wg set frame.width
+  700` → the same two rows read further, still on one line. `/wg test notify long` prints the whole
+  title and instance path in chat. Restore the width with `/wg set frame.width 420`. Result:
+- **TEST-18. Test mode never shows your character (LibKa0s#138).** On a character whose name and
+  realm you know, `/wg test`, `/wg test sparse`, `/wg test long` and `/wg test notify` → neither the
+  popup nor the chat summary shows your character's name or realm anywhere; the leader reads
+  `Mockshield-Mockrealm`. Result:
 
 ## The teleport button
 
@@ -1284,6 +1297,12 @@ Default is SKIN-1's list and nothing else.
   combat and wait ten seconds: no picker. Fail: a picker in combat, a picker twice, a picker on a
   disabled addon, or a Lua error.
   Result:
+- **SKIN-45. Reset all re-offers the picker with its preview kept (LibKa0s#135 RV130-SF-1).** Close
+  the skin picker, make sure test mode is off, then `/wg resetall` → **Yes** → the skin picker opens
+  and its preview shows the popup in test mode under the amber strip. Chat shows `Test mode on` and
+  no `Test mode off` straight after it. Close the picker → test mode ends and the popup goes. Fail:
+  `Test mode on` then `Test mode off` at once, a picker with no popup behind it, or a Lua error.
+  Result:
 
 ## Library-absent install
 
@@ -1531,3 +1550,10 @@ On 2026-12-10 the owner reported that every WhatGroup check on the addon polish 
 COMBAT-16, TEST-4, TEST-14, TEST-15 and TEST-16, each recorded on its `Result:` line as
 `pass (owner-marked 2026-12-10)`. TEST-16's pass confirms Windrunner Spire in this season's Mythic+
 rotation.
+
+Owed from the LibKa0s v1.132.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-13-ISSUE_BATCH/`,
+item RV-WG, `docs/revendor/2026-12-13-v1.132.0/`): the new TEST-17, the long sample (TS-3) and
+the popup's values cut off at its right edge (LibKa0s#135 TS-SF-1); the new TEST-18, no real
+character name in test mode (LibKa0s#138); and the new SKIN-45, Reset all re-offering the skin
+picker after its session sweep (LibKa0s#135 RV130-SF-1). TEST-4 is amended to the five-line usage
+that names `long`, and TEST-10 to the picker the reset re-offers; both pass marks are off.
