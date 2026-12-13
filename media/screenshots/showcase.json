@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "addon": {
+    "name": "WhatGroup",
+    "tagline": "The group you just joined, remembered after the Group Finder closes",
+    "accent": "#2f8fe0"
+  },
+  "shots": [
+    {
+      "id": "01-popup",
+      "file": "01-popup.png",
+      "skin": "ka0s",
+      "setup": [
+        "/wg test on",
+        "Drag the popup by its title bar to an empty, plain part of the screen, away from other windows"
+      ],
+      "shows": "The group popup alone with the full sample group: Group, Instance, Type, Leader (the sample character), Role with its icon, Playstyle, the Windrunner Spire teleport button, the lock, gear and close marks in the title bar and the Close button"
+    },
+    {
+      "id": "02-chat-notify",
+      "file": "02-chat-notify.png",
+      "skin": "ka0s",
+      "setup": [
+        "/wg test off, so the test popup is gone",
+        "/run DEFAULT_CHAT_FRAME:Clear(), so no earlier chat, guild or whisper line is left in the chat window",
+        "/wg test notify",
+        "Close the popup it opens with its Close button, leaving the chat lines on screen"
+      ],
+      "shows": "The chat window holding only WhatGroup's [WG] summary: You have joined a group!, then the Group, Instance, Type, Leader, Role, Playstyle and Teleport lines and the green [Click here to view details] link; no other chat line and no player name"
+    }
+  ],
+  "slides": [
+    {
+      "id": "01-hero",
+      "layout": "title",
+      "shot": "01-popup",
+      "crop": "auto",
+      "kicker": "GROUP FINDER",
+      "headline": [
+        "Know the group",
+        "you just joined"
+      ],
+      "body": "Apply through the Premade Group Finder, get invited, close the window.\nWhatGroup keeps the listing's details in front of you, in chat and in a popup."
+    },
+    {
+      "id": "02-popup",
+      "layout": "callouts",
+      "shot": "01-popup",
+      "crop": "auto",
+      "kicker": "THE POPUP",
+      "headline": [
+        "Every detail,",
+        "one window"
+      ],
+      "body": "The group's name, instance, type, leader, your role and the playstyle,\nread from the listing the moment you clicked Apply.",
+      "callouts": [
+        {
+          "title": "Group and instance",
+          "text": "The listing's title and where it is going",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Leader",
+          "text": "Who is running the group",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Your role",
+          "text": "Assigned by the leader, else the one you applied as",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Dungeon teleport",
+          "text": "Click to cast; gray until learned or while it recharges",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Lock, settings, close",
+          "text": "Pin the popup, open settings or put it away",
+          "target": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-chat",
+      "layout": "callouts",
+      "shot": "02-chat-notify",
+      "crop": "auto",
+      "kicker": "IN CHAT",
+      "headline": [
+        "A summary",
+        "in chat, too"
+      ],
+      "body": "A [WG] line lists the same details as you join.\nPick which lines it prints; the link brings the popup back.",
+      "callouts": [
+        {
+          "title": "Join summary",
+          "text": "Printed the moment you join, or after a delay you set",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "Lines you choose",
+          "text": "Turn each field on or off under Notifications",
+          "target": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "title": "View details",
+          "text": "Click to reopen the popup while you are in the group",
+          "target": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04-skins",
+      "layout": "skins",
+      "kicker": "SKINS",
+      "headline": [
+        "Nine skins,",
+        "one click"
+      ],
+      "body": "Pick a skin with /wg skin and the popup wears it,\nalong with its font, texture and outline."
+    }
+  ],
+  "skins": {
+    "surface": "The group popup in test mode (/wg test), alone on screen: select the skin in /wg skin, press Apply, close the skin window, then /wg test on so the popup shows the sample group",
+    "shots": {
+      "ka0s": "skin-ka0s.png",
+      "obsidian": "skin-obsidian.png",
+      "azeroth": "skin-azeroth.png",
+      "glass": "skin-glass.png",
+      "contrast": "skin-contrast.png",
+      "ember": "skin-ember.png",
+      "wow": "skin-wow.png",
+      "midnight": "skin-midnight.png",
+      "forever": "skin-forever.png"
+    }
+  }
+}
