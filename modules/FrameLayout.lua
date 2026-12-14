@@ -223,6 +223,10 @@ function FrameLayout.Build(f, dismissPopup, endTest)
 
         local value = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         value:SetPoint("TOPLEFT", label, "TOPLEFT", LABEL_WIDTH + 6, 0)
+        -- One line that ends at the content frame's right edge, so a long title or instance path
+        -- truncates there instead of running past the popup at a narrow width (LibKa0s#135 TS-SF-1).
+        value:SetPoint("RIGHT", parent, "RIGHT", 0, 0)
+        value:SetWordWrap(false)
         value:SetJustifyH("LEFT")
         Look.Value(value, valueText or "")
 

@@ -138,6 +138,9 @@ local LIBKA0S = {
     -- New in LibKa0s v1.123.0: the DragHandle place spec (WidgetsDragPlace minor 1, LibKa0s#120).
     -- The popup is a title-bar-dragged window, not a DragHandle anchor; nothing here adopts it.
     "libs/LibKa0s/WidgetsDragPlace.lua",
+    -- New in LibKa0s v1.132.0: the frame picker (WidgetsFramePick minor 1, W.FramePick and its
+    -- helpers). The popup anchors to the screen, not to another frame; nothing here adopts it.
+    "libs/LibKa0s/WidgetsFramePick.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",

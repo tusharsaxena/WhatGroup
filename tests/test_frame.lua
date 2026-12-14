@@ -833,6 +833,38 @@ test("frame: the popup is built at the profile's width and height", function()
     assertEqual(popup(mock):GetHeight(), 280)
 end)
 
+-- LibKa0s#135 TS-SF-1: a long value (the group title, the instance path) ran past the popup's right
+-- edge at narrow widths, because a value had a left anchor and no width. Each value now ends at the
+-- content frame's right edge on one line, so the client truncates it there. Checked at width 320,
+-- the slider's floor, with `/wg test long`'s sample (TS-3).
+-- red under: a value with no RIGHT anchor on the content frame, or one that wraps.
+test("frame: every value ends at the content frame's right edge on one line, at width 320 (TS-SF-1)", function()
+    local NS, _, mock = T.bootAddon()
+    NS.addon.db.profile.frame.width = 320
+    NS.addon:ShowFrame(NS.addon:SampleInfo("long"))
+    assertEqual(popup(mock):GetWidth(), 320)
+    local content
+    for _, f in ipairs(mock.frames) do
+        if f.__fontStrings[2] == fields(mock).group then content = f end
+    end
+    assertTrue(content ~= nil, "the content frame holds the values")
+    for key, fs in pairs(fields(mock)) do
+        if key ~= "note" then
+            local right
+            for _, pt in ipairs(fs.__points) do
+                if pt.point == "RIGHT" then right = pt end
+            end
+            assertTrue(right ~= nil, key .. " has no RIGHT anchor")
+            assertTrue(right.relativeTo == content, key .. "'s RIGHT anchor is not the content frame")
+            assertEqual(right.relativePoint, "RIGHT", key .. " ends at the content frame's right edge")
+            assertEqual(fs.__wordWrap, false, key .. " wraps instead of truncating")
+        end
+    end
+    assertEqual(fields(mock).group:GetText(), NS.addon:SampleInfo("long").title, "the long title is drawn")
+    assertEqual(fields(mock).instance:GetText(), NS.addon:SampleInfo("long").fullName,
+        "the long instance path is drawn")
+end)
+
 test("frame: a stored size is honored on build", function()
     local NS, _, mock = T.bootAddon()
     NS.addon.db.profile.frame.width  = 560

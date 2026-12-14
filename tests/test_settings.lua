@@ -386,7 +386,8 @@ end)
 -- ---------------------------------------------------------------------------
 
 test("settings: RestoreAllDefaults restores every schema row", function()
-    local NS = T.bootAddon()
+    -- The reset's own writes, not the picker it re-offers after the sweep (its preview is test mode).
+    local NS = T.quietPicker(T.bootAddon())
     local H = NS.addon.Settings.Helpers
     for _, def in ipairs(NS.addon.Settings.Schema) do
         H.Set(def.path, def.type == "bool" and not def.default or 9)

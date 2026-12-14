@@ -24,6 +24,9 @@ local VENDORED = "Interface\\AddOns\\WhatGroup\\libs\\LibKa0s\\media\\"
 --          addonName; and NS.MakeCloseButton (core/CoreSetup.lua), which has no caller today.
 --   copy   the debug console's title bar (libs/LibKa0s/DebugLogWindow.lua, header "copy").
 --   clear  the debug console's title bar (libs/LibKa0s/DebugLogWindow.lua, header "clear").
+--   minimise, expand  the debug console's minimize mark, `minimise` while expanded and `expand`
+--          while folded (LibKa0s v1.133.0, DebugLogWindow minor 6, LK-139: W.HeaderButtons'
+--          spec.minimize through the owner's Media.Icon). The names are the library's catalog keys.
 --   chevron-down, chevron-up, confirm, info, move, reset, volume-high  the library's marks beside
 --          skinned controls, owed by every host with a list (LibKa0s v1.85.0, docs/releasing.md,
 --          VendorSync.LIBRARY_MARKS, kit revision 49). This addon wires few of them today; the
@@ -35,8 +38,8 @@ local VENDORED = "Interface\\AddOns\\WhatGroup\\libs\\LibKa0s\\media\\"
 --   lock, unlock  the popup's header lock mark (modules/FrameLayout.lua, AF-HDR-WG): drawn through
 --          W.HeaderButtons' extras (the owner's Media.Icon) at build and through NS.Icon on repaint,
 --          `lock` while the popup is locked and `unlock` while it is not.
-local LIBRARY_DRAWN = { "chevron-down", "chevron-up", "clear", "close", "confirm", "copy", "eye", "info",
-    "lock", "move", "reset", "settings", "unlock", "volume-high" }
+local LIBRARY_DRAWN = { "chevron-down", "chevron-up", "clear", "close", "confirm", "copy", "expand", "eye",
+    "info", "lock", "minimise", "move", "reset", "settings", "unlock", "volume-high" }
 
 -- The library files that ARE the payload, for the degraded case. Core.lua absent means every other
 -- major returns before LibStub:NewLibrary too, which makes this the whole-library-missing scenario

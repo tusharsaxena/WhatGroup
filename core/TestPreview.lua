@@ -58,12 +58,22 @@ local function sparseSample()
     }
 end
 
+-- THE LONG SAMPLE, the held state word `long` (TS-3 of docs/test-sim/2026-12-09/, unblocked by
+-- LibKa0s#135 TS-SF-1): the default sample with the longest group title and instance path a player
+-- is likely to see, so the popup's truncation at its narrowest width (320) can be checked. Same
+-- mapID, so the teleport row still resolves; deterministic, never stored.
+local function longSample(base)
+    base.title    = "Test Group — Windrunner Spire +12, weekly vault run, chill but timed, all roles welcome"
+    base.fullName = "Dungeons > Mythic Keystone > Windrunner Spire (Mythic Keystone) > Season 1 Rotation"
+    return base
+end
+
 -- The sample capture: a fresh table on every call, so no caller hands another one it then mutates.
 -- Neither `/wg test notify` (RunTest, below) nor test mode (modules/Frame.lua, bare `/wg test`)
 -- ever makes it the pending capture: both show it WITHOUT touching pendingInfo. `variant` is the
--- held state word: "sparse" answers the sparse sample, anything else the default.
-function WhatGroup:SampleInfo(variant)
-    if variant == "sparse" then return sparseSample() end
+-- held state word: "sparse" answers the sparse sample, "long" the long one, anything else the
+-- default.
+local function defaultSample()
     -- mapID 2805 is Windrunner Spire — exercises the mapID-keyed teleport
     -- lookup (1254400, Path of the Windrunners). generalPlaystyle exercises
     -- the enum-based label path; leave playstyleString empty so the lookup
@@ -99,9 +109,15 @@ function WhatGroup:SampleInfo(variant)
     }
 end
 
+function WhatGroup:SampleInfo(variant)
+    if variant == "sparse" then return sparseSample() end
+    if variant == "long" then return longSample(defaultSample()) end
+    return defaultSample()
+end
+
 -- Public method so the Settings panel's Test notification button can invoke the
 -- same code path as /wg test notify without going through the slash dispatch. `variant` is
--- `/wg test notify sparse`'s word (SampleInfo, above); the button passes none.
+-- `/wg test notify sparse|long`'s word (SampleInfo, above); the button passes none.
 -- One-shot: the full notify + popup flow runs once ON THE SAMPLE, which is passed to both halves
 -- and never written to pendingInfo, so a real capture the player is holding is what `/wg show`, the
 -- details link and the launcher's Show window open afterwards (WG-R-03). The popup renders it as a

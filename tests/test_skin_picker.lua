@@ -407,6 +407,24 @@ test("skin picker: a profile reset shows it over the hidden popup and enters tes
     assertTrue(popupShown(mock))
 end)
 
+test("skin picker: Reset all settings re-offers it after the session sweep, so its test mode stays on (RV130-SF-1)", function()
+    -- LibKa0s#135 RV130-SF-1. The profile reset fires OnProfileReset, whose handler re-offered the
+    -- picker (test mode on) BEFORE RestoreAllDefaults' session sweep, which then restored
+    -- state.testMode's default and ended that preview at once: "Test mode on", then "Test mode off".
+    -- red under: the re-offer inside the reset, ahead of the sweep.
+    local NS, _, mock, H = enabled()
+    window(NS).close.__fire("OnClick")
+    assertFalse(testOn(NS, H))
+    local lines = {}
+    NS.Print = function(msg) lines[#lines + 1] = tostring(msg) end
+    H.RestoreAllDefaults()
+    assertTrue(testOn(NS, H), "the sweep ended the test mode the re-offered picker started")
+    assertTrue(popupShown(mock), "and the popup the preview shows")
+    for _, line in ipairs(lines) do
+        assertFalse(line:find(NS.L["Test mode off"], 1, true) ~= nil, "a reset printed: " .. line)
+    end
+end)
+
 test("skin picker: a refused enter in combat moves nothing, and the close undoes nothing", function()
     local NS, _, mock, H = enabled()
     local f = window(NS)

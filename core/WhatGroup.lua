@@ -276,8 +276,12 @@ local function reloadProfile(self)
     -- The first-run skin picker (core/SkinSetup.lua): a new or reset profile starts from the
     -- defaults, `skin.pickerSeen` false, so it shows again, over the incoming profile's skin; one
     -- that has seen it stays down. After the latch, so a profile that stands the addon down shows
-    -- nothing.
-    if NS.MaybeShowSkinPicker then NS.MaybeShowSkinPicker() end
+    -- nothing. Not inside Reset all settings (settings/Schema.lua, Helpers.RestoreAllDefaults): its
+    -- session sweep runs after this handler and would restore state.testMode's default, ending the
+    -- picker's preview the moment it began, so that reset re-offers the picker itself, after the
+    -- sweep (LibKa0s#135 RV130-SF-1).
+    local resetAll = NS.Settings and NS.Settings.resetAllRunning
+    if NS.MaybeShowSkinPicker and not resetAll then NS.MaybeShowSkinPicker() end
     -- The popup's size, scale and alpha reach a built popup only through their rows' onChange, and
     -- a profile event writes no row, so they are re-applied here from the incoming profile. Each
     -- is a no-op before the popup is built, and size and scale are refused in combat exactly as

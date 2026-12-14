@@ -1031,7 +1031,8 @@ end
 
 local GRAY = "|cff808080%s|r"
 
--- The held state word (`/wg test sparse`, TS-2): which sample test mode holds, nil for the default.
+-- The held state word (`/wg test sparse`, TS-2; `/wg test long`, TS-3): which sample test mode holds,
+-- nil for the default.
 -- Session-only like the mode; cleared when the mode ends or its start is refused.
 local testSample
 
@@ -1089,7 +1090,7 @@ local TEST_MODE_CHECKBOX = {
 
 function WhatGroup:TestModeCheckbox() return TEST_MODE_CHECKBOX end
 
--- Hold `word`'s sample (settings/Slash.lua's `/wg test sparse`): the next start shows it, and a mode
+-- Hold `word`'s sample (settings/Slash.lua's `/wg test sparse` and `/wg test long`): the next start shows it, and a mode
 -- already on swaps to it through the same render path. Test mode is never on in combat, so the
 -- refill here is out of it.
 function WhatGroup:HoldTestSample(word)
