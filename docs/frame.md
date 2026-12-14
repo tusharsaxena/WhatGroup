@@ -104,6 +104,7 @@ waiver of 2026-11-19 (its two register rows in [ARCHITECTURE.md → Documented d
 `DragHandle`, so the drag strip's settings mark has nothing to reach. The library's windows the
 addon opens (debug console, copy window, skin picker) carry their own strips from the re-vendor.
 `tests/test_frame_header.lua` pins the strip.
+**No minimize mark** (standalone-windows, standard v2.132.0; Ka0sAddonsCommonTasks `docs/2026-12-13-ISSUE_BATCH/M6_MINIMIZE_ROLLOUT.md`): the popup is carved out as a popup (ruling D7 names it), so its strip stays lock, settings and close; the debug console carries the library's stock mark from LibKa0s v1.133.0 (D9), and the copy window and the skin picker are carved out (D7).
 
 ## Teleport button
 

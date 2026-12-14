@@ -29,5 +29,13 @@ return {
         -- seeing a canceled timer as canceled, and the assertion that the superseded notify timer
         -- is dead would go unfalsifiable.
         ["tests/test_notify.lua"]  = { cancelled = true },
+        -- A LIBRARY'S CATALOG NAME in the `LibKa0s icons:` declaration under the provenance line
+        -- (library-stack-7): LibKa0s-Media-1.0 ships the debug console's minimize mark (LibKa0s
+        -- v1.133.0, DebugLogWindow minor 6) as `libs/LibKa0s/media/icons/minimise.tga` under the key
+        -- `minimise`, and the kit's parser and LibKa0s tools/prune-icons.lua match the line against
+        -- that catalog, so the US spelling there is an unknown name and the prune refuses it.
+        ["CLAUDE.md"]                 = { minimis = true },
+        -- The same catalog name in the draw-set list that pins the declaration.
+        ["tests/test_mediasetup.lua"] = { minimis = true },
     },
 }

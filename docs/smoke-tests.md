@@ -25,7 +25,7 @@ number out of use rather than handing it to a new one.
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
-| DIAG-1 – DIAG-33 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console |
+| DIAG-1 – DIAG-34 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar |
 | SKIN-1 – SKIN-45 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
 | LOC-1 – LOC-6 | [Non-English client](#non-english-client) | A deDE or frFR client, and the `IsSpellKnown` readers |
@@ -42,7 +42,7 @@ number out of use rather than handing it to a new one.
   | A non-trivial commit | The theme the change touches, plus INSTALL-3 and INSTALL-4 when it touches hooks, the popup, the panel or the StaticPopup table |
   | An `## Interface:` bump | INSTALL-1 to INSTALL-5, COMBAT-1, COMBAT-2, POPUP-1, POPUP-3 to POPUP-5, TELE-1 to TELE-4, TELE-6, COMBAT-6 to COMBAT-10, COMBAT-12, LFG-1 and LOC-5. If a Blizzard API broke, [data-flow.md → Captured info](./data-flow.md#captured-info) lists every field the capture reads |
   | A `libs/` refresh | INSTALL-2, PANEL-1, PANEL-2, POPUP-1. If an Ace3 module was added or removed, match `WhatGroup.toc`'s lib block to the folders (AceConfig's `.xml` must stay below AceGUI's, and `LibKa0s.xml` loads last) |
-  | A LibKa0s re-vendor, or a change to a seam file | The row above, plus PANEL-4, PANEL-5, PANEL-14 to PANEL-19, SLASH-9 to SLASH-11, POPUP-6 to POPUP-8, DIAG-11 to DIAG-16, DIAG-19, DIAG-25 to DIAG-33 and all of DEGRADED |
+  | A LibKa0s re-vendor, or a change to a seam file | The row above, plus PANEL-4, PANEL-5, PANEL-14 to PANEL-19, SLASH-9 to SLASH-11, POPUP-6 to POPUP-8, DIAG-11 to DIAG-16, DIAG-19, DIAG-25 to DIAG-34 and all of DEGRADED |
   | A change to the look of a surface, to `core/SkinSetup.lua` or `modules/FrameSkin.lua`, or a re-vendor that moves the Skin major | SKIN-1, SKIN-3, SKIN-4, SKIN-8 and SKIN-10, plus the SKIN checks for what changed |
   | A release | The release pass below; the whole suite for a release carrying feature work |
 
@@ -930,6 +930,18 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `/wg debug on`, `/wg debug` → after `[Debug] logging enabled` and the `[Init]` line, the console
   holds one `[Launcher] registered` line. `/wg debug off`, `/wg debug on` → no second
   `[Launcher] registered` line. Result: pass (owner-marked 2026-10-10)
+- **DIAG-34. The console folds to its title bar (RV133-WG, LibKa0s v1.133.0, DebugLogWindow minor 6,
+  LK-139; standalone-windows, ruling D9 of Ka0sAddonsCommonTasks
+  `docs/2026-12-13-ISSUE_BATCH/M6_MINIMIZE_ROLLOUT.md`).** `/wg debug` → the title bar's right end reads
+  Copy, Clear, a minimize mark (a `-`), the settings mark and close, left to right, every mark drawn.
+  Drag the grip to make the console taller. Hover the minimize mark → *Minimize window*. Click it → the
+  log, the scrollbar, the footer and the grip hide and the window shrinks to its title bar, which stays
+  where it was; the mark turns to an expand mark (a `+`) reading *Expand window*. Drag the folded bar →
+  it moves. Click expand → the log comes back at the height the grip set, the width unchanged. Fold it,
+  close it, `/wg debug` → it reopens folded; `/reload`, `/wg debug` → it opens expanded. Fold and expand
+  once in combat → both work. The popup (`/wg test`) still shows lock, settings and close only (carved
+  out, D7). **Fail:** a blank square for either mark, a title bar that jumps on the click, a size lost
+  on expand, or a Lua error naming a file under `libs/LibKa0s/`. Result:
 
 ## Skins
 
@@ -1557,3 +1569,7 @@ the popup's values cut off at its right edge (LibKa0s#135 TS-SF-1); the new TEST
 character name in test mode (LibKa0s#138); and the new SKIN-45, Reset all re-offering the skin
 picker after its session sweep (LibKa0s#135 RV130-SF-1). TEST-4 is amended to the five-line usage
 that names `long`, and TEST-10 to the picker the reset re-offers; both pass marks are off.
+
+Owed from the LibKa0s v1.133.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-13-ISSUE_BATCH/`, M6,
+item RV133-WG, `docs/revendor/2026-12-14-v1.133.0/`): the new DIAG-34, the debug console's minimize
+mark (its two faces declared on the `LibKa0s icons:` line) and its fold to the title bar (LK-139).

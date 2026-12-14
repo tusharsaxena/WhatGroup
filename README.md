@@ -117,7 +117,7 @@ Bugs, feature requests and planned work are tracked in the [GitHub issues](https
 
 ## Credits
 
-The debug console's copy, clear and close marks, the skin picker's preview eye and settings gear,
+The debug console's copy, clear, minimize, expand and close marks, the skin picker's preview eye and settings gear,
 the padlock in the popup's title bar and the small marks beside skinned controls come from
 [Open Iconic](https://github.com/iconic/open-iconic) by Waybury, under the MIT license. Only the
 icons the addon draws are shipped, with their license text beside them.
