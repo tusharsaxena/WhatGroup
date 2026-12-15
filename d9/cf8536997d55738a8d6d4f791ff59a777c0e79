@@ -1,0 +1,6 @@
+FF review (WhatGroup, master..fa2c083): PASS_AFTER_FIX
+- Popup routed through the fader (secure, fade in only, resting alpha = master opacity or 0 soft-hidden); toggle reads logical state; ESC proxy/strip/binding button rightly unrouted; no W.Fold, no folded word (FF-3 empty) - OK
+- Window tab on General (Master controls|Notifications|Window|Skin|Keybindings), window.* defaults 1/0.2/0.2, reset with profile, RegisterFade for library windows - OK
+- Tests go red under mutation (secure flag, resting alpha, plain Show, no RegisterFade); payload byte-identical to v1.134.0 (declared icon/sound prune); eol, file cap OK
+- FIXED d9cf853: FADE-7 smoke row described a Close on a /wg test popup in combat (test mode ends at combat start) and a /wg test combat defer (refused instead)
+Gate: Retail 1202 passed/0 failed/1 skipped; luacheck 0/0 (Retail-only addon)
