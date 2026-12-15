@@ -1357,10 +1357,11 @@ only. Escape on a library window still closes it at once. Start each check at th
   (s)* to 1, `/wg test`, and drag *Master opacity* to 0.8 while it fades → it ends at 0.8. **Fail:**
   a popup that ends at full opacity, a jump in its opacity, or a Lua error. Result:
 - **FADE-7. A close in combat mid-fade (FF-2).** Set *Fade-in duration (s)* to 1. Beside a training
-  dummy, `/wg test`, attack the dummy at once and press **Close** while the popup is still fading →
-  the popup vanishes and stays invisible; no `ADDON_ACTION_BLOCKED` naming WhatGroup. Leave combat →
-  it is really hidden (Escape opens the game menu). Also: in combat, `/wg test` on a closed popup →
-  *Popup deferred until combat ends.*, and it fades in when combat ends. **Fail:** a popup that comes
+  dummy, `/wg test`, and attack the dummy while the popup is still fading in → *Test mode off — combat
+  started*, and the popup vanishes and stays invisible (combat ends its fade-in at once, at the
+  hidden popup's opacity of 0); no `ADDON_ACTION_BLOCKED` naming WhatGroup. Leave combat →
+  it is really hidden (Escape opens the game menu). Also: with a group captured (`/wg show` opens it), close the
+  popup, then in combat `/wg show` → *Popup deferred until combat ends.*, and it fades in when combat ends. **Fail:** a popup that comes
   back at the fade's end, a blocked-action error, or a Lua error. Result:
 - **FADE-8. The library windows fade out (FF-2, LibKa0s v1.134.0).** `/wg debug` → the console fades
   in; its close mark → it fades out over about a fifth of a second. Its **Copy** window fades in and
