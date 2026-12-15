@@ -91,6 +91,7 @@ section carries no row counts, because a count restated in prose goes stale with
 | `frame.autoShow` | bool | Notifications — open the popup automatically on join |
 | `frame.width` | number | Notifications — popup width in pixels, clamped 320..700 (was `FRAME_WIDTH`) |
 | `frame.height` | number | Notifications — popup height in pixels, clamped 200..520 (was `FRAME_HEIGHT`) |
+| `window.fade`, `window.fadeIn`, `window.fadeOut` | bool / number | Window — the window fade (LibKa0s#98): the library's three rows (`Helpers.FadeRows`, spliced by `settings/Panel.lua`), read live by the library's fader through `W.RegisterFade` in `OnInitialize`; the popup fades in only (protected), the library's windows in and out |
 | `skin.*` (eight rows) | string / bool | Skin — `source`, `skin`, the Scope's `ignorePanel` / `ignoreFonts`, the `font` / `texture` overrides, the Font outline `outline` and `pickerSeen`, all `skipRender` and drawn by the library's tab ([schema.md](./schema.md)) |
 
 Every path is **absolute**: there are no window-relative paths, there being no active-window state
@@ -432,4 +433,4 @@ A `WG-NN` or `WG-A-NN` id in a **Why** cell is a deviation an audit filed and re
 
 The `layout-§1` census: every authored `.lua` file this repository tracks that is over the 1500-line cap, with its terminal state. Vendored code (`libs/`, `tests/_kit/`) is out of scope, and this repository has no generated data to carve out.
 
-Nothing is over the cap today. Measured 2026-12-13 with `git ls-files '*.lua' | grep -v '^libs/' | grep -v '^tests/_kit/' | xargs wc -l | sort -n`: the largest authored file is `modules/Frame.lua` at 1320 lines, then `core/WhatGroup.lua` at 1251 and `tests/test_libka0s.lua` at 1135. `tests/test_frame.lua`, 1422 before the split, was split on 2026-09-27 into itself (756), `tests/test_frame_visibility.lua` (616) and `tests/frame_fixture.lua` (85). `tests/_kit/test_layout_cap.lua` holds this census to the tree on every run.
+Nothing is over the cap today. Measured 2026-12-15 with `git ls-files '*.lua' | grep -v '^libs/' | grep -v '^tests/_kit/' | xargs wc -l | sort -n`: the largest authored file is `modules/Frame.lua` at 1363 lines, then `core/WhatGroup.lua` at 1267 and `tests/test_libka0s.lua` at 1141. `tests/test_frame.lua`, 1422 before the split, was split on 2026-09-27 into itself (756), `tests/test_frame_visibility.lua` (616) and `tests/frame_fixture.lua` (85). `tests/_kit/test_layout_cap.lua` holds this census to the tree on every run.

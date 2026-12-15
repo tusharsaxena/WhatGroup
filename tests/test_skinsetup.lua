@@ -296,7 +296,7 @@ test("skin seam: the General strip carries the library's Skin tab before Keybind
     H.RenderTabbedSchema = real
     if not ok then error(err, 0) end
     assertTrue(type(keys) == "table", "General drew no tab strip")
-    assertEqual(table.concat(keys, " | "), "Master controls | Notifications | Appearance | Keybindings")
+    assertEqual(table.concat(keys, " | "), "Master controls | Notifications | Window | Appearance | Keybindings")
     local label
     for _, f in ipairs(mock.frames) do
         if f.__kind == "Button" and f.__text == "Skin" then label = f end

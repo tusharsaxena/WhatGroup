@@ -169,10 +169,14 @@ test("settings: schema paths are unique", function()
 end)
 
 test("settings: every schema row carries a tooltip", function()
+    -- A row the library emits whole (the Window tab's O.FadeRows, LibKa0s v1.134.0) carries its
+    -- words as `desc`, which the library's widgets read when there is no `tooltip`; the host leaves
+    -- them as they are rather than restamping them (XC-04), so either name counts here.
     local NS = T.newAddon()
     for _, def in ipairs(NS.addon.Settings.Schema) do
-        assertEqual(type(def.tooltip), "string", "no tooltip for " .. def.path)
-        assertTrue(#def.tooltip > 0, "empty tooltip for " .. def.path)
+        local tip = def.tooltip or def.desc
+        assertEqual(type(tip), "string", "no tooltip for " .. def.path)
+        assertTrue(#tip > 0, "empty tooltip for " .. def.path)
     end
 end)
 
@@ -528,7 +532,9 @@ end)
 local PARTITION = {
     -- Appearance: the eight skip-render skin rows the library's Skin tab draws (skinning-§3);
     -- the eighth, skin.outline, is LibKa0s v1.82.0's Font outline (WG-01 of the skin fonts run).
-    general = { { "Master controls", 8 }, { "Notifications", 12 }, { "Appearance", 8 } },
+    -- Window: the library's three fade rows (LibKa0s#98, O.FadeRows), after the addon's own tab and
+    -- before Skin (standard v2.133.0).
+    general = { { "Master controls", 8 }, { "Notifications", 12 }, { "Window", 3 }, { "Appearance", 8 } },
 }
 
 test("settings: the page's tabs are the designed ones, in order, at the designed size",
@@ -576,7 +582,7 @@ test("settings: every row's group is one of the designed tabs", function()
     -- The partition case above pins the counts; this one pins the NAMES, so a typo'd group on a
     -- new row reads as "Notificatons is not a tab" rather than as a count that happens to still add up.
     local NS = T.newAddon()
-    local known = { ["Master controls"] = true, Notifications = true, Appearance = true }
+    local known = { ["Master controls"] = true, Notifications = true, Window = true, Appearance = true }
     for _, row in ipairs(NS.addon.Settings.Schema) do
         assertTrue(known[row.group] == true, row.path .. " is filed under " .. tostring(row.group))
     end
@@ -849,6 +855,10 @@ local STORED_SETTINGS = {
     "state.debugConsole = bool|false|nil|nil|nil|general|true",
     "state.testMode = bool|false|nil|nil|nil|general|true",
     "visibility = string|always|nil|nil|nil|general|false",
+    -- The window fade (LibKa0s#98, FF-2 of the 2026-12-15 fade run): General > Window.
+    "window.fade = bool|true|nil|nil|nil|window|false",
+    "window.fadeIn = number|0.2|0|1|0.05|window|false",
+    "window.fadeOut = number|0.2|0|1|0.05|window|false",
 }
 
 local function storedSettings(NS)

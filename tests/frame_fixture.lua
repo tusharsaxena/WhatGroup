@@ -1,5 +1,5 @@
--- tests/frame_fixture.lua — the popup helpers tests/test_frame.lua and
--- tests/test_frame_visibility.lua both use: a pending capture, the popup and its Close button, the
+-- tests/frame_fixture.lua — the popup helpers tests/test_frame.lua,
+-- tests/test_frame_visibility.lua and tests/test_frame_fade.lua use: a pending capture, the popup and its Close button, the
 -- drag handle, the ESC proxy and a simulated Escape. Not a suite: each suite `dofile`s it and takes
 -- the members it needs as locals, so the cases themselves read exactly as they did before the split.
 

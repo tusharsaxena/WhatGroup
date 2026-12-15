@@ -324,7 +324,7 @@ test("panel: the strip draws one tab per schema group, in declaration order", fu
             want[#want + 1] = def.group
         end
     end
-    assertEqual(table.concat(want, " | "), "Master controls | Notifications | Appearance",
+    assertEqual(table.concat(want, " | "), "Master controls | Notifications | Window | Appearance",
         "the designed strip, in the order the array declares it")
     -- The Appearance group's tab is the library's host tab keyed by it, which the library labels
     -- "Skin" (OptionsAppearance minor 3, skinning-§3).

@@ -19,9 +19,12 @@
 -- the closures it builds for Logout / Settings / Macros are
 -- taint-free. See [docs/midnight-quirks.md] for the full taint analysis.
 
-local _, NS = ...
+local addonName, NS = ...
 local WhatGroup = NS.addon
 local L         = NS.L
+-- The window fade (LibKa0s#98, WidgetsFade minor 1): every real show and hide of the popup goes
+-- through it (fadeShow / fadeHide below). Nil on a library-less install: plain Show and Hide.
+local W         = LibStub and LibStub("LibKa0s-Widgets-1.0", true)
 
 local DASH         = "—"              -- the dim placeholder for an unknown role or playstyle
 local Look         = NS.FrameSkin     -- the popup's look (modules/FrameSkin.lua, loaded above)
@@ -181,9 +184,44 @@ local pendingHide = false   -- a real Hide owed once the lockdown lifts
 -- or the Close button put away would put it back on screen while onScreen() says it is gone, so
 -- the launcher toggle and Escape could not close it. showPopup and hidePopup's real route both
 -- clear softHidden before calling this, so they still get the master alpha.
+--
+-- THE FADER'S RESTING ALPHA IS THIS SAME ANSWER (LibKa0s#98): a fade-in ends at restingAlpha(),
+-- which the fader reads at every step, so an opacity write during a fade-in is where the fade ends
+-- and this function leaves the ramp alone rather than jumping it. And it answers 0 while
+-- soft-hidden: the fader ends a protected frame's fade at once in combat, at its resting alpha, so a
+-- popup closed mid-fade-in in combat stays invisible rather than coming back at the fade's end.
+local function restingAlpha() return softHidden and 0 or masterAlpha() end
+
 function WhatGroup:ApplyFrameAlpha()
     if not f then return end
-    f:SetAlpha(softHidden and 0 or masterAlpha())
+    if not softHidden and W and W.FadeIsFading and W.FadeIsFading(f) == "in" then return end
+    f:SetAlpha(restingAlpha())
+end
+
+-- THE POPUP THROUGH THE FADER (LibKa0s#98, plan calls C3-C5 of Ka0sAddonsCommonTasks
+-- docs/2026-12-15-FADE_AND_FOLDED_MARKER/). buildFrame attaches the fader with `secure = true`,
+-- because f parents the SecureActionButtonTemplate teleport button and is therefore protected: the
+-- popup FADES IN on a show and HIDES AT ONCE, never a fade-out, and in combat the fader refuses
+-- both (false). Neither seam is reached in combat anyway: showPopup defers or only restores the
+-- alpha, and hidePopup soft-hides. With no library, the plain calls, the alpha applied first.
+local function fadeShow()
+    if W and W.FadeShow then return W.FadeShow(f, addonName) end
+    WhatGroup:ApplyFrameAlpha()
+    f:Show()
+    return true
+end
+
+local function fadeHide()
+    if W and W.FadeHide then return W.FadeHide(f, addonName) end
+    f:Hide()
+    return true
+end
+
+-- The LOGICAL shown state (C5): false from the start of a fade-out. The popup never fades out, so
+-- it agrees with IsShown() today; the toggle reads it all the same, as the fader asks of a host.
+local function fadeShown()
+    if W and W.FadeShown then return W.FadeShown(f) == true end
+    return f:IsShown() == true
 end
 
 -- The header lock mark's art and tooltip, repainted from profile.locked (AF-HDR-WG): the `locked`
@@ -350,7 +388,7 @@ local function hidePopup()
         return true
     end
     softHidden, pendingHide = false, false
-    f:Hide()
+    fadeHide()
     setControlsMouse(true)
     WhatGroup:ApplyFrameAlpha()
     return true
@@ -379,8 +417,7 @@ local function showPopup()
     end
     if InCombatLockdown() then return false end
     softHidden, pendingHide = false, false
-    WhatGroup:ApplyFrameAlpha()
-    f:Show()
+    fadeShow()   -- the fade-in from 0 to restingAlpha(), or the plain show at it (fadeShow above)
     setControlsMouse(true)
     f:Raise()   -- the explicit show's front-of-DIALOG raise (WHA-Z03, above)
     if escProxy then escProxy:Show() end
@@ -390,7 +427,7 @@ end
 -- On screen means the player can SEE it. A soft-hidden popup is still shown and still anchored, so
 -- IsShown() alone answers the wrong question everywhere the gate asks it.
 local function onScreen()
-    return f and f:IsShown() and not softHidden
+    return f and fadeShown() and not softHidden
 end
 
 
@@ -828,6 +865,11 @@ local function buildFrame()
     -- aligned wherever f ends up.
     NS.Windows.Restore("popup", f)
     f:Hide()
+    -- The fader (fadeShow above): protected, so fade in only; its resting alpha is restingAlpha(),
+    -- the master opacity, or 0 while soft-hidden. Attached hidden, before any show.
+    if W and W.Fader then
+        W.Fader(f, { owner = addonName, secure = true, alpha = function() return restingAlpha() end })
+    end
 
     -- The ticker's hard stop, and the same reasoning now carries two more passengers. OnHide covers
     -- every REAL hide — the Close button, ESC through the proxy, the gate, a `f:Hide()` from

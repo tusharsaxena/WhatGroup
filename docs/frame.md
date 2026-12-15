@@ -170,6 +170,35 @@ The other master-control seams are one function each: `WhatGroup:ApplyFrameVisib
 
 Test mode adds four: `WhatGroup:SampleInfo(variant)` (`core/TestPreview.lua`, the sample capture, a fresh table per call; `"sparse"` answers the sparse sample, `"long"` the long one), `WhatGroup:TestModeCheckbox()` (the Master controls row's get/set), `WhatGroup:HoldTestSample(word)` (`/wg test sparse`'s pick of which sample the mode holds) and `WhatGroup:EndTestModeForCombat()` (the `PLAYER_REGEN_DISABLED` half). See § Test mode.
 
+## Fade
+
+The window fade (LibKa0s#98, LibKa0s v1.134.0's `WidgetsFade`; FF-2 of Ka0sAddonsCommonTasks
+`docs/2026-12-15-FADE_AND_FOLDED_MARKER/`). `buildFrame` attaches the library's fader to the popup with
+`secure = true` and `alpha = restingAlpha`, and every real show and hide goes through it:
+`showPopup`'s `fadeShow()` and `hidePopup`'s `fadeHide()`. The settings are the **General > Window**
+tab's (`profile.window`), handed to the library by `W.RegisterFade` in `OnInitialize`.
+
+- **Fade in only.** The popup parents the `SecureActionButtonTemplate` teleport button, so it is
+  protected: the fader fades it in on a show and hides it **at once** (plan call C4), and in combat it
+  refuses both. Neither seam reaches it in combat: `showPopup` defers or only restores the alpha, and
+  `hidePopup` soft-hides. *Fade-out duration (s)* therefore applies to the library's own windows (the
+  debug console, its copy window), never to the popup.
+- **The resting alpha is the master opacity, or 0 while soft-hidden.** The fader ends a fade-in at
+  `restingAlpha()`, read at every step, so a *Master opacity* write mid-fade is where the fade ends
+  (`ApplyFrameAlpha` leaves the ramp alone). The 0 matters in combat: the fader ends a protected
+  frame's fade at once when combat starts, at its resting alpha, so a popup closed mid-fade-in in
+  combat stays invisible instead of coming back at the fade's end.
+- **The toggle reads the logical state.** `onScreen()` asks `fadeShown()`; the popup never fades out,
+  so it agrees with `IsShown()`, but the launcher toggle and the key binding read it the way the fader
+  asks of every host. A second press mid-fade-in closes the popup at once; a third fades it in afresh.
+- **Not faded:** the ESC proxy (`WhatGroupFrameEscape`, an invisible stand-in with no art), the test
+  strip, the teleport note and every region inside the popup (parts of the window, plan call C8), and
+  the key binding's hidden button. With no library, `fadeShow` / `fadeHide` are the plain calls.
+- **No folded mode word** (plan call C6): the popup has no `W.Fold` (carved out as a popup, ruling D7 of
+  the 2026-12-13 minimize rollout), so there is no folded title-bar marker to replace.
+
+Tests: `tests/test_frame_fade.lua`. Smoke: FADE-1 to FADE-8 in [smoke-tests.md](./smoke-tests.md).
+
 ## Visibility
 
 `visibility` gates every path the popup takes to the screen — the join notify, `/wg show`, the chat link, `/wg test notify` — because every one of them comes through `ShowFrame`. It is **two** checks rather than one, and the split is deliberate:
