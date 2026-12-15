@@ -622,6 +622,20 @@ Total.
 - frame: PLAYER_REGEN_DISABLED is answered from the event, not from a lockdown flag that has not flipped
 - frame: a combat transition with no popup built is a no-op, not an error
 
+### test_frame_fade.lua (11)
+
+- fade: General carries a Window tab with the library's three rows and their defaults
+- fade: the Window tab sits after Notifications and before the Skin tab
+- fade: the Window settings are what the library reads for this addon
+- fade: the popup fades in on show and rests at the master opacity
+- fade: the popup hides at once, never fading out (a protected frame fades in only)
+- fade: a double toggle reverses: closed mid-fade-in, then opened again with a fresh fade
+- fade: a 0 s fade-in shows the popup at once
+- fade: with the fade off the popup shows at once
+- fade: an opacity change during the fade-in is where the fade ends
+- fade: closed in combat mid-fade-in, the popup stays invisible when the fade ends
+- fade: a show in combat is still deferred, never a fade on a protected frame
+
 ### test_frame_secure.lua (7)
 
 - frame: reopening a soft-hidden popup in combat with no capture never Hides the secure button
@@ -1378,6 +1392,7 @@ Total.
 | test_notify.lua | 56 |
 | test_frame.lua | 64 |
 | test_frame_visibility.lua | 36 |
+| test_frame_fade.lua | 11 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
 | test_frame_skin.lua | 27 |
@@ -1417,4 +1432,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1191** |
+| **Total** | **1202** |

@@ -38,7 +38,7 @@ What stays this addon's is what is genuinely per-addon:
 | `tests/loader.lua` | the **isolated-instance** factory: one fresh mock environment and one fresh `NS` per call, over the kit's `Loader.makeEnv` and `Loader.tocFiles` |
 | `tests/wow_mock.lua` | a thin **extender** over `mock_base`, never a replacement |
 | `tests/test_*.lua` | the suites |
-| `tests/frame_fixture.lua` | the popup helpers `test_frame` and `test_frame_visibility` both use: a pending capture, the popup and its Close button, the drag handle, the ESC proxy and a simulated Escape. Not a suite; each of the two `dofile`s it |
+| `tests/frame_fixture.lua` | the popup helpers `test_frame`, `test_frame_visibility` and `test_frame_fade` use: a pending capture, the popup and its Close button, the drag handle, the ESC proxy and a simulated Escape. Not a suite; each of the three `dofile`s it |
 | `tests/skin_surfaces.lua` | this addon's painted surfaces for the kit's skin-switch test: `tests/run.lua` sets `Kit.skinSwitch` from it; not a suite |
 | `tests/prose_waivers.lua` | the kit prose gate's per-file, per-word waivers: tokens this repo does not own (Blizzard's LFG status, AceTimer's field name) |
 
@@ -71,7 +71,7 @@ write, so only a case naming another skin proves `NS.DEFAULT_SKIN` and
 The suites, in run order: `test_harness`, `test_libka0s`,
 `test_surface_parity`, `test_mediasetup`, `test_envsetup`, `test_util`,
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
-`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`,
+`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`,
 `test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
 `test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
 `test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Nine more run last and arrive with the
@@ -164,7 +164,10 @@ and sync-debounce cases are the library's and are not repeated here (testing-§8
 
 Coverage extends past pure logic into the UI and event layers — the popup's
 field rendering and secure-teleport-button states (`test_frame`, with the master controls, the visibility gate's
-combat transition and Escape in combat in `test_frame_visibility`, and the combat reopen of a
+combat transition and Escape in combat in `test_frame_visibility`, the window fade (the General >
+Window rows, their registration with the library, and the popup's fade-in, its close at once, a
+double toggle, 0 s, the setting off, the opacity it fades to and a close in combat mid-fade) in
+`test_frame_fade`, and the combat reopen of a
 soft-hidden popup in `test_frame_secure`; the popup's strata, levels and soft-hide mouse rules, on the
 kit's `tests/_kit/mock_layers.lua` recorder, in `test_frame_layers`; the title-bar marks, the lock
 mark's repaint through the strip's `SetArt` and its `SetTexture` fallback, in `test_frame_header`; the
@@ -180,6 +183,15 @@ critical in-game one. The headless suites assert the *structural* half of the
 taint contract (nothing protected is created at load; the popup, its
 `UISpecialFrames` entry, the `StaticPopupDialogs` write and every AceGUI widget
 are all built lazily) but only the client can prove the taint itself is gone.
+
+### The fade runs instant headless
+
+LibKa0s v1.134.0's fader (`WidgetsFade.lua`) reads the kit's `LIBKA0S_FADE_MODE = "instant"` (kit
+revision 76, `mock_base.lua`), so every routed show and hide completes inside its call and a case
+asserting an end state needs no change. `tests/test_frame_fade.lua` is the one suite that runs the
+ramp: each case switches to `W.FadeMode("live")`, advances with `W.FadeStep(seconds)` or
+`W.FadeFinish()`, and restores with an explicit `W.FadeMode(nil)` whatever the case did, so no other
+suite sees a running fade.
 
 ### Mock fidelity
 

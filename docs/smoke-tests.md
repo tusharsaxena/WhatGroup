@@ -27,6 +27,7 @@ number out of use rather than handing it to a new one.
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-34 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar |
 | SKIN-1 – SKIN-45 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
+| FADE-1 – FADE-8 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
 | LOC-1 – LOC-6 | [Non-English client](#non-english-client) | A deDE or frFR client, and the `IsSpellKnown` readers |
 
@@ -122,7 +123,7 @@ number out of use rather than handing it to a new one.
   single space either side of the dash. The scrollbar is visible, grayed when the content fits.
   Result: pass (owner-marked 2026-10-10)
 - **PANEL-2. General page layout (SM-WG-LY).** Click **General** in the sidebar → a tab strip
-  reading **Master controls | Notifications | Skin | Keybindings**, left to right, with **Master controls**
+  reading **Master controls | Notifications | Window | Skin | Keybindings**, left to right, with **Master controls**
   selected and drawn as the disabled (current) tab; a two-column grid under it and no group
   headings; **Defaults** in the top-right corner; hovering any widget shows its tooltip. **Master
   controls** reads, in order, *Enable WhatGroup | General visibility*, *Master scale | Master
@@ -136,7 +137,9 @@ number out of use rather than handing it to a new one.
   Notifications only and the reset pair on Master controls only. **Skin** is the library's tab
   (SKIN-2 walks it). (Amended by WG-05, 2026-10-29, the skinning rollout: the Skin tab; the
   2026-10-24 pass covered three tabs. Amended at the LibKa0s v1.130.0 re-vendor, 2026-12-09: the
-  delay leads Notifications unheaded.) Result: pass (owner-marked 2026-12-10)
+  delay leads Notifications unheaded. Amended by FF-2, 2026-12-15, the window fade: the **Window**
+  tab between Notifications and Skin, which FADE-1 walks; the 2026-12-10 pass covered four tabs.)
+  Result:
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
   slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
@@ -970,7 +973,7 @@ Default is SKIN-1's list and nothing else.
   or in the retired Oxanium, an outlined string, or text clipped or overlapping because the
   face is wider. Re-opened by R3-FIX: the icon's edge is 1 px, where it was 2. Result: not run
 - **SKIN-2. The Skin tab (WG-01).** `/wg config` → General → the strip reads **Master controls |
-  Notifications | Skin | Keybindings**. **Skin** → a **Skin source** heading over *Ka0s skins* (on)
+  Notifications | Window | Skin | Keybindings**. **Skin** → a **Skin source** heading over *Ka0s skins* (on)
   and *EllesmereUI* (disabled with a line saying why, unless EllesmereUI is loaded and can skin this
   addon); a **Look** heading over the nine skins, three to a line, each with its swatches and name,
   Ka0s Default on, the note *Skins change every visual element. HUD style options follow the skin
@@ -982,7 +985,9 @@ Default is SKIN-1's list and nothing else.
   Ka0s addon…** (LibKa0s v1.82.0, ruling D-11). No heading on the tab reads **Skin**. Pick **Obsidian** → no
   reload; `/wg get skin.skin` → `obsidian`; `/reload` → still Obsidian. Pick **Ka0s Default** again.
   Fail: the tab missing, out of place or labeled Appearance, a pick that does not stick, a reload
-  prompt on a Ka0s-to-Ka0s pick, a reset button enabled while its half is the skin's own. Result: Owner reported pass, 2026-10-31
+  prompt on a Ka0s-to-Ka0s pick, a reset button enabled while its half is the skin's own. (Amended by
+  FF-2, 2026-12-15: the **Window** tab before Skin; the 2026-10-31 pass read the strip without it.)
+  Result:
 - **SKIN-3. Each skin, live, on the popup (WG-02).** `/wg test`, then pick each skin in turn on the
   Skin tab: Obsidian, Azeroth, Glass, High Contrast, Ember, WoW Default, WoW Midnight, WoW Forever,
   then Ka0s Default → with **no reload** the popup's body, edge, title band, title (the "WhatGroup"
@@ -1316,6 +1321,54 @@ Default is SKIN-1's list and nothing else.
   `Test mode on` then `Test mode off` at once, a picker with no popup behind it, or a Lua error.
   Result:
 
+## Window fade
+
+The window fade (LibKa0s#98, LibKa0s v1.134.0; FF-2 of Ka0sAddonsCommonTasks
+`docs/2026-12-15-FADE_AND_FOLDED_MARKER/`). The popup parents the secure teleport button, so it is a
+protected frame: it **fades in** on every show and **closes at once**, never fading out. The
+library's own windows (the debug console, its copy window) fade in and out; the skin picker fades in
+only. Escape on a library window still closes it at once. Start each check at the defaults (fade on,
+0.2 s in, 0.2 s out).
+
+- **FADE-1. The Window tab (FF-2).** `/wg config` → **General** → **Window** → three rows: *Fade
+  windows and displays* (ticked), *Fade-in duration (s)* and *Fade-out duration (s)* (both 0.2, a
+  slider from 0 to 1 in 0.05 steps), each with a tooltip. Untick the fade → both sliders gray out;
+  tick it again → they come back. `/wg get window.fadeIn` → 0.2; `/wg set window.fadeIn 0.5` → the
+  slider reads 0.5. **Defaults** puts all three back. Switch to a second profile → it has its own
+  three values. **Fail:** a missing row, a slider that stays live with the fade off, or a Lua error.
+  Result:
+- **FADE-2. The popup fades in and closes at once (FF-2).** `/wg test` → the popup fades in over
+  about a fifth of a second rather than appearing at once. **Close** → it is gone at once, with no
+  fade-out. `/wg test` again → it fades in again. **Fail:** a popup that pops in, one that lingers or
+  fades on Close, or a Lua error. Result:
+- **FADE-3. A double toggle reverses (FF-2).** Set *Fade-in duration (s)* to 1. Bind **Show window**
+  (General > Keybindings) and press it twice quickly → the first press starts the fade-in, the second
+  closes the popup at once part-way through; a third press fades it in again from nothing and it ends
+  at full opacity. The launcher menu's **Show window** does the same. **Fail:** a second press that
+  leaves the popup up, a popup stuck half-faded, or a Lua error. Result:
+- **FADE-4. 0 s is instant (FF-2).** Set *Fade-in duration (s)* to 0 → `/wg test` → the popup appears
+  at once. Set *Fade-out duration (s)* to 0, `/wg debug`, then close the console → it closes at once.
+  **Fail:** any fade at 0 s. Result:
+- **FADE-5. The setting off (FF-2).** Untick *Fade windows and displays* → `/wg test` → the popup
+  appears at once; `/wg debug` opens the console at once and its close button hides it at once.
+  **Fail:** any fade with the setting off. Result:
+- **FADE-6. The opacity it fades to (FF-2).** Set *Master opacity* to 0.5 → `/wg test` → the popup
+  fades in and settles at half opacity, never flashing to full first. Close it, set *Fade-in duration
+  (s)* to 1, `/wg test`, and drag *Master opacity* to 0.8 while it fades → it ends at 0.8. **Fail:**
+  a popup that ends at full opacity, a jump in its opacity, or a Lua error. Result:
+- **FADE-7. A close in combat mid-fade (FF-2).** Set *Fade-in duration (s)* to 1. Beside a training
+  dummy, `/wg test`, and attack the dummy while the popup is still fading in → *Test mode off — combat
+  started*, and the popup vanishes and stays invisible (combat ends its fade-in at once, at the
+  hidden popup's opacity of 0); no `ADDON_ACTION_BLOCKED` naming WhatGroup. Leave combat →
+  it is really hidden (Escape opens the game menu). Also: with a group captured (`/wg show` opens it), close the
+  popup, then in combat `/wg show` → *Popup deferred until combat ends.*, and it fades in when combat ends. **Fail:** a popup that comes
+  back at the fade's end, a blocked-action error, or a Lua error. Result:
+- **FADE-8. The library windows fade out (FF-2, LibKa0s v1.134.0).** `/wg debug` → the console fades
+  in; its close mark → it fades out over about a fifth of a second. Its **Copy** window fades in and
+  out the same way. Press Escape on an open console → it closes at once. Set *Fade-out duration (s)*
+  to 1 → the console's close takes about a second. **Fail:** a window that pops in or out, one that
+  ignores the Window tab, or a Lua error. Result:
+
 ## Library-absent install
 
 Quit the game and rename `Interface/AddOns/WhatGroup/libs/LibKa0s` to `libs/LibKa0s.off` first,
@@ -1573,3 +1626,8 @@ that names `long`, and TEST-10 to the picker the reset re-offers; both pass mark
 Owed from the LibKa0s v1.133.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-13-ISSUE_BATCH/`, M6,
 item RV133-WG, `docs/revendor/2026-12-14-v1.133.0/`): the new DIAG-34, the debug console's minimize
 mark (its two faces declared on the `LibKa0s icons:` line) and its fold to the title bar (LK-139).
+
+Owed from the window fade (Ka0sAddonsCommonTasks `docs/2026-12-15-FADE_AND_FOLDED_MARKER/`, FF-1 and
+FF-2, LibKa0s v1.134.0, `docs/revendor/2026-12-15-v1.134.0/`): the new FADE-1 to FADE-8, the General >
+Window tab, the popup's fade-in and its close at once, and the library windows' fade; and PANEL-2
+and SKIN-2, both amended to the **Window** tab in the strip, their pass marks off.

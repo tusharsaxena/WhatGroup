@@ -187,6 +187,9 @@ Kit.run{
         "test_notify",
         "test_frame",
         "test_frame_visibility",
+        -- The window fade (LibKa0s#98): the General > Window rows, their registration, and the popup
+        -- through the fader (fade in only: it parents the secure teleport button).
+        "test_frame_fade",
         "test_frame_secure",
         "test_frame_layers",
         -- The popup's look on the skin (modules/FrameSkin.lua, WG-02): tokens, live repaint, the

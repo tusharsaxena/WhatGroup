@@ -34,6 +34,11 @@ db.profile = {
     showTeleport  = true,
     showRole      = true,         -- the Role line (WhatGroup#1)
   },
+  window = {                      -- the window fade (General > Window, LibKa0s#98), read by the
+    fade    = true,               -- library's fader through W.RegisterFade (core/WhatGroup.lua)
+    fadeIn  = 0.2,                -- seconds, 0..1; 0 = no fade
+    fadeOut = 0.2,                -- seconds, 0..1; the popup never fades out (it is protected)
+  },
   skin = {                        -- the skin this addon wears (skinning-§2), core/SkinSetup.lua
     source      = "ka0s",         -- ka0s (a Ka0s skin) | eui (EllesmereUI)
     skin        = NS.DEFAULT_SKIN, -- Skin:DefaultSkin() (skinning-§2): "ka0s", Ka0s Default, on Retail
@@ -116,7 +121,10 @@ otherwise pull against each other:
 - **The Master controls block declares neither**, and that is the third site. `options-ui-§15` makes
   it `LibKa0s-Options-1.0`'s canonical row set, composed by `Helpers.MasterControls` in
   `settings/Panel.lua`; the composer is handed a `defaults` table built out of `NS.C`, so the values
-  are still this addon's and still written down in exactly one place.
+  are still this addon's and still written down in exactly one place. The **Window** tab's three
+  fade rows are the same kind: `Helpers.FadeRows{ base = "window" }` (LibKa0s v1.134.0) emits them in
+  `settings/Panel.lua`, their values are `NS.C.window` (the library's own defaults, on, 0.2 s, 0.2 s),
+  and the paths are new additive profile keys, so no migration step.
 
 `defaults/Profile.lua` loads before `settings/Schema.lua` (the TOC's Defaults section), so the
 reference always resolves. Adding a setting is still **one schema row** — with its value declared in

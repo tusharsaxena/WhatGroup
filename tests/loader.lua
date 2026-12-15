@@ -141,6 +141,9 @@ local LIBKA0S = {
     -- New in LibKa0s v1.132.0: the frame picker (WidgetsFramePick minor 1, W.FramePick and its
     -- helpers). The popup anchors to the screen, not to another frame; nothing here adopts it.
     "libs/LibKa0s/WidgetsFramePick.lua",
+    -- New in LibKa0s v1.134.0: the window fade (WidgetsFade minor 1, LibKa0s#98). The popup shows
+    -- and hides through it (modules/Frame.lua), and the library's own windows fade with it.
+    "libs/LibKa0s/WidgetsFade.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",

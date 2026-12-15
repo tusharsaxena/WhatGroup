@@ -38,6 +38,9 @@ Start here, then read the docs:
   `data-flow.md`, `common-tasks.md`, `smoke-tests.md`, …), registered in `docs/ARCHITECTURE.md` ->
   `## Documentation map`.
 - **`DEPENDENCIES.md`** — the toolchain contract: what to install to build, run, test or release.
+- **The window fade** (LibKa0s#98): every real show and hide of the popup goes through the library's
+  fader (`modules/Frame.lua`'s `fadeShow` / `fadeHide`); a plain `f:Show()` during a fade is invisible
+  to it. The popup is protected, so it fades in only. Detail: `docs/frame.md` -> `## Fade`.
 - **`docs/adoption-declines.md`** — every LibKa0s module or surface this addon declined. A new
   adoption decline is a row there, never a GitHub issue.
 
@@ -49,5 +52,5 @@ the vendor gate against the tag below (`tests/test_vendor_sync.lua`), and
 `docs/validate-seeds.md` -> `## Gate` writes them; no network). Never auto-stage/commit/push
 and never bump the version without an explicit instruction.
 
-Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.133.0 (MIT).
+Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.134.0 (MIT).
 LibKa0s icons: chevron-down, chevron-up, clear, close, confirm, copy, expand, eye, info, lock, minimise, move, reset, settings, unlock, volume-high.

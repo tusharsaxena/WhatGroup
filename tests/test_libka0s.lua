@@ -689,23 +689,29 @@ function()
     -- narrowed to exactly that rather than relaxed to a count that would wave a real half-load
     -- through.
     --
+    -- The Window tab's three fade rows (LibKa0s v1.134.0, O.FadeRows) are the library's to emit
+    -- too, so they join the composed block as legitimately absent; every other row stays, in order.
+    --
     -- red under: settings/Schema.lua calling any Helpers member inside a row literal (the rows
     -- after it vanish), or settings/Panel.lua splicing the composed block anywhere but the head.
     local full    = T.newAddon()
     local without = T.newAddon{ skip = NO_LIBKA0S }
     assertTrue(#full.addon.Settings.Schema > 0, "there is a schema to compare")
 
-    local composed = 0
+    local LIBRARY_GROUPS = { ["Master controls"] = true, Window = true }
+    local composed, windowRows, hand = 0, 0, {}
     for _, row in ipairs(full.addon.Settings.Schema) do
         if row.group == "Master controls" then composed = composed + 1 end
+        if row.group == "Window" then windowRows = windowRows + 1 end
+        if not LIBRARY_GROUPS[row.group] then hand[#hand + 1] = row.path end
     end
     assertTrue(composed > 0, "the composed block is in the full schema")
-    assertEqual(#without.addon.Settings.Schema, #full.addon.Settings.Schema - composed,
-        "exactly the composed block is missing — nothing else")
+    assertEqual(windowRows, 3, "the Window tab's three fade rows are in the full schema")
+    assertEqual(#without.addon.Settings.Schema, #full.addon.Settings.Schema - composed - windowRows,
+        "exactly the composed block and the Window rows are missing — nothing else")
 
     for i = 1, #without.addon.Settings.Schema do
-        assertEqual(without.addon.Settings.Schema[i].path,
-                    full.addon.Settings.Schema[i + composed].path, "row " .. i .. " differs")
+        assertEqual(without.addon.Settings.Schema[i].path, hand[i], "row " .. i .. " differs")
     end
 end)
 

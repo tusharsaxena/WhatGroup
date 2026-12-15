@@ -261,6 +261,32 @@ Settings.StampClosureRows(MASTER_ROWS)
 NS.SchemaRuntime.AddRows(MASTER_ROWS, 1)
 
 -- ---------------------------------------------------------------------------
+-- The Window tab (LibKa0s#98, standard v2.133.0)
+-- ---------------------------------------------------------------------------
+--
+-- The library's three fade rows (O.FadeRows, OptionsAppearance minor 9): *Fade windows and
+-- displays*, *Fade-in duration (s)* and *Fade-out duration (s)*, stored at `window.*` in the profile
+-- (defaults/Profile.lua), the two sliders disabled while the fade is off. The library reads them
+-- live through the registration in core/WhatGroup.lua's OnInitialize, so no onChange.
+--
+-- INSERTED BEFORE THE FIRST APPEARANCE ROW, not appended: RenderTabbedSchema draws one tab per
+-- group in declaration order, and the Window tab goes after the addon's own General tabs and before
+-- Skin and Keybindings (options-ui, standard v2.133.0). So the strip reads Master controls,
+-- Notifications, Window, Skin, Keybindings. The rows keep the library's words untouched, as `desc`,
+-- which the library's widgets read when a row carries no `tooltip` (no host rewrite, XC-04); the
+-- popup's fade-in-only rule is in docs/settings-panel.md rather than in a rewritten tooltip. On a
+-- degraded install FadeRows answers {} and nothing is added.
+local WINDOW_ROWS = Helpers.FadeRows{ base = "window", page = "general" }
+for _, row in ipairs(WINDOW_ROWS) do
+    row.section = "window"   -- `/wg list`'s grouping key
+end
+local windowAt
+for i, row in ipairs(NS.SchemaRuntime.AllRows()) do
+    if row.group == "Appearance" then windowAt = i; break end
+end
+NS.SchemaRuntime.AddRows(WINDOW_ROWS, windowAt)
+
+-- ---------------------------------------------------------------------------
 -- The General page
 -- ---------------------------------------------------------------------------
 --

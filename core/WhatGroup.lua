@@ -373,6 +373,18 @@ function WhatGroup:OnInitialize()
         end)
     end
 
+    -- THE FADE'S SETTINGS (LibKa0s#98): the General > Window tab's three keys, `profile.window`,
+    -- handed to LibKa0s-Widgets-1.0's fader under this addon's folder name. A function, read at every
+    -- show and hide, so a settings write or a profile switch needs nothing more. The popup
+    -- (modules/Frame.lua) and the library's own windows (the debug console, its copy window, the
+    -- skin picker) follow it. Without the library there is no fader and nothing to register.
+    local Widgets = LibStub("LibKa0s-Widgets-1.0", true)
+    if Widgets and Widgets.RegisterFade then
+        Widgets.RegisterFade(addonName, function()
+            return self.db and self.db.profile and self.db.profile.window
+        end)
+    end
+
     -- Debug is session-only (NS.State.debug), off on every login. It is
     -- NOT seeded from SavedVariables (WG-12).
 
