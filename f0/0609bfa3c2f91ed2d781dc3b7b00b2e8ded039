@@ -1,0 +1,6 @@
+JOBS verify: PASS_AFTER_FIX (Retail only roster client)
+- JOBS-1 c159f3c is docs-only (docs/testing.md): no test, addon, libs/ or tests/_kit/ change; SUITES untouched; no assertion touched; counts unchanged (1209 + 1 skip, test-cases.md and badge 1209 agree); CRLF intact.
+- Doc claims checked: newAddon/bootAddon/enableAddon exist in tests/run.lua; 54 SUITES entries; test_frame_fade restores W.FadeMode(nil) after a pcall, so on failure too.
+- Nit fixed in JOBS-REV f00609b: the new section said 'the fade mode above' but the fade section is below it.
+- Matrix green: serial, --jobs 2,3,4,5,6,7,8,10,13,16,auto(16) all 1209/0/1; single-suite sweep --shard I/54 for I=1..54 all rc=0, sum 1209 passed + 1 skipped; luacheck 0/0 in 81 files.
+- CLAUDE.md gate line does not carry --jobs auto (testing.md gate does); left as is.
