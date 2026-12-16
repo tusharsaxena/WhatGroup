@@ -162,6 +162,14 @@ bound through `Kit.keybindThroughTab` reaching `GetBindingKey`, a `SetBinding` s
 hands its mock to the kit's driver as `Kit.keybindThroughTab`'s trailing argument (kit revision 68). Capture, conflict
 and sync-debounce cases are the library's and are not repeated here (testing-§8).
 
+`test_testmode` is the popup's test mode and its one-shot preview (preview-mode): the checkbox and the
+verb on one row, every start and end, the two amber strips (test mode's, TS-1 of
+`docs/test-sim/2026-12-09/`, and the one-shot preview's, TS2-1 of `docs/test-sim/2026-12-16/`), each
+with every end that hides it, never both at once, and the title word a load with no Widgets library
+shows instead; the held state words `sparse` and `long`; the sample leader read from the library;
+and (TS2-2) a spy over the activity lookup, every spell reader, every `NS.Compat` member and the
+teleport tooltip proving no sample hands its synthetic activityID 990001 to the client.
+
 Coverage extends past pure logic into the UI and event layers — the popup's
 field rendering and secure-teleport-button states (`test_frame`, with the master controls, the visibility gate's
 combat transition and Escape in combat in `test_frame_visibility`, the window fade (the General >
