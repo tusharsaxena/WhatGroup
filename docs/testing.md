@@ -208,7 +208,7 @@ would trip on.
 WhatGroup needs no helper for this. Its suites build a fresh addon per case through the factories in
 `tests/run.lua` (`newAddon`, `bootAddon`, and `enableAddon`, which runs `OnEnable` as well), so no
 case depends on an earlier suite having stood the addon up. A suite that moves shared state (the
-fade mode above, a skin choice) puts it back itself.
+fade mode below, a skin choice) puts it back itself.
 
 To check one suite alone, run it as its own shard: `lua tests/run.lua --shard I/N`, where N is the
 number of entries in the suite list in `tests/run.lua` and I the suite's place in it. The green
