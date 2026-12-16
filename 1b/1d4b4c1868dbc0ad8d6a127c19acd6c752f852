@@ -1,0 +1,8 @@
+TS2 review (independent, 2026-12-16): PASS
+- Gate re-run on retail (sole roster client): lua tests/run.lua 1209/0/1; --jobs auto 1209/0/1 (16 shards); luacheck 0 warnings / 0 errors.
+- TS2-1 preview strip reaches the live render path (ShowFrame(preview) -> Layout.MarkPreview, after the gate); every end (Close, ESC, /wg show, details link, stand-down, gate hide, test-mode start) hides it; alpha re-show in combat shows it with no protected write; no-Widgets title word covered. Popup has no fold/minimize layout.
+- Falsified: removing MarkPreview from ShowFrame turns all 6 new TS2-1 cases red; reverted.
+- TS2-2 spy case pins 990001 never reaches the client; only spell id read is 1254400 (Retail).
+- No new data/names; builders unchanged and literal. Smoke TEST-19 added blank; POPUP-1/TEST-9 Results blank.
+- test-cases.md matches --list output; README badge 1209/1209 correct. No libs/ or tests/_kit/ edits; all touched files CRLF; largest file 1368 lines (<1500).
+- No defects found; no fix commits.
