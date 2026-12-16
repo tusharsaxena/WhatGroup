@@ -54,7 +54,7 @@ library owns the rest ([module-map.md → Embedded libraries](./module-map.md#em
 | WoW API gotchas (hook discipline, Settings API, lazy panel build) | — | [docs/midnight-quirks.md](./midnight-quirks.md) |
 | Routine recipes (add a setting, add a command, refresh libs) | — | [docs/common-tasks.md](./common-tasks.md) |
 | Verification model (headless harness, mock fidelity, `--list` inventory + badge sync) | `tests/` | [docs/testing.md](./testing.md) |
-| Manual smoke tests, theme-grouped (install and taint, slash, settings panel, profiles, enable and disable, combat, the popup, test mode, teleport, real LFG, launcher, debug console and diagnostics, skins, library-absent install, non-English client) | — | [docs/smoke-tests.md](./smoke-tests.md) |
+| Manual smoke tests, theme-grouped (install and taint, slash, settings panel, profiles, enable and disable, combat, the popup, test mode, teleport, real LFG, launcher, debug console and diagnostics, skins, window fade, library-absent install, non-English client) | — | [docs/smoke-tests.md](./smoke-tests.md) |
 
 ## Settings Schema
 
@@ -65,7 +65,7 @@ in `settings/Schema.lua`; the rest are the **Master controls** block, composed b
 `settings/Panel.lua` and spliced at the head of the array (`options-ui-§15`). Either way the schema
 owns the STRUCTURE and `NS.C` owns the VALUES (savedvariables-§2 / WG-24). The one settings page is
 **tabbed** (`options-ui-§13`): one tab per row `group`, in declaration order — **Master controls**,
-**Notifications**, the library's **Skin** (group `Appearance`, `## Skins`) — then **Keybindings**, detailed in
+**Notifications**, **Window** (the library's three fade rows, spliced in by `settings/Panel.lua`), the library's **Skin** (group `Appearance`, `## Skins`) — then **Keybindings**, detailed in
 [docs/settings-panel.md](./settings-panel.md#the-tab-strip). The table below is the inventory; this
 section carries no row counts, because a count restated in prose goes stale with the next row.
 
@@ -137,7 +137,7 @@ landing page renders exactly what the dispatcher runs.
 |---|---|---|
 | `help` | library | Lists every row |
 | `show` | host | Re-opens the popup for the current group |
-| `test` | host | Toggles test mode (`on\|off` sets it) through the Test mode checkbox's own setter; `test notify` previews synthetic group info through the full notify + frame flow once, without writing `pendingInfo`, ending test mode if it is on |
+| `test` | host | Toggles test mode (`on\|off` sets it) through the Test mode checkbox's own setter; `test sparse` and `test long` turn it on holding the sparse or the long sample; `test notify [sparse\|long]` previews synthetic group info through the full notify + frame flow once, under its own amber preview strip, without writing `pendingInfo`, ending test mode if it is on |
 | `lock` / `unlock` | host | The reserved lock pair (`slash-commands-§8`, the MAY taken by AF-HDR-WG): **aliases** for the Lock frame row, `locked`, written as `/wg set locked true` / `false` through the schema seam the checkbox, the launcher's *Locked* entry (`WhatGroup:SlashToggleLock`, `/wg set locked toggle`) and the popup's header lock mark share. Feature verbs: refused while disabled |
 | `config` | host | Opens the settings panel on its landing page (refused in combat, inside `OpenOptionsPanel`). A bare `/wg` runs it too, and the launcher's left click calls the same `WhatGroup:OpenSettings` |
 | `skin` | host | The reserved skin verb (LibKa0s v1.82.0, ruling D-16): `NS.RunSkinVerb` hands `O.SkinVerb` the first-run spec, so the skin picker shows whatever `skin.pickerSeen` says. A feature verb: refused while disabled; the library refuses it in combat on every call |
@@ -318,7 +318,7 @@ the launcher's `LibDataBroker-1.1` and `LibDBIcon-1.0` (`OptionalDeps`, `launche
   - **Launcher** (the one LibDataBroker object, both registrations and the click dispatch)
   - **Lifecycle** (the stand-down latch and its two named holds)
   - **Tooltip** (`PlaceOr`, `FollowGrowth` and `HideFor` for the teleport spell tooltip; see [tooltips.md](./tooltips.md))
-  - **Widgets** (`W.HeaderButtons` for the popup's title-bar marks, and the lock mark's `SetArt`, in `modules/FrameLayout.lua`; see [frame.md → Title-bar marks](./frame.md#title-bar-marks))
+  - **Widgets** (`W.HeaderButtons` for the popup's title-bar marks, and the lock mark's `SetArt`, in `modules/FrameLayout.lua`; see [frame.md → Title-bar marks](./frame.md#title-bar-marks); `W.TestStrip` for the two amber strips, test mode's and the one-shot preview's, in the same file; and the window fade, `W.RegisterFade` in `core/WhatGroup.lua` and the popup's `W.Fader` / `FadeShow` / `FadeHide` / `FadeShown` in `modules/Frame.lua`, LibKa0s#98; see [frame.md → Fade](./frame.md#fade))
   - **Sim**, for its data alone: `Sim.Sample("retail")` names the sample group's leader (`core/TestPreview.lua`, preview-mode *Sample characters*, LibKa0s#87; the addon keeps no copy of a library name, so a load without the major shows `Unknown`, LibKa0s#104), and no Sim session, seam or panel is built
 
   **Perf is declined** on structural grounds — no hot path, and `suspend` would stop a capture addon capturing ([`LIBKA0S-15`](https://github.com/tusharsaxena/WhatGroup/issues/7)) — and so is **Bus**, because there is no bus ([#21](https://github.com/tusharsaxena/WhatGroup/issues/21)). Every decline, with its revisit trigger, is a row in [adoption-declines.md](./adoption-declines.md). Schema's seam refuses a write to a path with no row, and on a library-absent load `enabled` and `state.testMode` have none; no `writeThrough` list is passed, so there `/wg enable`, `/wg disable` and `/wg test` print the library-absent line instead of writing (`/wg skin` prints the same line by another route: the Options stub's `SkinVerb` returns `nil, "absent"`, and `NS.RunSkinVerb` prints it, never through the Schema seam) — `options-ui-§1` route (b), the owner's ruling on #22, recorded in `## Documented deviations`. The folder is vendored whole regardless, because the other majors sit on `Core` and a hand-picked subset is anti-pattern #48.
@@ -433,4 +433,4 @@ A `WG-NN` or `WG-A-NN` id in a **Why** cell is a deviation an audit filed and re
 
 The `layout-§1` census: every authored `.lua` file this repository tracks that is over the 1500-line cap, with its terminal state. Vendored code (`libs/`, `tests/_kit/`) is out of scope, and this repository has no generated data to carve out.
 
-Nothing is over the cap today. Measured 2026-12-15 with `git ls-files '*.lua' | grep -v '^libs/' | grep -v '^tests/_kit/' | xargs wc -l | sort -n`: the largest authored file is `modules/Frame.lua` at 1363 lines, then `core/WhatGroup.lua` at 1267 and `tests/test_libka0s.lua` at 1141. `tests/test_frame.lua`, 1422 before the split, was split on 2026-09-27 into itself (756), `tests/test_frame_visibility.lua` (616) and `tests/frame_fixture.lua` (85). `tests/_kit/test_layout_cap.lua` holds this census to the tree on every run.
+Nothing is over the cap today. Measured 2026-12-16 with `git ls-files '*.lua' | grep -v '^libs/' | grep -v '^tests/_kit/' | xargs wc -l | sort -n`: the largest authored file is `modules/Frame.lua` at 1368 lines, then `core/WhatGroup.lua` at 1267 and `tests/test_libka0s.lua` at 1141. `tests/test_frame.lua`, 1422 before the split, was split on 2026-09-27 into itself (756), `tests/test_frame_visibility.lua` (616) and `tests/frame_fixture.lua` (85). `tests/_kit/test_layout_cap.lua` holds this census to the tree on every run.

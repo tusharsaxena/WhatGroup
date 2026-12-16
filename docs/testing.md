@@ -10,16 +10,17 @@ fourth is manual.
 
 ## The green gate
 
-All three of these MUST be green before every commit (testing-§4; the root `CLAUDE.md` gate line):
+All of these MUST be green before every commit (testing-§4; the root `CLAUDE.md` gate line):
 
 ```sh
 lua tests/run.lua      # headless suites: PASS/FAIL per case, non-zero exit on any failure
+lua tests/run.lua --jobs auto  # sharded: every suite stands on its own (Retail)
 ~/.claude/dev-copilot/bin/ka0s-bounded luacheck .  # must report 0 warnings / 0 errors (config in .luacheckrc)
 python3 -m unittest discover -s tools/seeds -p 'test_*.py'  # the seed tool's offline cases; no network
 ```
 
 The seed-validation contract ([validate-seeds.md](./validate-seeds.md) → *Gate*) lists the same
-three.
+three, without the sharded run.
 
 ### The harness is the shared kit
 
@@ -71,7 +72,7 @@ write, so only a case naming another skin proves `NS.DEFAULT_SKIN` and
 The suites, in run order: `test_harness`, `test_libka0s`,
 `test_surface_parity`, `test_mediasetup`, `test_envsetup`, `test_util`,
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
-`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`,
+`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
 `test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
 `test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
 `test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Nine more run last and arrive with the
@@ -162,6 +163,17 @@ bound through `Kit.keybindThroughTab` reaching `GetBindingKey`, a `SetBinding` s
 hands its mock to the kit's driver as `Kit.keybindThroughTab`'s trailing argument (kit revision 68). Capture, conflict
 and sync-debounce cases are the library's and are not repeated here (testing-§8).
 
+`test_testmode` is the popup's test mode and its one-shot preview (preview-mode): the checkbox and the
+verb on one row, every start and end, the two amber strips (test mode's, TS-1 of
+`docs/test-sim/2026-12-09/`, and the one-shot preview's, TS2-1 of `docs/test-sim/2026-12-16/`), each
+with every end that hides it, never both at once, and the title word a load with no Widgets library
+shows instead; the held state words `sparse` and `long`; the sample leader read from the library;
+and (TS2-2) a spy over the activity lookup, every spell reader, every `NS.Compat` member and the
+teleport tooltip proving no sample hands its synthetic activityID 990001 to the client.
+`test_real_name` (LibKa0s#138, kit revision 75) runs test mode and the one-shot preview under the
+kit's `Kit.guardRealName` and proves the player's real name never reaches the popup or the join
+notice.
+
 Coverage extends past pure logic into the UI and event layers — the popup's
 field rendering and secure-teleport-button states (`test_frame`, with the master controls, the visibility gate's
 combat transition and Escape in combat in `test_frame_visibility`, the window fade (the General >
@@ -183,6 +195,24 @@ critical in-game one. The headless suites assert the *structural* half of the
 taint contract (nothing protected is created at load; the popup, its
 `UISpecialFrames` entry, the `StaticPopupDialogs` write and every AceGUI widget
 are all built lazily) but only the client can prove the taint itself is gone.
+
+### Suite order and `--jobs`
+
+`lua tests/run.lua --jobs N` (or `--jobs auto`) fans the suites out to N child runs, each with
+`--shard I/N`. Every shard loads every suite file, so what a suite publishes at load time is there,
+but it runs only its own contiguous slice of the suite list. `auto` picks N from the machine, so the
+slice boundaries move from one machine to the next, and **every suite has to stand on its own**: it
+may not lean on state an earlier suite left behind, and it must not leave behind state a later one
+would trip on.
+
+WhatGroup needs no helper for this. Its suites build a fresh addon per case through the factories in
+`tests/run.lua` (`newAddon`, `bootAddon`, and `enableAddon`, which runs `OnEnable` as well), so no
+case depends on an earlier suite having stood the addon up. A suite that moves shared state (the
+fade mode below, a skin choice) puts it back itself.
+
+To check one suite alone, run it as its own shard: `lua tests/run.lua --shard I/N`, where N is the
+number of entries in the suite list in `tests/run.lua` and I the suite's place in it. The green
+gate's `--jobs auto` line is what catches a new order dependency.
 
 ### The fade runs instant headless
 

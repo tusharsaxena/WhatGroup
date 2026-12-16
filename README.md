@@ -5,7 +5,7 @@
 <br>
 ![License](https://img.shields.io/badge/License-MIT-orange)
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
-![Tests](https://img.shields.io/badge/Tests-1202%2F1202_passing-green)
+![Tests](https://img.shields.io/badge/Tests-1209%2F1209_passing-green)
 
 ![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2390/723/whatgroup-showcase-gif.gif)
 
@@ -35,7 +35,7 @@ Retail only. The Premade Group Finder it watches is a Retail feature.
 
 ## Usage
 
-WhatGroup works from the moment it loads, with nothing to switch on, but you won't see anything until you join a group. To preview it, type `/wg test` or tick **Test mode** on the **Master controls** tab: the popup opens with a sample group under an amber strip, and you drag it by the title bar to where you want it. `/wg test sparse` uses a sample with the gaps a real listing can have: no role, no playstyle, no teleport and an unknown instance, and `/wg test long` one with a very long title and instance path, to check how the popup cuts them off. **Lock frame** on the same tab, the padlock in the popup's title bar or `/wg lock` stops it moving (`/wg unlock` frees it), and it never moves during a fight. `/wg test notify`, or the **Test notification** button on the **Notifications** tab, plays the chat line and the popup once; add `sparse` or `long` for those samples.
+WhatGroup works from the moment it loads, with nothing to switch on, but you won't see anything until you join a group. To preview it, type `/wg test` or tick **Test mode** on the **Master controls** tab: the popup opens with a sample group under an amber strip, and you drag it by the title bar to where you want it. `/wg test sparse` uses a sample with the gaps a real listing can have: no role, no playstyle, no teleport and an unknown instance, and `/wg test long` one with a very long title and instance path, to check how the popup cuts them off. **Lock frame** on the same tab, the padlock in the popup's title bar or `/wg lock` stops it moving (`/wg unlock` frees it), and it never moves during a fight. `/wg test notify`, or the **Test notification** button on the **Notifications** tab, plays the chat line and the popup once, with an amber preview strip on the popup; add `sparse` or `long` for those samples.
 
 Joining a group through the Group Finder goes like this.
 
@@ -50,7 +50,7 @@ The minimap button opens Settings on a left-click. Its right-click menu turns th
 
 The popup wears a skin, Ka0s Default to start with. The first time a profile loads, a small window asks you to pick one, and `/wg skin` brings it back any time. Choosing a skin previews it on the popup, with test mode on so there's a sample group to look at; the eye turns test mode off and on, and it goes back as it was when the window closes. **Apply** keeps your choice, and closing without it leaves the skin you had. The window also sets the font, texture and font outline and what the skin leaves alone. The **General** page's **Skin** tab has all of that too, plus EllesmereUI's look when EllesmereUI is installed and a button that gives the same skin to your other Ka0s addons. Each profile keeps its own skin.
 
-The popup fades in when it opens and closes at once, because it holds the teleport button. The debug window and its copy window fade in and out. The **General** page's **Window** tab turns the fade off or sets how long it takes, from 0 to 1 second.
+The popup fades in when it opens and closes at once, because it holds the teleport button. The debug window and its copy window fade in and out, and the skin window fades in. The **General** page's **Window** tab turns the fade off or sets how long it takes, from 0 to 1 second.
 
 Everything else is on the **Ka0s WhatGroup** page in Settings → AddOns, which `/wg` opens, and `/wg help` (or `/whatgroup help`) lists every command.
 

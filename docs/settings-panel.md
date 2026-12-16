@@ -340,7 +340,7 @@ One row per settings subcategory page (documentation-§3, options-ui-§5). WhatG
 
 | Page | Covers |
 |---|---|
-| **General** | Every setting WhatGroup has, on three schema tabs, the library's **Skin** tab ([The Skin tab](#the-skin-tab)) and **Keybindings**, last ([The Keybindings tab](#the-keybindings-tab)): **Master controls** (enable, visibility, scale, opacity, lock, debug console, minimap button, test mode, and the reset buttons) and **Notifications** (the join flow: when it fires, which lines the chat summary prints, whether the group info popup opens by itself and its size, plus the Test notification button), **Window** (the window fade, LibKa0s#98), and **Skin** (the skin this addon wears, its Scope, its font and texture overrides, and the copy to other Ka0s addons). |
+| **General** | Every setting WhatGroup has, on three schema tabs, the library's **Skin** tab ([The Skin tab](#the-skin-tab)) and **Keybindings**, last ([The Keybindings tab](#the-keybindings-tab)): **Master controls** (enable, visibility, scale, opacity, lock, debug console, minimap button, test mode, and the reset buttons), **Notifications** (the join flow: when it fires, which lines the chat summary prints, whether the group info popup opens by itself and its size, plus the Test notification button) and **Window** (the window fade, LibKa0s#98), then **Skin** (the skin this addon wears, its Scope, its font and texture overrides, and the copy to other Ka0s addons). |
 | **Profiles** | AceDBOptions' profile controls: choose, create, copy, reset and delete a profile, and pick a per-character, per-class, per-realm or per-faction one. No schema rows and no tabs ([profiles.md](./profiles.md)) |
 
 ## The tab strip
@@ -414,7 +414,7 @@ The seven are also **dimmed while *Print to chat* is off** (options-ui-§22): ea
 Rendered panel layout:
 
 ```
-[ Master controls ] [ Notifications ] [ Skin ] [ Keybindings ]   <- the tab strip, in the chrome band
+[ Master controls ] [ Notifications ] [ Window ] [ Skin ] [ Keybindings ]   <- the tab strip, in the chrome band
 
 --- Master controls ---                      composed; options-ui-§15's canonical order
 [Enable WhatGroup]    | [General visibility]
@@ -435,6 +435,11 @@ Rendered panel layout:
 [Open on join]
 [Width (px)]          | [Height (px)]
   <Test notification button (160 px, left-aligned, afterGroup["Notifications"])>
+
+--- Window ---                               the library's three fade rows (Helpers.FadeRows), spliced before Skin
+[Fade windows and displays]
+[Fade-in duration (s)]                       grayed while the fade is off
+[Fade-out duration (s)]                      grayed while the fade is off
 
 --- Skin ---                                 the library's host tab (skinning-§3), key Appearance
 -- Skin source --  -- Look --  -- Font and texture --  -- Scope --  <Copy to every Ka0s addon…>

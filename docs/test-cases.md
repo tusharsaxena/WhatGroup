@@ -912,7 +912,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (43)
+### test_testmode.lua (50)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -933,6 +933,12 @@ Total.
 - testmode: the strip's right-click ends test mode and unticks the box
 - testmode: the strip is built on test mode's first start, not with the popup (AT-SF-1)
 - testmode: a load with no Widgets library marks test mode in the title
+- testmode: the one-shot preview wears the amber strip naming the preview, and every end hides it
+- testmode: the preview strip comes back with an alpha re-show in combat, no protected write
+- testmode: a test-mode start over a preview swaps the strips, never both
+- testmode: the preview strip is built on the first preview, never by test mode or a real show
+- testmode: the preview strip's right-click ends the preview
+- testmode: a one-shot preview on a load with no Widgets library marks the title
 - testmode: a start in combat from the checkbox is refused by the library's lock, box unticked
 - testmode: combat starting ends it, says so once, and unticks the box
 - testmode: combat with test mode off prints nothing about it
@@ -953,6 +959,7 @@ Total.
 - testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable
 - testmode: /wg test long holds the long sample, the longest title and instance path
 - testmode: /wg test notify long prints the long summary
+- testmode: no sample hands its synthetic activityID to the client
 - testmode: the sample capture is a fresh table each time
 - testmode: the sample leader is the shared set's tank, on a fictional realm (LibKa0s#87)
 - testmode: without the Sim major the sample leader is Unknown, never a copied name (LibKa0s#104)
@@ -1405,7 +1412,7 @@ Total.
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 43 |
+| test_testmode.lua | 50 |
 | test_real_name.lua | 4 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
@@ -1432,4 +1439,4 @@ Total.
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | Skipped | 1 |
-| **Total** | **1202** |
+| **Total** | **1209** |

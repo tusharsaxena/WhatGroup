@@ -12,6 +12,8 @@ local _, NS = ...
 --   MarkTest(on)         the title's test-mode word, for a load with no Widgets library and so no
 --                        test strip (preview-mode, *One marker per mode on screen*); repaints the
 --                        title. modules/FrameLayout.lua's MarkTest calls it only when no strip exists.
+--   MarkPreview(on)      the same for the one-shot preview's word (TS2-1 of docs/test-sim/2026-12-16/),
+--                        called by FrameLayout.MarkPreview only when no preview strip exists.
 --   Label(fs)            a field label in `wg.label`, in the body font.
 --   Value(fs, text, dim) a field value: the text, in `text.highlight`, or with `dim` in
 --                        `wg.placeholder` (the "No data" and em-dash placeholders).
@@ -67,6 +69,7 @@ NS.FrameSkin = FrameSkin
 local parts
 local anchored = {}   -- the x, y last applied, so a switch that moved nothing queues nothing
 local testWord = false   -- MarkTest's flag: the title carries the test-mode word
+local previewWord = false   -- MarkPreview's flag: the title carries the preview word
 local painted = {}    -- [fs] = the token a value string last took (FrameSkin.Value)
 
 function FrameSkin.Title(fs)
@@ -74,11 +77,17 @@ function FrameSkin.Title(fs)
     -- degraded facade answers too. Read at call time: a cached escape would keep the old skin.
     local text = NS.Skin.Escape("wg.brand", L["WhatGroup"]) .. " — " .. L["Group Info"]
     if testWord then text = text .. " — " .. L["Test mode"] end
+    if previewWord then text = text .. " — " .. L["Preview"] end
     fs:SetText(text)
 end
 
 function FrameSkin.MarkTest(on)
     testWord = on and true or false
+    if parts then FrameSkin.Title(parts.title) end
+end
+
+function FrameSkin.MarkPreview(on)
+    previewWord = on and true or false
     if parts then FrameSkin.Title(parts.title) end
 end
 

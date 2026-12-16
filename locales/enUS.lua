@@ -182,6 +182,13 @@ L["cannot start test mode during combat"] = "cannot start test mode during comba
 L["TEST MODE: sample group info, not a real group."] = "TEST MODE: sample group info, not a real group."
 L["End test mode"] = "End test mode"
 L["Test mode"] = "Test mode"
+-- The one-shot preview's marker (modules/FrameLayout.lua, TS2-1 of docs/test-sim/2026-12-16/):
+-- `/wg test notify` and the Test notification button's strip line, its right-click row, and the
+-- title word a load with no Widgets library shows instead.
+L["PREVIEW: sample group info from a test notification, not a real group."] =
+    "PREVIEW: sample group info from a test notification, not a real group."
+L["End preview"] = "End preview"
+L["Preview"] = "Preview"
 -- `/wg test sparse` (settings/Slash.lua, TS-2): the held state word's one line.
 L["Test mode holds the sparse sample: the rows a capture can leave empty."] =
     "Test mode holds the sparse sample: the rows a capture can leave empty."

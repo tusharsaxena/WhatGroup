@@ -1026,6 +1026,7 @@ end
 function endPreview()
     if not previewInfo or NS.State.testMode then return end
     previewInfo = nil
+    Layout.MarkPreview(f, false)   -- its strip comes down with it (TS2-1)
     if fields and not InCombatLockdown() then PopulateFields() end
     NS.Debug("Test", "one-shot preview ended")
 end
@@ -1087,6 +1088,8 @@ local function startTestMode()
         return false
     end
     NS.State.testMode = true
+    -- A one-shot preview on screen hands the popup over: its strip comes down, one marker per mode.
+    if previewInfo then Layout.MarkPreview(f, false) end
     previewInfo = WhatGroup:SampleInfo(testSample)
     preparePopup()
     Layout.MarkTest(f, true)   -- the amber strip under the title bar (modules/FrameLayout.lua)
@@ -1232,6 +1235,8 @@ function WhatGroup:ShowFrame(preview)
     previewInfo = preview
     preparePopup()
     if not visibilityAllows() then return declineShow(preview) end
+    -- The one-shot preview wears its own strip (TS2-1); endPreview takes it down.
+    if preview then Layout.MarkPreview(f, true) end
     showPopup()
 end
 
