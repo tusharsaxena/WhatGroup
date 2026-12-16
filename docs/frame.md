@@ -192,7 +192,7 @@ tab's (`profile.window`), handed to the library by `W.RegisterFade` in `OnInitia
   so it agrees with `IsShown()`, but the launcher toggle and the key binding read it the way the fader
   asks of every host. A second press mid-fade-in closes the popup at once; a third fades it in afresh.
 - **Not faded:** the ESC proxy (`WhatGroupFrameEscape`, an invisible stand-in with no art), the test
-  strip, the teleport note and every region inside the popup (parts of the window, plan call C8), and
+  and preview strips, the teleport note and every region inside the popup (parts of the window, plan call C8), and
   the key binding's hidden button. With no library, `fadeShow` / `fadeHide` are the plain calls.
 - **No folded mode word** (plan call C6): the popup has no `W.Fold` (carved out as a popup, ruling D7 of
   the 2026-12-13 minimize rollout), so there is no folded title-bar marker to replace.

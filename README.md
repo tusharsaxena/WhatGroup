@@ -50,7 +50,7 @@ The minimap button opens Settings on a left-click. Its right-click menu turns th
 
 The popup wears a skin, Ka0s Default to start with. The first time a profile loads, a small window asks you to pick one, and `/wg skin` brings it back any time. Choosing a skin previews it on the popup, with test mode on so there's a sample group to look at; the eye turns test mode off and on, and it goes back as it was when the window closes. **Apply** keeps your choice, and closing without it leaves the skin you had. The window also sets the font, texture and font outline and what the skin leaves alone. The **General** page's **Skin** tab has all of that too, plus EllesmereUI's look when EllesmereUI is installed and a button that gives the same skin to your other Ka0s addons. Each profile keeps its own skin.
 
-The popup fades in when it opens and closes at once, because it holds the teleport button. The debug window and its copy window fade in and out. The **General** page's **Window** tab turns the fade off or sets how long it takes, from 0 to 1 second.
+The popup fades in when it opens and closes at once, because it holds the teleport button. The debug window and its copy window fade in and out, and the skin window fades in. The **General** page's **Window** tab turns the fade off or sets how long it takes, from 0 to 1 second.
 
 Everything else is on the **Ka0s WhatGroup** page in Settings → AddOns, which `/wg` opens, and `/wg help` (or `/whatgroup help`) lists every command.
 
