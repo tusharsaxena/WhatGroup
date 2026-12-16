@@ -10,16 +10,17 @@ fourth is manual.
 
 ## The green gate
 
-All three of these MUST be green before every commit (testing-§4; the root `CLAUDE.md` gate line):
+All of these MUST be green before every commit (testing-§4; the root `CLAUDE.md` gate line):
 
 ```sh
 lua tests/run.lua      # headless suites: PASS/FAIL per case, non-zero exit on any failure
+lua tests/run.lua --jobs auto  # sharded: every suite stands on its own (Retail)
 ~/.claude/dev-copilot/bin/ka0s-bounded luacheck .  # must report 0 warnings / 0 errors (config in .luacheckrc)
 python3 -m unittest discover -s tools/seeds -p 'test_*.py'  # the seed tool's offline cases; no network
 ```
 
 The seed-validation contract ([validate-seeds.md](./validate-seeds.md) → *Gate*) lists the same
-three.
+three, without the sharded run.
 
 ### The harness is the shared kit
 
@@ -194,6 +195,24 @@ critical in-game one. The headless suites assert the *structural* half of the
 taint contract (nothing protected is created at load; the popup, its
 `UISpecialFrames` entry, the `StaticPopupDialogs` write and every AceGUI widget
 are all built lazily) but only the client can prove the taint itself is gone.
+
+### Suite order and `--jobs`
+
+`lua tests/run.lua --jobs N` (or `--jobs auto`) fans the suites out to N child runs, each with
+`--shard I/N`. Every shard loads every suite file, so what a suite publishes at load time is there,
+but it runs only its own contiguous slice of the suite list. `auto` picks N from the machine, so the
+slice boundaries move from one machine to the next, and **every suite has to stand on its own**: it
+may not lean on state an earlier suite left behind, and it must not leave behind state a later one
+would trip on.
+
+WhatGroup needs no helper for this. Its suites build a fresh addon per case through the factories in
+`tests/run.lua` (`newAddon`, `bootAddon`, and `enableAddon`, which runs `OnEnable` as well), so no
+case depends on an earlier suite having stood the addon up. A suite that moves shared state (the
+fade mode above, a skin choice) puts it back itself.
+
+To check one suite alone, run it as its own shard: `lua tests/run.lua --shard I/N`, where N is the
+number of entries in the suite list in `tests/run.lua` and I the suite's place in it. The green
+gate's `--jobs auto` line is what catches a new order dependency.
 
 ### The fade runs instant headless
 
