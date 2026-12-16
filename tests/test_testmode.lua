@@ -933,6 +933,70 @@ test("testmode: /wg test notify long prints the long summary", function()
     assertEqual(groupText(mock), NS.addon:SampleInfo("long").title, "the popup previews it too")
 end)
 
+-- The samples' synthetic activityID (preview-mode's invented-id rule, v2.129.0; TS2-2 of
+-- docs/test-sim/2026-12-16/): 990001 names no activity on any client, so nothing may hand it to
+-- the client. Every client read a sample can reach is spied: the activity lookup, every C_Spell and
+-- spellbook reader, every NS.Compat member, and the teleport tooltip's SetSpellByID.
+local SYNTHETIC_ACTIVITY = 990001
+local SAMPLE_PORT = 1254400   -- Path of the Windrunners, the default and long samples' teleport
+
+local function spyClientReads(NS, env, mock)
+    local calls = {}
+    local function wrap(tbl, key, label)
+        local fn = tbl and rawget(tbl, key)
+        if type(fn) ~= "function" then return end
+        rawset(tbl, key, function(...)
+            local args = { ... }
+            -- A method call's first argument is its table; record the one after it.
+            local first = (args[1] == tbl) and args[2] or args[1]
+            calls[#calls + 1] = { label = label, arg = first }
+            return fn(...)
+        end)
+    end
+    for _, root in ipairs({ env, mock }) do
+        wrap(root.C_LFGList, "GetActivityInfoTable", "C_LFGList.GetActivityInfoTable")
+        for k in pairs(root.C_Spell or {}) do wrap(root.C_Spell, k, "C_Spell." .. k) end
+        wrap(root.C_SpellBook, "IsSpellKnown", "C_SpellBook.IsSpellKnown")
+        wrap(root, "IsSpellKnown", "IsSpellKnown")
+        wrap(root.GameTooltip, "SetSpellByID", "GameTooltip:SetSpellByID")
+    end
+    for k, v in pairs(NS.Compat) do
+        if type(v) == "function" then wrap(NS.Compat, k, "Compat." .. k) end
+    end
+    return calls
+end
+
+test("testmode: no sample hands its synthetic activityID to the client", function()
+    -- red under: a sample read routed through Compat.GetActivityInfoTable(info.activityID)
+    -- (falsified once by that mutation in core/TestPreview.lua's SampleInfo, then reverted).
+    for _, variant in ipairs({ "", "sparse", "long" }) do
+        local NS, env, mock = T.enableAddon()
+        mock.spellNames[SAMPLE_PORT] = "Path of the Windrunners"
+        mock.knownSpells[SAMPLE_PORT] = true
+        local calls = spyClientReads(NS, env, mock)
+        wgTest(NS, variant == "" and "on" or variant)
+        assertTrue(isOn(NS), "test mode holds the " .. (variant == "" and "default" or variant) .. " sample")
+        local btn = teleportButton(mock)
+        if btn and btn:IsShown() and btn:GetScript("OnEnter") then btn.__fire("OnEnter") end
+        wgTest(NS, "off")
+        wgTest(NS, variant == "" and "notify" or ("notify " .. variant))
+        btn = teleportButton(mock)
+        if btn and btn:IsShown() and btn:GetScript("OnEnter") then btn.__fire("OnEnter") end
+        local readPort = false
+        for _, c in ipairs(calls) do
+            assertFalse(c.arg == SYNTHETIC_ACTIVITY,
+                c.label .. " was handed the synthetic activityID (" .. variant .. ")")
+            if c.label:find("Spell", 1, true) and type(c.arg) == "number" then
+                assertEqual(c.arg, SAMPLE_PORT, c.label .. " read a spell id other than the sample's port")
+                readPort = true
+            end
+        end
+        if variant ~= "sparse" then
+            assertTrue(readPort, "the spies saw the sample's teleport read (" .. variant .. ")")
+        end
+    end
+end)
+
 test("testmode: the sample capture is a fresh table each time", function()
     -- Test mode and /wg test both draw on it; neither may hand the other a table it then mutates.
     local NS = T.newAddon()

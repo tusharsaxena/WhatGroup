@@ -39,6 +39,6 @@ state of a feature unchanged since `2.0.0-release`).
 
 | ID | Status | Commit |
 |---|---|---|
-| TS2-1 | Done: `f.previewStrip` + title word, 6 cases, TEST-19, POPUP-1/TEST-9 amended; Retail 1208/0/1, luacheck 0/0, perf api/iter unchanged | this commit (`TS2-1:`) |
-| TS2-2 | Not started | |
+| TS2-1 | Done: `f.previewStrip` + title word, 6 cases, TEST-19, POPUP-1/TEST-9 amended; Retail 1208/0/1, luacheck 0/0, perf api/iter unchanged | `def317e` |
+| TS2-2 | Done: 1 case, falsified by a `Compat.GetActivityInfoTable(990001)` read in `SampleInfo` (red), reverted; Retail 1209/0/1, luacheck 0/0 | this commit (`TS2-2:`) |
 | TS2-3 | Not started | |
