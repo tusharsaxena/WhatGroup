@@ -21,7 +21,7 @@ number out of use rather than handing it to a new one.
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-16 | [Combat](#combat) | Reset popup and Settings registration in combat, the reset refused when accepted in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
-| TEST-1 – TEST-18 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client, the long sample cut off at the popup's edge, no real character name |
+| TEST-1 – TEST-19 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client, the long sample cut off at the popup's edge, no real character name, the one-shot preview's strip |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
@@ -431,7 +431,9 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   Instance, Type, Leader, Role, Playstyle, Teleport); the teleport icon is at full alpha
   when the spell is learned and ready, desaturated at 50% otherwise. (Amended by AD-87-WG,
   2026-11-18: the Leader row is the shared sample tank, `Mockshield-Mockrealm`, where it read
-  `Testadin-Silvermoon`; the 2026-10-10 pass mark came off.) Result:
+  `Testadin-Silvermoon`; the 2026-10-10 pass mark came off.) The popup wears the amber preview strip
+  under its title bar (TEST-19), and the title has no mode word. (Amended by TS2-1 of
+  `docs/test-sim/2026-12-16/`.) Result:
 - **POPUP-2. `/wg show` reopens.** Close the popup, `/wg show` → the same popup with the same data.
   Result: pass (owner-marked 2026-10-10)
 - **POPUP-3. The test link.** Click `[Click here to view details]` in POPUP-1's summary → the popup
@@ -546,7 +548,9 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **TEST-8. Not in combat.** In combat, `/wg test` → one gray `cannot start test mode during
   combat`, no popup, box unticked. Result: pass (owner-marked 2026-10-10)
 - **TEST-9. `/wg test notify` takes over.** Tick it, then `/wg test notify` → the box unticks and
-  the one-shot flow runs: the chat summary, then the popup showing that capture. Result: pass (owner-marked 2026-10-10)
+  the one-shot flow runs: the chat summary, then the popup showing that capture, the test strip
+  replaced by the preview strip (TEST-19), never both. (Amended by TS2-1 of
+  `docs/test-sim/2026-12-16/`; the 2026-10-10 pass mark came off.) Result:
 - **TEST-10. Resets and reloads end it.** Close the skin picker if it is up, tick *Test mode*,
   `/wg resetall` → **Yes** → your test mode ends, and the skin picker the reset re-offers opens with
   its own preview over the popup (SKIN-45). Close the picker → test mode is off. Tick it, `/reload` →
@@ -596,6 +600,17 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   realm you know, `/wg test`, `/wg test sparse`, `/wg test long` and `/wg test notify` → neither the
   popup nor the chat summary shows your character's name or realm anywhere; the leader reads
   `Mockshield-Mockrealm`. Result: pass (owner-marked 2026-12-16)
+- **TEST-19. The one-shot preview's strip (TS2-1, preview-mode).** Out of a group with test mode off,
+  `/wg test notify` → an amber strip reading
+  `PREVIEW: sample group info from a test notification, not a real group.` spans the popup directly
+  under its title bar, the rows sit below it with the teleport icon beside its `Teleport:` label, and
+  the title reads `WhatGroup — Group Info` with no mode word. Right-click the strip → a menu with
+  **End preview**; click it → the popup closes, and `/wg show` then opens the real capture (or says
+  there is none) with no strip. Repeat with the **Test notification** button, `/wg test notify sparse`
+  and `/wg test notify long`: each wears the same strip. Close it with **Close**, then with **ESC**:
+  the strip goes each time. With a preview up, tick *Test mode* → the preview strip is replaced by the
+  `TEST MODE` strip, never both; `/wg test notify` then swaps them back. No `ADDON_ACTION_BLOCKED` at
+  any step. Result:
 
 ## The teleport button
 
@@ -1631,3 +1646,7 @@ Owed from the window fade (Ka0sAddonsCommonTasks `docs/2026-12-15-FADE_AND_FOLDE
 FF-2, LibKa0s v1.134.0, `docs/revendor/2026-12-15-v1.134.0/`): the new FADE-1 to FADE-8, the General >
 Window tab, the popup's fade-in and its close at once, and the library windows' fade; and PANEL-2
 and SKIN-2, both amended to the **Window** tab in the strip, their pass marks off.
+
+Owed from the 2026-12-16 test/sim re-look (`docs/test-sim/2026-12-16/`, TS2-1): the new TEST-19, the
+one-shot preview's amber strip (preview-mode, *A preview that is not the test mode wears the test
+strip*); and POPUP-1 and TEST-9, both amended to that strip, TEST-9's pass mark off.

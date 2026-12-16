@@ -13,7 +13,8 @@ local addonName, NS = ...
 -- makes mouse-dead, `fields`, the table PopulateFields and the teleport configure write to, and
 -- `marks`, the title bar's header marks (lock, settings, close), the rest of that mouse-dead set.
 -- Test mode's amber strip, `f.testStrip` (buildStrip, below), is built by FrameLayout.MarkTest on
--- test mode's first start, which modules/Frame.lua shows and hides it through.
+-- test mode's first start, and the one-shot preview's, `f.previewStrip`, by FrameLayout.MarkPreview
+-- on the first preview; modules/Frame.lua shows and hides each through its Mark call.
 
 local WhatGroup = NS.addon
 local L         = NS.L
@@ -104,52 +105,79 @@ end
 -- strip:BodyOffset(), its height: placeBody re-hangs `content` off the bar, and the secure teleport
 -- button follows its label through Look.AnchorTeleport, which queues itself to combat end (the
 -- strip comes down at PLAYER_REGEN_DISABLED, when test mode ends). `content` is a plain frame with
--- no secure child, so its own re-anchor is legal in combat. The strip marks the explicit test mode
--- only; the one-shot preview's sample title names the test and ends with the popup. Its right-click
--- runs `endTest`, the same end the checkbox's untick runs. A load with no Widgets library has no
--- strip, so MarkTest puts the mode word in the title instead (*One marker per mode on screen*).
+-- no secure child, so its own re-anchor is legal in combat. Its right-click runs `endTest`, the same
+-- end the checkbox's untick runs. A load with no Widgets library has no strip, so MarkTest puts the
+-- mode word in the title instead (*One marker per mode on screen*).
 --
--- BUILT ON TEST MODE'S FIRST START, not with the popup (AT-SF-1): the library's title dock watches
--- the window's OnShow and OnHide and re-anchors the strip on each, shown or not, so a strip built
--- with the popup charged every show and hide (the combat gate's flips included) three anchor calls
--- in a session that never used test mode (tests/perf.lua, combatGateFlipping).
+-- THE PREVIEW STRIP (preview-mode, *A preview that is not the test mode wears the test strip*,
+-- v2.129.0; TS2-1 of docs/test-sim/2026-12-16/): the one-shot preview (`/wg test notify`, the
+-- panel's Test notification button) puts the sample on this window too, so it wears a second amber
+-- strip, `f.previewStrip`, with its own line and an *End preview* right-click that runs the Close
+-- button's body (dismissPopup), which ends the preview. A second strip rather than one re-labeled,
+-- because the library fixes a strip's end label and onEnd at birth. Only one ever shows: a preview
+-- ends test mode (ShowFrame), and test mode's start takes the strip down (startTestMode). Placed
+-- like the test strip, in combat too: the alpha-only re-show of a soft-hidden popup can show it
+-- there, and it is a plain frame. With no Widgets library MarkPreview puts a title word up instead.
+--
+-- EACH IS BUILT ON ITS MODE'S FIRST USE, not with the popup (AT-SF-1): the library's title dock
+-- watches the window's OnShow and OnHide and re-anchors the strip on each, shown or not, so a strip
+-- built with the popup charged every show and hide (the combat gate's flips included) three anchor
+-- calls in a session that never used the mode (tests/perf.lua, combatGateFlipping).
 local BODY_TOP = -8   -- content's gap under the title bar
+
+local function stripOffset(s) return s and s:BodyOffset() or 0 end
 
 local function placeBody(f)
     local content, bar = rawget(f, "wgContent"), rawget(f, "wgTitleBar")
     if not (content and bar) then return end
-    local s = rawget(f, "testStrip")
-    local offset = s and s:BodyOffset() or 0
+    -- Whichever strip shows; a hidden one answers 0, and both never show at once.
+    local offset = math.max(stripOffset(rawget(f, "testStrip")), stripOffset(rawget(f, "previewStrip")))
     content:ClearAllPoints()
     content:SetPoint("TOPLEFT",     bar, "BOTTOMLEFT", 14, BODY_TOP - offset)
     content:SetPoint("BOTTOMRIGHT", f,   "BOTTOMRIGHT", -14, 44)
     Look.AnchorTeleport()
 end
 
-local function buildStrip(f)
+-- The two strips: the field on f each is stored at, its line, the f field holding its end, and its
+-- right-click row's label. Both amber (kind "test"): a preview is placeholder data, not a sim.
+local STRIPS = {
+    testStrip    = { text = L["TEST MODE: sample group info, not a real group."],
+                     onEnd = "wgEndTest", endLabel = L["End test mode"] },
+    previewStrip = { text = L["PREVIEW: sample group info from a test notification, not a real group."],
+                     onEnd = "wgEndPreview", endLabel = L["End preview"] },
+}
+
+local function buildStrip(f, key)
     local W = LibStub and LibStub("LibKa0s-Widgets-1.0", true)
     local titleBar = rawget(f, "wgTitleBar")
     if not (W and type(W.TestStrip) == "function" and titleBar) then return nil end
-    f.testStrip = W.TestStrip(f, {
-        kind = "test", text = L["TEST MODE: sample group info, not a real group."],
-        owner = addonName, onEnd = rawget(f, "wgEndTest"), L = { END_TEST = L["End test mode"] },
+    local spec = STRIPS[key]
+    f[key] = W.TestStrip(f, {
+        kind = "test", text = spec.text,
+        owner = addonName, onEnd = rawget(f, spec.onEnd), L = { END_TEST = spec.endLabel },
         dock = "title", titleBar = titleBar, window = f, onOffset = function() placeBody(f) end,
     })
-    return f.testStrip
+    return f[key]
 end
 
---- Show or hide test mode's marker on `f`: the strip, or with no Widgets library the title word.
---- The body is re-placed here as well as on the strip's own show and hide, because a strip on a
---- popup already off screen fires no OnHide.
-function FrameLayout.MarkTest(f, on)
-    local s = f and (rawget(f, "testStrip") or (on and buildStrip(f)))
+-- Show or hide one mode's marker on `f`: its strip, or with no Widgets library `word`, the title
+-- word. The body is re-placed here as well as on the strip's own show and hide, because a strip on
+-- a popup already off screen fires no OnHide.
+local function mark(f, key, on, word)
+    local s = f and (rawget(f, key) or (on and buildStrip(f, key)))
     if s then
         s:SetShown(on and true or false)
         placeBody(f)
     else
-        Look.MarkTest(on)
+        word(on)
     end
 end
+
+--- Show or hide test mode's marker on `f`.
+function FrameLayout.MarkTest(f, on) mark(f, "testStrip", on, Look.MarkTest) end
+
+--- Show or hide the one-shot preview's marker on `f` (TS2-1).
+function FrameLayout.MarkPreview(f, on) mark(f, "previewStrip", on, Look.MarkPreview) end
 
 --- f is the popup, dismissPopup what the Close button runs, endTest what the test strip's
 --- right-click runs.
@@ -209,7 +237,9 @@ function FrameLayout.Build(f, dismissPopup, endTest)
     local content = CreateFrame("Frame", nil, f)
     content:SetPoint("TOPLEFT",     titleBar, "BOTTOMLEFT", 14, BODY_TOP)
     content:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 44)
-    f.wgContent, f.wgTitleBar, f.wgEndTest = content, titleBar, endTest
+    -- What each strip's right-click runs: test mode's own end, and for the preview the Close
+    -- button's body, which ends the preview with the popup (TS2-1).
+    f.wgContent, f.wgTitleBar, f.wgEndTest, f.wgEndPreview = content, titleBar, endTest, dismissPopup
 
     -- Label builder
     local function MakeLabel(parent, anchor, yOffset, labelText, valueText)

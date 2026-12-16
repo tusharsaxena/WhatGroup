@@ -434,6 +434,166 @@ test("testmode: a load with no Widgets library marks test mode in the title", fu
 end)
 
 -- ---------------------------------------------------------------------------
+-- The one-shot preview's marker (preview-mode, *A preview that is not the test mode wears the test
+-- strip*, v2.129.0; anti-pattern #97; TS2-1 of docs/test-sim/2026-12-16/): `/wg test notify` and the
+-- panel's Test notification button put the sample on the popup, a window, so it wears its own amber
+-- strip, `f.previewStrip`, beside test mode's.
+-- ---------------------------------------------------------------------------
+
+local function previewStrip(mock)
+    local f = popup(mock)
+    return f and rawget(f, "previewStrip")
+end
+
+-- Every way a one-shot preview starts: the three notify words and the button's RunTest().
+local PREVIEW_STARTS = {
+    { "notify",        function(NS) wgTest(NS, "notify") end },
+    { "notify sparse", function(NS) wgTest(NS, "notify sparse") end },
+    { "notify long",   function(NS) wgTest(NS, "notify long") end },
+    { "the button",    function(NS) NS.addon:RunTest() end },
+}
+
+-- Every way it ends, each on a fresh addon: the player's two dismissals, the two real shows, the
+-- stand-down and the gate's hide at combat start.
+local PREVIEW_ENDS = {
+    { "Close",     function(_, mock) local b = closeButton(mock); b.__scripts.OnClick(b) end },
+    { "ESC",       function(_, mock) pressEscape(mock) end },
+    { "/wg show",  function(NS)
+        for _, c in ipairs(NS.addon.COMMANDS) do if c[1] == "show" then c[3]("") end end
+    end },
+    { "the details link", function(NS) NS.addon:OnSetItemRef() end },
+    { "the stand-down",   function(NS) NS.addon:OnSlashCommand("disable") end },
+    { "a gate hide", function(NS, mock)
+        NS.addon.db.profile.visibility = "outOfCombat"
+        mock.combat = true
+        mock.__fireEvent("PLAYER_REGEN_DISABLED")
+    end },
+}
+
+local function assertPreviewStrip(NS, env, mock, label)
+    local H = env.LibStub("LibKa0s-Widgets-1.0").TEST_STRIP.HEIGHT
+    local s = previewStrip(mock)
+    assertTrue(s ~= nil and s:IsShown(), "the preview strip shows (" .. label .. ")")
+    assertEqual(s.kind, "test", "the amber flavor (" .. label .. ")")
+    assertEqual(s.text:GetText(),
+        NS.L["PREVIEW: sample group info from a test notification, not a real group."], label)
+    local point, rel, relPoint = s:GetPoint(1)
+    local top, bar = bodyTop(mock)
+    assertEqual(point, "TOPLEFT")
+    assertTrue(rel == bar, "docked to the title bar (" .. label .. ")")
+    assertEqual(relPoint, "BOTTOMLEFT", "directly under it")
+    assertEqual(top, -8 - H, "the body moved down by TEST_STRIP.HEIGHT (" .. label .. ")")
+    local title = popup(mock).title:GetText() or ""
+    assertFalse(title:find(NS.L["Preview"], 1, true) ~= nil or title:find(NS.L["Test mode"], 1, true) ~= nil,
+        "one marker per mode: no title word while the strip shows (" .. label .. ")")
+    local t = testStrip(mock)
+    assertFalse(t ~= nil and t:IsShown(), "never both strips (" .. label .. ")")
+    return s
+end
+
+test("testmode: the one-shot preview wears the amber strip naming the preview, and every end hides it", function()
+    -- red under: the one-shot preview drawing the sample with no strip (before TS2-1).
+    for _, start in ipairs(PREVIEW_STARTS) do
+        local NS, env, mock = T.enableAddon()
+        NS.addon.pendingInfo = pending({ title = "Real Group" })
+        start[2](NS)
+        assertTrue(onScreen(mock), start[1] .. " puts the popup up")
+        assertPreviewStrip(NS, env, mock, start[1])
+    end
+    for _, e in ipairs(PREVIEW_ENDS) do
+        local NS, env, mock = T.enableAddon()
+        NS.addon.pendingInfo = pending({ title = "Real Group" })
+        NS.addon:RunTest()
+        local s = assertPreviewStrip(NS, env, mock, e[1])
+        local blocked = #mock.blocked
+        e[2](NS, mock)
+        assertFalse(s:IsShown(), "the preview strip hides on " .. e[1])
+        assertEqual(bodyTop(mock), -8, "and the body moves back up on " .. e[1])
+        assertEqual(#mock.blocked, blocked, "no protected write on " .. e[1])
+    end
+end)
+
+test("testmode: the preview strip comes back with an alpha re-show in combat, no protected write", function()
+    -- A preview dismissed in a fight is soft-hidden (alpha 0, still shown); a second preview asked
+    -- for in the same fight comes back by alpha alone, and its strip with it.
+    -- red under: ShowFrame putting the preview up without marking it.
+    local NS, env, mock = T.enableAddon()
+    NS.addon:RunTest()
+    mock.combat = true
+    local b = closeButton(mock)
+    b.__scripts.OnClick(b)
+    assertFalse(onScreen(mock), "the dismissal took it off screen")
+    assertFalse(previewStrip(mock):IsShown(), "and the strip down")
+    local blocked = #mock.blocked
+    NS.addon:RunTest()
+    assertTrue(onScreen(mock), "the preview is back by alpha")
+    assertPreviewStrip(NS, env, mock, "alpha re-show")
+    assertEqual(#mock.blocked, blocked, "no protected write")
+end)
+
+test("testmode: a test-mode start over a preview swaps the strips, never both", function()
+    -- red under: startTestMode leaving the preview strip up beside the test strip.
+    local NS, env, mock = openGeneral()
+    NS.addon:RunTest()
+    local p = assertPreviewStrip(NS, env, mock, "before the tick")
+    on(NS)
+    assertFalse(p:IsShown(), "the preview strip comes down")
+    assertTrue(testStrip(mock):IsShown(), "the test strip replaces it")
+    wgTest(NS, "notify")
+    assertFalse(testStrip(mock):IsShown(), "and a preview over test mode swaps them back")
+    assertPreviewStrip(NS, env, mock, "after the swap back")
+end)
+
+test("testmode: the preview strip is built on the first preview, never by test mode or a real show", function()
+    -- red under: the preview strip built with the popup (the dock watch would charge every show and
+    -- hide, tests/perf.lua's combatGateFlipping).
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    NS.addon:ShowFrame()
+    on(NS)
+    wgTest(NS, "off")
+    assertNil(previewStrip(mock), "no preview strip before the first preview")
+    NS.addon:RunTest()
+    assertTrue(previewStrip(mock) ~= nil, "the first preview builds it")
+end)
+
+test("testmode: the preview strip's right-click ends the preview", function()
+    -- red under: a preview strip built with no onEnd (its menu has no row to end the preview).
+    local NS, env, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending({ title = "Real Group" })
+    NS.addon:RunTest()
+    local s = previewStrip(mock)
+    local rows
+    env.LibStub("LibKa0s-Widgets-1.0").ContextMenu = function(_, r) rows = r end
+    assertTrue(s.__scripts.OnMouseUp ~= nil, "the strip takes the right-click")
+    s.__scripts.OnMouseUp(s, "RightButton")
+    assertTrue(rows ~= nil and rows[1] ~= nil, "the right-click opens a menu")
+    assertEqual(rows[1].label, NS.L["End preview"], "its row says what it ends")
+    rows[1].onClick()
+    assertFalse(onScreen(mock), "the popup is put away, the Close button's path")
+    assertFalse(s:IsShown(), "and the strip with it")
+    assertTrue(NS.addon:ToggleFrame(), "the launcher's Show window opens the popup")
+    assertEqual(groupText(mock), "Real Group", "on the real capture: the preview is over")
+    assertFalse(s:IsShown(), "a real show wears no preview strip")
+end)
+
+test("testmode: a one-shot preview on a load with no Widgets library marks the title", function()
+    -- preview-mode, *One marker per mode on screen*. red under: ShowFrame leaving the title as it is.
+    local NS, _, mock = T.enableAddon{ skip = { "libs/LibKa0s/Widgets.lua" } }
+    NS.addon.pendingInfo = pending({ title = "Real Group" })
+    NS.addon:RunTest()
+    assertTrue(onScreen(mock))
+    assertNil(previewStrip(mock), "no strip without the library")
+    local word = NS.L["Preview"]
+    assertTrue((popup(mock).title:GetText() or ""):find(word, 1, true) ~= nil,
+        "the title carries the preview word: " .. tostring(popup(mock).title:GetText()))
+    local b = closeButton(mock)
+    b.__scripts.OnClick(b)
+    NS.addon:ShowFrame()
+    assertFalse((popup(mock).title:GetText() or ""):find(word, 1, true) ~= nil, "and a real show loses it")
+end)
+
+-- ---------------------------------------------------------------------------
 -- Combat
 -- ---------------------------------------------------------------------------
 
