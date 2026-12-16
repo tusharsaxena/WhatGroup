@@ -139,7 +139,7 @@ number out of use rather than handing it to a new one.
   2026-10-24 pass covered three tabs. Amended at the LibKa0s v1.130.0 re-vendor, 2026-12-09: the
   delay leads Notifications unheaded. Amended by FF-2, 2026-12-15, the window fade: the **Window**
   tab between Notifications and Skin, which FADE-1 walks; the 2026-12-10 pass covered four tabs.)
-  Result:
+  Result: pass (owner-marked 2026-12-16)
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
   slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
@@ -534,7 +534,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **TEST-4. The verb.** With the panel open, `/wg test` → the box ticks and the sample opens;
   `/wg test` again → it unticks and closes. `/wg test on` twice leaves it on; `/wg test off` turns
   it off; `/wg test sideways` prints a five-line usage naming `on|off`, `sparse`, `long` and
-  `notify [sparse|long]`. Result:
+  `notify [sparse|long]`. Result: pass (owner-marked 2026-12-16)
 - **TEST-5. It overrides the gates.** *General visibility* → *Never* and **Notifications** → *Open
   on join* off, then tick *Test mode* → the popup opens anyway. Untick and restore both.
   Result: pass (owner-marked 2026-10-10)
@@ -550,7 +550,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **TEST-10. Resets and reloads end it.** Close the skin picker if it is up, tick *Test mode*,
   `/wg resetall` → **Yes** → your test mode ends, and the skin picker the reset re-offers opens with
   its own preview over the popup (SKIN-45). Close the picker → test mode is off. Tick it, `/reload` →
-  unticked afterwards, and `WhatGroupDB` has no `state` table. Result:
+  unticked afterwards, and `WhatGroupDB` has no `state` table. Result: pass (owner-marked 2026-12-16)
 - **TEST-11. A real join during test mode.** Tick it, then join a group through the Group Finder
   → the chat summary prints, the popup keeps the sample, and the box stays ticked. Click the
   summary's details link → the real group's popup replaces the sample and the box unticks. Result: pass (owner-marked 2026-10-10)
@@ -591,11 +591,11 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `...` at the popup's right edge, inside its border; no text runs past the edge or onto a second
   line. Every other value (Type, Leader, Role, Playstyle) still reads in full. `/wg set frame.width
   700` → the same two rows read further, still on one line. `/wg test notify long` prints the whole
-  title and instance path in chat. Restore the width with `/wg set frame.width 420`. Result:
+  title and instance path in chat. Restore the width with `/wg set frame.width 420`. Result: pass (owner-marked 2026-12-16)
 - **TEST-18. Test mode never shows your character (LibKa0s#138).** On a character whose name and
   realm you know, `/wg test`, `/wg test sparse`, `/wg test long` and `/wg test notify` → neither the
   popup nor the chat summary shows your character's name or realm anywhere; the leader reads
-  `Mockshield-Mockrealm`. Result:
+  `Mockshield-Mockrealm`. Result: pass (owner-marked 2026-12-16)
 
 ## The teleport button
 
@@ -944,7 +944,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   close it, `/wg debug` → it reopens folded; `/reload`, `/wg debug` → it opens expanded. Fold and expand
   once in combat → both work. The popup (`/wg test`) still shows lock, settings and close only (carved
   out, D7). **Fail:** a blank square for either mark, a title bar that jumps on the click, a size lost
-  on expand, or a Lua error naming a file under `libs/LibKa0s/`. Result:
+  on expand, or a Lua error naming a file under `libs/LibKa0s/`. Result: pass (owner-marked 2026-12-16)
 
 ## Skins
 
@@ -987,7 +987,7 @@ Default is SKIN-1's list and nothing else.
   Fail: the tab missing, out of place or labeled Appearance, a pick that does not stick, a reload
   prompt on a Ka0s-to-Ka0s pick, a reset button enabled while its half is the skin's own. (Amended by
   FF-2, 2026-12-15: the **Window** tab before Skin; the 2026-10-31 pass read the strip without it.)
-  Result:
+  Result: pass (owner-marked 2026-12-16)
 - **SKIN-3. Each skin, live, on the popup (WG-02).** `/wg test`, then pick each skin in turn on the
   Skin tab: Obsidian, Azeroth, Glass, High Contrast, Ember, WoW Default, WoW Midnight, WoW Forever,
   then Ka0s Default → with **no reload** the popup's body, edge, title band, title (the "WhatGroup"
@@ -1319,7 +1319,7 @@ Default is SKIN-1's list and nothing else.
   and its preview shows the popup in test mode under the amber strip. Chat shows `Test mode on` and
   no `Test mode off` straight after it. Close the picker → test mode ends and the popup goes. Fail:
   `Test mode on` then `Test mode off` at once, a picker with no popup behind it, or a Lua error.
-  Result:
+  Result: pass (owner-marked 2026-12-16)
 
 ## Window fade
 
@@ -1336,38 +1336,38 @@ only. Escape on a library window still closes it at once. Start each check at th
   tick it again → they come back. `/wg get window.fadeIn` → 0.2; `/wg set window.fadeIn 0.5` → the
   slider reads 0.5. **Defaults** puts all three back. Switch to a second profile → it has its own
   three values. **Fail:** a missing row, a slider that stays live with the fade off, or a Lua error.
-  Result:
+  Result: pass (owner-marked 2026-12-16)
 - **FADE-2. The popup fades in and closes at once (FF-2).** `/wg test` → the popup fades in over
   about a fifth of a second rather than appearing at once. **Close** → it is gone at once, with no
   fade-out. `/wg test` again → it fades in again. **Fail:** a popup that pops in, one that lingers or
-  fades on Close, or a Lua error. Result:
+  fades on Close, or a Lua error. Result: pass (owner-marked 2026-12-16)
 - **FADE-3. A double toggle reverses (FF-2).** Set *Fade-in duration (s)* to 1. Bind **Show window**
   (General > Keybindings) and press it twice quickly → the first press starts the fade-in, the second
   closes the popup at once part-way through; a third press fades it in again from nothing and it ends
   at full opacity. The launcher menu's **Show window** does the same. **Fail:** a second press that
-  leaves the popup up, a popup stuck half-faded, or a Lua error. Result:
+  leaves the popup up, a popup stuck half-faded, or a Lua error. Result: pass (owner-marked 2026-12-16)
 - **FADE-4. 0 s is instant (FF-2).** Set *Fade-in duration (s)* to 0 → `/wg test` → the popup appears
   at once. Set *Fade-out duration (s)* to 0, `/wg debug`, then close the console → it closes at once.
-  **Fail:** any fade at 0 s. Result:
+  **Fail:** any fade at 0 s. Result: pass (owner-marked 2026-12-16)
 - **FADE-5. The setting off (FF-2).** Untick *Fade windows and displays* → `/wg test` → the popup
   appears at once; `/wg debug` opens the console at once and its close button hides it at once.
-  **Fail:** any fade with the setting off. Result:
+  **Fail:** any fade with the setting off. Result: pass (owner-marked 2026-12-16)
 - **FADE-6. The opacity it fades to (FF-2).** Set *Master opacity* to 0.5 → `/wg test` → the popup
   fades in and settles at half opacity, never flashing to full first. Close it, set *Fade-in duration
   (s)* to 1, `/wg test`, and drag *Master opacity* to 0.8 while it fades → it ends at 0.8. **Fail:**
-  a popup that ends at full opacity, a jump in its opacity, or a Lua error. Result:
+  a popup that ends at full opacity, a jump in its opacity, or a Lua error. Result: pass (owner-marked 2026-12-16)
 - **FADE-7. A close in combat mid-fade (FF-2).** Set *Fade-in duration (s)* to 1. Beside a training
   dummy, `/wg test`, and attack the dummy while the popup is still fading in → *Test mode off — combat
   started*, and the popup vanishes and stays invisible (combat ends its fade-in at once, at the
   hidden popup's opacity of 0); no `ADDON_ACTION_BLOCKED` naming WhatGroup. Leave combat →
   it is really hidden (Escape opens the game menu). Also: with a group captured (`/wg show` opens it), close the
   popup, then in combat `/wg show` → *Popup deferred until combat ends.*, and it fades in when combat ends. **Fail:** a popup that comes
-  back at the fade's end, a blocked-action error, or a Lua error. Result:
+  back at the fade's end, a blocked-action error, or a Lua error. Result: pass (owner-marked 2026-12-16)
 - **FADE-8. The library windows fade out (FF-2, LibKa0s v1.134.0).** `/wg debug` → the console fades
   in; its close mark → it fades out over about a fifth of a second. Its **Copy** window fades in and
   out the same way. Press Escape on an open console → it closes at once. Set *Fade-out duration (s)*
   to 1 → the console's close takes about a second. **Fail:** a window that pops in or out, one that
-  ignores the Window tab, or a Lua error. Result:
+  ignores the Window tab, or a Lua error. Result: pass (owner-marked 2026-12-16)
 
 ## Library-absent install
 
