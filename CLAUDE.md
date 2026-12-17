@@ -44,7 +44,8 @@ Start here, then read the docs:
 - **`docs/adoption-declines.md`** — every LibKa0s module or surface this addon declined. A new
   adoption decline is a row there, never a GitHub issue.
 
-Green gate before every commit: `lua tests/run.lua`,
+Green gate before every commit: `lua tests/run.lua`, the same with `--jobs auto` (every suite
+stands on its own; `docs/testing.md` -> *Suite order and `--jobs`*),
 `~/.claude/dev-copilot/bin/ka0s-bounded luacheck .` (0/0; the kit bounds the suite on load, and
 `luacheck` loads no kit, so it runs through the bounded runner, testing-§15); the suite includes
 the vendor gate against the tag below (`tests/test_vendor_sync.lua`), and
