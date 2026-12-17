@@ -433,7 +433,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   2026-11-18: the Leader row is the shared sample tank, `Mockshield-Mockrealm`, where it read
   `Testadin-Silvermoon`; the 2026-10-10 pass mark came off.) The popup wears the amber preview strip
   under its title bar (TEST-19), and the title has no mode word. (Amended by TS2-1 of
-  `docs/test-sim/2026-12-16/`.) Result:
+  `docs/test-sim/2026-12-16/`.) Result: pass (owner-marked 2026-12-17)
 - **POPUP-2. `/wg show` reopens.** Close the popup, `/wg show` → the same popup with the same data.
   Result: pass (owner-marked 2026-10-10)
 - **POPUP-3. The test link.** Click `[Click here to view details]` in POPUP-1's summary → the popup
@@ -550,7 +550,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **TEST-9. `/wg test notify` takes over.** Tick it, then `/wg test notify` → the box unticks and
   the one-shot flow runs: the chat summary, then the popup showing that capture, the test strip
   replaced by the preview strip (TEST-19), never both. (Amended by TS2-1 of
-  `docs/test-sim/2026-12-16/`; the 2026-10-10 pass mark came off.) Result:
+  `docs/test-sim/2026-12-16/`; the 2026-10-10 pass mark came off.) Result: pass (owner-marked 2026-12-17)
 - **TEST-10. Resets and reloads end it.** Close the skin picker if it is up, tick *Test mode*,
   `/wg resetall` → **Yes** → your test mode ends, and the skin picker the reset re-offers opens with
   its own preview over the popup (SKIN-45). Close the picker → test mode is off. Tick it, `/reload` →
@@ -610,7 +610,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   and `/wg test notify long`: each wears the same strip. Close it with **Close**, then with **ESC**:
   the strip goes each time. With a preview up, tick *Test mode* → the preview strip is replaced by the
   `TEST MODE` strip, never both; `/wg test notify` then swaps them back. No `ADDON_ACTION_BLOCKED` at
-  any step. Result:
+  any step. Result: pass (owner-marked 2026-12-17)
 
 ## The teleport button
 
