@@ -966,35 +966,49 @@ local function spyClientReads(NS, env, mock)
     return calls
 end
 
+-- Hovers the teleport button when it shows with a tooltip script.
+local function hoverTeleport(mock)
+    local btn = teleportButton(mock)
+    if btn and btn:IsShown() and btn:GetScript("OnEnter") then btn.__fire("OnEnter") end
+end
+
+-- Asserts no spied read got the synthetic activityID and every spell read got the sample's port;
+-- answers whether any spell read was seen.
+local function checkSampleReads(calls, variant)
+    local readPort = false
+    for _, c in ipairs(calls) do
+        assertFalse(c.arg == SYNTHETIC_ACTIVITY,
+            c.label .. " was handed the synthetic activityID (" .. variant .. ")")
+        if c.label:find("Spell", 1, true) and type(c.arg) == "number" then
+            assertEqual(c.arg, SAMPLE_PORT, c.label .. " read a spell id other than the sample's port")
+            readPort = true
+        end
+    end
+    return readPort
+end
+
+-- One sample variant ("" is the default): test mode, then notify, each with the button hovered.
+local function checkSampleVariant(variant)
+    local NS, env, mock = T.enableAddon()
+    mock.spellNames[SAMPLE_PORT] = "Path of the Windrunners"
+    mock.knownSpells[SAMPLE_PORT] = true
+    local calls = spyClientReads(NS, env, mock)
+    wgTest(NS, variant == "" and "on" or variant)
+    assertTrue(isOn(NS), "test mode holds the " .. (variant == "" and "default" or variant) .. " sample")
+    hoverTeleport(mock)
+    wgTest(NS, "off")
+    wgTest(NS, variant == "" and "notify" or ("notify " .. variant))
+    hoverTeleport(mock)
+    local readPort = checkSampleReads(calls, variant)
+    if variant ~= "sparse" then
+        assertTrue(readPort, "the spies saw the sample's teleport read (" .. variant .. ")")
+    end
+end
+
 test("testmode: no sample hands its synthetic activityID to the client", function()
     -- red under: a sample read routed through Compat.GetActivityInfoTable(info.activityID)
     -- (falsified once by that mutation in core/TestPreview.lua's SampleInfo, then reverted).
-    for _, variant in ipairs({ "", "sparse", "long" }) do
-        local NS, env, mock = T.enableAddon()
-        mock.spellNames[SAMPLE_PORT] = "Path of the Windrunners"
-        mock.knownSpells[SAMPLE_PORT] = true
-        local calls = spyClientReads(NS, env, mock)
-        wgTest(NS, variant == "" and "on" or variant)
-        assertTrue(isOn(NS), "test mode holds the " .. (variant == "" and "default" or variant) .. " sample")
-        local btn = teleportButton(mock)
-        if btn and btn:IsShown() and btn:GetScript("OnEnter") then btn.__fire("OnEnter") end
-        wgTest(NS, "off")
-        wgTest(NS, variant == "" and "notify" or ("notify " .. variant))
-        btn = teleportButton(mock)
-        if btn and btn:IsShown() and btn:GetScript("OnEnter") then btn.__fire("OnEnter") end
-        local readPort = false
-        for _, c in ipairs(calls) do
-            assertFalse(c.arg == SYNTHETIC_ACTIVITY,
-                c.label .. " was handed the synthetic activityID (" .. variant .. ")")
-            if c.label:find("Spell", 1, true) and type(c.arg) == "number" then
-                assertEqual(c.arg, SAMPLE_PORT, c.label .. " read a spell id other than the sample's port")
-                readPort = true
-            end
-        end
-        if variant ~= "sparse" then
-            assertTrue(readPort, "the spies saw the sample's teleport read (" .. variant .. ")")
-        end
-    end
+    for _, variant in ipairs({ "", "sparse", "long" }) do checkSampleVariant(variant) end
 end)
 
 test("testmode: the sample capture is a fresh table each time", function()

@@ -65,7 +65,7 @@ local runShow, runTest, runConfig, runDebug, runReset, runResetAll, runEnabled
 ## Help output convention
 
 ```
-[WG] v2.0.0 — slash commands (/whatgroup is an alias for /wg)
+[WG] v2.1.0 — slash commands (/whatgroup is an alias for /wg)
   /wg help — List available commands
   /wg show — Show the group info popup again
 ```
