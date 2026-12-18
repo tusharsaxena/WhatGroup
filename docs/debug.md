@@ -26,7 +26,7 @@ This page covers only what WhatGroup adds on top.
 
 | Command | Effect |
 |---|---|
-| `/wg debug` | Shows or hides the console window, "Ka0s WhatGroup — Debug". The logging flag is unchanged. |
+| `/wg debug` | Shows or hides the console window, "WhatGroup — Debug". The logging flag is unchanged. |
 | `/wg debug on` / `off` | Sets or clears the session-only `NS.State.debug` flag through `NS.DebugLog:SetEnabled`, which confirms on one color-coded chat line. |
 | `/wg debug diagnostics` | Writes the diagnostics report (below). |
 | `/wg debug <anything else>` | Prints the three-line `debug` usage. |
