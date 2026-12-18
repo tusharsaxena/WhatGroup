@@ -809,7 +809,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **DIAG-1. `/wg debug` opens and closes the console.** → a window titled `WhatGroup — Debug`,
   700×344 by default, monospace. Again → it closes. The logging state is untouched: the title-bar toggle still
   reads `Debug: OFF`. (Amended by WT-WG, 2026-12-18: the title reads the plain name, without
-  "Ka0s"; the pass mark is off.) Result:
+  "Ka0s"; the pass mark is off.) Result: pass (owner-marked 2026-12-19)
 - **DIAG-2. `/wg debug on` and `off`.** → each prints `[WG] debug logging ON` / `OFF` with the word
   colored (ON green, OFF red, as on the title-bar toggle) and appends a `[Debug] logging enabled` /
   `disabled` line in the console. `on` also appends one `[Init]` line: `WhatGroup v<ver>, schema
@@ -964,7 +964,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
   — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
   `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
-  category, the launcher label and the Keybindings section still read "Ka0s WhatGroup". Result:
+  category, the launcher label and the Keybindings section still read "Ka0s WhatGroup". Result: pass (owner-marked 2026-12-19)
 
 ## Skins
 
