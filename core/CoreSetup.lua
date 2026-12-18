@@ -37,6 +37,10 @@ local addonName, NS = ...
 -- here because this is the first file of `# Core`, above both readers. Plain text, never the TOC
 -- `## Title` (which may carry color escapes), and never translated.
 NS.BRAND_NAME = "Ka0s WhatGroup"
+-- THE PLAIN NAME: what a window title bar reads, the brand word left off (WT-WG, the owner's ruling
+-- of 2026-12-18). The debug console's title (core/DebugLogSetup.lua) reads it; the brand above stays
+-- on the launcher, the key-binding header, the settings category and the diagnostics markers.
+NS.BRAND_SHORT = "WhatGroup"
 
 NS.LIBKA0S_MISSING = "The LibKa0s library is missing from this installation of " .. NS.BRAND_NAME ..
     " (expected in libs/LibKa0s)"

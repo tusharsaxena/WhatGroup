@@ -41,7 +41,7 @@ Total.
 - debuglog: the console is the library's instance, and the sink is bound bare
 - debuglog: the library is told the FOLDER name, not just the frame name
 - debuglog: the descriptor keeps the frame globals the old console used
-- debuglog: the composed window title is unchanged
+- debuglog: the composed window title is the plain name, without Ka0s
 - debuglog: the flag stays the addon's — the library never keeps a copy
 - debuglog: the [Init] summary is the addon's, reached through the descriptor
 - debuglog: the console's user-visible strings resolve to prose, not to their own keys

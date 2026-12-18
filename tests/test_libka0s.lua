@@ -192,12 +192,15 @@ test("debuglog: the descriptor keeps the frame globals the old console used", fu
     assertTrue(mock.frames["WhatGroupDebugCopyScroll"] ~= nil, "and its scroll frame")
 end)
 
-test("debuglog: the composed window title is unchanged", function()
-    -- The library appends its own " — Debug" to the descriptor's `title`, so this is the byte-level
-    -- check that the two halves still compose to what the hand-written console rendered.
+test("debuglog: the composed window title is the plain name, without Ka0s", function()
+    -- The library appends its own " — Debug" to the descriptor's `title`. A window title bar reads
+    -- the addon's name without the brand word (WT-WG, the owner's ruling of 2026-12-18); the brand
+    -- stays on `brandName`, the diagnostics markers.
+    -- red under: title = "Ka0s WhatGroup" (or NS.BRAND_NAME) in core/DebugLogSetup.lua
     local NS, _, mock = T.newAddon()
     NS.DebugLog:Show()
-    assertEqual(mock.frames["WhatGroupDebugWindow"].titleText, "Ka0s WhatGroup \226\128\148 Debug")
+    assertEqual(NS.BRAND_SHORT, "WhatGroup", "the plain name constant")
+    assertEqual(mock.frames["WhatGroupDebugWindow"].titleText, "WhatGroup \226\128\148 Debug")
 end)
 
 test("debuglog: the flag stays the addon's — the library never keeps a copy", function()

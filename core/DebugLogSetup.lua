@@ -173,8 +173,9 @@ NS.DebugLog = lib:New({
     -- Passed explicitly for that reason rather than left to be inferred from `name`. It reaches the
     -- copy window's close button too.
     addonName = addonName,
-    -- The library appends its own " — Debug", so this is the bare brand.
-    title = "Ka0s WhatGroup",
+    -- The library appends its own " — Debug", so this is the plain name: a window title bar reads
+    -- the addon's name without the brand word (WT-WG); `brandName` below keeps the brand.
+    title = NS.BRAND_SHORT,
     -- The library's own JetBrains Mono, or a Blizzard font if this client cannot fetch it
     -- (debug-logging-§2). NS.FONT_MONO is never nil — it falls back to STANDARD_TEXT_FONT —
     -- which matters because the library validates this field as a string at :New time.

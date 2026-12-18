@@ -21,7 +21,7 @@ prints section by section, its caps and what it never does.
 - `name = addonName` — seeds the frame globals `WhatGroupDebugWindow`,
   `WhatGroupDebugCopyWindow`, `WhatGroupDebugCopyScroll`, the names `/framestack` and any Esc-close
   muscle memory expect.
-- `title = "Ka0s WhatGroup"` — the bare brand; the library appends its own `" — Debug"`.
+- `title = NS.BRAND_SHORT` (`"WhatGroup"`) — the plain name without the brand word (WT-WG); the library appends its own `" — Debug"`.
 - `font = resolveConsoleFont(NS.FONT_MONO)` — `NS.FONT_MONO` is the library payload's JetBrains Mono,
   resolved through `core/MediaSetup.lua`'s `NS.MediaFont` seam. The path is **probed** once at load
   (`CreateFont("WhatGroupFontProbe"):SetFont(path, 10, "")`) and `Fonts\ARIALN.TTF` is passed instead

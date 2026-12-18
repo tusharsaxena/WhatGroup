@@ -25,7 +25,7 @@ number out of use rather than handing it to a new one.
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
-| DIAG-1 – DIAG-34 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar |
+| DIAG-1 – DIAG-34, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar |
 | SKIN-1 – SKIN-45 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
 | FADE-1 – FADE-8 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
@@ -806,9 +806,10 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 
 ## Debug console and diagnostics
 
-- **DIAG-1. `/wg debug` opens and closes the console.** → a window titled `Ka0s WhatGroup — Debug`,
+- **DIAG-1. `/wg debug` opens and closes the console.** → a window titled `WhatGroup — Debug`,
   700×344 by default, monospace. Again → it closes. The logging state is untouched: the title-bar toggle still
-  reads `Debug: OFF`. Result: pass (owner-marked 2026-10-10)
+  reads `Debug: OFF`. (Amended by WT-WG, 2026-12-18: the title reads the plain name, without
+  "Ka0s"; the pass mark is off.) Result: pass (owner-marked 2026-12-19)
 - **DIAG-2. `/wg debug on` and `off`.** → each prints `[WG] debug logging ON` / `OFF` with the word
   colored (ON green, OFF red, as on the title-bar toggle) and appends a `[Debug] logging enabled` /
   `disabled` line in the console. `on` also appends one `[Init]` line: `WhatGroup v<ver>, schema
@@ -960,6 +961,10 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   once in combat → both work. The popup (`/wg test`) still shows lock, settings and close only (carved
   out, D7). **Fail:** a blank square for either mark, a title bar that jumps on the click, a size lost
   on expand, or a Lua error naming a file under `libs/LibKa0s/`. Result: pass (owner-marked 2026-12-16)
+- **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
+  — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
+  `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
+  category, the launcher label and the Keybindings section still read "Ka0s WhatGroup". Result: pass (owner-marked 2026-12-19)
 
 ## Skins
 
@@ -1650,3 +1655,7 @@ and SKIN-2, both amended to the **Window** tab in the strip, their pass marks of
 Owed from the 2026-12-16 test/sim re-look (`docs/test-sim/2026-12-16/`, TS2-1): the new TEST-19, the
 one-shot preview's amber strip (preview-mode, *A preview that is not the test mode wears the test
 strip*); and POPUP-1 and TEST-9, both amended to that strip, TEST-9's pass mark off.
+
+Owed from the window-titles run (Ka0sAddonsCommonTasks `docs/2026-12-18-WINDOW_TITLES/`, WT-WG): the new
+WT-1, the debug console titled with the plain name; and DIAG-1, amended to that title, its pass mark
+off.
