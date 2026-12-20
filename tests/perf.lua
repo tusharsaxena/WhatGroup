@@ -299,7 +299,10 @@ local CEILINGS = {
     combatGateFlipping  = 912 + 24,
     -- Measured 1648.2. Down from the 1745 pin for the same mock fix. The 3712.2 that tripped it on
     -- 2026-10-31 was the skin paint on every repopulate, fixed in modules/FrameSkin.lua's Value.
-    showFrameRepeat     = 1649 + 24,
+    -- Measured 2936.8 (2026-12-20, PL-R-WhatGroup): up from 1648.2 for the popup's open timer
+    -- (D:OpenTimer, four parts and Done per open, LibKa0s-DebugLog-1.0's DebugLogTiming 1), kept
+    -- with logging off by design so /wg diagnostics can list the opens. A rise IS the finding.
+    showFrameRepeat     = 2937 + 24,
     applyScale          = 24,
     applyAlpha          = 24,
 }
@@ -348,12 +351,14 @@ end
 local PB = dofile("tests/_kit/perf_budget.lua")
 
 local CEIL = {
-    popupFirstOpen     = { bytes = 623000, api = 130, frames = 17, widgets = 0 },
-    popupRepaint       = { bytes = 800, api = 11, frames = 0, widgets = 0 },
+    -- Re-pinned 2026-12-20 for the open timer (PL-R-WhatGroup): +7 API calls (the clock and heap
+    -- reads) and about 1.3-1.7 KB a timed open (the timer, its parts, the Done line's fields).
+    popupFirstOpen     = { bytes = 625200, api = 137, frames = 17, widgets = 0 },
+    popupRepaint       = { bytes = 2420, api = 18, frames = 0, widgets = 0 },
     combatGateFlip     = { bytes = 1500, api = 7, frames = 0, widgets = 0 },
     cooldownTickFrame  = { bytes = 900, api = 5, frames = 0, widgets = 0 },
-    testModeStart      = { bytes = 42200, api = 23, frames = 2, widgets = 0 },
-    testNotifyStart    = { bytes = 49200, api = 43, frames = 2, widgets = 0 },
+    testModeStart      = { bytes = 43900, api = 30, frames = 2, widgets = 0 },
+    testNotifyStart    = { bytes = 50900, api = 50, frames = 2, widgets = 0 },
     scaleSliderWrite   = { bytes = 24, api = 2, frames = 0, widgets = 0 },
     generalFirstOpen   = { bytes = 1067300, api = 14, frames = 8, widgets = 23 },
     tabNotifications   = { bytes = 1035800, api = 2, frames = 0, widgets = 38 },
@@ -362,7 +367,9 @@ local CEIL = {
     tabKeybindings     = { bytes = 265400, api = 6, frames = 0, widgets = 9 },
     tabMasterControls  = { bytes = 708600, api = 2, frames = 0, widgets = 21 },
     reportList         = { bytes = 27800, api = 38, frames = 0, widgets = 0, lines = 38 },
-    reportDiagnostics  = { bytes = 515400, api = 139, frames = 17, widgets = 0, lines = 49 },
+    -- Re-pinned 2026-12-20: the timing section's line, and the long-frame watch's one frame (made
+    -- when the report turns logging on, once a session).
+    reportDiagnostics  = { bytes = 525700, api = 141, frames = 18, widgets = 0, lines = 50 },
 }
 
 local bNS, _, bMock = loadAddon({})

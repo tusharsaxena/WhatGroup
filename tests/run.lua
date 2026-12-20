@@ -200,6 +200,8 @@ Kit.run{
         -- Where the popup's own tooltip opens (LibKa0s#92, AD-92-WG): the teleport button's,
         -- beside the popup through LibKa0s-Tooltip-1.0's PlaceBeside, never the cursor.
         "test_frame_tooltip",
+        -- The popup's open timer (performance-§13, PL-R-WhatGroup): one [TIMING] line per open.
+        "test_frame_timing",
         "test_panel",
         -- The skin seam (core/SkinSetup.lua, skinning-§1 to §3): the owner, its tokens, the skin
         -- rows, the Skin tab's place, the profile events and the degraded arm.

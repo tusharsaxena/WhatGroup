@@ -254,3 +254,9 @@ NS.DebugLog = lib:New({
 -- sites already use. Bound BARE rather than wrapped: it is a plain function precisely so
 -- `NS.Debug("Set", "%s = %s", path, value)` keeps working.
 NS.Debug = NS.DebugLog.Debug
+
+-- The long-frame watch (performance-§13, LibKa0s-DebugLog-1.0's DebugLogTiming 1, PL-R-WhatGroup),
+-- asked for once here. The library sets its one OnUpdate only while logging is on, so it costs
+-- nothing per frame with logging off; with it on, a frame over 100 ms writes a [TIMING] long-frame
+-- line naming the last timed work (the popup's open).
+if NS.DebugLog.WatchLongFrames then NS.DebugLog:WatchLongFrames(true) end

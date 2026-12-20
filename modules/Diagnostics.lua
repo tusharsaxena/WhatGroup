@@ -225,5 +225,12 @@ function NS.Diagnostics.Sections()
         { "teleport",     teleport },
         { "popup",        popup },
         { "launcher",     launcher },
+        -- The popup's timed opens (performance-§13, PL-R-WhatGroup): the library's section, one
+        -- line per label with its count, first, last and largest ms. Read at run time; the
+        -- library-absent stub's section writes nothing.
+        { "timing",       function(out)
+            local D = NS.DebugLog
+            if D and D.TimingSection then D.TimingSection(out) end
+        end },
     }
 end
