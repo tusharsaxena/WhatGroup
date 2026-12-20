@@ -367,9 +367,9 @@ local CEIL = {
     tabKeybindings     = { bytes = 265400, api = 6, frames = 0, widgets = 9 },
     tabMasterControls  = { bytes = 708600, api = 2, frames = 0, widgets = 21 },
     reportList         = { bytes = 27800, api = 38, frames = 0, widgets = 0, lines = 38 },
-    -- Re-pinned 2026-12-20: the timing section's line, and the long-frame watch's one frame (made
-    -- when the report turns logging on, once a session).
-    reportDiagnostics  = { bytes = 525700, api = 141, frames = 18, widgets = 0, lines = 50 },
+    -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
+    -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
+    reportDiagnostics  = { bytes = 517500, api = 140, frames = 17, widgets = 0, lines = 50 },
 }
 
 local bNS, _, bMock = loadAddon({})

@@ -255,8 +255,9 @@ NS.DebugLog = lib:New({
 -- `NS.Debug("Set", "%s = %s", path, value)` keeps working.
 NS.Debug = NS.DebugLog.Debug
 
--- The long-frame watch (performance-§13, LibKa0s-DebugLog-1.0's DebugLogTiming 1, PL-R-WhatGroup),
--- asked for once here. The library sets its one OnUpdate only while logging is on, so it costs
--- nothing per frame with logging off; with it on, a frame over 100 ms writes a [TIMING] long-frame
--- line naming the last timed work (the popup's open).
-if NS.DebugLog.WatchLongFrames then NS.DebugLog:WatchLongFrames(true) end
+-- The long-frame watch (LibKa0s-DebugLog-1.0's D:WatchLongFrames, performance-§13) is deliberately
+-- NOT asked for. It is a per-frame OnUpdate while logging is on, popup closed or not, which is the
+-- re-check trigger of this addon's performance-§12 deviation row (docs/ARCHITECTURE.md: repeating
+-- work running with the popup closed). Declined until the owner rules; see docs/performance.md.
+-- The popup's open timer (modules/Frame.lua's preparePopup) and the diagnostics timing section need
+-- no watch.

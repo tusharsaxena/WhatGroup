@@ -82,10 +82,14 @@ test("timing: the diagnostics report carries the timing section", function()
     assertTrue(hit, "the report lists the popup's timed opens")
 end)
 
-test("timing: the long-frame watch is asked for once at setup", function()
+test("timing: the long-frame watch is never armed, even with logging on", function()
+    -- The library's watch is a per-frame OnUpdate while logging is on, which would be repeating
+    -- work with the popup closed: the re-check trigger of this addon's performance-§12 deviation
+    -- row (docs/ARCHITECTURE.md). Declined until the owner rules (docs/performance.md).
+    -- red under: core/DebugLogSetup.lua calling NS.DebugLog:WatchLongFrames(true).
     local NS = T.enableAddon()
     NS.State.debug = false
     NS.DebugLog:SetEnabled(true)
-    assertTrue(NS.DebugLog:__longFrameWatcher() ~= nil, "the watch arms with logging on")
+    assertTrue(NS.DebugLog:__longFrameWatcher() == nil, "no watch frame with logging on")
     NS.DebugLog:SetEnabled(false)
 end)
