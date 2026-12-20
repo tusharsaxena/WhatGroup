@@ -61,10 +61,26 @@ end
 --- modules/Frame.lua makes NONE since its two combat-end replays moved onto a queue the addon's own
 --- AceEvent PLAYER_REGEN_ENABLED handler drains (WHATGROUP-A-08). The survey stays as the regression
 --- guard: a raw registration brought back would be invisible to an AceEvent-only survey.
+---
+--- The library's own SHARED event frames are not this addon's and are skipped by reference: since
+--- LibKa0s v1.137.0 LibKa0s-ForeverDB-1.0's load scheduler makes one frame at file load for every
+--- vendored copy (`__loadFrame`, ForeverDBLoad.lua) that hears PLAYER_ENTERING_WORLD until it first
+--- fires, and LibKa0s-Stepper-1.0's idle queue makes one on its first job (`__idleFrame`). They are
+--- session-wide, outlive any one host's stand-down by design, and no WhatGroup code registers them.
+local function libraryFrames(mock)
+    local skip = {}
+    local fdb = mock.LibStub and mock.LibStub("LibKa0s-ForeverDB-1.0", true)
+    if fdb and fdb.__loadFrame then skip[fdb.__loadFrame] = true end
+    local st = mock.LibStub and mock.LibStub("LibKa0s-Stepper-1.0", true)
+    if st and st.__idleFrame then skip[st.__idleFrame] = true end
+    return skip
+end
+
 local function rawRegs(mock)
     local out = {}
+    local skip = libraryFrames(mock)
     for _, f in ipairs(mock.frames) do
-        for event in pairs(f.__events or {}) do
+        for event in pairs(not skip[f] and f.__events or {}) do
             out[#out + 1] = "frame:" .. event .. "@" .. tostring(f.__name or f.__kind)
         end
     end

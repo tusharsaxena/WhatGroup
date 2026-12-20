@@ -151,6 +151,21 @@ if not lib then
             end
             return n
         end,
+        -- DebugLogDiagnostics minor 18 (LibKa0s v1.137.0): the stepped report's cancel. The
+        -- library-absent report above goes to chat in one go, so nothing is ever left filling:
+        -- a no-op answering 0, as the DebugLog 26.18.2.6.1 document prescribes for a host stub.
+        CancelReport    = function() return 0 end,
+        -- DebugLogTiming minor 1 (LibKa0s v1.137.0): the open timer, the long-frame watch and the
+        -- timing section, owed by every console stub. No library, no clock worth keeping: the timer
+        -- is inert (Mark does nothing, Done writes nothing and answers nil), no count is kept, the
+        -- watch never arms and the section writes nothing.
+        OpenTimer       = function()
+            return { Mark = function() end, Done = function() return nil end }
+        end,
+        TimingNote      = function() end,
+        Timings         = function() return {} end,
+        TimingSection   = function() end,
+        WatchLongFrames = function() end,
         Serialize       = function(_, v)
             return { NS.SafeToString(type(v) == "table" and "<table>" or v) }
         end,

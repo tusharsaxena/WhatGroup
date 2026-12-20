@@ -262,5 +262,8 @@ Kit.run{
         -- Kit revision 68's TOC comment-path gate (LibKa0s v1.123.0): every path a WhatGroup.toc
         -- comment names must resolve.
         { name = "test_toc_paths", dir = "tests/_kit/" },
+        -- Kit revision 78's ForeverDB load gate (performance-§14, LibKa0s v1.137.0): no addon file
+        -- outside libs/ and tests/ loads ForeverDB itself. WhatGroup reads no ForeverDB data.
+        { name = "test_foreverdb_loads", dir = "tests/_kit/" },
     },
 }
