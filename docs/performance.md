@@ -215,12 +215,12 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
 
 | Check | Kind | ms | bytes | api | frames | widgets | lines |
 |---|---|---|---|---|---|---|---|
-| `popupFirstOpen` | open | 1.0-1.5 | 610771 | 127 | 16 | 0 | |
-| `popupRepaint` | repaint | 0.1 | 743 | 10 | 0 | 0 | |
+| `popupFirstOpen` | open | 1.0-1.8 | 612856 | 134 | 16 | 0 | |
+| `popupRepaint` | repaint | 0.1-0.2 | 2367 | 17 | 0 | 0 | |
 | `combatGateFlip` | transition | 0.05 | 1431 | 6 | 0 | 0 | |
 | `cooldownTickFrame` | frame | 0.02 | 811 | 4 | 0 | 0 | |
-| `testModeStart` | transition | 0.2-0.3 | 41361 | 22 | 1 | 0 | |
-| `testNotifyStart` | transition | 0.2-0.5 | 48222 | 42 | 1 | 0 | |
+| `testModeStart` | transition | 0.2-0.7 | 43018 | 29 | 1 | 0 | |
+| `testNotifyStart` | transition | 0.2-0.6 | 49878 | 49 | 1 | 0 | |
 | `scaleSliderWrite` | frame | 0.01 | 0 | 1 | 0 | 0 | |
 | `generalFirstOpen` | open | 1.4-1.6 | 1046300 | 13 | 7 | 22 | |
 | `tabNotifications` | transition | 2.0-2.4 | 1015428 | 1 | 0 | 37 | |
@@ -229,7 +229,7 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
 | `tabKeybindings` | transition | 0.8-1.2 | 260162 | 5 | 0 | 8 | |
 | `tabMasterControls` | transition | 1.5-2.1 | 694663 | 1 | 0 | 20 | |
 | `reportList` | frame | 0.3-0.5 | 27197 | 37 | 0 | 0 | 37 |
-| `reportDiagnostics` | frame | 2.0-3.0 | 505270 | 136 | 16 | 0 | 48 |
+| `reportDiagnostics` | frame | 2.4-3.2 | 507268 | 137 | 16 | 0 | 49 |
 
 - **What is covered.** The popup, the addon's one window: its first open, a full repaint (a capture
   repopulating it), the combat-gate flip (its only transition: it has no tabs, list, filter or
@@ -242,6 +242,55 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
   built on the first start or report only; `frames` is the largest single iteration.
 - **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
   the library's renderer), which the 2% covers.
+- **The open timer's own cost is in the popup rows** (PL-R-WhatGroup, 2026-12-20). Every popup open
+  runs the console's `D:OpenTimer("popup", "open")` (see below), and the counts are kept with logging
+  off, so each open pays its clock and heap reads and its parts whether or not anyone reads them:
+  +7 API calls and about 1.3-1.7 KB an open (`popupFirstOpen` 610771 -> 612856 bytes, 127 -> 134
+  api; `popupRepaint` 743 -> 2367, 10 -> 17; `testModeStart` 41361 -> 43018, 22 -> 29;
+  `testNotifyStart` 48222 -> 49878, 42 -> 49; `showFrameRepeat` 1648.2 -> 2936.8 bytes/iter).
+  `reportDiagnostics` gains the timing section's line (48 -> 49 lines, 505270 -> 507268 bytes).
+  The ceilings were re-pinned with that history in `tests/perf.lua`.
+
+## The open timer and the in-game read (performance-§13)
+
+The mock cannot say what an open costs in the client, so the client says it. `preparePopup`
+(`modules/Frame.lua`) brackets every popup open, from `ShowFrame` (the join notify, the chat link,
+`/wg show`, the key binding, the launcher) or from the test-mode start, with LibKa0s-DebugLog-1.0's
+`D:OpenTimer("popup", "open")` (DebugLogTiming 1, LibKa0s v1.137.0). With `/wg debug on` each open
+writes one `[TIMING]` line: `popup[ (first)]: <ms> ms (build, apply, fill, show) heap <+MB> MB`,
+`(over the 50 ms budget)` past the open budget, and `preview`, `test mode` or `declined` (the
+visibility gate kept it off screen). `/wg diagnostics` lists the session's opens in its `timing`
+section (count, first, last, largest). Smoke: DIAG-35 and DIAG-36 in
+[smoke-tests.md](./smoke-tests.md). The popup has no other heavy transition: the combat-gate flip
+sets alpha and mouse on about five controls and is measured offline (`combatGateFlip`).
+
+**Not adopted: the library's long-frame watch** (`D:WatchLongFrames`). It is one `OnUpdate`, set
+while debug logging is on, that runs every frame whether the popup is open or not. That is repeating
+work with the popup closed, the re-check trigger of this addon's `performance-§12` deviation row
+([ARCHITECTURE.md → Documented deviations](./ARCHITECTURE.md#documented-deviations)), so arming it is
+the owner's call, not a rollout's. Withdrawn in PL-R-WhatGroup and pinned by
+`tests/test_frame_timing.lua`; the sweep above (zero `OnUpdate` handlers) stays true.
+
+## Login, loading screens, combat end and large data (performance-§13, §14)
+
+Checked 2026-12-20 for PL-R-WhatGroup; nothing needed a change.
+
+- **PLAYER_LOGIN (OnEnable).** Registers the feature events, the settings category (library-built
+  pages; Blizzard's Settings must be registered at login) and the launcher. The popup is never
+  built here (built on the first show); the first-run skin picker waits two seconds on an AceTimer
+  (`NS.ScheduleSkinPicker`), and the library holds it in combat.
+- **PLAYER_ENTERING_WORLD.** Not registered.
+- **PLAYER_REGEN_ENABLED.** Drains the combat-end queue, which holds only work the player asked for
+  in the fight (a first popup show the join notify or `/wg show` requested, a teleport configure),
+  then one gate evaluation. Nothing is started unasked.
+- **Login timers over SavedVariables.** None: the profile migrations run synchronously in
+  `OnInitialize` over a small AceDB profile of scalars (0.5 ms offline for the whole login path),
+  and no timer walks SavedVariables, so there is nothing to combat-gate.
+- **Large data: none.** No LoadOnDemand dependency, no ForeverDB or QuestieDB, so no scheduler
+  wish, no `RequestLoad` and no diagnostics load line. `DEPENDENCIES.md` carries the row and
+  `tests/run.lua` declares the kit's `test_foreverdb_loads` suite.
+- **Search boxes: none** (no window search box, no own clear control), so the library's "x" mark has
+  nowhere to go.
 
 ## What this page does not excuse
 

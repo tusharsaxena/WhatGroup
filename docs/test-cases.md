@@ -724,6 +724,15 @@ Total.
 - teleport tooltip: the leave leaves a tooltip another frame owns
 - teleport tooltip: no cursor or corner anchor in the addon's own placing code
 
+### test_frame_timing.lua (6)
+
+- timing: the first popup open writes one [TIMING] line marked (first), with its parts
+- timing: a re-show writes its own line without (first), and the count grows
+- timing: the counts are kept with logging off, and no line is written
+- timing: the test-mode start is timed as a popup open
+- timing: the diagnostics report carries the timing section
+- timing: the long-frame watch is never armed, even with logging on
+
 ### test_panel.lua (69)
 
 - panel: OnEnable registers the parent category and the General subcategory
@@ -1219,7 +1228,7 @@ Total.
 - lint: read_globals grants no removed or unread global
 - lintconfig: no source file carries a bare inline luacheck ignore
 
-### test_doc_structure.lua (9)
+### test_doc_structure.lua (10)
 
 - docs/ARCHITECTURE.md carries the ten sections documentation-§3 names
 - every mandated hub section that has a topic doc has spilled into it
@@ -1230,6 +1239,7 @@ Total.
 - the README's settings table is page-granular, not per-tab
 - every settings tab the README sends a player to exists in the schema
 - docs/smoke-tests.md carries a non-English-client section
+- DEPENDENCIES.md's runtime section declares its large data (performance-§14)
 
 ### test_register.lua (1)
 
@@ -1411,6 +1421,7 @@ Total.
 | test_frame_skin.lua | 27 |
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
+| test_frame_timing.lua | 6 |
 | test_panel.lua | 69 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
@@ -1430,7 +1441,7 @@ Total.
 | test_library_lines.lua | 8 |
 | test_docmap.lua | 1 |
 | test_lintconfig.lua | 6 |
-| test_doc_structure.lua | 9 |
+| test_doc_structure.lua | 10 |
 | test_register.lua | 1 |
 | test_disabled.lua | 23 |
 | test_vendor_sync.lua | 3 |
@@ -1446,4 +1457,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1212** |
+| **Total** | **1219** |
