@@ -200,6 +200,49 @@ The shim's wrapper takes varargs, and a vararg call allocates under Lua 5.1, so 
 with it installed is partly the shim's — it inflated one scenario from 492 to 1080 bytes/iter before
 this was fixed. Each scenario therefore runs twice: once counting calls, once measuring allocation.
 
+## Frame budgets (performance-§13)
+
+Since 2026-12-20 `tests/perf.lua` also holds the owner's frame budgets through the kit's
+`tests/_kit/perf_budget.lua` (LibKa0s#149): a window's first open 50 ms, a transition or repaint
+16 ms, any other frame 16 ms. Wall clock is judged against the budget times the kit's machine factor
+(2); the deterministic figures (bytes, client API calls, frames created, AceGUI widgets acquired,
+report lines) are held strictly to literal ceilings, the largest of eight runs plus about 2%. Each
+check prints one `budget:` line and any breach fails the run. They run on a **fresh** instance,
+because the scenarios above pre-build the popup and so never measured its one-off build.
+
+**Measured 2026-12-20, at v2.1.0** (default kit profile; WhatGroup is Retail only). `ms` is the
+largest iteration on the mock, for orientation; the frame and widget counts carry the client cost.
+
+| Check | Kind | ms | bytes | api | frames | widgets | lines |
+|---|---|---|---|---|---|---|---|
+| `popupFirstOpen` | open | 1.0-1.5 | 610771 | 127 | 16 | 0 | |
+| `popupRepaint` | repaint | 0.1 | 743 | 10 | 0 | 0 | |
+| `combatGateFlip` | transition | 0.05 | 1431 | 6 | 0 | 0 | |
+| `cooldownTickFrame` | frame | 0.02 | 811 | 4 | 0 | 0 | |
+| `testModeStart` | transition | 0.2-0.3 | 41361 | 22 | 1 | 0 | |
+| `testNotifyStart` | transition | 0.2-0.5 | 48222 | 42 | 1 | 0 | |
+| `scaleSliderWrite` | frame | 0.01 | 0 | 1 | 0 | 0 | |
+| `generalFirstOpen` | open | 1.4-1.6 | 1046300 | 13 | 7 | 22 | |
+| `tabNotifications` | transition | 2.0-2.4 | 1015428 | 1 | 0 | 37 | |
+| `tabWindow` | transition | 0.6-0.8 | 225061 | 1 | 0 | 7 | |
+| `tabSkin` | transition | 3.0-4.2 | 1279929 | 1 | 0 | 48 | |
+| `tabKeybindings` | transition | 0.8-1.2 | 260162 | 5 | 0 | 8 | |
+| `tabMasterControls` | transition | 1.5-2.1 | 694663 | 1 | 0 | 20 | |
+| `reportList` | frame | 0.3-0.5 | 27197 | 37 | 0 | 0 | 37 |
+| `reportDiagnostics` | frame | 2.0-3.0 | 505270 | 136 | 16 | 0 | 48 |
+
+- **What is covered.** The popup, the addon's one window: its first open, a full repaint (a capture
+  repopulating it), the combat-gate flip (its only transition: it has no tabs, list, filter or
+  history), the cooldown tick, both test-mode starts (the checkbox and `/wg test notify`) and a
+  slider write. The General settings page carries one control of this addon's building, the
+  Notifications tab's Test notification button (`Helpers.InlineButton`), so its first draw and every
+  tab switch are measured. Then the two report verbs that walk SavedVariables, `/wg list` and
+  `/wg diagnostics`. Nothing is stepped, and nothing is over budget.
+- **One-off frames are not leaks.** The test strip, the preview strip and the debug console are
+  built on the first start or report only; `frames` is the largest single iteration.
+- **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
+  the library's renderer), which the 2% covers.
+
 ## What this page does not excuse
 
 - **The `perf` suite no longer reads `skip`.** It did until 2026-09-16, and the wording here used to
