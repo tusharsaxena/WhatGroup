@@ -404,3 +404,13 @@ test("docs/smoke-tests.md carries a non-English-client section", function()
         .. "when it runs. Naming it here is what stops the one login this repository needs from "
         .. "being spent without it")
 end)
+
+test("DEPENDENCIES.md's runtime section declares its large data (performance-§14)", function()
+    -- PL-R-WhatGroup: the runtime section carries "Large data: none" or one row per large data
+    -- dependency. WhatGroup loads none (no LoadOnDemand dependency, no ForeverDB or QuestieDB).
+    local body = read("DEPENDENCIES.md")
+    local runtime = body:match("\n## 1%. Runtime[^\n]*\n(.-)\n## 2%.")
+    assertTrue(runtime ~= nil, "DEPENDENCIES.md has no '## 1. Runtime' section")
+    assertTrue(runtime:find("Large data", 1, true) ~= nil,
+        "the runtime section names no Large data row and no 'Large data: none' (performance-§14)")
+end)
