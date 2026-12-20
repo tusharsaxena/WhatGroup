@@ -342,9 +342,12 @@ end
 -- report verbs that walk SavedVariables: `/wg list` and `/wg diagnostics`. Nothing here is stepped,
 -- and the audit marks nothing over budget.
 --
--- THE CEILINGS: measured 2026-12-20 (default kit profile; WhatGroup is Retail only) plus about 2%,
--- rounded up, the largest of eight runs (bytes move by a few hundred between runs: table-hash order
--- in the library's renderer). scaleSliderWrite measures 0 bytes and sits at the file's 24, as
+-- THE CEILINGS: bytes are measured 2026-12-20 (default kit profile; WhatGroup is Retail only) plus
+-- about 2%, rounded up, the largest of eight runs (bytes move by a few hundred between runs:
+-- table-hash order in the library's renderer). The COUNTS (api, frames, widgets, lines) are the
+-- measured figures exactly, no slack: they are deterministic, and on small integers a +2% rule
+-- rounds up to a whole extra unit, which let one leaked frame or call per open pass (review,
+-- PL-R-WhatGroup: a test-mode start leaking a frame read frames=2/2 and passed). scaleSliderWrite measures 0 bytes and sits at the file's 24, as
 -- applyScale does above. One-off frames (the test strip, the preview strip, the debug console) land
 -- in the first iteration only, so `frames` is the largest single iteration, never a per-start leak.
 -- Raise a ceiling only by re-measuring and saying why in the commit.
@@ -353,23 +356,23 @@ local PB = dofile("tests/_kit/perf_budget.lua")
 local CEIL = {
     -- Re-pinned 2026-12-20 for the open timer (PL-R-WhatGroup): +7 API calls (the clock and heap
     -- reads) and about 1.3-1.7 KB a timed open (the timer, its parts, the Done line's fields).
-    popupFirstOpen     = { bytes = 625200, api = 137, frames = 17, widgets = 0 },
-    popupRepaint       = { bytes = 2420, api = 18, frames = 0, widgets = 0 },
-    combatGateFlip     = { bytes = 1500, api = 7, frames = 0, widgets = 0 },
-    cooldownTickFrame  = { bytes = 900, api = 5, frames = 0, widgets = 0 },
-    testModeStart      = { bytes = 43900, api = 30, frames = 2, widgets = 0 },
-    testNotifyStart    = { bytes = 50900, api = 50, frames = 2, widgets = 0 },
-    scaleSliderWrite   = { bytes = 24, api = 2, frames = 0, widgets = 0 },
-    generalFirstOpen   = { bytes = 1067300, api = 14, frames = 8, widgets = 23 },
-    tabNotifications   = { bytes = 1035800, api = 2, frames = 0, widgets = 38 },
-    tabWindow          = { bytes = 229600, api = 2, frames = 0, widgets = 8 },
-    tabSkin            = { bytes = 1305600, api = 2, frames = 0, widgets = 49 },
-    tabKeybindings     = { bytes = 265400, api = 6, frames = 0, widgets = 9 },
-    tabMasterControls  = { bytes = 708600, api = 2, frames = 0, widgets = 21 },
-    reportList         = { bytes = 27800, api = 38, frames = 0, widgets = 0, lines = 38 },
+    popupFirstOpen     = { bytes = 625200, api = 134, frames = 16, widgets = 0 },
+    popupRepaint       = { bytes = 2420, api = 17, frames = 0, widgets = 0 },
+    combatGateFlip     = { bytes = 1500, api = 6, frames = 0, widgets = 0 },
+    cooldownTickFrame  = { bytes = 900, api = 4, frames = 0, widgets = 0 },
+    testModeStart      = { bytes = 43900, api = 29, frames = 1, widgets = 0 },
+    testNotifyStart    = { bytes = 50900, api = 49, frames = 1, widgets = 0 },
+    scaleSliderWrite   = { bytes = 24, api = 1, frames = 0, widgets = 0 },
+    generalFirstOpen   = { bytes = 1067300, api = 13, frames = 7, widgets = 22 },
+    tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 37 },
+    tabWindow          = { bytes = 229600, api = 1, frames = 0, widgets = 7 },
+    tabSkin            = { bytes = 1305600, api = 1, frames = 0, widgets = 48 },
+    tabKeybindings     = { bytes = 265400, api = 5, frames = 0, widgets = 8 },
+    tabMasterControls  = { bytes = 708600, api = 1, frames = 0, widgets = 20 },
+    reportList         = { bytes = 27800, api = 37, frames = 0, widgets = 0, lines = 37 },
     -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
     -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
-    reportDiagnostics  = { bytes = 517500, api = 140, frames = 17, widgets = 0, lines = 50 },
+    reportDiagnostics  = { bytes = 517500, api = 137, frames = 16, widgets = 0, lines = 49 },
 }
 
 local bNS, _, bMock = loadAddon({})

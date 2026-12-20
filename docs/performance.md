@@ -205,8 +205,9 @@ this was fixed. Each scenario therefore runs twice: once counting calls, once me
 Since 2026-12-20 `tests/perf.lua` also holds the owner's frame budgets through the kit's
 `tests/_kit/perf_budget.lua` (LibKa0s#149): a window's first open 50 ms, a transition or repaint
 16 ms, any other frame 16 ms. Wall clock is judged against the budget times the kit's machine factor
-(2); the deterministic figures (bytes, client API calls, frames created, AceGUI widgets acquired,
-report lines) are held strictly to literal ceilings, the largest of eight runs plus about 2%. Each
+(2); the deterministic figures are held strictly to literal ceilings: bytes at the largest of eight
+runs plus about 2%, and the counts (client API calls, frames created, AceGUI widgets acquired, report
+lines) at the measured figure exactly, with no slack. Each
 check prints one `budget:` line and any breach fails the run. They run on a **fresh** instance,
 because the scenarios above pre-build the popup and so never measured its one-off build.
 
@@ -238,10 +239,13 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
   Notifications tab's Test notification button (`Helpers.InlineButton`), so its first draw and every
   tab switch are measured. Then the two report verbs that walk SavedVariables, `/wg list` and
   `/wg diagnostics`. Nothing is stepped, and nothing is over budget.
-- **One-off frames are not leaks.** The test strip, the preview strip and the debug console are
-  built on the first start or report only; `frames` is the largest single iteration.
+- **One-off frames are not leaks, and a leak cannot hide.** The test strip, the preview strip and
+  the debug console are built on the first start or report only; `frames` is the largest single
+  iteration. Because the count ceilings carry no slack, a start that leaks one frame reads 2/1 on its
+  first iteration and fails the run (the review of PL-R-WhatGroup found the earlier +2% rule had
+  rounded these ceilings up to 2, so a leaked frame read 2/2 and passed).
 - **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
-  the library's renderer), which the 2% covers.
+  the library's renderer), which the 2% covers. The counts never move between runs.
 - **The open timer's own cost is in the popup rows** (PL-R-WhatGroup, 2026-12-20). Every popup open
   runs the console's `D:OpenTimer("popup", "open")` (see below), and the counts are kept with logging
   off, so each open pays its clock and heap reads and its parts whether or not anyone reads them:
