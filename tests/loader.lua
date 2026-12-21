@@ -26,11 +26,15 @@ local LIBKA0S = {
     -- New in LibKa0s v1.91.0: the pixel edges peeled out of Core.lua (CorePixel minor 1). Internal;
     -- nothing here adopts it.
     "libs/LibKa0s/CorePixel.lua",
+    -- New in LibKa0s v1.138.0: the icon crop (CoreIcon minor 1). Adopted in this run's IR-R items.
+    "libs/LibKa0s/CoreIcon.lua",
     -- New in LibKa0s v1.105.0: the tooltip placement major (Tooltip minor 1, LibKa0s#92).
     -- modules/Frame.lua places the teleport button's tooltip through it (PlaceBeside).
     "libs/LibKa0s/Tooltip.lua",
     -- New in LibKa0s v1.123.0: the tooltip block major (TooltipBlock minor 1). Nothing here adopts it.
     "libs/LibKa0s/TooltipBlock.lua",
+    -- New in LibKa0s v1.138.0: the tooltip roles (TooltipBlockRoles minor 1). Nothing here adopts it.
+    "libs/LibKa0s/TooltipBlockRoles.lua",
     "libs/LibKa0s/Env.lua",
     -- New in LibKa0s v1.55.0: three majors. Compat is looked up by core/Compat.lua; Bus and Schema
     -- are not adopted. The client loads every file of the XML, so this list carries all three in
@@ -45,18 +49,10 @@ local LIBKA0S = {
     "libs/LibKa0s/Schema.lua",
     "libs/LibKa0s/Pool.lua",
     "libs/LibKa0s/Item.lua",
-    -- New in LibKa0s v1.114.0: the ForeverDB major; in v1.119.0 the Verdict major with its ten
-    -- peeled files. Nothing here adopts either; the client loads every file of the XML.
-    "libs/LibKa0s/ForeverDB.lua",
-    -- New in LibKa0s v1.136.0/v1.137.0: the creature index and the load scheduler, two more files of
-    -- the ForeverDB major (ForeverDBCreatures minor 2, ForeverDBLoad minor 1). Nothing here adopts them.
-    "libs/LibKa0s/ForeverDBCreatures.lua",
-    "libs/LibKa0s/ForeverDBLoad.lua",
-    -- New in LibKa0s v1.127.0: the Recipes major (Recipes, RecipesForever) and the gathering nodes
-    -- (GatherNodes). Nothing here adopts them; the client loads every file of the XML.
-    "libs/LibKa0s/Recipes.lua",
-    "libs/LibKa0s/RecipesForever.lua",
-    "libs/LibKa0s/GatherNodes.lua",
+    -- v1.114.0-v1.137.0 listed the ForeverDB and Recipes majors and GatherNodes here. From v1.138.0
+    -- they load from the opt-in LibKa0sForever.xml (LibKa0s#153); this addon declares
+    -- `LibKa0s forever: no.`, so the re-vendor prunes them and this list no longer names them.
+    -- New in LibKa0s v1.119.0: the Verdict major with its ten peeled files. Nothing here adopts it.
     "libs/LibKa0s/Verdict.lua",
     "libs/LibKa0s/VerdictConstants.lua",
     "libs/LibKa0s/VerdictClassData.lua",
@@ -90,6 +86,8 @@ local LIBKA0S = {
     "libs/LibKa0s/CalloutSettings.lua",
     "libs/LibKa0s/WaypointArrow.lua",
     "libs/LibKa0s/WaypointArrowSettings.lua",
+    -- New in LibKa0s v1.138.0: the shared waypoint provider list (WaypointArrowProvider minor 1).
+    "libs/LibKa0s/WaypointArrowProvider.lua",
     -- New in LibKa0s v1.84.0: the Charts major (Charts minor 1, ChartsRender minor 1). Nothing here adopts it.
     "libs/LibKa0s/Charts.lua",
     "libs/LibKa0s/ChartsRender.lua",
@@ -107,6 +105,8 @@ local LIBKA0S = {
     "libs/LibKa0s/SkinDefsOthers.lua",
     "libs/LibKa0s/SkinPaint.lua",
     "libs/LibKa0s/SkinPaintExtras.lua",
+    -- New in LibKa0s v1.138.0: the bounded header title (SkinPaintTitle minor 1).
+    "libs/LibKa0s/SkinPaintTitle.lua",
     -- New in LibKa0s v1.91.0: the HUD's shared looks and AceConfigDialog's confirmation box peeled
     -- out of SkinPaintExtras.lua (SkinPaintHud minor 1, SkinAceConfirm minor 1).
     "libs/LibKa0s/SkinPaintHud.lua",
@@ -155,6 +155,10 @@ local LIBKA0S = {
     "libs/LibKa0s/WidgetsSearchBox.lua",
     "libs/LibKa0s/WidgetsLoading.lua",
     "libs/LibKa0s/WidgetsVirtualList.lua",
+    -- New in LibKa0s v1.138.0: the pooled reorder list and the virtual band (WidgetsReorderPool,
+    -- WidgetsVirtualBand, minor 1 each). Nothing here adopts either.
+    "libs/LibKa0s/WidgetsReorderPool.lua",
+    "libs/LibKa0s/WidgetsVirtualBand.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",

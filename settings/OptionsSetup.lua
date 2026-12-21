@@ -80,6 +80,9 @@ if not lib then
     -- simply runs the switch it was handed.
     H.ViewSwitch           = function(ctx, fn) if type(fn) == "function" then fn(ctx) end end
     H.ForgetTabs           = function() end
+    -- The kept-body probe (OptionsTabbed minor 5, LibKa0s v1.138.0), owed by every Options stub. With
+    -- no library nothing is kept, so a probe has nothing to answer and is dropped.
+    H.KeepProbe            = function() end
     -- The chrome band's own arithmetic. Library-internal, reached only from the makers above, and
     -- absent from anything this addon calls.
     --
