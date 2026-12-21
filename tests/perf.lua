@@ -4,9 +4,11 @@
 --   lua tests/perf.lua [--out <path>] [--label <text>]
 --
 -- DELIBERATELY OUTSIDE THE GREEN GATE: `lua tests/run.lua` never runs it, and no commit depends on
--- it. It asserts only deterministic quantities — API calls on the addon's own frames and bytes
--- allocated per iteration, each isolated by a full collect either side — and prints timings for
--- orientation only (compare scenarios within a run, never across machines).
+-- it. The table scenarios assert only deterministic quantities — API calls on the addon's own
+-- frames and bytes allocated per iteration, each isolated by a full collect either side — and print
+-- timings for orientation only (compare scenarios within a run, never across machines). The
+-- frame-budget checks (performance-§13, the `budget:` lines) also judge ms, against the owner's
+-- budgets times the kit's machine factor; see their section below.
 --
 -- WHY THIS FILE EXISTS, GIVEN THE DEVIATION REGISTER SAYS IT DOES NOT.
 --
@@ -297,7 +299,10 @@ local CEILINGS = {
     combatGateFlipping  = 912 + 24,
     -- Measured 1648.2. Down from the 1745 pin for the same mock fix. The 3712.2 that tripped it on
     -- 2026-10-31 was the skin paint on every repopulate, fixed in modules/FrameSkin.lua's Value.
-    showFrameRepeat     = 1649 + 24,
+    -- Measured 2936.8 (2026-12-20, PL-R-WhatGroup): up from 1648.2 for the popup's open timer
+    -- (D:OpenTimer, four parts and Done per open, LibKa0s-DebugLog-1.0's DebugLogTiming 1), kept
+    -- with logging off by design so /wg diagnostics can list the opens. A rise IS the finding.
+    showFrameRepeat     = 2937 + 24,
     applyScale          = 24,
     applyAlpha          = 24,
 }
@@ -313,6 +318,192 @@ for _, r in ipairs(results) do
                 r.name, r.bytesPerIter, ceiling))
     end
 end
+
+-- ── frame budgets (performance-§13, LibKa0s#149) ────────────────────────────────────────────
+--
+-- The scenarios above pin bytes and API calls on paths that repeat. These hold the owner's frame
+-- budgets (2026-12-19) through the kit's tests/_kit/perf_budget.lua: a window's first open 50 ms, a
+-- transition or repaint 16 ms, any other frame 16 ms, wall clock times the kit's machine factor.
+-- Each check also holds deterministic figures strictly to its CEIL row: bytes (gross, the collector
+-- stopped), client API calls (`PB.countCalls`, the global functions; frame methods are the table
+-- above's business), frames created, AceGUI widgets acquired, and for the reports the lines written.
+--
+-- ON A FRESH INSTANCE, not the one above: that one pre-builds the popup so no repeating scenario
+-- pays the one-off build, which is exactly what `popupFirstOpen` exists to measure (the audit's
+-- coverage gap, PL-AUD-WhatGroup). The ms is the mock's: real frame cost is in the frame and
+-- widget counts, which is why they are ceilinged and a count that grows is the finding.
+--
+-- WHAT IS COVERED. The popup (the addon's one window): its first open, a full repaint (a group
+-- capture repopulating it), the combat-gate flip (the only transition it has: no tabs, list, filter
+-- or history), the cooldown tick, the two test-mode starts (the checkbox and `/wg test notify`,
+-- performance-§13: test and sim starts are transitions) and a slider write. The General settings
+-- page carries one control of this addon's building (Helpers.InlineButton, the Notifications tab's
+-- Test notification button), so its first draw and every tab switch are measured. Then the two
+-- report verbs that walk SavedVariables: `/wg list` and `/wg diagnostics`. Nothing here is stepped,
+-- and the audit marks nothing over budget.
+--
+-- THE CEILINGS: bytes are measured 2026-12-20 (default kit profile; WhatGroup is Retail only) plus
+-- about 2%, rounded up, the largest of eight runs (bytes move by a few hundred between runs:
+-- table-hash order in the library's renderer). The COUNTS (api, frames, widgets, lines) are the
+-- measured figures exactly, no slack: they are deterministic, and on small integers a +2% rule
+-- rounds up to a whole extra unit, which let one leaked frame or call per open pass (review,
+-- PL-R-WhatGroup: a test-mode start leaking a frame read frames=2/2 and passed). scaleSliderWrite measures 0 bytes and sits at the file's 24, as
+-- applyScale does above. One-off frames (the test strip, the preview strip, the debug console) land
+-- in the first iteration only, so `frames` is the largest single iteration, never a per-start leak.
+-- Raise a ceiling only by re-measuring and saying why in the commit.
+local PB = dofile("tests/_kit/perf_budget.lua")
+
+local CEIL = {
+    -- Re-pinned 2026-12-20 for the open timer (PL-R-WhatGroup): +7 API calls (the clock and heap
+    -- reads) and about 1.3-1.7 KB a timed open (the timer, its parts, the Done line's fields).
+    popupFirstOpen     = { bytes = 625200, api = 134, frames = 16, widgets = 0 },
+    popupRepaint       = { bytes = 2420, api = 17, frames = 0, widgets = 0 },
+    combatGateFlip     = { bytes = 1500, api = 6, frames = 0, widgets = 0 },
+    cooldownTickFrame  = { bytes = 900, api = 4, frames = 0, widgets = 0 },
+    testModeStart      = { bytes = 43900, api = 29, frames = 1, widgets = 0 },
+    testNotifyStart    = { bytes = 50900, api = 49, frames = 1, widgets = 0 },
+    scaleSliderWrite   = { bytes = 24, api = 1, frames = 0, widgets = 0 },
+    generalFirstOpen   = { bytes = 1067300, api = 13, frames = 7, widgets = 22 },
+    tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 37 },
+    tabWindow          = { bytes = 229600, api = 1, frames = 0, widgets = 7 },
+    tabSkin            = { bytes = 1305600, api = 1, frames = 0, widgets = 48 },
+    tabKeybindings     = { bytes = 265400, api = 5, frames = 0, widgets = 8 },
+    tabMasterControls  = { bytes = 708600, api = 1, frames = 0, widgets = 20 },
+    reportList         = { bytes = 27800, api = 37, frames = 0, widgets = 0, lines = 37 },
+    -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
+    -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
+    reportDiagnostics  = { bytes = 517500, api = 137, frames = 16, widgets = 0, lines = 49 },
+}
+
+local bNS, _, bMock = loadAddon({})
+bNS.addon:OnInitialize()
+bNS.addon:OnEnable()
+local bApi = PB.countCalls(bMock)
+local B = PB.new{ counters = {
+    api     = bApi.count,
+    frames  = function() return #bMock.frames end,
+    widgets = function() return #bMock.aceWidgets end,
+} }
+
+-- The popup's first open: the build (frame, layout, secure button, cooldown, ESC proxy) and the
+-- first populate, from a capture the way the join notify hands it over.
+bNS.addon.pendingInfo = INFO
+B:open("popupFirstOpen", function() bNS.addon:ShowFrame() end, { ceilings = CEIL.popupFirstOpen })
+
+-- A full repaint: a fresh capture repopulating the popup already on screen (size, scale, alpha,
+-- six fields, the teleport resolve).
+B:repaint("popupRepaint", function()
+    bNS.addon.pendingInfo = INFO
+    bNS.addon:ShowFrame()
+end, { iters = 50, ceilings = CEIL.popupRepaint })
+
+-- The combat gate flipping the popup (visibility = inCombat), each edge a real hide or show.
+do
+    local bp = bNS.addon.db.profile
+    bp.visibility = "inCombat"
+    local edge = false
+    B:transition("combatGateFlip", function()
+        edge = not edge
+        bNS.addon:ApplyFrameVisibility(edge)
+    end, { iters = 50, ceilings = CEIL.combatGateFlip })
+    bp.visibility = "always"
+    bNS.addon:ApplyFrameVisibility(false)
+end
+
+-- The cooldown ticker's per-second frame, through the timer the addon armed itself.
+do
+    bMock.spellNames[SPELL] = "Path of the Corrupted Foundry"
+    bMock.knownSpells[SPELL] = true
+    bNS.TeleportSpells[MAP] = SPELL
+    bMock.spellCooldowns[SPELL] =
+        { startTime = bMock.now - 60, duration = 60 + 28692, isEnabled = true, modRate = 1 }
+    local before, tick = #bMock.__timers, nil
+    bNS.addon.pendingInfo = INFO
+    bNS.addon:ShowFrame()
+    for i = before + 1, #bMock.__timers do
+        local entry = bMock.__timers[i]
+        if entry and type(entry.fn) == "function" then tick = entry.fn end
+    end
+    assert_(tick ~= nil, "budget: the cooldown ticker armed no timer on the budget instance")
+    B:frame("cooldownTickFrame", function() if tick then tick() end end,
+        { iters = 50, ceilings = CEIL.cooldownTickFrame })
+end
+
+-- The test-mode starts. The checkbox (and bare `/wg test`): sample in, amber strip, popup shown;
+-- ended untimed before each start. `/wg test notify`: the join notice and the one-shot preview.
+do
+    local box = bNS.addon:TestModeCheckbox()
+    B:transition("testModeStart", function() box.set(true) end, {
+        iters = 20, setup = function() box.set(false) end, ceilings = CEIL.testModeStart })
+    box.set(false)
+    B:transition("testNotifyStart", function() bNS.addon:RunTest() end,
+        { iters = 20, ceilings = CEIL.testNotifyStart })
+end
+
+-- A slider write the player drags along (scale): one frame per value.
+do
+    local bp, i = bNS.addon.db.profile, 0
+    B:frame("scaleSliderWrite", function()
+        i = i + 1
+        bp.scale = 0.8 + ((i % 40) / 100)
+        bNS.addon:ApplyFrameScale()
+    end, { iters = 50, ceilings = CEIL.scaleSliderWrite })
+end
+
+-- The General settings page: its first draw (Show, then the library's next-frame render, as the
+-- client sequences it), then each tab from the one before it. Tab buttons are frames, re-read every
+-- click (a switch rebuilds the strip; the last match is the live one, as tests/test_panel.lua finds).
+do
+    local general = bMock.frames["WhatGroupGeneralPanel"]
+    B:open("generalFirstOpen", function()
+        general:Show()
+        bMock.fireCTimers()
+    end, { ceilings = CEIL.generalFirstOpen })
+    local function clickTab(label)
+        local found
+        for _, f in ipairs(bMock.frames) do
+            if f.__kind == "Button" and f.__text == label then found = f end
+        end
+        assert(found, "budget: no settings tab labeled " .. label)
+        found.__fire("OnClick")
+    end
+    local TABS = {
+        { "tabNotifications", "Notifications", "Master controls" },
+        { "tabWindow", "Window", "Notifications" },
+        { "tabSkin", "Skin", "Window" },
+        { "tabKeybindings", "Keybindings", "Skin" },
+        { "tabMasterControls", "Master controls", "Keybindings" },
+    }
+    for _, t in ipairs(TABS) do
+        B:transition(t[1], function() clickTab(t[2]) end,
+            { iters = 10, setup = function() clickTab(t[3]) end, ceilings = CEIL[t[1]] })
+    end
+    general:Hide()
+end
+
+-- The report verbs that walk SavedVariables. `/wg list` prints every schema row's stored value to
+-- chat (`lines` = prints added); `/wg diagnostics` into an emptied console (`lines` = the count
+-- RunDiagnostics answers). Neither passes REPORT_SYNC_LINES into the console.
+B:frame("reportList", function() bNS.addon:OnSlashCommand("list") end, {
+    iters = 10,
+    counters = { lines = function() return #bMock.prints end },
+    ceilings = CEIL.reportList,
+})
+do
+    local diagLines = 0
+    B:frame("reportDiagnostics", function()
+        diagLines = diagLines + (bNS.DebugLog:RunDiagnostics() or 0)
+    end, {
+        iters = 10, setup = function() bNS.DebugLog:Clear() end,
+        counters = { lines = function() return diagLines end },
+        ceilings = CEIL.reportDiagnostics,
+    })
+end
+
+bApi.restore()
+local budgetOver = B:finish(true)
+assert_(budgetOver == 0, ("%d frame-budget check%s over (the budget: lines above)"):format(
+    budgetOver, budgetOver == 1 and "" or "s"))
 
 -- ── report ──────────────────────────────────────────────────────────────────────────────────
 

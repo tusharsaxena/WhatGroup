@@ -33,6 +33,11 @@ without it the addon wears its Ka0s skin.
 `.pkgmeta:3-4` records the same thing from the packaging side: no `externals:` block, the packager
 ships the repo as-is.
 
+**Large data: none** (performance-§14). WhatGroup has no LoadOnDemand dependency and reads neither
+ForeverDB nor QuestieDB, so it schedules no large load and its diagnostics report has no load line.
+Its largest data file is `defaults/TeleportSpells.lua` (12 KB, parsed at file load under the loading
+screen); `tests/run.lua` still declares the kit's `test_foreverdb_loads` suite, which holds the tree to it.
+
 ---
 
 ## 2. Development — what a contributor installs

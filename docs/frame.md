@@ -158,11 +158,12 @@ function WhatGroup:ShowFrame()
     -- First-show-in-combat defer: see § Combat-defer below.
     if not f and InCombatLockdown() then …queue on PLAYER_REGEN_ENABLED… ; return end
 
-    preparePopup()  -- buildFrame() (lazy: first call only), ApplyFrameSize / Scale / Alpha,
-                    -- PopulateFields(); test mode shares it
-    if not visibilityAllows() then return end       -- built, populated, not shown
+    local t = preparePopup()  -- D:OpenTimer("popup", "open"), buildFrame() (lazy: first call
+                    -- only), ApplyFrameSize / Scale / Alpha, PopulateFields(); test mode shares it
+    if not visibilityAllows() then t:Done("declined") return end  -- built, populated, not shown
     f:Show()
     f:Raise()
+    t:Mark("show"); t:Done()  -- one [TIMING] line per open (performance-§13; debug.md)
 end
 ```
 

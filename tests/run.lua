@@ -200,6 +200,8 @@ Kit.run{
         -- Where the popup's own tooltip opens (LibKa0s#92, AD-92-WG): the teleport button's,
         -- beside the popup through LibKa0s-Tooltip-1.0's PlaceBeside, never the cursor.
         "test_frame_tooltip",
+        -- The popup's open timer (performance-§13, PL-R-WhatGroup): one [TIMING] line per open.
+        "test_frame_timing",
         "test_panel",
         -- The skin seam (core/SkinSetup.lua, skinning-§1 to §3): the owner, its tokens, the skin
         -- rows, the Skin tab's place, the profile events and the degraded arm.
@@ -262,5 +264,8 @@ Kit.run{
         -- Kit revision 68's TOC comment-path gate (LibKa0s v1.123.0): every path a WhatGroup.toc
         -- comment names must resolve.
         { name = "test_toc_paths", dir = "tests/_kit/" },
+        -- Kit revision 78's ForeverDB load gate (performance-§14, LibKa0s v1.137.0): no addon file
+        -- outside libs/ and tests/ loads ForeverDB itself. WhatGroup reads no ForeverDB data.
+        { name = "test_foreverdb_loads", dir = "tests/_kit/" },
     },
 }

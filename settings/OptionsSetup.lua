@@ -75,6 +75,11 @@ if not lib then
     H.PageHeader           = function() end
     H.SubTabStrip          = function() end
     H.SetChromeHeight      = function() end
+    -- Kept tabs (OptionsTabbed minor 4, LibKa0s v1.137.0), owed by every Options stub. No call site
+    -- here; with no library there are no kept bodies, so ForgetTabs forgets nothing and ViewSwitch
+    -- simply runs the switch it was handed.
+    H.ViewSwitch           = function(ctx, fn) if type(fn) == "function" then fn(ctx) end end
+    H.ForgetTabs           = function() end
     -- The chrome band's own arithmetic. Library-internal, reached only from the makers above, and
     -- absent from anything this addon calls.
     --

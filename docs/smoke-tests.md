@@ -25,7 +25,7 @@ number out of use rather than handing it to a new one.
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
-| DIAG-1 – DIAG-34, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar |
+| DIAG-1 – DIAG-36, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section |
 | SKIN-1 – SKIN-45 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
 | FADE-1 – FADE-8 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
@@ -961,6 +961,18 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   once in combat → both work. The popup (`/wg test`) still shows lock, settings and close only (carved
   out, D7). **Fail:** a blank square for either mark, a title bar that jumps on the click, a size lost
   on expand, or a Lua error naming a file under `libs/LibKa0s/`. Result: pass (owner-marked 2026-12-16)
+- **DIAG-35. The popup's open prints a [TIMING] line.** `/reload`, `/wg debug on`, then `/wg test
+  notify` → the console gains one line tagged `[TIMING]` that reads `popup (first): <ms> ms (build
+  <ms>, apply <ms>, fill <ms>, show <ms>) heap <+MB> MB preview`. Close the popup and run `/wg test
+  notify` again → a second `[TIMING]` line without `(first)`, its `build` part near 0. Untick and
+  tick General > Test mode → a line ending `test mode`. Pass: each open's ms is well under 50 and no
+  line says `(over the 50 ms budget)`; write the first open's ms in the Result. **Fail:** no line,
+  two lines for one open, or a line with logging off (`/wg debug off`, then `/wg test notify` writes
+  nothing tagged `[TIMING]`). Result:
+- **DIAG-36. The diagnostics report lists the timed opens.** After DIAG-35, `/wg diagnostics` → the
+  report carries a `timing` section with a line `popup: <n>x, first <ms> ms, last <ms> ms, largest
+  <ms> ms`, `<n>` the opens since the `/reload`. **Fail:** no `timing` section, a count that
+  misses an open, or a Lua error naming `DebugLogTiming.lua`. Result:
 - **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
   — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
   `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
@@ -1659,3 +1671,7 @@ strip*); and POPUP-1 and TEST-9, both amended to that strip, TEST-9's pass mark 
 Owed from the window-titles run (Ka0sAddonsCommonTasks `docs/2026-12-18-WINDOW_TITLES/`, WT-WG): the new
 WT-1, the debug console titled with the plain name; and DIAG-1, amended to that title, its pass mark
 off.
+
+Owed from the perf, loads and windows run (Ka0sAddonsCommonTasks `docs/2026-12-19-PERF_LOADS_WINDOWS/`,
+PL-R-WhatGroup, LibKa0s v1.137.0): the new DIAG-35, the popup's [TIMING] line per open, and the new
+DIAG-36, the diagnostics report's timing section.

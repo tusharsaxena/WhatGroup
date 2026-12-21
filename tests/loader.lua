@@ -39,6 +39,8 @@ local LIBKA0S = {
     -- New in LibKa0s v1.95.0: the Role major (Role minor 1). Nothing here adopts it.
     "libs/LibKa0s/Role.lua",
     "libs/LibKa0s/Lifecycle.lua",
+    -- New in LibKa0s v1.137.0: the Stepper major (Stepper minor 1). Adopted, where it is, in PL-R-WhatGroup.
+    "libs/LibKa0s/Stepper.lua",
     "libs/LibKa0s/Bus.lua",
     "libs/LibKa0s/Schema.lua",
     "libs/LibKa0s/Pool.lua",
@@ -46,6 +48,10 @@ local LIBKA0S = {
     -- New in LibKa0s v1.114.0: the ForeverDB major; in v1.119.0 the Verdict major with its ten
     -- peeled files. Nothing here adopts either; the client loads every file of the XML.
     "libs/LibKa0s/ForeverDB.lua",
+    -- New in LibKa0s v1.136.0/v1.137.0: the creature index and the load scheduler, two more files of
+    -- the ForeverDB major (ForeverDBCreatures minor 2, ForeverDBLoad minor 1). Nothing here adopts them.
+    "libs/LibKa0s/ForeverDBCreatures.lua",
+    "libs/LibKa0s/ForeverDBLoad.lua",
     -- New in LibKa0s v1.127.0: the Recipes major (Recipes, RecipesForever) and the gathering nodes
     -- (GatherNodes). Nothing here adopts them; the client loads every file of the XML.
     "libs/LibKa0s/Recipes.lua",
@@ -144,6 +150,11 @@ local LIBKA0S = {
     -- New in LibKa0s v1.134.0: the window fade (WidgetsFade minor 1, LibKa0s#98). The popup shows
     -- and hides through it (modules/Frame.lua), and the library's own windows fade with it.
     "libs/LibKa0s/WidgetsFade.lua",
+    -- New in LibKa0s v1.137.0: the search box peeled out of Widgets.lua (WidgetsSearchBox minor 1), the
+    -- loading line (WidgetsLoading minor 1) and the virtual list (WidgetsVirtualList minor 1).
+    "libs/LibKa0s/WidgetsSearchBox.lua",
+    "libs/LibKa0s/WidgetsLoading.lua",
+    "libs/LibKa0s/WidgetsVirtualList.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",
@@ -157,6 +168,8 @@ local LIBKA0S = {
     "libs/LibKa0s/DebugLogGates.lua",
     -- New in LibKa0s v1.78.0: the console window peeled out of DebugLog.lua (DebugLogWindow minor 1).
     "libs/LibKa0s/DebugLogWindow.lua",
+    -- New in LibKa0s v1.137.0: the open timer and long-frame watch (DebugLogTiming minor 1).
+    "libs/LibKa0s/DebugLogTiming.lua",
     "libs/LibKa0s/Slash.lua",
     -- New in LibKa0s v1.66.0: the value parsers peeled out of Slash.lua (SlashParse minor 1).
     -- settings/Slash.lua's parse adapter calls lib.ParseValue, which now lives here.

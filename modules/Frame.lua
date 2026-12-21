@@ -1034,12 +1034,27 @@ end
 -- Build (once), apply the size, scale and opacity, and fill the fields: everything a show does
 -- short of putting the popup on screen. ShowFrame and test mode share it, so a change taken while
 -- the popup was closed -- or refused because it was taken in combat -- lands on either path.
+--
+-- It answers the open's timer (performance-§13, PL-R-WhatGroup): the console's D:OpenTimer("popup",
+-- "open"), with the build, apply and fill parts already marked. The caller marks "show" and calls
+-- Done once the popup is on screen (or declined), so `/wg debug` prints one [TIMING] line per open,
+-- `(first)` on the session's first; the counts are kept with logging off and reach the diagnostics
+-- report's timing section. The library-absent stub answers an inert timer.
+local INERT_TIMER = { Mark = function() end, Done = function() return nil end }
+local function openTimer()
+    local D = NS.DebugLog
+    return (D and D.OpenTimer and D:OpenTimer("popup", "open")) or INERT_TIMER
+end
+
 local function preparePopup()
+    local t = openTimer()
     buildFrame()    -- lazy: creates the popup + secure button +
                     -- UISpecialFrames entry on first call only.
+    t:Mark("build")
     WhatGroup:ApplyFrameSize()
     WhatGroup:ApplyFrameScale()
     WhatGroup:ApplyFrameAlpha()
+    t:Mark("apply")
     NS.DebugLog.DebugForget(TELEPORT_GATE_KEY)   -- a new show request logs its teleport state once
     local info = shownInfo()
     if info then
@@ -1048,6 +1063,8 @@ local function preparePopup()
         NS.Debug("Frame", "popup shown (no pendingInfo → 'No data' fallbacks)")
     end
     PopulateFields()
+    t:Mark("fill")
+    return t
 end
 
 -- ---------------------------------------------------------------------------
@@ -1091,9 +1108,11 @@ local function startTestMode()
     -- A one-shot preview on screen hands the popup over: its strip comes down, one marker per mode.
     if previewInfo then Layout.MarkPreview(f, false) end
     previewInfo = WhatGroup:SampleInfo(testSample)
-    preparePopup()
+    local t = preparePopup()
     Layout.MarkTest(f, true)   -- the amber strip under the title bar (modules/FrameLayout.lua)
     showPopup()
+    t:Mark("show")
+    t:Done("test mode")
     NS.Debug("Test", "test mode on")
     NS.Print(L["Test mode on — the popup shows sample group info. Drag its title bar to place it."])
     return true
@@ -1233,11 +1252,16 @@ function WhatGroup:ShowFrame(preview)
 
     -- Every open re-applies the size, the scale and the opacity (preparePopup).
     previewInfo = preview
-    preparePopup()
-    if not visibilityAllows() then return declineShow(preview) end
+    local t = preparePopup()
+    if not visibilityAllows() then
+        t:Done("declined")
+        return declineShow(preview)
+    end
     -- The one-shot preview wears its own strip (TS2-1); endPreview takes it down.
     if preview then Layout.MarkPreview(f, true) end
     showPopup()
+    t:Mark("show")
+    t:Done(preview and "preview" or nil)
 end
 
 -- THE LAUNCHER MENU'S "Show window" ENTRY (launcher-§2, standard v2.67.0). The popup IS this
