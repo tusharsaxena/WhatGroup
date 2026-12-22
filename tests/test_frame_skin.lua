@@ -261,13 +261,32 @@ local function assertHeaderOnBand(NS, mock, what)
         assertEqual(x, 0, what .. ": flush, x")
         assertEqual(y, 0, what .. ": flush, y")
     end
-    assertEqual(f.title:GetNumPoints(), 1, what .. ": one anchor on the title")
-    local point, rel, relPoint, _, y = f.title:GetPoint(1)
+    -- LibKa0s v1.138.0 (SkinPaintTitle minor 1, LibKa0s#140): once the band has a width the
+    -- library bounds the title between the controls, two anchors (LEFT and RIGHT on the band) and
+    -- justified by title.align; before that it is the one point it always had.
     local align = NS.Skin.Token("title.align") or "CENTER"
-    assertEqual(point, align, what .. ": the title by title.align")
-    assertTrue(rel == b, what .. ": the title hangs off the band")
-    assertEqual(relPoint, align, what .. ": on the band's own " .. align)
-    assertEqual(y, 0, what .. ": the band's vertical middle, no typed offset")
+    local n = f.title:GetNumPoints()
+    assertTrue(n == 1 or n == 2, what .. ": one anchor, or two when bounded (got " .. tostring(n) .. ")")
+    if n == 1 then
+        local point, rel, relPoint, _, y = f.title:GetPoint(1)
+        assertEqual(point, align, what .. ": the title by title.align")
+        assertTrue(rel == b, what .. ": the title hangs off the band")
+        assertEqual(relPoint, align, what .. ": on the band's own " .. align)
+        assertEqual(y, 0, what .. ": the band's vertical middle, no typed offset")
+    else
+        for i = 1, 2 do
+            local point, rel, relPoint, _, y = f.title:GetPoint(i)
+            assertTrue(point == "LEFT" or point == "RIGHT", what .. ": a bounded title's anchor " .. i .. " is a side")
+            assertEqual(relPoint, point, what .. ": on the band's own " .. tostring(point))
+            assertTrue(rel == b, what .. ": the title hangs off the band")
+            assertEqual(y, 0, what .. ": the band's vertical middle, no typed offset")
+        end
+        if align == "CENTER" then   -- a centered title is bounded symmetrically, so it stays centered
+            local _, _, _, x1 = f.title:GetPoint(1)
+            local _, _, _, x2 = f.title:GetPoint(2)
+            assertEqual(x1, -x2, what .. ": symmetric bounds keep the title on the band's middle")
+        end
+    end
 end
 
 test("popup skin: the title bar is the skin's TitleBar, and the header is placed on the band", function()
@@ -375,7 +394,7 @@ test("popup skin: the teleport icon wears the skin's icon border, on its Texture
     assertTrue(holder.__parent == teleportBtn(mock), "a child, so it shows and dims with the button")
     -- LibKa0s R3-L3: 1 px in every skin, Ka0s Default included.
     assertEqual(rec.regions.edgeLeft:GetWidth(), 1, "the 1 px outline")
-    -- R3-L3's zoom: the library crops the icon's own Texture to 0.07..0.93, so the art's beveled
+    -- R3-L3's zoom: the library crops the icon's own Texture to 0.08..0.92 (LibKa0s v1.138.0, ICON_CROP), so the art's beveled
     -- edge never shows inside the outline. Red if the edge were hung where no icon is named. The
     -- mock's SetTexCoord is a catch-all, so a spy on the setter reads a repaint's crop.
     local crop
@@ -385,7 +404,7 @@ test("popup skin: the teleport icon wears the skin's icon border, on its Texture
     end
     quietly(NS, function() NS.ApplySkinChoice("ka0s", OTHER) end)
     assertTrue(crop ~= nil, "the repaint never zoomed the icon")
-    assertEqual(table.concat(crop, " "), "0.07 0.93 0.07 0.93", "the icon's art zoomed to 0.07..0.93")
+    assertEqual(table.concat(crop, " "), "0.08 0.92 0.08 0.92", "the icon's art zoomed to 0.08..0.92")
 end)
 
 test("popup skin: the teleport icon is a window icon, so its edge is icon.outline, never the HUD's", function()

@@ -30,9 +30,10 @@ local _, NS = ...
 --                        three.
 --   IconEdge(texture)    the skin's window icon outline on the teleport icon's Texture: a flat 1 px
 --                        edge in `icon.outline`, else `icon.border` (LibKa0s R3-L3, R4-L3), with the
---                        art zoomed to 0.07..0.93 so its own edge never shows. The library hangs the
---                        edge on a plain child of the Texture's parent, so the secure button is
---                        never written to (SkinPaintControls minor 15).
+--                        art cropped 0.08 a side by the library (ICON_CROP, skinning-§11) so its
+--                        own edge never shows. The library hangs the edge on a plain child of the
+--                        Texture's parent, so the secure button is never written to
+--                        (SkinPaintControls minor 15).
 --   Button(btn)          the skin's push button (the Close button). Called after its OnClick is
 --                        set: the primitive HookScripts its hover pair.
 --   Attach(parts)        hands over the popup's frame, title, Teleport label and secure button,

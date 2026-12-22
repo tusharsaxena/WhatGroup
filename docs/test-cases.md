@@ -733,7 +733,7 @@ Total.
 - timing: the diagnostics report carries the timing section
 - timing: the long-frame watch is never armed, even with logging on
 
-### test_panel.lua (69)
+### test_panel.lua (71)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -804,6 +804,8 @@ Total.
 - panel: Master controls draws no Sim mode row, because WhatGroup has no simulation (R6-RV2)
 - panel: the Test notification button names its run and its preview (WHA-L08)
 - panel: the header Defaults tooltip is the library's Reset all settings wording (WHA-L12)
+- panel: a General tab left and clicked back is re-shown, its widgets kept (LibKa0s#160)
+- panel: a kept General tab re-reads a value written while another tab showed (LibKa0s#160)
 
 ### test_skinsetup.lua (23)
 
@@ -1422,7 +1424,7 @@ Total.
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_frame_timing.lua | 6 |
-| test_panel.lua | 69 |
+| test_panel.lua | 71 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 34 |
@@ -1457,4 +1459,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1219** |
+| **Total** | **1221** |
