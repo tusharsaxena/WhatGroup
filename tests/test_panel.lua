@@ -1105,3 +1105,36 @@ function()
     assertTrue(want:find(H.KEYBINDS_UNCHANGED, 1, true) ~= nil, "the keys tail is appended")
     assertEqual(tooltipOf(mock, widget(mock, "Button", "Defaults")), want)
 end)
+
+-- ---------------------------------------------------------------------------
+-- Kept tab bodies (LibKa0s#160, OptionsTabbed minor 5, OWNER_DECISIONS R17)
+-- ---------------------------------------------------------------------------
+--
+-- General opts in with `keep = true`, so a tab the player leaves is kept and the click back re-shows
+-- the same widgets with their refreshers run, rather than building the tab again. A write made while
+-- another tab shows still reaches the kept row, through that row's own refresher.
+test("panel: a General tab left and clicked back is re-shown, its widgets kept (LibKa0s#160)", function()
+    local _, _, mock = openGeneral()
+    selectTab(mock, "Notifications")
+    local slider = lastWidget(mock, "Slider", "Delay after joining (seconds)")
+    assertTrue(slider ~= nil, "the Notifications tab drew its delay slider")
+    selectTab(mock, "Master controls")
+    local before = #mock.aceWidgets
+    selectTab(mock, "Notifications")
+    assertEqual(#mock.aceWidgets, before, "the click back made no widget: the body was re-shown")
+    assertTrue(lastWidget(mock, "Slider", "Delay after joining (seconds)") == slider,
+        "the delay slider on screen is the one the first visit drew")
+end)
+
+test("panel: a kept General tab re-reads a value written while another tab showed (LibKa0s#160)",
+    function()
+    local NS, _, mock = openGeneral()
+    selectTab(mock, "Notifications")
+    local slider = lastWidget(mock, "Slider", "Delay after joining (seconds)")
+    selectTab(mock, "Master controls")
+    NS.addon.Settings.Helpers.Set("notify.delay", 3.5)
+    selectTab(mock, "Notifications")
+    assertTrue(lastWidget(mock, "Slider", "Delay after joining (seconds)") == slider,
+        "the body was re-shown, not built")
+    assertEqual(slider:GetValue(), 3.5, "the kept slider shows the value written meanwhile")
+end)

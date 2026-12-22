@@ -355,7 +355,15 @@ end
 -- group's place after Notifications; the library labels it "Skin". `get` and `set` are the seam's
 -- read and write, so a pick lands through Helpers.Set like every other setting. Then the
 -- Keybindings tab, last (options-ui-§20). On the degraded path both entries draw nothing.
-local GENERAL_OPTS = { tabs = {
+--
+-- KEPT TABS (LibKa0s#160, OptionsTabbed minor 5). `keep = true`: a tab the player leaves is kept and
+-- the click back re-shows it, its rows' refreshers run once, instead of building it again. A skin
+-- change is a view switch in the library (OptionsScroll minor 15), and a profile change here only
+-- re-reads values (Helpers.RefreshAll is RefreshScalars), so neither lets a kept body go. What this
+-- addon vouches for: every row it draws has a refresher, and its two afterGroup hooks (the Test
+-- notification button, the composed reset pair) hold no state a second render would rebuild, so no
+-- tab takes an O.KeepProbe. A first visit draws the rows above the fold and steps the rest.
+local GENERAL_OPTS = { keep = true, tabs = {
     Helpers.AppearanceTab({ owner = addonName, get = NS.SkinChoice, set = NS.WriteSkinChoice }),
     Helpers.KeybindingsTab({ bindings = NS.BINDINGS }),
 } }

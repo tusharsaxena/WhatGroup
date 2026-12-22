@@ -56,6 +56,8 @@ There is **no `pairWith` table any more.** It carried exactly one entry — a be
 
 `AFTER_GROUP` is a file-scope constant. That is safe because the library's one-shot bookkeeping is *call-local* — it never consumes the caller's entries — so a re-render draws both buttons again instead of silently dropping them.
 
+**Kept tabs** (LibKa0s#160, OptionsTabbed minor 5). General's `GENERAL_OPTS` carries `keep = true`: a tab the player leaves is kept, and the click back re-shows the same widgets at the top of the scroll with each row's refresher run once, instead of building the tab again. A skin change is a view switch in the library, and a profile change here only re-reads values (`Helpers.RefreshAll` is `RefreshScalars`), so neither lets a kept body go; a structural refresh does. Every row has a refresher and neither `AFTER_GROUP` hook holds state, so no tab takes an `O.KeepProbe`.
+
 Re-sync is push, not poll: the console can be closed with its own × or ESC (or opened by `/wg debug`) while the panel is open, so `core/DebugLogSetup.lua` passes an `onVisibilityChanged` hook that calls `Helpers.RefreshAll()`. If the panel is on screen the checkbox moves immediately; if it is hidden the page is flagged dirty and re-renders on its next `OnShow`. The window is hidden at every login, so the checkbox always starts unchecked (WG-12 / debug-logging-§5).
 
 ```lua

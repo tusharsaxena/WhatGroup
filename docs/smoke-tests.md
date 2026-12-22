@@ -232,12 +232,15 @@ number out of use rather than handing it to a new one.
   *Test mode* → the sample popup opens and closes as before. Fail: a *Sim mode* box, a row moved or
   missing, or a Lua error. Result:
 - **PANEL-24. The tab bodies are kept across switches (LibKa0s#160, IR-R-WhatGroup, LibKa0s
-  v1.138.0).** `/wg config` → General → click through every tab in the strip twice, then scroll a
-  long tab part way down, switch to another tab and back → each tab draws at once on the second
-  visit with its rows and values as left, and the scrolled tab comes back at its offset. Change a
-  value with `/wg set` while another tab shows, then return → the row shows the new value. Switch
-  skins with the panel open → the panel repaints in the new skin with no row missing or doubled.
-  Fail: a blank or half-drawn tab, a stale value, a row drawn twice, or a Lua error.
+  v1.138.0).** General opts in (`keep = true` in `settings/Panel.lua`). `/wg config` → General →
+  click through every tab in the strip twice → each tab draws at once on the second visit with its
+  rows and values as left, scrolled to the top as a first visit is. Change a value with `/wg set`
+  while another tab shows (`/wg set notify.delay 3`), then return to Notifications → the row shows
+  the new value. Untick *Print to chat* on Notifications, switch to Master controls and back → the
+  seven line toggles are still grayed. Switch profiles on the Profiles page, then return to General
+  → every tab shows the new profile's values. Switch skins with the panel open → the panel repaints
+  in the new skin with no row missing or doubled. Fail: a blank or half-drawn tab, a stale value or
+  gray state, a row drawn twice, or a Lua error.
   Result:
 
 ## Profiles
