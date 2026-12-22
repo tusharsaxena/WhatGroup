@@ -83,6 +83,13 @@ if not lib then
     -- The kept-body probe (OptionsTabbed minor 5, LibKa0s v1.138.0), owed by every Options stub. With
     -- no library nothing is kept, so a probe has nothing to answer and is dropped.
     H.KeepProbe            = function() end
+    -- The kept body's own objects and later fill (OptionsTabbed minor 6, LibKa0s v1.139.0), owed by
+    -- every Options stub. With no library nothing is recorded: KeepOwn records nothing and answers
+    -- false, and KeepDefer's part just runs its fill, as the library answers outside a recorded draw.
+    H.KeepOwn              = function() return false end
+    H.KeepDefer            = function()
+        return function(fn) if type(fn) == "function" then fn() end return true end, function() end, false
+    end
     -- The chrome band's own arithmetic. Library-internal, reached only from the makers above, and
     -- absent from anything this addon calls.
     --
