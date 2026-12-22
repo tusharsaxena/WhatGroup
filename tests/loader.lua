@@ -163,6 +163,9 @@ local LIBKA0S = {
     -- adopts it.
     "libs/LibKa0s/Export.lua",
     "libs/LibKa0s/ExportWindow.lua",
+    -- New in LibKa0s v1.139.0: the export window's chat send (ExportChat minor 1), loaded after
+    -- the window as the XML has it. Nothing here adopts it.
+    "libs/LibKa0s/ExportChat.lua",
     "libs/LibKa0s/DebugLog.lua",
     -- New in LibKa0s v1.60.0: DebugLog's second file, the diagnostics report (debug-logging-§14).
     -- It attaches to the DebugLog shell, so it loads right after it, as the XML has it.
