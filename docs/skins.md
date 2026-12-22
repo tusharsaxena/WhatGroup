@@ -44,8 +44,11 @@ surface carries a typed look value.
   `S.TitleBar` (`title.bg`; the Shell then runs with `noTopBar`, so the band draws once), the
   header through `S.Header` on the library's band (LibKa0s R5-L3: the bar takes the band's rect, in
   by Shell's inset and `title.height` high, and the title is anchored by `title.align` to the band's
-  middle at y 0, in every skin), the teleport icon's edge through `S.IconBorder` with
-  `fromSkin` on the icon's Texture, which the library hangs on a plain child of the secure button, the labels in `wg.label`, the values in `text.highlight`, the placeholders and the teleport note in
+  middle at y 0, in every skin; since LibKa0s v1.138.0, #140, the title is laid between the band's
+  ends and the header marks, so it stays centered while it fits and ends in an ellipsis before the
+  marks otherwise), the teleport icon's edge through `S.IconBorder` with
+  `fromSkin` on the icon's Texture, which also crops the spell art 0.08 a side (the library's
+  `ICON_CROP`, skinning-§11, LibKa0s v1.138.0; no hand-written crop in this addon); the library hangs the edge on a plain child of the secure button; the labels in `wg.label`, the values in `text.highlight`, the placeholders and the teleport note in
   `wg.placeholder`, and **Close** as the skin's `Button` (the flat control under Ka0s Default too,
   inventory D4). Its `OnLooksChanged` hook does the two things the library cannot replay: it re-sets
   the title, whose "WhatGroup" span is the facade's `S.Escape("wg.brand", …)`, and it re-anchors the

@@ -16,7 +16,7 @@ number out of use rather than handing it to a new one.
 |---|---|---|
 | INSTALL-1 – INSTALL-5 | [Install](#install) | Cold load, `/reload`, the GameMenu Logout taint check, patch day |
 | SLASH-1 – SLASH-13 | [Slash commands](#slash-commands) | Help, alias, the schema CLI, reset verbs, `show` with nothing captured, `lock` and `unlock` (`/wg skin` is SKIN-27) |
-| PANEL-1 – PANEL-23 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording |
+| PANEL-1 – PANEL-24 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording, the kept tab bodies |
 | PROFILE-1 – PROFILE-14 | [Profiles](#profiles) | The Profiles page, `/wg profile`, persistence, what a switch leaves alone, the page in combat |
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-16 | [Combat](#combat) | Reset popup and Settings registration in combat, the reset refused when accepted in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
@@ -26,7 +26,7 @@ number out of use rather than handing it to a new one.
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-36, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section |
-| SKIN-1 – SKIN-45 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons |
+| SKIN-1 – SKIN-47 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons; the teleport icon cropped 0.08; the bounded popup title |
 | FADE-1 – FADE-8 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
 | LOC-1 – LOC-6 | [Non-English client](#non-english-client) | A deDE or frFR client, and the `IsSpellKnown` readers |
@@ -231,6 +231,14 @@ number out of use rather than handing it to a new one.
   the reset pair. There is no *Sim mode* box, since WhatGroup has no simulation. Tick and untick
   *Test mode* → the sample popup opens and closes as before. Fail: a *Sim mode* box, a row moved or
   missing, or a Lua error. Result:
+- **PANEL-24. The tab bodies are kept across switches (LibKa0s#160, IR-R-WhatGroup, LibKa0s
+  v1.138.0).** `/wg config` → General → click through every tab in the strip twice, then scroll a
+  long tab part way down, switch to another tab and back → each tab draws at once on the second
+  visit with its rows and values as left, and the scrolled tab comes back at its offset. Change a
+  value with `/wg set` while another tab shows, then return → the row shows the new value. Switch
+  skins with the panel open → the panel repaints in the new skin with no row missing or doubled.
+  Fail: a blank or half-drawn tab, a stale value, a row drawn twice, or a Lua error.
+  Result:
 
 ## Profiles
 
@@ -1352,6 +1360,20 @@ Default is SKIN-1's list and nothing else.
   no `Test mode off` straight after it. Close the picker → test mode ends and the popup goes. Fail:
   `Test mode on` then `Test mode off` at once, a picker with no popup behind it, or a Lua error.
   Result: pass (owner-marked 2026-12-16)
+- **SKIN-46. The teleport icon cropped 0.08 (IR-R-WhatGroup, LibKa0s v1.138.0, skinning-§11).**
+  `/wg test` on a mapped dungeon so the teleport icon shows, then pick Ka0s Default, WoW Default and
+  Glass in turn → the spell art fills the icon cropped a little tighter than before (8% a side, was
+  7%): none of the spell icon's own beveled border shows inside the skin's 1px outline, and the art
+  is not visibly zoomed past its subject. Then on a teleport on cooldown and one not learned → the
+  desaturated icon keeps the same crop. Fail: a sliver of the art's own border inside the outline,
+  an uncropped icon after a skin switch or a reopen, or a Lua error.
+  Result:
+- **SKIN-47. The popup title is bounded by its marks (LibKa0s#140, LibKa0s v1.138.0).** `/wg test`
+  under each skin → `WhatGroup` (and `WhatGroup — Test mode`) sits on the middle of the title band,
+  whole, with no ellipsis and clear of the lock, settings and close marks. `/wg debug` → the console's
+  title is whole too. Fail: a title clipped, cut to an ellipsis at the popup's normal width, drawn
+  under a mark, or off the band's middle.
+  Result:
 
 ## Window fade
 
@@ -1675,3 +1697,8 @@ off.
 Owed from the perf, loads and windows run (Ka0sAddonsCommonTasks `docs/2026-12-19-PERF_LOADS_WINDOWS/`,
 PL-R-WhatGroup, LibKa0s v1.137.0): the new DIAG-35, the popup's [TIMING] line per open, and the new
 DIAG-36, the diagnostics report's timing section.
+
+Owed from the Item Search redesign and LibKa0s #140+ run (Ka0sAddonsCommonTasks
+`docs/2026-12-21-IS_REDESIGN_LK140/`, IR-R-WhatGroup, LibKa0s v1.138.0): the new SKIN-46, the teleport
+icon cropped 0.08 through the library; the new SKIN-47, the popup title bounded by its marks (#140);
+and the new PANEL-24, the settings tab bodies kept across switches (#160).
