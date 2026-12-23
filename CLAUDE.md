@@ -53,6 +53,6 @@ the vendor gate against the tag below (`tests/test_vendor_sync.lua`), and
 `docs/validate-seeds.md` -> `## Gate` writes them; no network). Never auto-stage/commit/push
 and never bump the version without an explicit instruction.
 
-Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.139.1 (MIT).
+Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.140.0 (MIT).
 LibKa0s icons: chevron-down, chevron-up, clear, close, confirm, copy, expand, eye, info, lock, minimise, move, reset, settings, unlock, volume-high.
 LibKa0s forever: no.
