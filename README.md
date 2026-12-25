@@ -54,7 +54,7 @@ The **Notifications** tab holds the whole join flow. **Delay after joining (seco
 
 ### The minimap button and key binding
 
-The minimap button opens Settings on a left-click. Its right-click menu turns the addon, the lock and test mode on and off, shows the popup, and opens the settings or the skin picker. Untick **Minimap button** on **Master controls** to hide it. You can also bind a key to **Toggle group popup** in Options → Keybindings → **Ka0s WhatGroup** or on the **Keybindings** tab of the addon's **General** page. No key is set until you pick one, and since the game saves it, Defaults and **Reset all settings** leave it alone. While WhatGroup is disabled, the key says so in chat instead.
+The minimap button opens Settings on a left-click. Its right-click menu turns the addon, the lock and test mode on and off, shows the popup, and opens the settings or the skin picker. Untick **Minimap button** on **Master controls** to hide it. You can also bind a key to **Toggle group popup** in Options → Keybindings → **Ka0s WhatGroup** or on the **Keybindings** tab of the addon's **General** page. No key is set until you pick one, and since the game saves it, Defaults and **Reset all settings** leave it alone. `/wg disable` switches the whole addon off until `/wg enable`. While WhatGroup is disabled, the key says so in chat instead.
 
 ### Skins and fading
 
