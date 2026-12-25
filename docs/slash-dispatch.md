@@ -46,6 +46,8 @@ local COMMANDS = {
         function(rest) Sl:CliProfile(rest) end},
     {"debug",    L["Open/close the debug window — `/wg debug on|off` toggles logging, `/wg debug diagnostics` writes the report"],
         function(rest) runDebug(rest) end},
+    {"diagnostics", L["Write the diagnostics report to the debug console"],
+        function() NS.DebugLog:RunDiagnostics() end},
 }
 ```
 
@@ -59,7 +61,7 @@ Forward declarations at the top of the file let the table reference the host han
 
 ```lua
 local Sl                      -- forward-declared: the handlers below reach it at call time
-local runShow, runTest, runConfig, runDebug, runReset, runResetAll, runEnabled
+local runShow, runTest, runConfig, runSkin, runDebug, runReset, runResetAll, runEnabled, runLock
 ```
 
 ## Help output convention
@@ -180,7 +182,7 @@ Two consequences of where the gate now sits are worth naming, because both were 
 The wording lives in exactly one place — `lib.DISABLED_LINE_FORMAT`, built by `Sl:DisabledLine()` —
 and **MUST NOT** be re-spelled host-side. The launcher prints no refusal at all since
 `LibKa0s-Launcher-1.0` minor 4: its left click opens the settings panel in either state, and its
-options menu grays every entry but Enabled while `isEnabled` answers false, so a disabled feature
+options menu grays every entry but Enabled and Open settings while `isEnabled` answers false, so a disabled feature
 is never clicked and there is no second sentence to keep in step. The menu's entries run this
 file's own verb bodies (`WhatGroup:SlashEnabled`, `SlashToggleLock`, `SlashToggleTestMode`), so an
 entry's ack is the verb's. The one

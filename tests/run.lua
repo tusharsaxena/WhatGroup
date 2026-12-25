@@ -134,8 +134,8 @@ Kit.diagnostics = {
 }
 
 -- The typed-value gate (kit revision 50, anti-pattern #107): no typed color or texture the skin
--- cannot reach. Every category tests/test_skin_literals.lua's allow-list named is the kit's now; a
--- row here is what is left of this addon's own, { file, substring, why, cause }.
+-- cannot reach. Every category the retired tests/test_skin_literals.lua allow-list named is the
+-- kit's now; a row here is what is left of this addon's own, { file, substring, why, cause }.
 Kit.skinValues = {
     rows = {
         { file = "core/WhatGroup.lua", substring = "|cff71d5ff",

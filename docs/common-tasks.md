@@ -6,7 +6,7 @@ Recipes for the routine modifications. For deeper context on any subsystem, see 
 
 One row to `Settings.Schema` in `settings/Schema.lua`. The UI, CLI, defaults, and reset surfaces all follow automatically.
 
-**Its `group` is a TAB** (`options-ui-§13`), not a heading: the page draws one tab per distinct group, in declaration order. So a row filed under an existing group has to sit **inside that group's run** of `add{}` calls — a row placed after the run prints the same tab twice. A new `group` value is a new tab, drawn in the position its first row occupies; do not add one for a single row (a tab over one control is a click that reveals one checkbox, and `tests/test_settings.lua` fails it). The two today are **Master controls** and **Notifications**; the library's **Keybindings** tab follows them and is not a schema group.
+**Its `group` is a TAB** (`options-ui-§13`), not a heading: the page draws one tab per distinct group, in declaration order. So a row filed under an existing group has to sit **inside that group's run** of `add{}` calls — a row placed after the run prints the same tab twice. A new `group` value is a new tab, drawn in the position its first row occupies; do not add one for a single row (a tab over one control is a click that reveals one checkbox, and `tests/test_settings.lua` fails it). The groups today are **Master controls**, **Notifications**, **Window** (the library's three fade rows, which `settings/Panel.lua` splices in before the first `Appearance` row) and `Appearance` (the eight `skin.*` rows, drawn as the library's **Skin** tab); the library's **Keybindings** tab follows them and is not a schema group.
 
 **Do not add a row to `Master controls`.** That tab is `options-ui-§15`'s canonical block, composed by `Helpers.MasterControls` in `settings/Panel.lua` and spliced at the head of the array; a new master control is a change to `LibKa0s`'s composer, not to this addon. `tests/test_settings.lua` reads `settings/Schema.lua` and fails a hand-written declaration of any of its paths.
 
@@ -91,7 +91,7 @@ end
 If your handler is defined below the table, add it to the forward-declaration line above it:
 
 ```lua
-local runShow, runTest, runConfig, runDebug, runReset, runResetAll, runClear   -- ← add yours
+local runShow, runTest, runConfig, runSkin, runDebug, runReset, runResetAll, runEnabled, runLock, runClear   -- ← add yours
 ```
 
 Route the description through `NS.L[...]` at declaration, as the existing rows do — the library renders the table verbatim, so wrapping it later is not an option, and the metatable fallback makes it behavior-preserving today (localization-§1). Add the key to `locales/enUS.lua` alongside the others.
@@ -175,7 +175,7 @@ cp -r /mnt/d/Profile/Users/Tushar/Documents/GIT/KickCD/libs/AceAddon-3.0/ libs/
 
 Then verify `WhatGroup.toc`'s lib block still matches the directory layout. If KickCD has added or removed an Ace3 module since the last refresh, update the TOC accordingly. AceGUI's `.xml` loads late in the block (it pulls in `widgets/` internally); `LibKa0s.xml` loads after it, last.
 
-**`libs/LibKa0s/` is a sync, not a copy.** It and `tests/_kit/` are whole-folder copies of `../LibKa0s`'s two ship folders, taken from a release **tag** (never the sibling's working tree), and the rule is byte-identity, apart from the icon prune:
+**`libs/LibKa0s/` is a sync, not a copy.** It and `tests/_kit/` are whole-folder copies of `../LibKa0s`'s two ship folders, taken from a release **tag** (never the sibling's working tree), and the rule is byte-identity, apart from the prune:
 
 ```bash
 tag=vX.Y.Z; s=$(mktemp -d)
@@ -183,7 +183,7 @@ git -C ../LibKa0s archive "$tag" LibKa0s testkit tools | tar -x -C "$s"
 cp -r "$s/LibKa0s/." libs/LibKa0s/
 cp -r "$s/testkit/." tests/_kit/
 # roll the CLAUDE.md provenance line to $tag; the `LibKa0s icons:` line stays directly under it
-lua "$s/tools/prune-icons.lua" "$PWD"     # prunes libs/LibKa0s/media/icons/ to the declaration
+lua "$s/tools/prune-icons.lua" "$PWD"     # prunes the icons to the declaration, every sound pack (no sounds line) and the Forever files (forever: no)
 lua tests/run.lua && ~/.claude/dev-copilot/bin/ka0s-bounded luacheck .   # the gate, including tests/test_vendor_sync.lua
 ```
 
@@ -315,8 +315,7 @@ autoShow=…, inGroup=…, hasPending=…)` — so a pasted log is self-identify
 - **`[Set]`** → one line per settings change (`<path> = <value>`) at the
   `Helpers.Set` seam, and **one** `[Set] reset profile '<name>' to defaults (N rows)` line for
   `/wg resetall`, from the `OnProfileReset` handler, N being the rows the reset changed
-  (debug-logging-§10);
-  **`[Schema]`** → an internal path-lookup miss.
+  (debug-logging-§10).
 - **`[Lifecycle]`** (the library's) → the stand-down and stand-up edges, naming the holds;
   **`[Cmd]`** (the library's) → a slash command the dispatcher refused, naming the guard; the refusal lines
   (`ignored …: addon stood down`, `skip: notify.enabled is off`, `/wg show refused …`) and the
