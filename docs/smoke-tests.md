@@ -241,7 +241,7 @@ number out of use rather than handing it to a new one.
   → every tab shows the new profile's values. Switch skins with the panel open → the panel repaints
   in the new skin with no row missing or doubled. Fail: a blank or half-drawn tab, a stale value or
   gray state, a row drawn twice, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-25)
 
 ## Profiles
 
@@ -412,7 +412,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   BugGrabber names WhatGroup (no `ADDON_ACTION_BLOCKED` on `WhatGroupFrame:StartMoving()`), and
   the debug console shows `[Frame] popup drag refused: in combat`. Drop combat and drag again → the
   popup moves; `/reload` keeps the new position. If the client turns out to permit the move in
-  combat, record that here: the guard is then only conservative. Result:
+  combat, record that here: the guard is then only conservative. Result: owner reported pass (2026-12-25)
 - **COMBAT-16. The reset popup accepted in combat resets nothing (options-ui-§2).** Out of combat,
   change *Delay after joining (seconds)*, then **General** → **Defaults** → the confirmation shows;
   leave it up. Pull a dummy and click **Yes** → nothing is reset (the delay keeps its value), no
@@ -491,7 +491,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   notify` → the same rows read white, with no gray left on any row that has data. With it open, pick
   another skin → the values take that skin's text color at once. Close it and `/wg test notify`
   again → still that skin's color. Fail: data in the placeholder's gray, or a value that keeps the
-  old skin's color. Result:
+  old skin's color. Result: owner reported pass (2026-12-25)
 - **POPUP-13. The title bar's marks (AD-86-WG, LibKa0s#86).** `/wg test notify` → the title bar's
   right end carries three small marks, a padlock (POPUP-14), a gear, then an X in the corner, gray at rest. Hover the gear →
   it lights in the skin's link color (orange under Ka0s Default) and "Open settings" shows above it;
@@ -505,7 +505,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   staying up over the top of the panel is by design (the Width/Height sliders and Test mode preview
   it live there). If you would rather the gear close the popup first, say so here and it becomes a
   `dismissPopup` before the opener. In combat, click the gear → the settings refuse to open (the
-  panel's own combat message) and the popup stays up, unchanged. Result:
+  panel's own combat message) and the popup stays up, unchanged. Result: owner reported pass (2026-12-25)
 - **POPUP-14. The header lock mark (AF-HDR-WG; standalone-windows, *Which marks a window owes*).**
   With **Lock frame** unticked, `/wg test` → the title bar's leftmost mark, inward of the gear, is an
   **open** padlock, gray at rest. Hover it → it lights in the skin's link color (orange under Ka0s
@@ -521,19 +521,19 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   padlock was shows no tooltip and a click there changes nothing. The bottom **Close** button stays
   (the owner's waiver, `docs/ARCHITECTURE.md` → Documented deviations) and still closes the popup.
   Fail: no padlock, a closed padlock on an unlocked popup or the reverse, a mark that lags a change
-  made elsewhere, a drag that ignores the lock, or a Lua or blocked-action error. Result:
+  made elsewhere, a drag that ignores the lock, or a Lua or blocked-action error. Result: owner reported pass (2026-12-25)
 - **POPUP-15. Every non-companion window carries the gear (FB-T-WG; standalone-windows,
   *Title-bar controls*, v2.119.0).** `/wg test notify` → the popup, this addon's only window, shows the
   gear between the padlock and the X, and clicking it opens the **Ka0s WhatGroup** settings. Then
   `/wg resetall` → the confirm is a Blizzard StaticPopup, a
   companion, and shows no gear: Accept and Cancel only. Cancel it. Fail: a popup with no gear, a gear
-  on the confirm, or a Lua error. Result:
+  on the confirm, or a Lua error. Result: owner reported pass (2026-12-25)
 - **POPUP-16. The lock mark keeps its face through many toggles (RV124A-WG, WidgetsHeader minor 3
   `SetArt`).** `/wg test notify`, then click the padlock ten times, ending unlocked → each click
   swaps open and closed padlock with no flicker, the art is the same size and centered on the band
   every time, and it ends on the **open** padlock. Pick another skin with the popup up, then click it
   twice more → the padlock keeps that skin's icon color and its size. Fail: a padlock that shrinks,
-  shifts, shows the wrong state, or goes blank, or a Lua error. Result:
+  shifts, shows the wrong state, or goes blank, or a Lua error. Result: owner reported pass (2026-12-25)
 
 ## Test mode
 
@@ -575,7 +575,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
 - **TEST-13. The sample leader (AD-87-WG, LibKa0s#87).** Out of a group, `/wg test` → the popup's
   `Leader:` row reads `Mockshield-Mockrealm`, and `/wg test notify` prints
   `Leader: Mockshield-Mockrealm` in the summary. No real realm name (never `Silvermoon`) appears
-  anywhere on the popup or in the summary. Result:
+  anywhere on the popup or in the summary. Result: owner reported pass (2026-12-25)
 - **TEST-14. The amber strip (preview-mode, TS-1).** Tick *Test mode* → an amber strip reading
   `TEST MODE: sample group info, not a real group.` spans the popup directly under the title bar.
   The rows sit below it, nothing is covered, the title reads `WhatGroup — Group Info` with no mode
@@ -654,11 +654,11 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   Finder listing for Brackenhide Hollow and join → the `[Apply]` line shows `map=2520`; the chat
   summary has a `Teleport: [Path of the Rotting Woods]` row and the popup's teleport icon is that
   spell (desaturated if you have not learned it). Before the 2026-11-15 seed validation the row was
-  keyed `2080`, which is no map, and this group showed no teleport at all. Result:
+  keyed `2080`, which is no map, and this group showed no teleport at all. Result: owner reported pass (2026-12-25)
 - **TELE-8. The Scarlet pair is the right way round.** Apply to and join a Scarlet Halls group →
   `map=1001` and `Path of the Scarlet Blade`; then a Scarlet Monastery group → `map=1004` and
   `Path of the Scarlet Mitre`. On a character that owns either, click the icon → it lands at the
-  entrance of the dungeon the group is for. Before 2026-11-15 the two were swapped. Result:
+  entrance of the dungeon the group is for. Before 2026-11-15 the two were swapped. Result: owner reported pass (2026-12-25)
 - **TELE-9. Where the spell tooltip opens (AD-92-WG, LibKa0s#92).** `/wg test notify` with a teleport
   you know, the popup in the middle of the screen. Hover the teleport icon → the spell tooltip (its
   own text, unchanged) opens **right of the popup**, just outside its right edge with a small gap,
@@ -667,7 +667,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   **left of the popup**, just outside its left edge, top still level with the icon. Drag the popup to
   the bottom of the screen → the tooltip stays on screen, sliding up only as far as it must. With
   TELE-3's cooldown popup the tooltip opens in the same place. Never at the pointer and never off the
-  icon's top-right corner, where it opened before. Result:
+  icon's top-right corner, where it opened before. Result: owner reported pass (2026-12-25)
 - **TELE-10. The spell tooltip follows the button and leaves other tooltips alone (RV124A-WG,
   LibKa0s-Tooltip-1.0 minor 2 `PlaceOr`, `FollowGrowth`, `HideFor`).** `/wg test notify` with a
   teleport you know, the popup in the middle of the screen. Hover the icon → the tooltip opens where
@@ -678,7 +678,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   another tooltip (or mouse straight onto the title-bar gear, so its "Open settings" tip takes over)
   → leaving the icon does not hide the gear's tooltip. Fail: a tooltip off the popup's edge after it
   grows, one left up after the leave, another frame's tooltip hidden by the leave, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-25)
 
 ## Real Group Finder flow
 
@@ -735,7 +735,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   chat summary name that group, with `Role:` and the teleport filled in, not `No data`. Record
   whether the console showed a `[Roster] inGroup=false wasInGroup=false` line across the loading
   screen: that is the solo tick this row exists for, and it must not have dropped the capture.
-  Leave the group → `/wg show` answers `No group info available. …` (LFG-4). Result:
+  Leave the group → `/wg show` answers `No group info available. …` (LFG-4). Result: owner reported pass (2026-12-25)
 
 ## The launcher
 
@@ -813,7 +813,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   moved to `modules/FrameBinding.lua`. A key bound before the move still toggles the popup after a
   full client restart, Options → Keybindings still lists the **Ka0s WhatGroup** section, and the
   General page's Keybindings tab still shows the row. Fail: the key lost, the section renamed, or a
-  Lua error at load. Result:
+  Lua error at load. Result: owner reported pass (2026-12-25)
 
 ## Debug console and diagnostics
 
@@ -979,11 +979,11 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   tick General > Test mode → a line ending `test mode`. Pass: each open's ms is well under 50 and no
   line says `(over the 50 ms budget)`; write the first open's ms in the Result. **Fail:** no line,
   two lines for one open, or a line with logging off (`/wg debug off`, then `/wg test notify` writes
-  nothing tagged `[TIMING]`). Result:
+  nothing tagged `[TIMING]`). Result: owner reported pass (2026-12-25)
 - **DIAG-36. The diagnostics report lists the timed opens.** After DIAG-35, `/wg diagnostics` → the
   report carries a `timing` section with a line `popup: <n>x, first <ms> ms, last <ms> ms, largest
   <ms> ms`, `<n>` the opens since the `/reload`. **Fail:** no `timing` section, a count that
-  misses an open, or a Lua error naming `DebugLogTiming.lua`. Result:
+  misses an open, or a Lua error naming `DebugLogTiming.lua`. Result: owner reported pass (2026-12-25)
 - **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
   — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
   `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
@@ -1370,13 +1370,13 @@ Default is SKIN-1's list and nothing else.
   is not visibly zoomed past its subject. Then on a teleport on cooldown and one not learned → the
   desaturated icon keeps the same crop. Fail: a sliver of the art's own border inside the outline,
   an uncropped icon after a skin switch or a reopen, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-25)
 - **SKIN-47. The popup title is bounded by its marks (LibKa0s#140, LibKa0s v1.138.0).** `/wg test`
   under each skin → `WhatGroup` (and `WhatGroup — Test mode`) sits on the middle of the title band,
   whole, with no ellipsis and clear of the lock, settings and close marks. `/wg debug` → the console's
   title is whole too. Fail: a title clipped, cut to an ellipsis at the popup's normal width, drawn
   under a mark, or off the band's middle.
-  Result:
+  Result: owner reported pass (2026-12-25)
 
 ## Window fade
 
