@@ -35,7 +35,11 @@ Retail only. The Premade Group Finder it watches is a Retail feature.
 
 ## Usage
 
+### Getting started
+
 WhatGroup works from the moment it loads, with nothing to switch on, but you won't see anything until you join a group. To preview it, type `/wg test` or tick **Test mode** on the **Master controls** tab: the popup opens with a sample group under an amber strip, and you drag it by the title bar to where you want it. `/wg test sparse` uses a sample with the gaps a real listing can have: no role, no playstyle, no teleport and an unknown instance, and `/wg test long` one with a very long title and instance path, to check how the popup cuts them off. **Lock frame** on the same tab, the padlock in the popup's title bar or `/wg lock` stops it moving (`/wg unlock` frees it), and it never moves during a fight. `/wg test notify`, or the **Test notification** button on the **Notifications** tab, plays the chat line and the popup once, with an amber preview strip on the popup; add `sparse` or `long` for those samples.
+
+### The join flow
 
 Joining a group through the Group Finder goes like this.
 
@@ -44,9 +48,15 @@ Joining a group through the Group Finder goes like this.
 - Teleport. The popup's last row is the dungeon's teleport, a real spell button that casts when clicked. It stays gray until you've learned that teleport and while it recharges, with the time left beside it. A dungeon with no teleport skips the row.
 - Close it, and bring it back. `ESC`, the **Close** button or the X puts the popup away, and the gear beside the X opens the settings. `/wg show` or the chat line's "Click here to view details" link opens it again while you're in the group. WhatGroup forgets the group once you leave.
 
+### Notifications and master controls
+
 The **Notifications** tab holds the whole join flow. **Delay after joining (seconds)** sits at the top because it holds back both the chat line and the popup. Under **Chat summary**, **Print to chat** turns the chat line on or off, and the checkboxes below it pick its lines. Under **Popup window**, **Open on join** does the same for the popup, with **Width (px)** and **Height (px)** below it. Both sizes are multiplied by **Master scale** on **Master controls**, so if the popup isn't the size you set, that slider is why. **Master controls** also holds **Master opacity**, **General visibility** (Always, Only in combat, Only out of combat or Never) and **Reset position**, which puts the popup back where it started.
 
+### The minimap button and key binding
+
 The minimap button opens Settings on a left-click. Its right-click menu turns the addon, the lock and test mode on and off, shows the popup, and opens the settings or the skin picker. Untick **Minimap button** on **Master controls** to hide it. You can also bind a key to **Toggle group popup** in Options → Keybindings → **Ka0s WhatGroup** or on the **Keybindings** tab of the addon's **General** page. No key is set until you pick one, and since the game saves it, Defaults and **Reset all settings** leave it alone. While WhatGroup is disabled, the key says so in chat instead.
+
+### Skins and fading
 
 The popup wears a skin, Ka0s Default to start with. The first time a profile loads, a small window asks you to pick one, and `/wg skin` brings it back any time. Choosing a skin previews it on the popup, with test mode on so there's a sample group to look at; the eye turns test mode off and on, and it goes back as it was when the window closes. **Apply** keeps your choice, and closing without it leaves the skin you had. The window also sets the font, texture and font outline and what the skin leaves alone. The **General** page's **Skin** tab has all of that too, plus EllesmereUI's look when EllesmereUI is installed and a button that gives the same skin to your other Ka0s addons. Each profile keeps its own skin.
 
