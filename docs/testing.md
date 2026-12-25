@@ -72,10 +72,10 @@ write, so only a case naming another skin proves `NS.DEFAULT_SKIN` and
 The suites, in run order: `test_harness`, `test_libka0s`,
 `test_surface_parity`, `test_mediasetup`, `test_envsetup`, `test_util`,
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
-`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
+`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_frame_timing`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
 `test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
 `test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
-`test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Nine more run last and arrive with the
+`test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Ten more run last and arrive with the
 vendored kit rather than living in `tests/`, each declared by the pair form
 `{ name = ..., dir = "tests/_kit/" }` (testing-§9): `test_eol` (line-endings-§7), `test_prose`
 (localization-§5, reading this repo's per-file, per-word waivers from `tests/prose_waivers.lua`),
@@ -89,7 +89,8 @@ and `test_skin_switch` (skinning-§1, run against `Kit.skinValues` and `Kit.skin
 (no call of a global function the client lacks, read statically from the tracked source), and
 `test_toc_paths` (kit revision 68, LibKa0s#112, toc-file-§5: every `core\`, `modules\` or `settings\`
 path a comment in `WhatGroup.toc` names still exists; the TOC's load-order comments are the only
-lines of it nothing else reads).
+lines of it nothing else reads), and `test_foreverdb_loads` (kit revision 78, performance-§14: no
+addon file outside `libs/` and `tests/` loads ForeverDB itself; WhatGroup reads no ForeverDB data).
 
 `test_libka0s` is the integration suite for the adopted LibKa0s majors: that
 each really registers, that each descriptor is well-formed, that the degraded
@@ -350,9 +351,12 @@ diff <(lua tests/run.lua --list) docs/test-cases.md   # silent = in sync
 ## The vendor gate
 
 `libs/LibKa0s/` and `tests/_kit/` are **whole-folder copies** of `../LibKa0s`'s
-two ship folders, with one carve-out: `libs/LibKa0s/media/icons/` is pruned to
-the icons the `CLAUDE.md` `LibKa0s icons:` line declares (LibKa0s v1.75.0,
-`library-stack-§7`), and the gate checks declared == shipped there. Neither the green gate above nor `luacheck` can see a stale
+two ship folders, with three carve-outs (`library-stack-§7`), each declared on a `CLAUDE.md` line
+under the provenance line: `libs/LibKa0s/media/icons/` is pruned to the icons the `LibKa0s icons:`
+line declares (LibKa0s v1.75.0); `libs/LibKa0s/media/sounds/` holds no file, because there is no
+`LibKa0s sounds:` line and no line means none; and the Forever data files the tag's
+`LibKa0sForever.xml` lists, with that XML, are pruned under `LibKa0s forever: no.`. The gate checks
+declared == shipped for all three. Neither the green gate above nor `luacheck` can see a stale
 one: the library's suite passes against the library, and this addon's passes
 against a stale copy that still works, so **both repos stay green while the
 copies diverge** (anti-patterns #45). An after-the-fact `diff` is the only thing
@@ -391,12 +395,14 @@ tag=$(grep -oE 'Bundles \[LibKa0s\]\([^)]*\) v[0-9]+\.[0-9]+\.[0-9]+' CLAUDE.md 
 rm -rf "/tmp/libka0s-$tag" && mkdir -p "/tmp/libka0s-$tag"
 git -C ../LibKa0s archive "$tag" | tar -x -C "/tmp/libka0s-$tag"
 diff -r --strip-trailing-cr "/tmp/libka0s-$tag/LibKa0s" libs/LibKa0s   # MUST be empty, apart from
-                                                                        # `Only in` media/icons lines
+                                                                        # the three carve-outs' `Only in` lines
 diff -r --strip-trailing-cr "/tmp/libka0s-$tag/testkit" tests/_kit     # MUST be empty
 ```
 
-The `Only in .../LibKa0s/media/icons` lines are the icons this addon does not declare; the prune
-removed them on purpose. A declared icon that is missing, or anything else in that folder, is drift.
+The `Only in .../LibKa0s/media/icons` lines are the icons this addon does not declare, the
+`Only in .../LibKa0s/media/sounds` line is the callout voice packs, and the `Only in .../LibKa0s`
+lines for `LibKa0sForever.xml` and the files it lists are the Forever data; the prune removed all
+of them on purpose. A declared icon that is missing, or anything else in those places, is drift.
 
 `tests/test_vendor_sync.lua` asks exactly this question inside the suite — it greps the tag out of
 `CLAUDE.md` and reads that blob out of git — so **a green suite has already answered it**, and the
@@ -422,7 +428,7 @@ LibKa0s release, and it moves in the same commit as the bytes. Kit revision 9
 moved that line out of `README.md`, and the gate has no fallback — a repo that
 has not moved its line reads as carrying no provenance line at all and fails,
 naming `CLAUDE.md`. The next non-blank line under it is the icon declaration,
-`LibKa0s icons: chevron-down, chevron-up, clear, close, confirm, copy, eye, info, lock, move, reset, settings, unlock, volume-high.`
+`LibKa0s icons: …`, sixteen names today, read in `CLAUDE.md` itself rather than copied here
 (the declaration since kit revision 40, LibKa0s v1.75.0): the
 re-vendor prunes `libs/LibKa0s/media/icons/` to it, and the gate fails a declared
 icon that is missing or an undeclared one that ships.
@@ -444,10 +450,11 @@ confirm the files you touched are inside the checked set:
 ~/.claude/dev-copilot/bin/ka0s-bounded luacheck . --formatter plain | tail -1     # check the file count it reports
 ```
 
-A warning inside one of the six LibKa0s seam files (`core/CoreSetup.lua`,
-`core/EnvSetup.lua`, `core/MediaSetup.lua`, `core/DebugLogSetup.lua`,
-`settings/OptionsSetup.lua`, `settings/Slash.lua`) is a defect in this addon's
-wiring. A warning under `libs/` is not this addon's to
+A warning inside one of the eleven LibKa0s wiring files (`core/CoreSetup.lua`,
+`core/SkinSetup.lua`, `core/EnvSetup.lua`, `core/MediaSetup.lua`, `core/Compat.lua`,
+`core/DebugLogSetup.lua`, `core/LauncherSetup.lua`, `core/LifecycleSetup.lua`,
+`settings/SchemaSetup.lua`, `settings/OptionsSetup.lua`, `settings/Slash.lua`) is a defect in this
+addon's wiring. A warning under `libs/` is not this addon's to
 fix — it is a finding for `../LibKa0s`.
 
 ### The suppression gate — `tests/test_lintconfig.lua`

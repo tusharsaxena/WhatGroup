@@ -323,7 +323,7 @@ profile = {
   },
 }
 global = {
-  schemaVersion = 0,   -- declared 0 here; NS:RunMigrations (Database.lua) stamps 1
+  schemaVersion = 0,   -- declared 0 here; NS:RunMigrations (Database.lua) stamps 2
   windows = {          -- persisted standalone-window geometry (WG-26); each entry
     -- [name] = { point, relPoint, x, y }   written on drag-stop, restored on show
   },
@@ -542,7 +542,10 @@ runs, so the row, the verb and the menu entry write one value through one seam:
 | Test mode | *Test mode* (`state.testMode`) | `WhatGroup:SlashToggleTestMode` — bare `/wg test` | yes |
 | Show window | the group popup, on screen | `WhatGroup:ToggleFrame` — the Close button's and ESC's seam | yes |
 
-A grayed entry reads `<entry> (enable the addon first)` and calls nothing.
+A grayed entry reads `<entry> (enable the addon first)` and calls nothing. Below the four
+checkboxes the library adds two plain entries: **Open settings** (`WhatGroup:OpenSettings`, never
+grayed) and **Open skin selector** (the descriptor's `openSkinPicker`, `NS.RunSkinVerb`, the
+`/wg skin` body; grayed while disabled).
 
 **The Show window key binding sits beside the Show window entry** (`launcher-§6`). `Bindings.xml`
 carries one `CLICK WhatGroupTogglePopup:LeftButton` line in the addon's own category,

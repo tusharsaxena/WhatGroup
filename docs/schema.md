@@ -52,7 +52,7 @@ db.profile = {
 }
 
 db.global = {
-  schemaVersion = 0,              -- DECLARED 0 (pre-versioning); RunMigrations stamps 1. See below
+  schemaVersion = 0,              -- DECLARED 0 (pre-versioning); RunMigrations stamps 2. See below
   windows = {                     -- persisted standalone-window geometry (WG-26), seeded empty
     -- [name] = { point, relPoint, x, y }   written on drag-stop, restored on show
   },
@@ -69,7 +69,7 @@ equals its declared default when the player logs out. A default equal to the cur
 (`NS.SCHEMA_VERSION`) would therefore never reach the SavedVariables file, and on the first real bump
 the new default would read back as the stored version, so the step for it would be skipped for every
 existing user. The default is the pre-versioning 0 instead: a fresh install walks the steps from 0 like
-any old one, and the stamp `RunMigrations` writes (1 today) always differs from the default, so it
+any old one, and the stamp `RunMigrations` writes (2 today) always differs from the default, so it
 persists (`savedvariables-§1`).
 
 The persisted profile settings, all of them user-facing, all of them schema rows — plus one

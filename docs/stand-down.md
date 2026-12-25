@@ -81,9 +81,9 @@ additionally gets a red error naming this addon.
 Neither button is refused while the addon is disabled (`launcher-§2`, standard v2.67.0,
 `LibKa0s-Launcher-1.0` minor 4). **Left-click opens the settings panel**, in either state: the panel
 is setup, and it is where the addon is switched back on. **Right-click opens the options menu**, in
-which **Enabled** stays live — it runs the `/wg enable` body — and **Locked**, **Test mode** and
-**Show window** are grayed, reading `<entry> (enable the addon first)`, because each drives a
-feature. A grayed entry calls nothing, so a disabled click shows no frame and, above all, makes
+which **Enabled** stays live — it runs the `/wg enable` body — and so does **Open settings**, while
+**Locked**, **Test mode**, **Show window** and **Open skin selector** are grayed, reading
+`<entry> (enable the addon first)`, because each drives a feature. A grayed entry calls nothing, so a disabled click shows no frame and, above all, makes
 **no SavedVariables write**. **The gate is the library's**: the descriptor hands it
 `isEnabled` → `not NS.IsStoodDown()`, and the launcher spells no refusal of its own
 (slash-commands-§7).
@@ -102,7 +102,7 @@ addon is disabled, with `Enabled: No` in red. The click hints, `Left-click: Open
 ## The slash surface is unchanged
 
 Every reserved verb answers while the addon is off and the bare `/wg` opens the panel; only this
-addon's own feature verbs (`show`, `test`) refuse, on one line. That is `slash-commands-§7`'s ruling
+addon's own feature verbs (`show`, `test`, `lock`, `unlock`, `skin`) refuse, on one line. That is `slash-commands-§7`'s ruling
 after the v2.56.0 narrowing was reversed at v2.57.0, and it is documented in full in
 [slash-dispatch.md](./slash-dispatch.md). **It is not the stand-down.** The dispatcher and the
 settings registration are setup, so keeping them live costs nothing the stand-down was reclaiming.
