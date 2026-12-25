@@ -400,7 +400,7 @@ diff -r --strip-trailing-cr "/tmp/libka0s-$tag/testkit" tests/_kit     # MUST be
 ```
 
 The `Only in .../LibKa0s/media/icons` lines are the icons this addon does not declare, the
-`Only in .../LibKa0s/media/sounds` line is the callout voice packs, and the `Only in .../LibKa0s`
+`Only in` line naming `sounds` (or its `callout` folder) is the callout voice packs, and the `Only in .../LibKa0s`
 lines for `LibKa0sForever.xml` and the files it lists are the Forever data; the prune removed all
 of them on purpose. A declared icon that is missing, or anything else in those places, is drift.
 
