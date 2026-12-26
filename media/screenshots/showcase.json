@@ -237,37 +237,37 @@
   "published": {
     "curseforge": {
       "projectId": 1489907,
-      "date": "2026-12-13",
+      "date": "2026-12-27",
       "images": [
         {
-          "id": 2390723,
-          "file": "showcase.gif",
+          "id": 2505653,
+          "file": "showcase.webp",
           "title": "WhatGroup: The group you just joined, remembered after the Group Finder closes",
-          "url": "https://media.forgecdn.net/attachments/2390/723/whatgroup-showcase-gif.gif"
+          "url": "https://media.forgecdn.net/attachments/2505/653/whatgroup-showcase-webp.webp"
         },
         {
-          "id": 2390724,
+          "id": 2505654,
           "file": "01-hero.jpg",
           "title": "Know the group you just joined",
-          "url": "https://media.forgecdn.net/attachments/2390/724/whatgroup-showcase-01-jpg.jpg"
+          "url": "https://media.forgecdn.net/attachments/2505/654/whatgroup-showcase-01-jpg.jpg"
         },
         {
-          "id": 2390725,
+          "id": 2505655,
           "file": "02-popup.jpg",
           "title": "Every detail, one window",
-          "url": "https://media.forgecdn.net/attachments/2390/725/whatgroup-showcase-02-jpg.jpg"
+          "url": "https://media.forgecdn.net/attachments/2505/655/whatgroup-showcase-02-jpg.jpg"
         },
         {
-          "id": 2390726,
+          "id": 2505656,
           "file": "03-chat.jpg",
           "title": "A summary in chat, too",
-          "url": "https://media.forgecdn.net/attachments/2390/726/whatgroup-showcase-03-jpg.jpg"
+          "url": "https://media.forgecdn.net/attachments/2505/656/whatgroup-showcase-03-jpg.jpg"
         },
         {
-          "id": 2390727,
+          "id": 2505657,
           "file": "04-skins.jpg",
           "title": "Nine skins, one click",
-          "url": "https://media.forgecdn.net/attachments/2390/727/whatgroup-showcase-04-jpg.jpg"
+          "url": "https://media.forgecdn.net/attachments/2505/657/whatgroup-showcase-04-jpg.jpg"
         }
       ]
     }

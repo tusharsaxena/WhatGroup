@@ -7,7 +7,7 @@
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
 ![Tests](https://img.shields.io/badge/Tests-1221%2F1221_passing-green)
 
-![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2390/723/whatgroup-showcase-gif.gif)
+![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2505/653/whatgroup-showcase-webp.webp)
 
 WhatGroup remembers the group you signed up for through the Group Finder tool. You get accepted, you shut the LFG window, and the details are still in front of you: the group's name, the instance, the type (Mythic+, Raid, Dungeon, PvP and the rest), who's leading, and the playstyle.
 
@@ -19,19 +19,19 @@ Retail only. The Premade Group Finder it watches is a Retail feature.
 
 **_Know the group you just joined_**
 
-![Know the group you just joined](https://media.forgecdn.net/attachments/2390/724/whatgroup-showcase-01-jpg.jpg)
+![Know the group you just joined](https://media.forgecdn.net/attachments/2505/654/whatgroup-showcase-01-jpg.jpg)
 
 **_Every detail, one window_**
 
-![Every detail, one window](https://media.forgecdn.net/attachments/2390/725/whatgroup-showcase-02-jpg.jpg)
+![Every detail, one window](https://media.forgecdn.net/attachments/2505/655/whatgroup-showcase-02-jpg.jpg)
 
 **_A summary in chat, too_**
 
-![A summary in chat, too](https://media.forgecdn.net/attachments/2390/726/whatgroup-showcase-03-jpg.jpg)
+![A summary in chat, too](https://media.forgecdn.net/attachments/2505/656/whatgroup-showcase-03-jpg.jpg)
 
 **_Nine skins, one click_**
 
-![Nine skins, one click](https://media.forgecdn.net/attachments/2390/727/whatgroup-showcase-04-jpg.jpg)
+![Nine skins, one click](https://media.forgecdn.net/attachments/2505/657/whatgroup-showcase-04-jpg.jpg)
 
 ## Usage
 
