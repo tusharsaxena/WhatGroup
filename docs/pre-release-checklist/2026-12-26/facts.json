@@ -1,7 +1,7 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WhatGroup",
   "addon": "WhatGroup",
-  "head": "1f8d18c16594fee70598810d7ef0b13f637f9df5",
+  "head": "2458746c1207ee1798573016d4ca78c4d0a53477",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "retail",
@@ -24,7 +24,7 @@
     "date": "2026-12-17",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 37,
+  "commits_since_tag": 38,
   "smoke": {
     "file": "docs/smoke-tests.md",
     "checks": 257,
@@ -205,10 +205,10 @@
     "note": "whether each number is the current Live one is judged by the command (wow-bump-interface, clients-§1)"
   },
   "version": {
-    "toc": "2.1.0",
+    "toc": "2.1.1",
     "at_tag": "2.1.0",
-    "readme_top": "2.1.0",
-    "readme_top_date": "2026-12-17"
+    "readme_top": "2.1.1",
+    "readme_top_date": "2026-12-26"
   },
   "proposal": {
     "base": "2.1.0",
@@ -223,6 +223,12 @@
       }
     ],
     "commits": [
+      {
+        "sha": "2458746c12",
+        "subject": "Release 2.1.1",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
       {
         "sha": "e062198b49",
         "subject": "TS3: test/sim re-look 2026-12-26 (bundle and rulings)",
@@ -473,6 +479,13 @@
         "markers_in_file": [
           "OnUpdate"
         ]
+      },
+      {
+        "path": "core/WhatGroup.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
       },
       {
         "path": "libs/LibKa0s/Callout.lua",
@@ -937,6 +950,11 @@
     "last_commit_date": "2026-12-13",
     "visual_candidates": [
       {
+        "sha": "2458746c12",
+        "date": "2026-12-26",
+        "subject": "Release 2.1.1"
+      },
+      {
         "sha": "3b11f9cf09",
         "date": "2026-12-26",
         "subject": "REL: release blocker fixes (README: How the group capture works; /wg config in the configuration line)"
@@ -1044,8 +1062,10 @@
     ],
     "player_files_changed": [
       "README.md",
+      "WhatGroup.toc",
       "core/CoreSetup.lua",
       "core/DebugLogSetup.lua",
+      "core/WhatGroup.lua",
       "libs/LibKa0s/Callout.lua",
       "libs/LibKa0s/CalloutSettings.lua",
       "libs/LibKa0s/CoreIcon.lua",
