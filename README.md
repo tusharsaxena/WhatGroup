@@ -62,9 +62,9 @@ The popup wears a skin, Ka0s Default to start with. The first time a profile loa
 
 The popup fades in when it opens and closes at once, because it holds the teleport button. The debug window and its copy window fade in and out, and the skin window fades in. The **General** page's **Window** tab turns the fade off or sets how long it takes, from 0 to 1 second.
 
-Everything else is on the **Ka0s WhatGroup** page in Settings → AddOns, which `/wg` opens, and `/wg help` (or `/whatgroup help`) lists every command.
+Everything else is on the **Ka0s WhatGroup** page in Settings → AddOns, which `/wg` (or `/wg config`) opens, and `/wg help` (or `/whatgroup help`) lists every command.
 
-## How it works
+## How the group capture works
 
 The Premade Group Finder is the game's list of player-made groups. The game only describes a listing (its name, activity, leader and playstyle) while it sits in your search results, so WhatGroup reads it the moment you click **Apply** rather than waiting until you've joined.
 
