@@ -1,0 +1,30 @@
+budget: popupFirstOpen open ok ms=1.608/100 bytes=613944/625200 api=134/134 frames=16/16 widgets=0/0
+budget: popupRepaint repaint ok ms=0.119/32 bytes=2367/2420 api=17/17 frames=0/0 widgets=0/0
+budget: combatGateFlip transition ok ms=0.069/32 bytes=1431/1500 api=6/6 frames=0/0 widgets=0/0
+budget: cooldownTickFrame frame ok ms=0.022/32 bytes=811/900 api=4/4 frames=0/0 widgets=0/0
+budget: testModeStart transition ok ms=0.219/32 bytes=43018/43900 api=29/29 frames=1/1 widgets=0/0
+budget: testNotifyStart transition ok ms=0.288/32 bytes=49878/50900 api=49/49 frames=1/1 widgets=0/0
+budget: scaleSliderWrite frame ok ms=0.008/32 bytes=0/24 api=1/1 frames=0/0 widgets=0/0
+budget: generalFirstOpen open ok ms=2.458/100 bytes=1054184/1067300 api=13/13 frames=7/7 widgets=22/22
+budget: tabNotifications transition ok ms=2.012/32 bytes=996155/1035800 api=1/1 frames=0/0 widgets=37/37
+budget: tabWindow transition ok ms=0.761/32 bytes=229409/229600 api=1/1 frames=0/0 widgets=7/7
+budget: tabSkin transition ok ms=2.942/32 bytes=1283141/1305600 api=1/1 frames=0/0 widgets=48/48
+budget: tabKeybindings transition ok ms=0.860/32 bytes=246070/265400 api=5/5 frames=0/0 widgets=8/8
+budget: tabMasterControls transition ok ms=0.442/32 bytes=37176/708600 api=1/1 frames=0/0 widgets=0/20
+budget: reportList frame ok ms=0.447/32 bytes=27197/27800 api=37/37 frames=0/0 lines=37/37 widgets=0/0
+budget: reportDiagnostics frame ok ms=2.835/32 bytes=506706/517500 api=136/137 frames=16/16 lines=48/49 widgets=0/0
+budget: 15 checks, 0 over (factor 2)
+Ka0s WhatGroup — offline perf  (v2.1.0, label 'offline')
+
+scenario                iters     ms/iter  api/iter  bytes/iter
+cooldownTick             2000     0.00236       2.0       240.4
+formatDurationLong       2000     0.00059       0.0        34.5
+formatDurationShort      2000     0.00051       0.0         0.8
+combatGateSteady         2000     0.00025       0.0         0.0
+combatGateFlipping       2000     0.01049       7.5       912.4
+showFrameRepeat           500     0.02280      19.0      2936.8
+applyScale                500     0.00030       1.0         0.0
+applyAlpha                500     0.00062       1.0         0.0
+
+timings are for orientation only — compare scenarios within a run, never across machines
+wrote docs/automated-tests/20261226-114016/perf.json
