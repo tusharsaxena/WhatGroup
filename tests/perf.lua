@@ -351,6 +351,10 @@ end
 -- applyScale does above. One-off frames (the test strip, the preview strip, the debug console) land
 -- in the first iteration only, so `frames` is the largest single iteration, never a per-start leak.
 -- Raise a ceiling only by re-measuring and saying why in the commit.
+--
+-- LibKa0s v1.148.0 (RV-WG, 2026-12-28): the Window tab draws a fourth row, Tool window scale
+-- (tabWindow 229265 -> 256569 bytes, 7 -> 8 widgets), and `/wg list` prints it (reportList 37 -> 38
+-- calls and lines, 27197 -> 27665 bytes).
 local PB = dofile("tests/_kit/perf_budget.lua")
 
 local CEIL = {
@@ -365,11 +369,11 @@ local CEIL = {
     scaleSliderWrite   = { bytes = 24, api = 1, frames = 0, widgets = 0 },
     generalFirstOpen   = { bytes = 1067300, api = 13, frames = 7, widgets = 22 },
     tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 37 },
-    tabWindow          = { bytes = 229600, api = 1, frames = 0, widgets = 7 },
+    tabWindow          = { bytes = 261800, api = 1, frames = 0, widgets = 8 },
     tabSkin            = { bytes = 1305600, api = 1, frames = 0, widgets = 48 },
     tabKeybindings     = { bytes = 265400, api = 5, frames = 0, widgets = 8 },
     tabMasterControls  = { bytes = 708600, api = 1, frames = 0, widgets = 20 },
-    reportList         = { bytes = 27800, api = 37, frames = 0, widgets = 0, lines = 37 },
+    reportList         = { bytes = 28300, api = 38, frames = 0, widgets = 0, lines = 38 },
     -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
     -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
     reportDiagnostics  = { bytes = 517500, api = 137, frames = 16, widgets = 0, lines = 49 },

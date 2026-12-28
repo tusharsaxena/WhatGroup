@@ -622,9 +622,12 @@ Total.
 - frame: PLAYER_REGEN_DISABLED is answered from the event, not from a lockdown flag that has not flipped
 - frame: a combat transition with no popup built is a no-op, not an error
 
-### test_frame_fade.lua (11)
+### test_frame_fade.lua (14)
 
-- fade: General carries a Window tab with the library's three rows and their defaults
+- fade: General carries a Window tab with the library's rows and their defaults
+- window tab: Tool window scale is the fourth row, 0.5 to 2, default 1
+- window tab: a new Tool window scale reaches the open debug console at once
+- window tab: a composed row's tooltip says its default once
 - fade: the Window tab sits after Notifications and before the Skin tab
 - fade: the Window settings are what the library reads for this addon
 - fade: the popup fades in on show and rests at the master opacity
@@ -1335,12 +1338,13 @@ Total.
 - diagnostics contract: both forms run while the addon is disabled
 - diagnostics contract: no other name runs the report
 
-### test_lizard_sighted.lua (8)
+### test_lizard_sighted.lua (9)
 
 - lizard sighted: every hazard lizard loses a function over is neutralized
 - lizard sighted: fields, strings, comments and look-alike names come through unchanged
 - lizard sighted: a method definition is rewritten to its dot form with self
 - lizard sighted: no line is added or removed, CRLF included
+- lizard sighted: a multi-line loop header keeps its line count
 - lizard sighted: countFunctions counts the keyword, not strings, comments or longer names
 - lizard sighted: listedCounts reads the per-file table, once per file
 - lizard sighted: parity names every file whose counts differ, and only those
@@ -1417,7 +1421,7 @@ Total.
 | test_notify.lua | 56 |
 | test_frame.lua | 64 |
 | test_frame_visibility.lua | 36 |
-| test_frame_fade.lua | 11 |
+| test_frame_fade.lua | 14 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
 | test_frame_skin.lua | 27 |
@@ -1452,11 +1456,11 @@ Total.
 | test_prose.lua | 16 |
 | test_layout_cap.lua | 13 |
 | test_diagnostics_contract.lua | 8 |
-| test_lizard_sighted.lua | 8 |
+| test_lizard_sighted.lua | 9 |
 | test_skin_values.lua | 3 |
 | test_skin_switch.lua | 26 |
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1221** |
+| **Total** | **1225** |

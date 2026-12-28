@@ -54,8 +54,9 @@ NS.C = {
     -- secure teleport button, so it hides at once and never fades out), and the library's own
     -- windows (the debug console, its copy window, the skin picker) fade in and out. 0 s is no fade.
     -- The library's FADE_DEFAULTS. New keys with defaults: AceDB merges them into every existing
-    -- profile, so no migration is owed.
-    window = { fade = true, fadeIn = 0.2, fadeOut = 0.2 },
+    -- profile, so no migration is owed. `toolScale` (Tool window scale, LibKa0s#167) is the scale of
+    -- the library's own windows, on the same terms.
+    window = { fade = true, fadeIn = 0.2, fadeOut = 0.2, toolScale = 1 },
     -- The skin this addon wears (skinning-§2, per addon and per profile), applied through
     -- core/SkinSetup.lua: where it comes from ("ka0s", the Ka0s skins, or "eui", EllesmereUI's)
     -- and which Ka0s skin; "ka0s"/"ka0s" is Ka0s Default. `skin` is the client's default skin

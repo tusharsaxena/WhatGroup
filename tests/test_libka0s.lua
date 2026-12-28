@@ -692,7 +692,7 @@ function()
     -- narrowed to exactly that rather than relaxed to a count that would wave a real half-load
     -- through.
     --
-    -- The Window tab's three fade rows (LibKa0s v1.134.0, O.FadeRows) are the library's to emit
+    -- The Window tab's four rows (LibKa0s v1.134.0 and v1.148.0, O.FadeRows) are the library's to emit
     -- too, so they join the composed block as legitimately absent; every other row stays, in order.
     --
     -- red under: settings/Schema.lua calling any Helpers member inside a row literal (the rows
@@ -709,7 +709,7 @@ function()
         if not LIBRARY_GROUPS[row.group] then hand[#hand + 1] = row.path end
     end
     assertTrue(composed > 0, "the composed block is in the full schema")
-    assertEqual(windowRows, 3, "the Window tab's three fade rows are in the full schema")
+    assertEqual(windowRows, 4, "the Window tab's four library rows are in the full schema")
     assertEqual(#without.addon.Settings.Schema, #full.addon.Settings.Schema - composed - windowRows,
         "exactly the composed block and the Window rows are missing — nothing else")
 

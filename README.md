@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1221%2F1221_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1225%2F1225_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2505/653/whatgroup-showcase-webp.webp)
 
