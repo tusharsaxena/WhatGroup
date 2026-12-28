@@ -257,7 +257,7 @@ to fix a typo.
 - **Python 3.8+ and a connection to wago.tools** — the seed validator,
   `tools/seeds/teleports.py`, which re-checks `defaults/TeleportSpells.lua` against the Retail
   client's own DB2 tables (wago.tools product `wow`) and writes a frozen bundle under
-  `docs/seed-research/`. `/dev-copilot:validate-seeds WhatGroup retail` drives it through
+  `docs/seed-research/`. `/dev-copilot:wow-validate-seeds WhatGroup retail` drives it through
   [`docs/validate-seeds.md`](docs/validate-seeds.md). Evidence: the shebang line of `tools/seeds/teleports.py` is
   `#!/usr/bin/env python3` and it imports only the standard library (`argparse`, `csv`, `gzip`,
   `json`, `urllib`, …); `from __future__ import annotations` sets the 3.8 floor. Network only on a
