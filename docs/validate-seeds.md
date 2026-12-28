@@ -1,6 +1,6 @@
 # Seed validation — WhatGroup
 
-The seed-validation contract `/dev-copilot:validate-seeds WhatGroup <flavor>` runs. The command
+The seed-validation contract `/dev-copilot:wow-validate-seeds WhatGroup <flavor>` runs. The command
 supplies the loop (clean tree, one date, status, derive, rule, apply, gate, hand-back) and its
 standing rules. This file supplies WhatGroup's procedure: the tool, the files it writes, the
 precedent a ruling follows and the nuances of the one client. The headings below are the interface
