@@ -123,7 +123,7 @@ otherwise pull against each other:
   it `LibKa0s-Options-1.0`'s canonical row set, composed by `Helpers.MasterControls` in
   `settings/Panel.lua`; the composer is handed a `defaults` table built out of `NS.C`, so the values
   are still this addon's and still written down in exactly one place. The **Window** tab's four
-  rows are the same kind: `Helpers.FadeRows{ base = "window", toolScale = true }` (LibKa0s v1.134.0, v1.148.0) emits them in
+  rows are the same kind: `Helpers.FadeRows{ base = "window", toolScale = TOOL_SCALE }` (LibKa0s v1.134.0, v1.149.0) emits them in
   `settings/Panel.lua`, their values are `NS.C.window` (the library's own defaults, on, 0.2 s, 0.2 s, 1),
   and the paths are new additive profile keys, so no migration step.
 

@@ -27,7 +27,7 @@ number out of use rather than handing it to a new one.
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
 | DIAG-1 – DIAG-36, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section |
 | SKIN-1 – SKIN-47 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons; the teleport icon cropped 0.08; the bounded popup title |
-| FADE-1 – FADE-10 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out; Tool window scale and a composed row's default sentence |
+| FADE-1 – FADE-11 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out; Tool window scale, a composed row's default sentence and the windows the scale's tooltip names |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
 | LOC-1 – LOC-6 | [Non-English client](#non-english-client) | A deDE or frFR client, and the `IsSpellKnown` readers |
 
@@ -1436,6 +1436,11 @@ only. Escape on a library window still closes it at once. Start each check at th
   *Master scale*, then **Window** → *Fade-in duration (s)* and *Tool window scale*. Each tooltip gives the
   default once (`Default: 1.`, `Default: 0.2 seconds.` and `Default: 1.`), before any "Needs ..." line.
   **Fail:** no default, the default twice, or a Lua error. Result: pass (owner-marked 2026-12-29)
+- **FADE-11. Tool window scale names this addon's windows (R2-WG, LibKa0s#179).** `/wg config` → **General** →
+  **Window** → hover *Tool window scale* → "Scales this addon's debug console, copy and skin picker windows.
+  Separate from Master scale.", then "Default: 1." Open each: `/wg debug`, the console's **Copy** and
+  `/wg skin`. **Fail:** an export, simulator, performance or icon window named, one of the three missing, or a
+  Lua error. Result:
 
 ## Library-absent install
 
@@ -1721,3 +1726,7 @@ Owed from the LibKa0s v1.148.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-28
 RV-WG, `docs/revendor/2026-12-28-v1.148.0/`): the new FADE-9, Tool window scale (LibKa0s#167), and the
 new FADE-10, a composed row's default sentence (LibKa0s#168). FADE-1 keeps its pass: its three rows are
 as they were, with the fourth below them.
+
+Owed from the LibKa0s v1.149.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`, item
+R2-WG, `docs/revendor/2026-12-29-v1.149.0/`): the new FADE-11, the windows Tool window scale's tooltip
+names (LibKa0s#179). No other check moves.

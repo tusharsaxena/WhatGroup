@@ -622,11 +622,12 @@ Total.
 - frame: PLAYER_REGEN_DISABLED is answered from the event, not from a lockdown flag that has not flipped
 - frame: a combat transition with no popup built is a no-op, not an error
 
-### test_frame_fade.lua (14)
+### test_frame_fade.lua (15)
 
 - fade: General carries a Window tab with the library's rows and their defaults
 - window tab: Tool window scale is the fourth row, 0.5 to 2, default 1
 - window tab: a new Tool window scale reaches the open debug console at once
+- window tab: Tool window scale's tooltip names this addon's own tool windows and Master scale
 - window tab: a composed row's tooltip says its default once
 - fade: the Window tab sits after Notifications and before the Skin tab
 - fade: the Window settings are what the library reads for this addon
@@ -1421,7 +1422,7 @@ Total.
 | test_notify.lua | 56 |
 | test_frame.lua | 64 |
 | test_frame_visibility.lua | 36 |
-| test_frame_fade.lua | 14 |
+| test_frame_fade.lua | 15 |
 | test_frame_secure.lua | 7 |
 | test_frame_layers.lua | 9 |
 | test_frame_skin.lua | 27 |
@@ -1463,4 +1464,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1225** |
+| **Total** | **1226** |
