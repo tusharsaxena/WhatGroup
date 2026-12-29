@@ -45,6 +45,8 @@ local LIBKA0S = {
     "libs/LibKa0s/Lifecycle.lua",
     -- New in LibKa0s v1.137.0: the Stepper major (Stepper minor 1). Adopted, where it is, in PL-R-WhatGroup.
     "libs/LibKa0s/Stepper.lua",
+    -- LibKa0s v1.148.0: the shared token index (StepperIndex minor 1).
+    "libs/LibKa0s/StepperIndex.lua",
     "libs/LibKa0s/Bus.lua",
     "libs/LibKa0s/Schema.lua",
     "libs/LibKa0s/Pool.lua",
@@ -91,6 +93,8 @@ local LIBKA0S = {
     -- New in LibKa0s v1.84.0: the Charts major (Charts minor 1, ChartsRender minor 1). Nothing here adopts it.
     "libs/LibKa0s/Charts.lua",
     "libs/LibKa0s/ChartsRender.lua",
+    -- LibKa0s v1.148.0: the heatmap (LibKa0s#169).
+    "libs/LibKa0s/ChartsHeatmap.lua",
     "libs/LibKa0s/Media.lua",
     -- New in LibKa0s v1.74.0: the icon catalog's packed name lists (MediaIcons minor 1), a second
     -- file of the Media major. Nothing here adopts it; Media.Icon reads it.
@@ -159,6 +163,10 @@ local LIBKA0S = {
     -- WidgetsVirtualBand, minor 1 each). Nothing here adopts either.
     "libs/LibKa0s/WidgetsReorderPool.lua",
     "libs/LibKa0s/WidgetsVirtualBand.lua",
+    -- LibKa0s v1.148.0: the title marker (LibKa0s#171),
+    "libs/LibKa0s/WidgetsMarker.lua",
+    -- and the Tool window scale (LibKa0s#167).
+    "libs/LibKa0s/WidgetsToolScale.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",
@@ -228,6 +236,10 @@ local LIBKA0S = {
     -- New in LibKa0s v1.123.0: the icon chooser row (OptionsIconChooser minor 1). This addon has no
     -- icon choice and adopts nothing from it.
     "libs/LibKa0s/OptionsIconChooser.lua",
+    -- LibKa0s v1.148.0: the default sentence (LibKa0s#168),
+    "libs/LibKa0s/OptionsDefaultLine.lua",
+    -- and the Window tab's rows (LibKa0s#167).
+    "libs/LibKa0s/OptionsWindowTab.lua",
     -- New in LibKa0s v1.86.0: the new major LibKa0s-IconBrowser-1.0 (IconBrowserSources,
     -- IconBrowserWindow and IconBrowser, minor 1 each), after OptionsMedia in LibKa0s.xml. This addon
     -- has no icon chooser and adopts nothing from it; the client loads every file of the XML.

@@ -197,7 +197,7 @@ if not lib then
     H.AppearanceRows       = function() return nil end
     H.SkinPicker           = function() return nil end
     H.HideSkinPicker       = function() end
-    -- The General > Window tab's three fade rows (LibKa0s v1.134.0, OptionsAppearance minor 9,
+    -- The General > Window tab's rows (LibKa0s v1.134.0, OptionsAppearance minor 9,
     -- O.FadeRows; LibKa0s#98). Without the library there is no fader and no row to draw, so it
     -- answers an empty list, which settings/Panel.lua adds as nothing.
     H.FadeRows             = function() return {} end

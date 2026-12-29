@@ -532,9 +532,9 @@ end)
 local PARTITION = {
     -- Appearance: the eight skip-render skin rows the library's Skin tab draws (skinning-§3);
     -- the eighth, skin.outline, is LibKa0s v1.82.0's Font outline (WG-01 of the skin fonts run).
-    -- Window: the library's three fade rows (LibKa0s#98, O.FadeRows), after the addon's own tab and
+    -- Window: the library's three fade rows and Tool window scale (LibKa0s#98, #167, O.FadeRows), after the addon's own tab and
     -- before Skin (standard v2.133.0).
-    general = { { "Master controls", 8 }, { "Notifications", 12 }, { "Window", 3 }, { "Appearance", 8 } },
+    general = { { "Master controls", 8 }, { "Notifications", 12 }, { "Window", 4 }, { "Appearance", 8 } },
 }
 
 test("settings: the page's tabs are the designed ones, in order, at the designed size",
@@ -859,6 +859,8 @@ local STORED_SETTINGS = {
     "window.fade = bool|true|nil|nil|nil|window|false",
     "window.fadeIn = number|0.2|0|1|0.05|window|false",
     "window.fadeOut = number|0.2|0|1|0.05|window|false",
+    -- Tool window scale (LibKa0s#167, RV-WG of the 2026-12-28 issue batch), the same tab.
+    "window.toolScale = number|1|0.5|2|0.05|window|false",
 }
 
 local function storedSettings(NS)

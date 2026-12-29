@@ -316,7 +316,7 @@ profile = {
     showTeleport  = true,
     showRole      = true,
   },
-  window  = { fade = true, fadeIn = 0.2, fadeOut = 0.2 },   -- the Window tab (LibKa0s#98)
+  window  = { fade = true, fadeIn = 0.2, fadeOut = 0.2, toolScale = 1 },   -- the Window tab (LibKa0s#98, #167)
   skin    = {          -- the skin this addon wears (skinning-§2); the Skin tab's eight rows
     source = "ka0s", skin = "ka0s", ignorePanel = true, ignoreFonts = false,
     font = "", texture = "", outline = "hud", pickerSeen = false,
@@ -342,7 +342,7 @@ One row per settings subcategory page (documentation-§3, options-ui-§5). WhatG
 
 | Page | Covers |
 |---|---|
-| **General** | Every setting WhatGroup has, on three schema tabs, the library's **Skin** tab ([The Skin tab](#the-skin-tab)) and **Keybindings**, last ([The Keybindings tab](#the-keybindings-tab)): **Master controls** (enable, visibility, scale, opacity, lock, debug console, minimap button, test mode, and the reset buttons), **Notifications** (the join flow: when it fires, which lines the chat summary prints, whether the group info popup opens by itself and its size, plus the Test notification button) and **Window** (the window fade, LibKa0s#98), then **Skin** (the skin this addon wears, its Scope, its font and texture overrides, and the copy to other Ka0s addons). |
+| **General** | Every setting WhatGroup has, on three schema tabs, the library's **Skin** tab ([The Skin tab](#the-skin-tab)) and **Keybindings**, last ([The Keybindings tab](#the-keybindings-tab)): **Master controls** (enable, visibility, scale, opacity, lock, debug console, minimap button, test mode, and the reset buttons), **Notifications** (the join flow: when it fires, which lines the chat summary prints, whether the group info popup opens by itself and its size, plus the Test notification button) and **Window** (the window fade, LibKa0s#98, and Tool window scale, LibKa0s#167), then **Skin** (the skin this addon wears, its Scope, its font and texture overrides, and the copy to other Ka0s addons). |
 | **Profiles** | AceDBOptions' profile controls: choose, create, copy, reset and delete a profile, and pick a per-character, per-class, per-realm or per-faction one. No schema rows and no tabs ([profiles.md](./profiles.md)) |
 
 ## The tab strip
@@ -353,7 +353,7 @@ The page is **tabbed** (`options-ui-§13`). `LibKa0s-Options-1.0`'s `RenderTabbe
 |---|---|---|---|---|
 | 1 | **Master controls** | 8 | — | options-ui-§15's canonical block, composed rather than written: enable, general visibility, master scale, master alpha, lock frame, debug console, minimap button, test mode — closed by the **Reset position | Reset all settings** button pair (`afterGroup`). It is the **first** tab, and the name is the literal options-ui-§15 mandates. |
 | 2 | **Notifications** | 12 | `Chat summary`, `Popup window` | The whole join flow on one tab (item 020): when it fires (*Delay after joining (seconds)*, which holds back both the chat summary and the popup, and so leads the tab unheaded as its one governing row, options-ui-§7 U-05b(c)), what the chat summary says (the **Print to chat** master and the seven lines it can contain, in print order), and whether and how big the group info popup opens. Closed by the **Test notification** button (`afterGroup`). |
-| 3 | **Window** | 3 | — | The window fade (LibKa0s#98, standard v2.133.0): the library's three rows (`Helpers.FadeRows{ base = "window" }`, OptionsAppearance minor 9), spliced by `settings/Panel.lua` before the first `Appearance` row, so the tab sits after the addon's own tabs and before Skin. *Fade windows and displays* (on), *Fade-in duration (s)* and *Fade-out duration (s)* (0.2 s each, 0 to 1 in 0.05 steps, 0 = no fade), the two sliders disabled while the fade is off. The library reads them live through `W.RegisterFade` (`core/WhatGroup.lua`'s `OnInitialize`). The rows keep the library's words as `desc`, never restamped (XC-04). The group info popup parents the secure teleport button, so it fades in only and closes at once; the fade-out applies to the library's windows (the debug console and its copy window). |
+| 3 | **Window** | 4 | — | The window fade (LibKa0s#98, standard v2.133.0): the library's rows (`Helpers.FadeRows{ base = "window", toolScale = true }`, OptionsAppearance minor 9), spliced by `settings/Panel.lua` before the first `Appearance` row, so the tab sits after the addon's own tabs and before Skin. *Fade windows and displays* (on), *Fade-in duration (s)* and *Fade-out duration (s)* (0.2 s each, 0 to 1 in 0.05 steps, 0 = no fade), the two sliders disabled while the fade is off, then *Tool window scale* (1, 0.5 to 2 in 0.05 steps, LibKa0s#167), the size of the library's own windows. The library reads them live through `W.RegisterFade` (`core/WhatGroup.lua`'s `OnInitialize`). The rows keep the library's words as `desc`, never restamped (XC-04). The group info popup parents the secure teleport button, so it fades in only and closes at once; the fade-out applies to the library's windows (the debug console and its copy window). |
 | 4 | **Skin** (key `Appearance`) | 8 (`skipRender`) | — | The library's skin tab (skinning-§3), a host tab keyed by the `Appearance` group the eight `skin.*` rows carry, so it takes that group's place, after Window: see [The Skin tab](#the-skin-tab). The rows are `skipRender`, so the library's grids draw them rather than the schema renderer. |
 | 5 | **Keybindings** | — | — | The library's key editor (options-ui-§20), a host tab rather than a schema group: see [The Keybindings tab](#the-keybindings-tab). Always last. |
 
@@ -394,6 +394,7 @@ Rows on the **Master controls** tab are emitted by `Helpers.MasterControls` and 
 | Window | window | `window.fade` | bool | true | library row | *Fade windows and displays* (LibKa0s#98): the popup and the library's windows fade in on show (and the library's out on hide). Off, everything shows and hides at once. The library's row, words and all. |
 | Window | window | `window.fadeIn` | number | 0.2 | library row, `disabledIf` the fade off | *Fade-in duration (s)*: 0–1, step 0.05; 0 shows at once. Read at every show. |
 | Window | window | `window.fadeOut` | number | 0.2 | library row, `disabledIf` the fade off | *Fade-out duration (s)*: 0–1, step 0.05; 0 hides at once. The popup never fades out (protected: the fader's secure rule), so it applies to the debug console and its copy window. |
+| Window | window | `window.toolScale` | number | 1 | library row | *Tool window scale* (LibKa0s#167): 0.5–2, step 0.05. The size of the debug console, its copy window and the skin picker, separate from *Master scale*, which sizes the popup. A change resizes the open ones at once, each around its own center (the library's own `onChange`). |
 | Skin (key `Appearance`) | skin | `skin.source` | string | `"ka0s"` | `skipRender` | *Skin source*: `ka0s` (a Ka0s skin) or `eui` (EllesmereUI). Drawn by the library's Skin tab ([The Skin tab](#the-skin-tab)); `onChange` applies the source half only. |
 | Skin (key `Appearance`) | skin | `skin.skin` | string | `NS.DEFAULT_SKIN` (`"ka0s"` on Retail) | `skipRender` | *Skin*: one of the registered skins (`NS.SKIN_OPTIONS`); `ka0s` is Ka0s Default. The default is `Skin:DefaultSkin()`, read once at file load (skinning-§2). `/wg set` refuses an unknown key; `onChange` applies the skin half only, live. |
 | Skin (key `Appearance`) | skin | `skin.ignorePanel` | bool | true | `skipRender` | *Ignore settings panel*: this addon's settings pages keep the client's look; the popup and the console still wear the skin. `Skin:SetIgnore`, live. |
@@ -438,10 +439,11 @@ Rendered panel layout:
 [Width (px)]          | [Height (px)]
   <Test notification button (160 px, left-aligned, afterGroup["Notifications"])>
 
---- Window ---                               the library's three fade rows (Helpers.FadeRows), spliced before Skin
+--- Window ---                               the library's rows (Helpers.FadeRows), spliced before Skin
 [Fade windows and displays]
 [Fade-in duration (s)]                       grayed while the fade is off
 [Fade-out duration (s)]                      grayed while the fade is off
+[Tool window scale]
 
 --- Skin ---                                 the library's host tab (skinning-§3), key Appearance
 -- Skin source --  -- Look --  -- Font and texture --  -- Scope --  <Copy to every Ka0s addon…>

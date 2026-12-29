@@ -65,7 +65,7 @@ in `settings/Schema.lua`; the rest are the **Master controls** block, composed b
 `settings/Panel.lua` and spliced at the head of the array (`options-ui-§15`). Either way the schema
 owns the STRUCTURE and `NS.C` owns the VALUES (savedvariables-§2 / WG-24). The one settings page is
 **tabbed** (`options-ui-§13`): one tab per row `group`, in declaration order — **Master controls**,
-**Notifications**, **Window** (the library's three fade rows, spliced in by `settings/Panel.lua`), the library's **Skin** (group `Appearance`, `## Skins`) — then **Keybindings**, detailed in
+**Notifications**, **Window** (the library's three fade rows and Tool window scale, spliced in by `settings/Panel.lua`), the library's **Skin** (group `Appearance`, `## Skins`) — then **Keybindings**, detailed in
 [docs/settings-panel.md](./settings-panel.md#the-tab-strip). The table below is the inventory; this
 section carries no row counts, because a count restated in prose goes stale with the next row.
 
@@ -91,6 +91,7 @@ section carries no row counts, because a count restated in prose goes stale with
 | `frame.autoShow` | bool | Notifications — open the popup automatically on join |
 | `frame.width` | number | Notifications — popup width in pixels, clamped 320..700 (was `FRAME_WIDTH`) |
 | `frame.height` | number | Notifications — popup height in pixels, clamped 200..520 (was `FRAME_HEIGHT`) |
+| `window.toolScale` | number | Window — Tool window scale (LibKa0s#167): the library's fourth row, 0.5 to 2; the size of the library's own windows (debug console, copy, skin picker), resized at once when it changes; the popup keeps Master scale |
 | `window.fade`, `window.fadeIn`, `window.fadeOut` | bool / number | Window — the window fade (LibKa0s#98): the library's three rows (`Helpers.FadeRows`, spliced by `settings/Panel.lua`), read live by the library's fader through `W.RegisterFade` in `OnInitialize`; the popup fades in only (protected), the library's windows in and out |
 | `skin.*` (eight rows) | string / bool | Skin — `source`, `skin`, the Scope's `ignorePanel` / `ignoreFonts`, the `font` / `texture` overrides, the Font outline `outline` and `pickerSeen`, all `skipRender` and drawn by the library's tab ([schema.md](./schema.md)) |
 
