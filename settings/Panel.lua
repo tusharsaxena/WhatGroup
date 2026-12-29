@@ -278,7 +278,12 @@ NS.SchemaRuntime.AddRows(MASTER_ROWS, 1)
 -- which the library's widgets read when a row carries no `tooltip` (no host rewrite, XC-04); the
 -- popup's fade-in-only rule is in docs/settings-panel.md rather than in a rewritten tooltip. On a
 -- degraded install FadeRows answers {} and nothing is added.
-local WINDOW_ROWS = Helpers.FadeRows{ base = "window", page = "general", toolScale = true }
+--
+-- The scale row's tooltip names what TOOL_SCALE lists (LibKa0s#179): the library windows this addon opens and
+-- no others, so one added here one day joins the list. masterScale because Master controls hold a Master
+-- scale row.
+local TOOL_SCALE = { windows = { "debugConsole", "copy", "skinPicker" }, masterScale = true }
+local WINDOW_ROWS = Helpers.FadeRows{ base = "window", page = "general", toolScale = TOOL_SCALE }
 for _, row in ipairs(WINDOW_ROWS) do
     row.section = "window"   -- `/wg list`'s grouping key
 end
