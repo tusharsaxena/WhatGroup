@@ -1431,11 +1431,11 @@ only. Escape on a library window still closes it at once. Start each check at th
   (`/wg skin`) → both are larger, and each opens where it did before. `/wg test` → the popup keeps its
   size (its own is *Master scale*). Set the row back to 1 → every open window returns to its size.
   **Fail:** a window that jumps, one that opens somewhere else or off screen, the popup changing size, or
-  a Lua error. Result:
+  a Lua error. Result: pass (owner-marked 2026-12-29)
 - **FADE-10. A composed row's tooltip says its default (RV-WG, LibKa0s#168).** Hover **Master controls** →
   *Master scale*, then **Window** → *Fade-in duration (s)* and *Tool window scale*. Each tooltip gives the
   default once (`Default: 1.`, `Default: 0.2 seconds.` and `Default: 1.`), before any "Needs ..." line.
-  **Fail:** no default, the default twice, or a Lua error. Result:
+  **Fail:** no default, the default twice, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## Library-absent install
 
