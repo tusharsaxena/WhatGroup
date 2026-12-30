@@ -249,8 +249,8 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
   (LibKa0s v1.148.0), one more widget and one more printed line. `tabMasterControls` fell from 694663
   bytes and 20 widgets to 37176 and none: the library keeps a tab the player leaves (LibKa0s#160,
   [settings-panel.md](./settings-panel.md)), so the click back re-shows the tab the page's first draw
-  built. Its ceiling in `tests/perf.lua` is still the old 708600 bytes and 20 widgets, and
-  `reportDiagnostics` still allows 137 calls and 49 lines.
+  built. Its ceiling in `tests/perf.lua` was re-pinned on 2026-12-31 to 38000 bytes and no widgets, so
+  a rebuilt tab trips it. `reportDiagnostics` still allows 137 calls and 49 lines.
 - **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
   the library's renderer), which the 2% covers. The counts never move between runs.
 - **The open timer's own cost is in the popup rows** (PL-R-WhatGroup, 2026-12-20). Every popup open

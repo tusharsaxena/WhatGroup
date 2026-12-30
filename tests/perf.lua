@@ -372,7 +372,9 @@ local CEIL = {
     tabWindow          = { bytes = 261800, api = 1, frames = 0, widgets = 8 },
     tabSkin            = { bytes = 1305600, api = 1, frames = 0, widgets = 48 },
     tabKeybindings     = { bytes = 265400, api = 5, frames = 0, widgets = 8 },
-    tabMasterControls  = { bytes = 708600, api = 1, frames = 0, widgets = 20 },
+    -- Re-pinned 2026-12-31: the library keeps a tab the player leaves (LibKa0s#160), so the click
+    -- back re-shows this one (694663 -> 37176 bytes, 20 -> 0 widgets). A rebuilt tab trips it.
+    tabMasterControls  = { bytes = 38000, api = 1, frames = 0, widgets = 0 },
     reportList         = { bytes = 28300, api = 38, frames = 0, widgets = 0, lines = 38 },
     -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
     -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
