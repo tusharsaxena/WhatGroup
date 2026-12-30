@@ -105,7 +105,7 @@ end)
 test("panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)", function()
     -- The one heading a tabbed page still draws. The group heading is suppressed because the strip
     -- already says it; a subgroup names a KIND of control inside that tab and is not suppressed —
-    -- a slider that says WHEN standing among seven checkboxes that say WHAT is two subjects under
+    -- a slider that says WHEN standing among eight checkboxes that say WHAT is two subjects under
     -- one label.
     -- red under: dropping `subgroup` from a row, or the flow engine suppressing it with the group.
     local _, _, mock = openGeneral()
@@ -243,6 +243,7 @@ test("panel: the Notifications tab declares the join flow in print order (WHA-L0
     assertEqual(table.concat(got, "\n"), table.concat({
         "(unheaded): notify.delay",
         "Chat summary: notify.enabled",
+        "Chat summary: notify.showGroup",
         "Chat summary: notify.showInstance",
         "Chat summary: notify.showType",
         "Chat summary: notify.showLeader",
@@ -311,7 +312,8 @@ test("panel: one noun per output -- chat summary, group info popup (WHA-L06, L09
     assertTrue(endsWith(H.FindSchema("notify.enabled").tooltip,
         "The popup always shows every line; these choose the chat summary only."))
     assertNil(H.FindSchema("notify.showRole").tooltip:find("popup always shows it", 1, true))
-    for _, path in ipairs({ "notify.showInstance", "notify.showType", "notify.showLeader",
+    for _, path in ipairs({ "notify.showGroup", "notify.showInstance", "notify.showType",
+        "notify.showLeader",
         "notify.showRole", "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink" }) do
         assertTrue(H.FindSchema(path).tooltip:find("in the chat summary", 1, true) ~= nil,
             path .. " does not say chat summary")
@@ -325,13 +327,15 @@ test("panel: one noun per output -- chat summary, group info popup (WHA-L06, L09
     end
 end)
 
-test("panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)", function()
+test("panel: the ten dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)", function()
     -- red under: a line toggle's tooltip not ending "Needs Print to chat.", a size slider's not ending
     -- on Master scale's location, or either tail reworded. Whole tooltips, so a tail cannot pass by
     -- appearing mid-sentence.
     local NS = T.enableAddon()
     local H = NS.addon.Settings.Helpers
     local want = {
+        ["notify.showGroup"] = "Include the Group line, the listing's title, in the chat summary."
+            .. " Default: on. Needs Print to chat.",
         ["notify.showInstance"] = "Include the Instance line in the chat summary. Needs Print to chat.",
         ["notify.showType"] = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary."
             .. " Needs Print to chat.",
@@ -354,7 +358,8 @@ test("panel: the nine dependent tooltips end on their parent, exactly (options-u
             .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
             .. " General > Master controls.",
     }
-    for _, path in ipairs({ "notify.showInstance", "notify.showType", "notify.showLeader",
+    for _, path in ipairs({ "notify.showGroup", "notify.showInstance", "notify.showType",
+        "notify.showLeader",
         "notify.showRole", "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink",
         "frame.width", "frame.height" }) do
         assertEqual(H.FindSchema(path).tooltip, want[path], path)
@@ -364,13 +369,14 @@ test("panel: the nine dependent tooltips end on their parent, exactly (options-u
     assertNil(H.FindSchema("frame.autoShow").tooltip:find("Multiplied by", 1, true))
 end)
 
-test("panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)", function()
+test("panel: the eight line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)", function()
     -- red under: a line toggle without the predicate, a bare `disabledIf = "notify.enabled"` (which
     -- dims them while the master is ON), a predicate reading a captured value, or Print to chat or a
     -- Popup window row dimmed along with them.
     local NS = T.enableAddon()
     local H = NS.addon.Settings.Helpers
-    local lines = { "notify.showInstance", "notify.showType", "notify.showLeader", "notify.showRole",
+    local lines = { "notify.showGroup", "notify.showInstance", "notify.showType",
+        "notify.showLeader", "notify.showRole",
         "notify.showPlaystyle", "notify.showTeleport", "notify.showClickLink" }
     local pred = H.FindSchema(lines[1]).disabledIf
     assertEqual(type(pred), "function", "a predicate, not a path")

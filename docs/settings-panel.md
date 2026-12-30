@@ -308,6 +308,7 @@ profile = {
   notify  = {
     enabled       = true,
     delay         = 0,
+    showGroup     = true,
     showInstance  = true,
     showType      = true,
     showLeader    = true,
@@ -352,7 +353,7 @@ The page is **tabbed** (`options-ui-§13`). `LibKa0s-Options-1.0`'s `RenderTabbe
 | # | Tab | Rows | Subgroups | What it is for |
 |---|---|---|---|---|
 | 1 | **Master controls** | 8 | — | options-ui-§15's canonical block, composed rather than written: enable, general visibility, master scale, master alpha, lock frame, debug console, minimap button, test mode — closed by the **Reset position | Reset all settings** button pair (`afterGroup`). It is the **first** tab, and the name is the literal options-ui-§15 mandates. |
-| 2 | **Notifications** | 12 | `Chat summary`, `Popup window` | The whole join flow on one tab (item 020): when it fires (*Delay after joining (seconds)*, which holds back both the chat summary and the popup, and so leads the tab unheaded as its one governing row, options-ui-§7 U-05b(c)), what the chat summary says (the **Print to chat** master and the seven lines it can contain, in print order), and whether and how big the group info popup opens. Closed by the **Test notification** button (`afterGroup`). |
+| 2 | **Notifications** | 13 | `Chat summary`, `Popup window` | The whole join flow on one tab (item 020): when it fires (*Delay after joining (seconds)*, which holds back both the chat summary and the popup, and so leads the tab unheaded as its one governing row, options-ui-§7 U-05b(c)), what the chat summary says (the **Print to chat** master and the eight lines it can contain, in print order), and whether and how big the group info popup opens. Closed by the **Test notification** button (`afterGroup`). |
 | 3 | **Window** | 4 | — | The window fade (LibKa0s#98, standard v2.133.0): the library's rows (`Helpers.FadeRows{ base = "window", toolScale = { windows, masterScale } }`, OptionsWindowTab minor 2), spliced by `settings/Panel.lua` before the first `Appearance` row, so the tab sits after the addon's own tabs and before Skin. *Fade windows and displays* (on), *Fade-in duration (s)* and *Fade-out duration (s)* (0.2 s each, 0 to 1 in 0.05 steps, 0 = no fade), the two sliders disabled while the fade is off, then *Tool window scale* (1, 0.5 to 2 in 0.05 steps, LibKa0s#167), the size of the library's own windows. The library reads them live through `W.RegisterFade` (`core/WhatGroup.lua`'s `OnInitialize`). The rows keep the library's words as `desc`, never restamped (XC-04). The group info popup parents the secure teleport button, so it fades in only and closes at once; the fade-out applies to the library's windows (the debug console and its copy window). |
 | 4 | **Skin** (key `Appearance`) | 8 (`skipRender`) | — | The library's skin tab (skinning-§3), a host tab keyed by the `Appearance` group the eight `skin.*` rows carry, so it takes that group's place, after Window: see [The Skin tab](#the-skin-tab). The rows are `skipRender`, so the library's grids draw them rather than the schema renderer. |
 | 5 | **Keybindings** | — | — | The library's key editor (options-ui-§20), a host tab rather than a schema group: see [The Keybindings tab](#the-keybindings-tab). Always last. |
@@ -380,14 +381,15 @@ Rows on the **Master controls** tab are emitted by `Helpers.MasterControls` and 
 | Master controls | general | `global.minimap.shown` | bool | true (the ROW's sense: *shown*) | startsLine, (paired) | *Minimap button*, composed from `minimapPath` (compose minor 7). The one **global** row, stored at `db.global.minimap.hide` — see [The minimap button row](#the-minimap-button-row) below. |
 | Master controls | general | `state.testMode` | bool | false | (paired) | *Test mode*, `sessionOnly`, composed from `testModePath`; its tooltip is the composer's, followed by the host's `notes.testMode` sentence (`settings/Panel.lua`). `/wg test` drives the same row (bare toggles, `on\|off` sets). Ticked, the popup shows sample group info (`WhatGroup:SampleInfo()`) from a record of its own, never `pendingInfo`, whatever `frame.autoShow` and `visibility` say; `locked` still applies to dragging. Refused in combat: a click on the box is refused by the library's combat lock (its one gray `COMBAT_LOCKED_NOTICE` line; the row's set never runs), and `/wg test` by the host's own `startTestMode` guard (one gray line, `cannot start test mode during combat`). Ends on untick, on Close / ESC, on an explicit show (`/wg show`, `/wg test notify`, the chat link), on *Reset all settings* (the composed row's own `default = false`, OptionsComposeMaster minor 2), and at `PLAYER_REGEN_DISABLED` with `Test mode off — combat started`. The join popup does not end it: that capture waits. Never `db.profile`. |
 | Notifications | notify | `notify.delay` | number | 0 | unheaded (U-05b(c)), solo | *Delay after joining (seconds)*: seconds (0–10, step 0.5) between joining and notifying **and** showing the popup. Default 0 = immediately; raise it to let the zone-in settle. Not one of options-ui-§15's canonical rows, so it heads the join-flow tab, above both things it delays, with no heading of its own: a shared input that governs every subsection below it leads unheaded (options-ui-§7 U-05b(c), standard v2.129.0). Until the LibKa0s v1.130.0 re-vendor it sat under a one-row *Timing* subsection, kept against U-05c's merge SHOULD (settings rework 2026-12-09, C3) and filed as the gap (G-08) the standard closed with this shape. |
-| Notifications | notify | `notify.enabled` | bool | true | subgroup `Chat summary`, solo | *Print to chat*: print the chat summary on group join. The master for the seven rows under it, and the one tooltip that states the chat-only rule. |
+| Notifications | notify | `notify.enabled` | bool | true | subgroup `Chat summary`, solo | *Print to chat*: print the chat summary on group join. The master for the eight rows under it, and the one tooltip that states the chat-only rule. |
+| Notifications | notify | `notify.showGroup` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | *Group*: include the Group line, the listing's title, in the chat summary. The first toggle because the summary prints it first. Until D-1 of `docs/settings/2026-12-30/` the line always printed. |
 | Notifications | notify | `notify.showInstance` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Instance line in the chat summary. |
 | Notifications | notify | `notify.showType` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Type line in the chat summary. |
 | Notifications | notify | `notify.showLeader` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Leader line in the chat summary. |
 | Notifications | notify | `notify.showRole` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Role line (WhatGroup#1): the role the leader assigned, else the application's, else the roles offered; skipped when none is known. The popup's Role row is always drawn. |
 | Notifications | notify | `notify.showPlaystyle` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Playstyle line in the chat summary. |
 | Notifications | notify | `notify.showTeleport` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include a Teleport line; skipped silently when `WhatGroup:GetTeleportSpell` returns nil. |
-| Notifications | notify | `notify.showClickLink` | bool | true | subgroup `Chat summary`, solo by position (last, alone), `disabledIf` Print to chat off | Include the green "[Click here to view details]" chat link. Last because the summary prints it last: an affordance, not an info line. |
+| Notifications | notify | `notify.showClickLink` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the green "[Click here to view details]" chat link. Last because the summary prints it last: an affordance, not an info line. |
 | Notifications | frame | `frame.autoShow` | bool | true | subgroup `Popup window`, solo | *Open on join*: auto-open the popup on group join. With this off, the chat summary still prints and the user can re-open via the chat link or `/wg show`. |
 | Notifications | frame | `frame.width` | number | 420 | subgroup `Popup window`, (paired) | Popup width in pixels (320–700, step 10). Was `FRAME_WIDTH`, a file-local in `modules/Frame.lua`; the default is the number it replaced. The tooltip points at Test mode to see the popup while sizing it, then ends `Multiplied by Master scale on General > Master controls.` (options-ui-§21), because the popup is drawn at width × *Master scale*. |
 | Notifications | frame | `frame.height` | number | 280 | subgroup `Popup window`, (paired) | Popup height in pixels (200–520, step 10). Was `FRAME_HEIGHT` (260); 280 since the Role row added one 18px row, rounded up to the step. Its tooltip ends as *Width (px)*'s does. |
@@ -406,9 +408,9 @@ Rows on the **Master controls** tab are emitted by `Helpers.MasterControls` and 
 
 The popup dialog always renders every field; the `notify.show*` rows gate **chat output only**. See [scope.md](./scope.md#resolved-decisions) for why.
 
-Each of the seven `notify.show*` tooltips ends `Needs Print to chat.` (options-ui-§21, dependent rows). *Print to chat* sits on the same tab, so the tail carries no location.
+Each of the eight `notify.show*` tooltips ends `Needs Print to chat.` (options-ui-§21, dependent rows). *Print to chat* sits on the same tab, so the tail carries no location.
 
-The seven are also **dimmed while *Print to chat* is off** (options-ui-§22): each carries `disabledIf = printToChatOff`, one shared predicate in `settings/Schema.lua` that reads `notify.enabled` through `Helpers.Get` on every refresh, because `core/WhatGroup.lua` returns before it reads any `notify.show*` value when the master is off. It is a predicate, not the bare path, which would dim the rows while the master is *on*. A dimmed row keeps its tooltip and its stored value; ticking *Print to chat* (or `/wg set notify.enabled on`) brings the seven back. *Print to chat* itself and the three *Popup window* rows carry no `disabledIf`.
+The eight are also **dimmed while *Print to chat* is off** (options-ui-§22): each carries `disabledIf = printToChatOff`, one shared predicate in `settings/Schema.lua` that reads `notify.enabled` through `Helpers.Get` on every refresh, because `core/WhatGroup.lua` returns before it reads any `notify.show*` value when the master is off. It is a predicate, not the bare path, which would dim the rows while the master is *on*. A dimmed row keeps its tooltip and its stored value; ticking *Print to chat* (or `/wg set notify.enabled on`) brings the eight back. *Print to chat* itself and the three *Popup window* rows carry no `disabledIf`.
 
 `frame.width` / `frame.height` are **clamped on read**, in `modules/Frame.lua`, not on write: the slider cannot produce an illegal value but SavedVariables and `/wg set frame.width 4000` both can, and a popup wider than the monitor reads as the setting being broken rather than as the value being refused. `WhatGroup:ApplyFrameSize()` is the one seam that resizes a live popup; it **refuses in combat** (the popup parents a `SecureActionButtonTemplate` button anchored off the frame's own edges) and every `ShowFrame` re-applies, so a change taken in combat lands on the next open. `scale` reads and clamps the same way, through `WhatGroup:ApplyFrameScale()`, and refuses in combat for the same reason; `alpha` does not, because opacity moves nothing.
 
@@ -429,11 +431,11 @@ Rendered panel layout:
 --- Notifications ---
 [Delay after joining (seconds)]              unheaded: the governing row (options-ui-§7 U-05b(c))
 -- Chat summary --
-[Print to chat]                              the master: the seven below gray out while it is off
-[Instance]            | [Type]
-[Leader]              | [Role]
-[Playstyle]           | [Teleport spell]
-[Details link]
+[Print to chat]                              the master: the eight below gray out while it is off
+[Group]               | [Instance]
+[Type]                | [Leader]
+[Role]                | [Playstyle]
+[Teleport spell]      | [Details link]
 -- Popup window --
 [Open on join]
 [Width (px)]          | [Height (px)]

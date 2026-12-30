@@ -238,7 +238,7 @@ Total.
 - database: the profile is untouched by a migration pass
 - database: a stored pick of Ka0s Friz Quadrata TT moves to Ka0s Ubuntu, in every profile (R3-FRIZ)
 
-### test_settings.lua (60)
+### test_settings.lua (61)
 
 - settings: BuildDefaults threads profile + global defaults
 - settings: defaults source from NS.C (defaults/Profile.lua, WG-24)
@@ -298,6 +298,7 @@ Total.
 - settings: every row on every page carries a `group`
 - settings: every color row is followed by its class-color companion, and none is disabled
 - settings: notify.showRole is a Notifications > Chat summary bool row, default on
+- settings: notify.showGroup is a Chat summary bool row, default on, and /wg set reaches it
 - settings: the Role label string is in the locale
 - settings: the layout pass moved no key, default, range or section (item 020)
 
@@ -460,7 +461,7 @@ Total.
 - capture: a table-shaped GetApplicationInfo still resolves both the id and the role
 - capture: a role that is not one of the three tokens is refused
 
-### test_notify.lua (56)
+### test_notify.lua (60)
 
 - notify: no pendingInfo schedules no timer
 - notify: out of a group schedules no timer even with pendingInfo
@@ -482,7 +483,11 @@ Total.
 - notify: notify.enabled off prints nothing at all
 - notify: no pendingInfo prints nothing
 - notify: the default summary carries every row
-- notify: the Group row always prints, even with every toggle off
+- notify: the default summary prints its lines in order, Group first
+- notify: a listing with no title prints Unknown on the Group line
+- notify: with every toggle off only the headline prints
+- notify: notify.showGroup off drops the Group: row
+- notify: notify.showGroup on keeps the Group: row
 - notify: notify.showInstance off drops the Instance: row
 - notify: notify.showInstance on keeps the Instance: row
 - notify: notify.showType off drops the Type: row
@@ -808,8 +813,8 @@ Total.
 - panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)
 - panel: the delay and size sliders name their units (options-ui-§21, WG-OC3)
 - panel: one noun per output -- chat summary, group info popup (WHA-L06, L09, L13, L15)
-- panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
-- panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
+- panel: the ten dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
+- panel: the eight line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
 - panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)
 - panel: Master controls draws no Sim mode row, because WhatGroup has no simulation (R6-RV2)
 - panel: the Test notification button names its run and its preview (WHA-L08)
@@ -1428,11 +1433,11 @@ Total.
 | test_util.lua | 33 |
 | test_compat.lua | 47 |
 | test_database.lua | 12 |
-| test_settings.lua | 60 |
+| test_settings.lua | 61 |
 | test_slash.lua | 67 |
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
-| test_notify.lua | 56 |
+| test_notify.lua | 60 |
 | test_frame.lua | 64 |
 | test_frame_visibility.lua | 36 |
 | test_frame_fade.lua | 15 |
@@ -1478,4 +1483,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1232** |
+| **Total** | **1237** |

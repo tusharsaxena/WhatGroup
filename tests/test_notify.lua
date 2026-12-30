@@ -292,24 +292,56 @@ test("notify: the default summary carries every row", function()
     end
 end)
 
-test("notify: the Group row always prints, even with every toggle off", function()
+-- The Group line has its own checkbox since D-1 of docs/settings/2026-12-30/; until then it was the one
+-- line with none.
+-- red under: a default that prints anything but the summary as it was before the checkbox, so the
+-- labels are pinned in print order; or the Group line moved below another.
+test("notify: the default summary prints its lines in order, Group first", function()
     local NS, _, mock = T.bootAddon()
-    local H = NS.addon.Settings.Helpers
-    for _, path in ipairs({ "notify.showInstance", "notify.showType",
-                            "notify.showLeader", "notify.showPlaystyle",
-                            "notify.showTeleport", "notify.showClickLink" }) do
-        H.Set(path, false)
-    end
-    NS.addon.pendingInfo = pending()
+    NS.addon.pendingInfo = pending({ role = "HEALER" })
     local mark = #mock.prints
     NS.addon:ShowNotification()
     local lines = linesSince(mock, mark)
-    assertTrue(anyLine(lines, "Group:"), "the group title is not gated")
-    assertEqual(#lines, 2, "only the header and the Group row remain")
+    local want = { "You have joined a group!", "Group:", "Instance:", "Type:", "Leader:", "Role:",
+                   "Playstyle:", "Teleport:", "[Click here to view details]" }
+    assertEqual(#lines, #want, "one print per line")
+    for i, frag in ipairs(want) do
+        assertTrue(lines[i]:find(frag, 1, true) ~= nil, "line " .. i .. " is " .. frag)
+    end
+    assertTrue(lines[2]:find("Stonevault Speedrun", 1, true) ~= nil, "the Group line is the title")
 end)
 
--- One case per toggle: flipping it off removes exactly that row.
+test("notify: a listing with no title prints Unknown on the Group line", function()
+    local NS, _, mock = T.bootAddon()
+    NS.addon.pendingInfo = pending()
+    NS.addon.pendingInfo.title = nil
+    local mark = #mock.prints
+    NS.addon:ShowNotification()
+    local group = linesSince(mock, mark)[2]
+    assertTrue(group:find("Group:", 1, true) ~= nil and group:find("Unknown", 1, true) ~= nil, group)
+end)
+
+-- red under: the Group line printed outside NOTIFY_ROWS again, behind no toggle.
+test("notify: with every toggle off only the headline prints", function()
+    local NS, _, mock = T.bootAddon()
+    local H = NS.addon.Settings.Helpers
+    for _, path in ipairs({ "notify.showGroup", "notify.showInstance", "notify.showType",
+                            "notify.showLeader", "notify.showRole", "notify.showPlaystyle",
+                            "notify.showTeleport", "notify.showClickLink" }) do
+        H.Set(path, false)
+    end
+    NS.addon.pendingInfo = pending({ role = "HEALER" })
+    local mark = #mock.prints
+    NS.addon:ShowNotification()
+    local lines = linesSince(mock, mark)
+    assertEqual(#lines, 1, "only the headline remains")
+    assertTrue(anyLine(lines, "You have joined a group!"))
+end)
+
+-- One case per toggle: flipping it off removes exactly that row. The Group label is matched with its
+-- color code, because the details link's own target spells `WhatGroup:`.
 local ROWS = {
+    { path = "notify.showGroup",     frag = "Group:", match = "|cffFFD700Group:" },
     { path = "notify.showInstance",  frag = "Instance:" },
     { path = "notify.showType",      frag = "Type:" },
     { path = "notify.showLeader",    frag = "Leader:" },
@@ -325,7 +357,7 @@ for _, row in ipairs(ROWS) do
         NS.addon.pendingInfo = pending()
         local mark = #mock.prints
         NS.addon:ShowNotification()
-        assertFalse(anyLine(linesSince(mock, mark), row.frag))
+        assertFalse(anyLine(linesSince(mock, mark), row.match or row.frag))
     end)
 
     test("notify: " .. row.path .. " on keeps the " .. row.frag .. " row", function()
@@ -334,7 +366,7 @@ for _, row in ipairs(ROWS) do
         NS.addon.pendingInfo = pending()
         local mark = #mock.prints
         NS.addon:ShowNotification()
-        assertTrue(anyLine(linesSince(mock, mark), row.frag))
+        assertTrue(anyLine(linesSince(mock, mark), row.match or row.frag))
     end)
 end
 

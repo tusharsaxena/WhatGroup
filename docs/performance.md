@@ -225,12 +225,12 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
 | `testNotifyStart` | transition | 0.2-0.6 | 49878 | 49 | 1 | 0 | |
 | `scaleSliderWrite` | frame | 0.01 | 0 | 1 | 0 | 0 | |
 | `generalFirstOpen` | open | 1.4-2.1 | 1052856 | 13 | 7 | 22 | |
-| `tabNotifications` | transition | 2.0-2.4 | 996011 | 1 | 0 | 37 | |
+| `tabNotifications` | transition | 2.0-2.4 | 1022611 | 1 | 0 | 38 | |
 | `tabWindow` | transition | 0.6-0.8 | 256569 | 1 | 0 | 8 | |
 | `tabSkin` | transition | 3.0-4.2 | 1283141 | 1 | 0 | 48 | |
 | `tabKeybindings` | transition | 0.8-1.2 | 246070 | 5 | 0 | 8 | |
 | `tabMasterControls` | transition | 0.3-0.5 | 37176 | 1 | 0 | 0 | |
-| `reportList` | frame | 0.3-0.5 | 27659 | 38 | 0 | 0 | 38 |
+| `reportList` | frame | 0.3-0.5 | 28559 | 39 | 0 | 0 | 39 |
 | `reportDiagnostics` | frame | 2.4-3.2 | 511423 | 136 | 16 | 0 | 48 |
 
 - **What is covered.** The popup, the addon's one window: its first open, a full repaint (a capture
@@ -251,6 +251,10 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
   [settings-panel.md](./settings-panel.md)), so the click back re-shows the tab the page's first draw
   built. Its ceiling in `tests/perf.lua` was re-pinned on 2026-12-31 to 38000 bytes and no widgets, so
   a rebuilt tab trips it. `reportDiagnostics` still allows 137 calls and 49 lines.
+- **What moved on 2026-12-31.** The Group line's checkbox (D-1 of `docs/settings/2026-12-30/`) is one more
+  widget on the Notifications tab (`tabNotifications` 996011 -> 1022611 bytes, 37 -> 38 widgets) and one
+  more line in `/wg list` (`reportList` 27659 -> 28559 bytes, 38 -> 39 calls and lines). Both ceilings
+  were re-pinned (options-ui-§29's row in [ARCHITECTURE.md](./ARCHITECTURE.md#documented-deviations)).
 - **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
   the library's renderer), which the 2% covers. The counts never move between runs.
 - **The open timer's own cost is in the popup rows** (PL-R-WhatGroup, 2026-12-20). Every popup open

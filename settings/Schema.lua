@@ -90,10 +90,10 @@ end
 --   [Delay after joining (seconds)]            unheaded, solo: the tab's governing row (U-05b(c))
 --   -- Chat summary --
 --   [Print to chat]                            master toggle, on its own line
---   [Instance]            | [Type]
---   [Leader]              | [Role]
---   [Playstyle]           | [Teleport spell]
---   [Details link]
+--   [Group]               | [Instance]
+--   [Type]                | [Leader]
+--   [Role]                | [Playstyle]
+--   [Teleport spell]      | [Details link]
 --   -- Popup window --
 --   [Open on join]                             on its own line
 --   [Width (px)]          | [Height (px)]
@@ -114,7 +114,7 @@ end
 -- a row's tab is where it is EDITED, its path is where it is STORED.
 --
 -- `subgroup` breaks a tab that mixes control kinds into named blocks (options-ui-§7): a slider
--- that says WHEN standing among seven checkboxes that say WHAT is two subjects under one label,
+-- that says WHEN standing among eight checkboxes that say WHAT is two subjects under one label,
 -- and so is a behavior toggle above two size sliders. The heading is declared by the row exactly
 -- as the tab is, and it is NOT suppressed the way the group heading is.
 
@@ -173,11 +173,11 @@ add{
 
 -- THE VERTICAL CHECKLIST IS OVER, and only half of the argument for it expired.
 -- Every row here used to carry `solo = true` so the section read as a column of
--- "include this line" ticks. The subsection now says that: the seven rows under
+-- "include this line" ticks. The subsection now says that: the eight rows under
 -- "Chat summary" are the lines of that summary, so the reader no longer needs a
--- column to tell them apart from the rest of the panel -- and six half-empty
--- lines is a scroll where three full ones are a glance. What survives is the
--- solo on the MASTER: "Print to chat" governs the seven, and a master paired
+-- column to tell them apart from the rest of the panel -- and eight half-empty
+-- lines is a scroll where four full ones are a glance. What survives is the
+-- solo on the MASTER: "Print to chat" governs the eight, and a master paired
 -- against the first thing it governs reads as its equal.
 --
 -- The labels lost their "Show " prefix with the same move: under a heading that
@@ -188,12 +188,12 @@ add{
 -- The chat-only rule is stated ONCE, on the master: every `notify.show*` row gates the chat
 -- summary, and the popup always draws every field.
 --
--- Each of the seven ends `Needs Print to chat.` (options-ui-§21, dependent rows): the master sits
+-- Each of the eight ends `Needs Print to chat.` (options-ui-§21, dependent rows): the master sits
 -- on the same tab, so the tail names it without a location.
 --
 -- AND THE PANEL SAYS IT TOO (options-ui-§22, `disabledIf` for a row that only matters while a
 -- boolean is on): core/WhatGroup.lua returns before it reads a single `notify.show*` value when
--- `notify.enabled` is off, so the seven gray out with it. A PREDICATE, not the bare path: a path
+-- `notify.enabled` is off, so the eight gray out with it. A PREDICATE, not the bare path: a path
 -- dims while its value is true, which is backwards here. It reads through Helpers.Get at every
 -- refresh, never a captured value, so a `/wg set notify.enabled off` dims them too. The tooltips
 -- still show on a dimmed row, and the tail says why it is dimmed.
@@ -206,6 +206,17 @@ add{
     tooltip = "Print the group-details summary to chat after joining a group. The rows below choose what that summary contains. The popup always shows every line; these choose the chat summary only.",
     default = C.notify.enabled,
     solo    = true,
+}
+
+-- The listing's title, the summary's first line. It printed with no switch of its own until D-1 of
+-- docs/settings/2026-12-30/; it is on by default, so an untouched profile prints what it always did.
+add{
+    section = "notify",  group = "Notifications",  subgroup = "Chat summary",
+    path    = "notify.showGroup",  type = "bool",
+    label   = "Group",
+    tooltip = "Include the Group line, the listing's title, in the chat summary. Default: on. Needs Print to chat.",
+    default = C.notify.showGroup,
+    disabledIf = printToChatOff,
 }
 
 add{
@@ -237,9 +248,9 @@ add{
 
 -- IN PRINT ORDER (item 020, WHA-L03): the summary prints Group, Instance, Type, Leader, Role,
 -- Playstyle, Teleport and then the link (core/WhatGroup.lua), so the toggles read top to bottom
--- like the output they choose -- Instance | Type, Leader | Role, Playstyle | Teleport spell -- and
--- the clickable link, an affordance rather than an info line, closes the list alone as it closes
--- the output.
+-- like the output they choose -- Group | Instance, Type | Leader, Role | Playstyle, Teleport spell |
+-- Details link -- and the clickable link, an affordance rather than an info line, closes the list
+-- as it closes the output.
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showRole",  type = "bool",

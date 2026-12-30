@@ -355,6 +355,10 @@ end
 -- LibKa0s v1.148.0 (RV-WG, 2026-12-28): the Window tab draws a fourth row, Tool window scale
 -- (tabWindow 229265 -> 256569 bytes, 7 -> 8 widgets), and `/wg list` prints it (reportList 37 -> 38
 -- calls and lines, 27197 -> 27665 bytes).
+--
+-- Re-pinned 2026-12-31 for the Group line's checkbox (D-1 of docs/settings/2026-12-30/): one more
+-- widget on the Notifications tab (tabNotifications 996011 -> 1022611 bytes, 37 -> 38 widgets) and one
+-- more printed setting in `/wg list` (reportList 27659 -> 28559 bytes, 38 -> 39 calls and lines).
 local PB = dofile("tests/_kit/perf_budget.lua")
 
 local CEIL = {
@@ -368,14 +372,14 @@ local CEIL = {
     testNotifyStart    = { bytes = 50900, api = 49, frames = 1, widgets = 0 },
     scaleSliderWrite   = { bytes = 24, api = 1, frames = 0, widgets = 0 },
     generalFirstOpen   = { bytes = 1067300, api = 13, frames = 7, widgets = 22 },
-    tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 37 },
+    tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 38 },
     tabWindow          = { bytes = 261800, api = 1, frames = 0, widgets = 8 },
     tabSkin            = { bytes = 1305600, api = 1, frames = 0, widgets = 48 },
     tabKeybindings     = { bytes = 265400, api = 5, frames = 0, widgets = 8 },
     -- Re-pinned 2026-12-31: the library keeps a tab the player leaves (LibKa0s#160), so the click
     -- back re-shows this one (694663 -> 37176 bytes, 20 -> 0 widgets). A rebuilt tab trips it.
     tabMasterControls  = { bytes = 38000, api = 1, frames = 0, widgets = 0 },
-    reportList         = { bytes = 28300, api = 38, frames = 0, widgets = 0, lines = 38 },
+    reportList         = { bytes = 29200, api = 39, frames = 0, widgets = 0, lines = 39 },
     -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
     -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
     reportDiagnostics  = { bytes = 517500, api = 137, frames = 16, widgets = 0, lines = 49 },

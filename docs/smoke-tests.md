@@ -16,7 +16,7 @@ number out of use rather than handing it to a new one.
 |---|---|---|
 | INSTALL-1 – INSTALL-5 | [Install](#install) | Cold load, `/reload`, the GameMenu Logout taint check, patch day |
 | SLASH-1 – SLASH-13 | [Slash commands](#slash-commands) | Help, alias, the schema CLI, reset verbs, `show` with nothing captured, `lock` and `unlock` (`/wg skin` is SKIN-27) |
-| PANEL-1 – PANEL-24 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording, the kept tab bodies |
+| PANEL-1 – PANEL-25 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording, the kept tab bodies, the Group line's checkbox |
 | PROFILE-1 – PROFILE-14 | [Profiles](#profiles) | The Profiles page, `/wg profile`, persistence, what a switch leaves alone, the page in combat |
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-16 | [Combat](#combat) | Reset popup and Settings registration in combat, the reset refused when accepted in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
@@ -129,8 +129,8 @@ number out of use rather than handing it to a new one.
   controls** reads, in order, *Enable WhatGroup | General visibility*, *Master scale | Master
   opacity*, *Lock frame | Debug console*, *Minimap button | Test mode*, then the **Reset position |
   Reset all settings** buttons. **Notifications**: *Delay after joining (seconds)* alone at the top,
-  with no heading over it; a **Chat summary** heading over *Print to chat* alone, then *Instance | Type*, *Leader |
-  Role*, *Playstyle | Teleport spell*, *Details link* alone; a **Popup window** heading over *Open on
+  with no heading over it; a **Chat summary** heading over *Print to chat* alone, then *Group | Instance*, *Type |
+  Leader*, *Role | Playstyle*, *Teleport spell | Details link*; a **Popup window** heading over *Open on
   join* alone, then *Width (px) | Height (px)*; then the **Test notification** button. No **Timing**, **Chat**,
   **Popup**, **Text**, **Behavior** or **Layout** label is left anywhere. Each tab swaps the content rather
   than scrolling; clicking the current tab does nothing; the **Test notification** button shows on
@@ -138,8 +138,10 @@ number out of use rather than handing it to a new one.
   (SKIN-2 walks it). (Amended by WG-05, 2026-10-29, the skinning rollout: the Skin tab; the
   2026-10-24 pass covered three tabs. Amended at the LibKa0s v1.130.0 re-vendor, 2026-12-09: the
   delay leads Notifications unheaded. Amended by FF-2, 2026-12-15, the window fade: the **Window**
-  tab between Notifications and Skin, which FADE-1 walks; the 2026-12-10 pass covered four tabs.)
-  Result: pass (owner-marked 2026-12-16)
+  tab between Notifications and Skin, which FADE-1 walks; the 2026-12-10 pass covered four tabs.
+  Amended by D-1 of `docs/settings/2026-12-30/`: *Group* leads the line toggles, so their pairs moved;
+  the 2026-12-16 pass mark came off.)
+  Result:
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
   slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
@@ -214,9 +216,9 @@ number out of use rather than handing it to a new one.
   `chat notification` and ends `Needs Print to chat.`; *Width (px)* and *Height (px)* say `Tick Test
   mode on General > Master controls to see the popup while you size it.` and end `Multiplied by Master
   scale on General > Master controls.`; **Test notification**'s tooltip names `/wg test notify` and
-  Test mode. Untick *Print to chat* → the seven line toggles gray out at once and each still shows its
+  Test mode. Untick *Print to chat* → the eight line toggles gray out at once and each still shows its
   tooltip on hover; *Delay after joining (seconds)*, *Open on join*, *Width (px)* and *Height (px)* stay
-  live. Tick it → the seven come back, holding the values they had. Now `/reload` and `/wg list` again
+  live. Tick it → the eight come back, holding the values they had. Now `/reload` and `/wg list` again
   → the same paths, in the same sections, with the same values as before the change: no setting lost, no key moved, no default changed. (Amended by the
   settings rework 2026-12-09: the two tails and the dimmed line toggles; the 2026-10-24 pass covered
   the wording before them.)
@@ -237,11 +239,17 @@ number out of use rather than handing it to a new one.
   rows and values as left, scrolled to the top as a first visit is. Change a value with `/wg set`
   while another tab shows (`/wg set notify.delay 3`), then return to Notifications → the row shows
   the new value. Untick *Print to chat* on Notifications, switch to Master controls and back → the
-  seven line toggles are still grayed. Switch profiles on the Profiles page, then return to General
+  eight line toggles are still grayed. Switch profiles on the Profiles page, then return to General
   → every tab shows the new profile's values. Switch skins with the panel open → the panel repaints
   in the new skin with no row missing or doubled. Fail: a blank or half-drawn tab, a stale value or
   gray state, a row drawn twice, or a Lua error.
   Result: owner reported pass (2026-12-25)
+- **PANEL-25. The Group line has a checkbox (D-1 of `docs/settings/2026-12-30/`).** On a profile that
+  never touched it, General → **Notifications** → *Group* is ticked, first under *Print to chat* and
+  beside *Instance*. **Test notification** → the summary reads as POPUP-1 has it, *Group* first. Untick
+  *Group*, **Test notification** → *You have joined a group!* is followed by *Instance*, every other line
+  is as before, and the popup still shows its Group row. Untick *Print to chat* → *Group* grays out
+  with the other line toggles. Tick both again. Result:
 
 ## Profiles
 
@@ -1747,3 +1755,6 @@ Owed from the 2026-12-30 test/sim re-look (`docs/test-sim/2026-12-30/`): the new
 sample `/wg test raid` (TS3-2); and TEST-4 (the six-line usage), TEST-15 (Leader reads `Unknown`),
 TEST-17 (the server's playstyle text) and TEST-18 (the fourth sample), all amended, their pass marks
 off.
+
+Owed from the 2026-12-30 settings review (`docs/settings/2026-12-30/`): the new PANEL-25, the Group
+line's checkbox (D-1); and PANEL-2, amended to the line toggles' new pairs, its pass mark off.

@@ -841,11 +841,13 @@ end
 --
 -- `omitWhenNil` is opt-IN, and only Playstyle, Role and Teleport declare it: Playstyle and Teleport
 -- because only those two ever had a second inner `if` suppressing their own row, and Role because a
--- role nobody knows is an absent row, not a row reading nothing. Instance, Type and Leader print whenever their
+-- role nobody knows is an absent row, not a row reading nothing. Group, Instance, Type and Leader print whenever their
 -- flag is on — Leader in particular printed a nil leaderName straight through NS.SafeToString, and
 -- a blanket nil gate here would have silently deleted that row. An absent row and a row reading
 -- "nil" are different outputs; the flag keeps them apart.
 local NOTIFY_ROWS = {
+    { flag = "showGroup",     label = "Group:",
+      value = function(_, info) return info.title or NS.L["Unknown"] end },
     { flag = "showInstance",  label = "Instance:",
       value = function(_, info) return info.fullName ~= "" and info.fullName or NS.L["Unknown"] end },
     { flag = "showType",      label = "Type:",
@@ -889,7 +891,6 @@ function WhatGroup:ShowNotification(info)
     -- SEPARATE args, so the LFG-sourced values are stringified by the seam
     -- rather than pre-concatenated through `..`/tostring at the call site.
     p(NS.L["You have joined a group!"])
-    p("   - " .. colorize(NS.L["Group:"], GOLD), info.title or NS.L["Unknown"])
 
     for i = 1, #NOTIFY_ROWS do
         local row = NOTIFY_ROWS[i]

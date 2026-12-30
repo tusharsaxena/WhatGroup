@@ -534,7 +534,7 @@ local PARTITION = {
     -- the eighth, skin.outline, is LibKa0s v1.82.0's Font outline (WG-01 of the skin fonts run).
     -- Window: the library's three fade rows and Tool window scale (LibKa0s#98, #167, O.FadeRows), after the addon's own tab and
     -- before Skin (standard v2.133.0).
-    general = { { "Master controls", 8 }, { "Notifications", 12 }, { "Window", 4 }, { "Appearance", 8 } },
+    general = { { "Master controls", 8 }, { "Notifications", 13 }, { "Window", 4 }, { "Appearance", 8 } },
 }
 
 test("settings: the page's tabs are the designed ones, in order, at the designed size",
@@ -810,6 +810,26 @@ test("settings: notify.showRole is a Notifications > Chat summary bool row, defa
     assertEqual(NS.addon.Settings.BuildDefaults().profile.notify.showRole, true)
 end)
 
+-- D-1 of docs/settings/2026-12-30/. The value reaching the chat line is tests/test_notify.lua's.
+-- red under: the row or its default missing, a default other than on, or no `/wg set` for it.
+test("settings: notify.showGroup is a Chat summary bool row, default on, and /wg set reaches it", function()
+    local NS = T.newAddon()
+    local H = NS.addon.Settings.Helpers
+    local row = H.FindSchema("notify.showGroup")
+    assertTrue(row ~= nil, "the row exists")
+    assertEqual(row.type, "bool")
+    assertEqual(row.group, "Notifications")
+    assertEqual(row.subgroup, "Chat summary")
+    assertEqual(row.label, "Group")
+    assertEqual(row.default, true)
+    assertEqual(NS.addon.Settings.BuildDefaults().profile.notify.showGroup, true)
+    local on = T.enableAddon()
+    on.addon:OnSlashCommand("set notify.showGroup off")
+    assertEqual(on.addon.db.profile.notify.showGroup, false, "the verb stores it")
+    on.addon:OnSlashCommand("set notify.showGroup maybe")
+    assertEqual(on.addon.db.profile.notify.showGroup, false, "and a word that is no boolean does not")
+end)
+
 test("settings: the Role label string is in the locale", function()
     local NS = T.newAddon()
     assertEqual(rawget(NS.L, "Role:"), "Role:")
@@ -835,6 +855,8 @@ local STORED_SETTINGS = {
     "notify.delay = number|0|0|10|0.5|notify|false",
     "notify.enabled = bool|true|nil|nil|nil|notify|false",
     "notify.showClickLink = bool|true|nil|nil|nil|notify|false",
+    -- D-1 of docs/settings/2026-12-30/: the Group line's checkbox, added after item 020's pass.
+    "notify.showGroup = bool|true|nil|nil|nil|notify|false",
     "notify.showInstance = bool|true|nil|nil|nil|notify|false",
     "notify.showLeader = bool|true|nil|nil|nil|notify|false",
     "notify.showPlaystyle = bool|true|nil|nil|nil|notify|false",
