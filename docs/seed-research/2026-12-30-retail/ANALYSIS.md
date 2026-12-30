@@ -33,6 +33,10 @@ The text of both kept pairings was read again, as the first analysis asked, and 
 | `412555` Path of the Naaru | reject | unchanged: a hearthstone, not a dungeon entrance |
 | `467546` Path of the Waterworks | reject: **needs owner review** | unchanged: the description says Cinderbrew Meadery (2661), the subtext says Waterworks. Still no spellbook confirmation, so it is asked again as `SEED:retail:candidate:467546` in the pre-release attempt file |
 
+**Owner ruling, 2026-12-31.** The owner answered `SEED:retail:candidate:467546`: keep the spell out.
+The rejection now stands as the owner's own ruling and its "needs owner review" mark is gone;
+`RULINGS.md` was regenerated from this bundle the same day. No row changed.
+
 ## What a later run should re-check
 
 - **467546 Path of the Waterworks**, if a spellbook dump shows a player owns it or its text changes.
