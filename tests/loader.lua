@@ -167,6 +167,8 @@ local LIBKA0S = {
     "libs/LibKa0s/WidgetsMarker.lua",
     -- and the Tool window scale (LibKa0s#167).
     "libs/LibKa0s/WidgetsToolScale.lua",
+    -- LibKa0s v1.151.0: the save box (WidgetsSaveBox minor 1). Nothing here draws one.
+    "libs/LibKa0s/WidgetsSaveBox.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",
@@ -240,6 +242,9 @@ local LIBKA0S = {
     "libs/LibKa0s/OptionsDefaultLine.lua",
     -- and the Window tab's rows (LibKa0s#167).
     "libs/LibKa0s/OptionsWindowTab.lua",
+    -- LibKa0s v1.151.0: the save box on a settings page (OptionsSaveBox minor 1). reloadProfile
+    -- (core/WhatGroup.lua) calls its O.DropSaveDrafts.
+    "libs/LibKa0s/OptionsSaveBox.lua",
     -- New in LibKa0s v1.86.0: the new major LibKa0s-IconBrowser-1.0 (IconBrowserSources,
     -- IconBrowserWindow and IconBrowser, minor 1 each), after OptionsMedia in LibKa0s.xml. This addon
     -- has no icon chooser and adopts nothing from it; the client loads every file of the XML.

@@ -261,6 +261,10 @@ local function reloadProfile(self)
     -- names the active profile only when it is fed again.
     local S = NS.Settings
     local H = S and S.Helpers
+    -- Text typed in a settings box and never saved belongs to the outgoing profile, so it is
+    -- forgotten before the refresh (LibKa0s v1.151.0, O.DropSaveDrafts). The schema has no text row
+    -- today; the library asks every host for the call.
+    if H and H.DropSaveDrafts then H.DropSaveDrafts() end
     if H and H.RefreshAll then H.RefreshAll() end
     if S and S.RefreshProfilesPage then S.RefreshProfilesPage() end
     -- THE INCOMING PROFILE CARRIES ITS OWN ANSWER TO `enabled`, and nothing else in this addon
