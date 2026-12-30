@@ -109,8 +109,8 @@ L["all settings reset to defaults"] = "all settings reset to defaults"
 -- decision for a translator to take, not a string this file can hold.
 L["List available commands"]  = "List available commands"
 L["Show the group info popup again"] = "Show the group info popup again"
-L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test notify [sparse|long]` runs the join notice + popup once"] =
-    "Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test notify [sparse|long]` runs the join notice + popup once"
+L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test raid` holds a raid sample; `/wg test notify [sparse|long|raid]` runs the join notice + popup once"] =
+    "Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test raid` holds a raid sample; `/wg test notify [sparse|long|raid]` runs the join notice + popup once"
 L["Lock the group info popup in place"] = "Lock the group info popup in place"
 L["Unlock the group info popup so it can be dragged"] = "Unlock the group info popup so it can be dragged"
 L["Open the Ka0s WhatGroup settings"] = "Open the Ka0s WhatGroup settings"
@@ -194,3 +194,5 @@ L["Test mode holds the sparse sample: the rows a capture can leave empty."] =
     "Test mode holds the sparse sample: the rows a capture can leave empty."
 L["Test mode holds the long sample: the longest title and instance path, to check where they cut off."] =
     "Test mode holds the long sample: the longest title and instance path, to check where they cut off."
+L["Test mode holds the raid sample: a current raid with no teleport."] =
+    "Test mode holds the raid sample: a current raid with no teleport."

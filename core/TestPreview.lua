@@ -1,9 +1,10 @@
 local _, NS = ...
 
 -- core/TestPreview.lua -- the sample captures and the one-shot notify + popup preview, peeled out of
--- core/WhatGroup.lua (WHATGROUP-R-14). Two samples: the default, a full Mythic+ capture, and the
--- `sparse` one (`/wg test sparse`, TS-2 of docs/test-sim/2026-12-09/), every row a live capture can
--- leave empty. Both are deterministic, with no PRNG, and neither is ever stored.
+-- core/WhatGroup.lua (WHATGROUP-R-14). Four samples: the default, a full Mythic+ capture; `sparse`
+-- (`/wg test sparse`, TS-2 of docs/test-sim/2026-12-09/), every row a live capture can leave empty;
+-- `long` (TS-3), the longest title and instance path; and `raid` (TS3-2 of
+-- docs/test-sim/2026-12-30/). All are deterministic, with no PRNG, and none is ever stored.
 
 local WhatGroup = NS.addon
 
@@ -37,11 +38,12 @@ end
 -- its optional fields empty. An empty fullName reads `Unknown`, an empty shortName the label derived
 -- from size (Dungeon), no role and no playstyle the dim dash (and absent rows in the chat summary),
 -- and no mapID with the synthetic activityID 990001, which TeleportSpells does not key, so no
--- teleport resolves and the button hides. A leader-assigned role in a real group still wins.
+-- teleport resolves and the button hides. The leader reads `Unknown`, which is what buildCapture
+-- stores when the listing names none (TS3-1). A leader-assigned role in a real group still wins.
 local function sparseSample()
     return {
         title             = "Test Group — sparse listing",
-        leaderName        = sampleLeader(),
+        leaderName        = NS.L["Unknown"],
         numMembers        = 2,
         voiceChat         = "",
         age               = 0,
@@ -61,18 +63,50 @@ end
 -- THE LONG SAMPLE, the held state word `long` (TS-3 of docs/test-sim/2026-12-09/, unblocked by
 -- LibKa0s#135 TS-SF-1): the default sample with the longest group title and instance path a player
 -- is likely to see, so the popup's truncation at its narrowest width (320) can be checked. Same
--- mapID, so the teleport row still resolves; deterministic, never stored.
+-- mapID, so the teleport row still resolves; deterministic, never stored. It also carries the
+-- server's own playstyle text (TS3-3), which wins over the enum label the default sample shows.
 local function longSample(base)
     base.title    = "Test Group — Windrunner Spire +12, weekly vault run, chill but timed, all roles welcome"
     base.fullName = "Dungeons > Mythic Keystone > Windrunner Spire (Mythic Keystone) > Season 1 Rotation"
+    base.playstyleString = "Beat the timer"
     return base
+end
+
+-- THE RAID SAMPLE, the held state word `raid` (TS3-2 of docs/test-sim/2026-12-30/): a current raid
+-- whose activity has no short name, so Type is the label worked out from the raid flag. 3004 is The
+-- Venomous Abyss, a Midnight raid in the client's own Group Finder table
+-- (docs/seed-research/2026-12-30-retail/); TeleportSpells has no row for it, so no teleport shows,
+-- as in a real raid with none. The role is the healer's, which no other sample draws.
+local function raidSample()
+    return {
+        title             = "Test Group — The Venomous Abyss Heroic",
+        leaderName        = sampleLeader(),
+        numMembers        = 14,
+        voiceChat         = "",
+        age               = 300,
+        activityIDs       = {990001},
+        activityID        = 990001,
+        fullName          = "Raids > Midnight > The Venomous Abyss (Heroic)",
+        activityName      = "The Venomous Abyss",
+        maxNumPlayers     = 30,
+        isMythicPlus      = false,
+        isCurrentRaid     = true,
+        isHeroicRaid      = true,
+        categoryID        = 3,
+        mapID             = 3004,
+        generalPlaystyle  = Enum.LFGEntryGeneralPlaystyle.Learning,
+        playstyle         = Enum.LFGEntryGeneralPlaystyle.Learning,
+        playstyleString   = "",
+        shortName         = "",
+        role              = "HEALER",
+    }
 end
 
 -- The sample capture: a fresh table on every call, so no caller hands another one it then mutates.
 -- Neither `/wg test notify` (RunTest, below) nor test mode (modules/Frame.lua, bare `/wg test`)
 -- ever makes it the pending capture: both show it WITHOUT touching pendingInfo. `variant` is the
--- held state word: "sparse" answers the sparse sample, "long" the long one, anything else the
--- default.
+-- held state word: "sparse" answers the sparse sample, "long" the long one, "raid" the raid
+-- one, anything else the default.
 local function defaultSample()
     -- mapID 2805 is Windrunner Spire — exercises the mapID-keyed teleport
     -- lookup (1254400, Path of the Windrunners). generalPlaystyle exercises
@@ -112,12 +146,13 @@ end
 function WhatGroup:SampleInfo(variant)
     if variant == "sparse" then return sparseSample() end
     if variant == "long" then return longSample(defaultSample()) end
+    if variant == "raid" then return raidSample() end
     return defaultSample()
 end
 
 -- Public method so the Settings panel's Test notification button can invoke the
 -- same code path as /wg test notify without going through the slash dispatch. `variant` is
--- `/wg test notify sparse|long`'s word (SampleInfo, above); the button passes none.
+-- `/wg test notify sparse|long|raid`'s word (SampleInfo, above); the button passes none.
 -- One-shot: the full notify + popup flow runs once ON THE SAMPLE, which is passed to both halves
 -- and never written to pendingInfo, so a real capture the player is holding is what `/wg show`, the
 -- details link and the launcher's Show window open afterwards (WG-R-03). The popup renders it as a

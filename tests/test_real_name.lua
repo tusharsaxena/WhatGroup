@@ -73,8 +73,8 @@ test("real name: test mode's default sample never names the player", function()
     assertNoLeaks(mock, guard, "test mode (default sample)")
 end)
 
-test("real name: test mode's sparse and long samples never name the player", function()
-    for _, word in ipairs({ "sparse", "long" }) do
+test("real name: test mode's sparse, long and raid samples never name the player", function()
+    for _, word in ipairs({ "sparse", "long", "raid" }) do
         local NS, mock, guard = guarded()
         T.assertNoRealName(mock, function()
             wgTest(NS, word)
@@ -91,6 +91,7 @@ test("real name: /wg test notify, the join notice and the popup, never names the
         wgTest(NS, "notify")
         wgTest(NS, "notify sparse")
         wgTest(NS, "notify long")
+        wgTest(NS, "notify raid")
     end)
     assertNoLeaks(mock, guard, "/wg test notify")
 end)

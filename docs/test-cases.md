@@ -927,7 +927,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (50)
+### test_testmode.lua (54)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -972,8 +972,12 @@ Total.
 - testmode: /wg test sparse in combat is refused, and the next start holds the default
 - testmode: /wg test notify sparse prints the sparse summary
 - testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable
+- testmode: the sparse sample shows an unknown leader, on the popup and in chat (TS3-1)
 - testmode: /wg test long holds the long sample, the longest title and instance path
 - testmode: /wg test notify long prints the long summary
+- testmode: the long sample shows the server's own playstyle text (TS3-3)
+- testmode: /wg test raid holds the raid sample, its Type worked out and no teleport
+- testmode: /wg test notify raid prints the raid summary
 - testmode: no sample hands its synthetic activityID to the client
 - testmode: the sample capture is a fresh table each time
 - testmode: the sample leader is the shared set's tank, on a fictional realm (LibKa0s#87)
@@ -984,7 +988,7 @@ Total.
 
 - real name: the check is live on this host, a planted line and a planted row are caught
 - real name: test mode's default sample never names the player
-- real name: test mode's sparse and long samples never name the player
+- real name: test mode's sparse, long and raid samples never name the player
 - real name: /wg test notify, the join notice and the popup, never names the player
 
 ### test_snapshot.lua (10)
@@ -1436,7 +1440,7 @@ Total.
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 50 |
+| test_testmode.lua | 54 |
 | test_real_name.lua | 4 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
@@ -1464,4 +1468,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1226** |
+| **Total** | **1230** |

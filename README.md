@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1226%2F1226_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1230%2F1230_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2505/653/whatgroup-showcase-webp.webp)
 
@@ -37,7 +37,7 @@ Retail only. The Premade Group Finder it watches is a Retail feature.
 
 ### Getting started
 
-WhatGroup works from the moment it loads, with nothing to switch on, but you won't see anything until you join a group. To preview it, type `/wg test` or tick **Test mode** on the **Master controls** tab: the popup opens with a sample group under an amber strip, and you drag it by the title bar to where you want it. `/wg test sparse` uses a sample with the gaps a real listing can have: no role, no playstyle, no teleport and an unknown instance, and `/wg test long` one with a very long title and instance path, to check how the popup cuts them off. **Lock frame** on the same tab, the padlock in the popup's title bar or `/wg lock` stops it moving (`/wg unlock` frees it), and it never moves during a fight. `/wg test notify`, or the **Test notification** button on the **Notifications** tab, plays the chat line and the popup once, with an amber preview strip on the popup; add `sparse` or `long` for those samples.
+WhatGroup works from the moment it loads, with nothing to switch on, but you won't see anything until you join a group. To preview it, type `/wg test` or tick **Test mode** on the **Master controls** tab: the popup opens with a sample group under an amber strip, and you drag it by the title bar to where you want it. `/wg test sparse` uses a sample with the gaps a real listing can have: no role, no playstyle, no teleport, and an unknown leader and instance. `/wg test long` has a very long title and instance path, to check how the popup cuts them off, and `/wg test raid` is a current raid with no teleport. **Lock frame** on the same tab, the padlock in the popup's title bar or `/wg lock` stops it moving (`/wg unlock` frees it), and it never moves during a fight. `/wg test notify`, or the **Test notification** button on the **Notifications** tab, plays the chat line and the popup once, with an amber preview strip on the popup; add `sparse`, `long` or `raid` for those samples.
 
 ### The join flow
 
