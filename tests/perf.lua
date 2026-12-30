@@ -240,7 +240,8 @@ assert_(gateSteady.apiPerIter == 0,
 --    this file asserted "at most one Show or Hide per edge" and was simply wrong about the design.
 --    A hide edge is `Hide, Hide, SetAlpha` — the popup, its secure child, and the alpha restore
 --    that undoes a lockdown-deferred hide. A show edge re-anchors and repopulates the fields, which
---    is the work that puts the right group on screen. Seven calls per edge, averaged over the pair.
+--    is the work that puts the right group on screen. 7.5 calls per edge, averaged over the pair
+--    (seven until the window fade, 2026-12-15).
 --
 --    What is asserted is the property that matters: it is CONSTANT. A player in combat crosses two
 --    edges per pull, so a figure that does not grow is a cost that does not accumulate. A rise here
@@ -250,7 +251,7 @@ local gateFlip = measure("combatGateFlipping", N, function(i)
     NS.addon:ApplyFrameVisibility(i % 2 == 0)
 end)
 assert_(gateFlip.apiPerIter <= 8,
-    ("a flipping combat transition made %.1f API calls/edge, over its measured 7 (+1)"):format(
+    ("a flipping combat transition made %.1f API calls/edge, over its measured 7.5 (at most 8)"):format(
         gateFlip.apiPerIter))
 p.visibility = "always"
 NS.addon:ApplyFrameVisibility(false)

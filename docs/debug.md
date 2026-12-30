@@ -57,8 +57,8 @@ Running the report, by either form or the link, **turns debug logging on for the
 
 `diagnostics` is on the library's live set (`lib.LIVE_VERBS`, Slash minor 16), so both forms answer
 while the addon is **disabled**. A disabled addon is stood down, and the report says so (the
-identity section's `stoodDown=true` and the capture section's one `stood down` line) rather than
-printing emptied tables as if they were data.
+identity section's `stoodDown=true`, and one `stood down` line each from the capture, pending and
+teleport sections) rather than printing emptied tables as if they were data.
 
 ### What it does to the console
 
@@ -221,7 +221,7 @@ Clear) are pinned landing here exactly once in `tests/test_library_lines.lua`.
 ## Where else this is pinned
 
 The command rows are in [slash-dispatch.md](./slash-dispatch.md), and the player-facing steps are the
-README's `## Reporting a bug`. The in-game checks are DIAG-17 to DIAG-24, DIAG-30 to DIAG-33 and DIAG-5 of
+README's `## Reporting a bug`. The in-game checks are DIAG-17 to DIAG-24, DIAG-30 to DIAG-33, DIAG-35 to DIAG-37 and DIAG-5 of
 [smoke-tests.md](./smoke-tests.md). The suites are `tests/test_diagnostics.lua` (this addon's
 sections), the kit's shared `tests/_kit/test_diagnostics_contract.lua` (wired in `tests/run.lua`),
 `tests/test_disabled.lua` (both forms while disabled) and `tests/test_slash.lua` (the usage line and

@@ -93,13 +93,14 @@ it needs no re-apply.
 
 **One debug line per event** (debug-logging-§10). A switch rewrites no row through the write seam,
 so it gets no `[Set]` line; a reset and a copy replace the rows wholesale, so each gets one `[Set]`
-line from its handler:
+line from its handler. A deletion reloads nothing and gets one `[Set]` line too:
 
 | Event | Line |
 |---|---|
 | Switch | `[Profile] switched to '<name>'` |
 | Copy | `[Set] copied profile '<source>' → '<active>'` |
 | Reset | `[Set] reset profile '<name>' to defaults (N rows)`, or without the count when the reset did not come through `Helpers.RestoreAllDefaults` (the Profiles page's own Reset Profile, a `/run`) |
+| Delete | `[Set] deleted profile '<name>'` |
 
 ## Reset all settings is Reset Profile
 

@@ -99,7 +99,7 @@ than leave the blanket `ignore` that had been hiding them.
 
 ### Lifecycle
 
-- **`OnInitialize`** (fires on `ADDON_LOADED` for `"WhatGroup"`, after every TOC line has executed): `defaults = Settings.BuildDefaults()` → `db = AceDB:New("WhatGroupDB", defaults, true)` → `self:RunMigrations()` → register the three AceDB profile callbacks ([profiles.md](./profiles.md)) → register `/wg` and `/whatgroup` chat commands. Debug state is session-only (`NS.State.debug`), **not** seeded from SavedVariables.
+- **`OnInitialize`** (fires on `ADDON_LOADED` for `"WhatGroup"`, after every TOC line has executed): `defaults = Settings.BuildDefaults()` → `db = AceDB:New("WhatGroupDB", defaults, true)` → `self:RunMigrations()` → register the four AceDB profile callbacks ([profiles.md](./profiles.md)) → register `/wg` and `/whatgroup` chat commands. Debug state is session-only (`NS.State.debug`), **not** seeded from SavedVariables.
 - **`OnEnable`** registers `GROUP_ROSTER_UPDATE`, `LFG_LIST_APPLICATION_STATUS_UPDATED` and the `PLAYER_REGEN_DISABLED` / `PLAYER_REGEN_ENABLED` pair that re-asks the `visibility` gate on a combat transition, snapshots `wasInGroup = IsInGroup()`, registers the Settings panel so the AddOns entry appears at login, and calls `NS.Launcher:Register()` — here rather than at file load because the table LibDBIcon keeps the button's position in is `db.global.minimap`, which `OnInitialize` has just built; the library's `Register` is idempotent. **No hook installation** here — hooks are at file-load (above). The popup's secure teleport button + `UISpecialFrames` insert (the real boot-taint sources) stay deferred to first `ShowFrame()`, and the reset popup registers lazily on first reset request — so GameMenu's `InitButtons` still runs in a clean context and Logout works correctly even after `/reload`.
 
 `Settings.Register()` runs at `OnEnable` (and again as a no-op from `runConfig`). It defers the AceGUI body build to the parent and General subcategory's first `OnShow` (each behind its own one-shot guard). See [docs/settings-panel.md](./settings-panel.md#lazy-panel-build).
@@ -148,7 +148,7 @@ Libs are copied as-is from Ka0s KickCD (`/mnt/d/Profile/Users/Tushar/Documents/G
   - [skins.md](./skins.md) — how the addon wears a LibKa0s skin: the owner seam, the popup's look, the first-run picker, the gates
   - [tooltips.md](./tooltips.md) — every tooltip the popup shows and who places it
   - [adoption-declines.md](./adoption-declines.md) — the LibKa0s modules and surfaces declined, and when to revisit each
-  - [profiles.md](./profiles.md) — the Profiles page, the three profile events and `/wg profile`
+  - [profiles.md](./profiles.md) — the Profiles page, the four profile events and `/wg profile`
   - [stand-down.md](./stand-down.md) — what disabled means: the latch, its two holds, what goes down and what survives
   - [compat-layer.md](./compat-layer.md) — the nine `core/Compat.lua` shims and each one's degrade default
   - [midnight-quirks.md](./midnight-quirks.md) — Blizzard-API gotchas

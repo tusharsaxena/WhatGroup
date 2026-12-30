@@ -335,7 +335,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DOCS:tests/test_surface_parity.lua:settings/OptionsSetup.lua",
@@ -351,7 +351,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DOCS:tests/test_libka0s.lua:libs/LibKa0s/OptionsCompose.lua",
@@ -367,7 +367,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DOCS:tests/perf.lua:seven calls per edge",
@@ -383,7 +383,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DOCS:tests/perf.lua:tabMasterControls ceiling",
@@ -429,6 +429,38 @@
       "recommendation": "Yes. The release battery needs zero functions above 15, so this blocks the tag.",
       "changes_files": true,
       "blocks_release": true,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "DOCS:.luacheckrc:settings/Schema.lua",
+      "asked_by": "docs",
+      "apply_in": "docs",
+      "kind": "docs",
+      "question": "May the comment in .luacheckrc that points at settings/Schema.lua:319 and :329 name the two rows instead, since the lines it means are now 333 and 343?",
+      "evidence": ".luacheckrc:122",
+      "before": "settings/Schema.lua:319 and :329 (`if WhatGroup.ApplyFrameSize then`)",
+      "after": "settings/Schema.lua's `frame.width` and `frame.height` rows (`if WhatGroup.ApplyFrameSize then`)",
+      "recommendation": "Yes: name the rows and drop the line numbers. This release's Group checkbox moved them, and any later row would move them again (comment only).",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "DOCS:settings/Slash.lua:lib.DISABLED_LINE_FORMAT",
+      "asked_by": "docs",
+      "apply_in": "docs",
+      "kind": "docs",
+      "question": "May the comment in settings/Slash.lua that places the library's DISABLED_LINE_FORMAT at line 94 drop the line number, since the constant is at line 98?",
+      "evidence": "settings/Slash.lua:161",
+      "before": "A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT` (:94)",
+      "after": "A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT`",
+      "recommendation": "Yes: drop the number; the name is enough to find it (comment only).",
+      "changes_files": true,
+      "blocks_release": false,
       "answer": null,
       "date": null,
       "applied": false
