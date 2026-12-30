@@ -31,7 +31,7 @@ Nothing in the range removes or renames a setting or a command, and the stored s
 
 None.
 
-## Release notes
+## The drafted highlights
 
 Drafted by the version step of this chain on 2026-12-30, with the de-AI pass run there. They are not the owner's words yet.
 
