@@ -1469,7 +1469,7 @@ proves they do.
   load, and `/wg list` prints one `[WG]` line, *The LibKa0s library is missing from this
   installation of Ka0s WhatGroup (expected in libs/LibKa0s), so the settings CLI is unavailable.*,
   not a listing: the schema CLI is the library's. That the schema itself loads whole is headless
-  (`tests/test_libka0s.lua` "degraded: every HAND-WRITTEN schema row survives the options
+  (`tests/test_libka0s_degraded.lua` "degraded: every HAND-WRITTEN schema row survives the options
   library's absence (options-ui-§1)"). Result: pass (owner-marked 2026-10-10)
 - **DEGRADED-2. The notices, counted.** `/wg config` twice, `/wg debug on`, `/wg debug` twice →
   every notice is one `[WG]` line starting *The LibKa0s library is missing from this installation

@@ -22,7 +22,7 @@
 -- member the host starts calling: the live path stays green and the degraded path raises in exactly
 -- the install the stub exists for.
 --
--- The member-by-member cases in tests/test_libka0s.lua each pin the members somebody thought of.
+-- The member-by-member cases in tests/test_libka0s_degraded.lua each pin the members somebody thought of.
 -- These cases pin the SET: every key the live surface carries is present on the degraded one, and a
 -- key that is a function live is a function degraded — the `H.Foo = UI and UI.Foo` shape leaves
 -- `false` in place, and a "is the key set?" check waves that through while the call site still
@@ -98,8 +98,8 @@ test("parity: the DebugLog stub carries the whole live surface", function()
     T.assertSurfaceParity(degraded.DebugLog, "LibKa0s-DebugLog-1.0", {
         -- debug-logging-§3: the stub must NOT carry the formatters — hand-copying the color codes
         -- whose seven-way drift the extraction exists to end is the one duplicate the standard
-        -- most specifically forbids. Pinned as an absence by tests/test_libka0s.lua's "the console
-        -- stub copies NO library formatter" case; named here so the omission reads as a decision.
+        -- most specifically forbids. Pinned as an absence by tests/test_libka0s_degraded.lua's "the
+        -- console stub copies NO library formatter" case; named here so the omission reads as a decision.
         "FormatPlain", "FormatColored",
     })
 end)

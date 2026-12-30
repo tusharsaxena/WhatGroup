@@ -40,6 +40,7 @@ What stays this addon's is what is genuinely per-addon:
 | `tests/wow_mock.lua` | a thin **extender** over `mock_base`, never a replacement |
 | `tests/test_*.lua` | the suites |
 | `tests/frame_fixture.lua` | the popup helpers `test_frame`, `test_frame_visibility` and `test_frame_fade` use: a pending capture, the popup and its Close button, the drag handle, the ESC proxy and a simulated Escape. Not a suite; each of the three `dofile`s it |
+| `tests/panel_fixture.lua` | the settings-panel helpers `test_panel` and `test_panel_rows` use: opening a panel, finding a widget or a tab button, and clicking a tab. Not a suite; each of the two `dofile`s it |
 | `tests/skin_surfaces.lua` | this addon's painted surfaces for the kit's skin-switch test: `tests/run.lua` sets `Kit.skinSwitch` from it; not a suite |
 | `tests/prose_waivers.lua` | the kit prose gate's per-file, per-word waivers: tokens this repo does not own (Blizzard's LFG status, AceTimer's field name) |
 
@@ -69,10 +70,10 @@ reason: on Retail the library answers `"ka0s"`, the same string a literal would
 write, so only a case naming another skin proves `NS.DEFAULT_SKIN` and
 `skin.skin`'s default read the library (skinning-§2, AD-DS-WG).
 
-The suites, in run order: `test_harness`, `test_libka0s`,
+The suites, in run order: `test_harness`, `test_libka0s`, `test_libka0s_degraded`,
 `test_surface_parity`, `test_mediasetup`, `test_envsetup`, `test_util`,
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
-`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_frame_timing`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
+`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_frame_timing`, `test_panel`, `test_panel_rows`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
 `test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
 `test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
 `test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Ten more run last and arrive with the
@@ -93,8 +94,9 @@ lines of it nothing else reads), and `test_foreverdb_loads` (kit revision 78, pe
 addon file outside `libs/` and `tests/` loads ForeverDB itself; WhatGroup reads no ForeverDB data).
 
 `test_libka0s` is the integration suite for the adopted LibKa0s majors: that
-each really registers, that each descriptor is well-formed, that the degraded
-install answers rather than errors, and the two halves of the `L`-trap guard. It
+each really registers, that each descriptor is well-formed, and the two halves
+of the `L`-trap guard. `test_libka0s_degraded` holds the install where the library
+is missing, which has to answer rather than error. `test_libka0s`
 also carries the three cases that pin the ARGUMENT nothing else can see — that
 `NS.MakeCloseButton` forwards the addon **folder** name as the library's third
 argument, that the DebugLog descriptor passes `addonName` beside `name`, and that
@@ -186,7 +188,8 @@ kit's `tests/_kit/mock_layers.lua` recorder, in `test_frame_layers`; the title-b
 mark's repaint through the strip's `SetArt` and its `SetTexture` fallback, in `test_frame_header`; the
 teleport tooltip's placement through `LibKa0s-Tooltip-1.0`'s `PlaceOr`, its `FollowGrowth` re-place
 and the `HideFor` leave, in `test_frame_tooltip`), the settings
-panel's deferred build and widget write-back (`test_panel`), the Profiles page and the
+panel's deferred build and widget write-back (`test_panel`), what each settings tab draws
+(`test_panel_rows`), the Profiles page and the
 reaction to a profile switch, copy or reset (`test_profiles`), the delayed
 join-notify pipeline (`test_notify`), and the event/hook wiring
 (`test_lifecycle`). What genuinely **cannot** be reproduced headlessly stays in

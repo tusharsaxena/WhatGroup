@@ -148,4 +148,4 @@ in combat (nothing drawn until combat ends), the `[Profile]` line, the popup re-
 the handler, an unknown name refused with nothing created, quotes, the combat refusal). The copy
 and reset lines are in `tests/test_debuglog.lua`; the latch across a switch is also in
 `tests/test_disabled.lua`, which also pins `/wg profile` as live while the addon is disabled; the
-library-absent verb is in `tests/test_libka0s.lua`.
+library-absent verb is in `tests/test_libka0s_degraded.lua`.

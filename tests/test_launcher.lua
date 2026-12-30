@@ -44,8 +44,8 @@ end
 -- The General settings page, built the way the client builds it: Show the panel (which fires
 -- OnShow), then let the next frame run -- settings/OptionsSetup.lua defers the render one C_Timer
 -- hop, out of Blizzard's secure-execute chain. Spelled out here rather than reached across from
--- tests/test_panel.lua, which keeps its own copy: a suite importing another suite's locals would
--- couple two files that have no other relationship.
+-- tests/panel_fixture.lua, the settings-panel suites' own copy: sharing it would
+-- couple files that have no other relationship.
 local function openGeneral()
     local NS, env, mock = T.enableAddon()
     mock.frames["WhatGroupGeneralPanel"]:Show()

@@ -28,7 +28,7 @@ Total.
 - degraded: the Core stub's SafeRegisterEvent survives a bad name
 - events: a stand-up after a rejection records the name once
 
-### test_libka0s.lua (60)
+### test_libka0s.lua (39)
 
 - libka0s: every vendored major registers under LibStub
 - libka0s: MODULES names every file of every major, at a positive integer minor
@@ -62,6 +62,16 @@ Total.
 - slash: `toggle` survived the adoption, through the descriptor's parse adapter
 - slash: the descriptor's L overrides exactly one string and nothing else
 - slash: every user-visible CLI string resolves to prose, not to its own key
+- libka0s: no seam re-spells the refusal line (slash-commands-§7)
+- libka0s: the Master controls hook is keyed off the library's constant, not a copy of it
+- libka0s: the L-trap matcher flags the table and the `or` spelling, not the `and` one
+- libka0s: no seam file hands a descriptor this addon's locale table (the L trap)
+- libka0s: Core has no STRINGS and reads no descriptor L (tripwire)
+- libka0s: Options reads no descriptor L (tripwire)
+- locale: every key enUS.lua defines has a reader
+
+### test_libka0s_degraded.lua (21)
+
 - degraded: the addon loads with LibKa0s absent
 - degraded: the cause clause is published on BOTH paths
 - degraded: the printer announces the absence exactly ONCE, then prints normally
@@ -82,14 +92,7 @@ Total.
 - degraded: the settings panel explains itself once at load and once per config
 - degraded: a bare /wg runs `config`, as the library's dispatcher does
 - degraded: `/wg debug on` still moves the flag and explains the missing window ONCE
-- libka0s: no seam re-spells the refusal line (slash-commands-§7)
 - degraded: the Slash stub's DisabledLine uses the library's DISABLED_LINE_FORMAT bytes
-- libka0s: the Master controls hook is keyed off the library's constant, not a copy of it
-- libka0s: the L-trap matcher flags the table and the `or` spelling, not the `and` one
-- libka0s: no seam file hands a descriptor this addon's locale table (the L trap)
-- libka0s: Core has no STRINGS and reads no descriptor L (tripwire)
-- libka0s: Options reads no descriptor L (tripwire)
-- locale: every key enUS.lua defines has a reader
 
 ### test_surface_parity.lua (10)
 
@@ -737,7 +740,7 @@ Total.
 - timing: the diagnostics report carries the timing section
 - timing: the long-frame watch is never armed, even with logging on
 
-### test_panel.lua (71)
+### test_panel.lua (43)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -757,21 +760,6 @@ Total.
 - panel: in combat the reset press opens no popup and the library says why, once
 - panel: a popup opened before combat and accepted in it resets nothing
 - panel: both reset presses go through the one combat-gated opener
-- panel: every schema row renders a widget, on its own tab
-- panel: the strip draws one tab per schema group, in declaration order
-- panel: bool rows render checkboxes, number rows sliders, enum rows dropdowns
-- panel: widgets open showing the current profile value
-- panel: the slider inherits its bounds and step from the schema row
-- panel: a tabbed page draws its group names as TABS, never as headings
-- panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)
-- panel: no subgroup heading repeats its own tab's name
-- panel: paired rows get half width, solo rows go full width
-- panel: the Notifications group renders its Test notification button
-- panel: the Master controls tab closes with the reset button PAIR
-- panel: Reset all settings raises the confirmation, it does not reset on the click
-- panel: Reset position drops the stored point and re-anchors
-- panel: the Test notification button runs the same path as /wg test notify
-- panel: a throwing button onClick is caught, not propagated
 - panel: the Debug console renders as an ordinary Master controls checkbox
 - panel: ticking Debug console shows the window without touching db.profile
 - panel: unticking Debug console hides the window
@@ -797,6 +785,24 @@ Total.
 - panel: the landing page adds logo, notes, heading and command rows in that order
 - panel: a dirty landing page re-renders in place instead of stacking a second copy
 - panel: the landing page is drawn by the library's BuildLandingPage, logo and commands
+
+### test_panel_rows.lua (28)
+
+- panel: every schema row renders a widget, on its own tab
+- panel: the strip draws one tab per schema group, in declaration order
+- panel: bool rows render checkboxes, number rows sliders, enum rows dropdowns
+- panel: widgets open showing the current profile value
+- panel: the slider inherits its bounds and step from the schema row
+- panel: a tabbed page draws its group names as TABS, never as headings
+- panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)
+- panel: no subgroup heading repeats its own tab's name
+- panel: paired rows get half width, solo rows go full width
+- panel: the Notifications group renders its Test notification button
+- panel: the Master controls tab closes with the reset button PAIR
+- panel: Reset all settings raises the confirmation, it does not reset on the click
+- panel: Reset position drops the stored point and re-anchors
+- panel: the Test notification button runs the same path as /wg test notify
+- panel: a throwing button onClick is caught, not propagated
 - panel: the Notifications tab declares the join flow in print order (WHA-L01..L04)
 - panel: the delay leads Notifications unheaded, the one governing row (U-05b)
 - panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)
@@ -1414,7 +1420,8 @@ Total.
 | Suite | Cases |
 |-------|------:|
 | test_harness.lua | 17 |
-| test_libka0s.lua | 60 |
+| test_libka0s.lua | 39 |
+| test_libka0s_degraded.lua | 21 |
 | test_surface_parity.lua | 10 |
 | test_mediasetup.lua | 14 |
 | test_envsetup.lua | 10 |
@@ -1435,7 +1442,8 @@ Total.
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_frame_timing.lua | 6 |
-| test_panel.lua | 71 |
+| test_panel.lua | 43 |
+| test_panel_rows.lua | 28 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 34 |

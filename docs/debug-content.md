@@ -194,8 +194,8 @@ path, and the one-`[Set]`-per-change and one-`[Set]`-per-bulk-reset content rule
 
 `tests/test_libka0s.lua` covers the seam: `NS.DebugLog` is the library's instance and `NS.Debug` is
 bound bare, the frame globals and the composed window title are unchanged, the flag stays the
-addon's, `[Init]` is reached through the descriptor, and the degraded stub answers every member while
-copying no formatter.
+addon's, and `[Init]` is reached through the descriptor. `tests/test_libka0s_degraded.lua` covers the
+degraded stub, which answers every member while copying no formatter.
 
 The diagnostics report's cases are listed in [debug.md](./debug.md#where-else-this-is-pinned).
 

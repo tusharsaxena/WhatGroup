@@ -161,8 +161,8 @@ if not lib then
     -- A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT` (:94), and the only place
     -- this addon may spell the refusal line (slash-commands-§7). It is a copy because this is the
     -- branch where the library is absent and there is nothing to ask; it is pinned to the live
-    -- library's bytes by tests/test_libka0s.lua through Kit.assertLibraryConstant, so a library-side
-    -- rewording reddens here instead of leaving two sentences in the collection.
+    -- library's bytes by tests/test_libka0s_degraded.lua through Kit.assertLibraryConstant, so a
+    -- library-side rewording reddens here instead of leaving two sentences in the collection.
     local DISABLED_LINE_FORMAT = "%s is disabled \226\128\148 enable it with |cFFFFFF00%s|r"
 
     Sl = {

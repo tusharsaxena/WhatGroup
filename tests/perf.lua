@@ -456,7 +456,7 @@ end
 
 -- The General settings page: its first draw (Show, then the library's next-frame render, as the
 -- client sequences it), then each tab from the one before it. Tab buttons are frames, re-read every
--- click (a switch rebuilds the strip; the last match is the live one, as tests/test_panel.lua finds).
+-- click (a switch rebuilds the strip; the last match is the live one, as tests/panel_fixture.lua finds).
 do
     local general = bMock.frames["WhatGroupGeneralPanel"]
     B:open("generalFirstOpen", function()

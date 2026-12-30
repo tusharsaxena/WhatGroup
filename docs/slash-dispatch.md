@@ -192,8 +192,9 @@ file's own verb bodies (`WhatGroup:SlashEnabled`, `SlashToggleLock`, `SlashToggl
 entry's ack is the verb's. The one
 host copy is the degraded Slash stub's `DISABLED_LINE_FORMAT` in `settings/Slash.lua`, a byte copy
 for the path where there is no library to ask; the stub publishes it as `__disabledLineFormat` and
-`tests/test_libka0s.lua` pins it to the library's bytes with `Kit.assertLibraryConstant`, while a
-sibling case fails any other `is disabled` literal in `core/` or `settings/`.
+`tests/test_libka0s_degraded.lua` pins it to the library's bytes with `Kit.assertLibraryConstant`,
+while a case in `tests/test_libka0s.lua` fails any other `is disabled` literal in `core/` or
+`settings/`.
 
 **`/wg test notify` changed behavior with this.** It used to bypass the master switch deliberately,
 so a preview still ran with the addon disabled, and `tests/test_lifecycle.lua` pinned that. `test`
