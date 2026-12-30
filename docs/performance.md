@@ -29,7 +29,7 @@ grep -rnE 'RegisterEvent|SetScript\("OnUpdate"|C_Timer|ScheduleRepeatingTimer|Sc
   core modules settings defaults locales
 ```
 
-As measured on 2026-12-08 the sweep returns **twenty-nine lines across six files**. Eleven of them are
+As measured on 2026-12-30 the sweep returns **twenty-eight lines across six files**. Eleven of them are
 prose: the pattern names appear inside comments — two in `core/CoreSetup.lua` (around the
 `NS.SafeRegisterEvent` binding), eight in `core/WhatGroup.lua` (two in the file header, the `NS.RejectedEvents` note, the
 `hooksecurefunc` fallback gate, two in `registerFeatureEvents`' header, `OnApplyToGroup`'s
@@ -37,9 +37,9 @@ self-gated body and `_TryFireJoinNotify`) and one in `core/LifecycleSetup.lua` �
 discipline rather than doing anything. Three more are the `NS.SafeRegisterEvent` seam itself, which
 registers nothing on its own account: in `core/CoreSetup.lua`, the library-absent stub and its
 `pcall`ed `RegisterEvent`, and the line that binds the library's. The four `registerFeatureEvents`
-rows below are its callers. The other **fifteen are call sites**, and they are the twelve rows below
-— the two `C_Timer.After(0, …)` hops share a row, and the skin notice's combat retry and the skin
-picker's login timer each share one with the guard line above them. The rows are in the order the
+rows below are its callers. The other **fourteen are call sites**, and they are the twelve rows below
+— the two `C_Timer.After(0, …)` hops share a row, and the skin picker's login timer shares one with
+the guard line above it. The rows are in the order the
 grep prints them, so the two can be read side by side. A hit that maps onto neither list is the end of
 this page's claim.
 
@@ -154,8 +154,8 @@ column but `ms/iter`. Rows marked *Re-measured* were re-run on the date given an
 | `formatDurationLong` | 2000 | 0.0 | 34.5 | `NS.FormatDuration` on the `h > 0` branch — what a real teleport cooldown takes |
 | `formatDurationShort` | 2000 | 0.0 | 0.8 | The same on the seconds-only branch |
 | `combatGateSteady` | 2000 | **0.0** | **0.0** | A combat transition that changes nothing. Asserted at zero |
-| `combatGateFlipping` | 2000 | 7.0 | 912.0 | A transition that genuinely flips the popup, on `visibility = inCombat`. Re-measured 2026-10-31 |
-| `showFrameRepeat` | 500 | 19.0 | 1648.2 | A group capture arriving: repopulate and show. Re-measured 2026-10-31; 18.0 -> 19.0 api/iter bisected to WhatGroup@2ed2aa5, whose popup Role row adds one `SetText` to every repopulate |
+| `combatGateFlipping` | 2000 | 7.5 | 912.4 | A transition that genuinely flips the popup, on `visibility = inCombat`. Re-measured 2026-12-30; 7.0 -> 7.5 api/iter came with WhatGroup@beef094, which put the popup's shows and hides through the window fade |
+| `showFrameRepeat` | 500 | 19.0 | 2936.8 | A group capture arriving: repopulate and show. Re-measured 2026-12-30; 1648.2 -> 2936.8 bytes is the popup's open timer (2026-12-20, below), and 18.0 -> 19.0 api/iter bisected to WhatGroup@2ed2aa5, whose popup Role row adds one `SetText` to every repopulate |
 | `applyScale` | 500 | 1.0 | 0.0 | Dragging the scale slider |
 | `applyAlpha` | 500 | 1.0 | 0.0 | Dragging the alpha slider |
 
@@ -168,10 +168,11 @@ column but `ms/iter`. Rows marked *Re-measured* were re-run on the date given an
 - **The combat path costs nothing when nothing changes**, which is the case a player is in for every
   pull where `visibility` is `always`. Zero calls and zero bytes, and that one is **asserted**, not
   merely recorded — the run fails if it ever allocates.
-- **A flipping transition is seven calls and does not grow.** The first draft of the harness asserted
+- **A flipping transition is seven or eight calls and does not grow.** The first draft of the harness asserted
   "at most one Show or Hide" and was wrong about the design: a hide edge is `Hide, Hide, SetAlpha`
   (the popup, its secure child, and the alpha restore that settles a lockdown-deferred hide), and a
-  show edge re-anchors and repopulates. Seven is the real figure; what is asserted is that it stays
+  show edge re-anchors and repopulates. It measured seven until
+  the window fade (2026-12-15) and averages 7.5 since; what is asserted is that it stays
   constant, because a player crosses two edges per pull and a constant cost does not accumulate.
 - **A capture arriving dropped from 1872.5 to 1744.5 bytes** when the teleport button's three
   script handlers moved to file scope (2026-09-24, WHATGROUP-R-16): a configure now writes the spell
@@ -211,26 +212,26 @@ lines) at the measured figure exactly, with no slack. Each
 check prints one `budget:` line and any breach fails the run. They run on a **fresh** instance,
 because the scenarios above pre-build the popup and so never measured its one-off build.
 
-**Measured 2026-12-20, at v2.1.0** (default kit profile; WhatGroup is Retail only). `ms` is the
+**Measured 2026-12-20 at v2.1.0; the bytes and counts re-measured 2026-12-30 at v2.2.0** (default kit profile; WhatGroup is Retail only). `ms` is the
 largest iteration on the mock, for orientation; the frame and widget counts carry the client cost.
 
 | Check | Kind | ms | bytes | api | frames | widgets | lines |
 |---|---|---|---|---|---|---|---|
-| `popupFirstOpen` | open | 1.0-1.8 | 612856 | 134 | 16 | 0 | |
+| `popupFirstOpen` | open | 1.0-1.8 | 613944 | 134 | 16 | 0 | |
 | `popupRepaint` | repaint | 0.1-0.2 | 2367 | 17 | 0 | 0 | |
 | `combatGateFlip` | transition | 0.05 | 1431 | 6 | 0 | 0 | |
 | `cooldownTickFrame` | frame | 0.02 | 811 | 4 | 0 | 0 | |
 | `testModeStart` | transition | 0.2-0.7 | 43018 | 29 | 1 | 0 | |
 | `testNotifyStart` | transition | 0.2-0.6 | 49878 | 49 | 1 | 0 | |
 | `scaleSliderWrite` | frame | 0.01 | 0 | 1 | 0 | 0 | |
-| `generalFirstOpen` | open | 1.4-1.6 | 1046300 | 13 | 7 | 22 | |
-| `tabNotifications` | transition | 2.0-2.4 | 1015428 | 1 | 0 | 37 | |
-| `tabWindow` | transition | 0.6-0.8 | 225061 | 1 | 0 | 7 | |
-| `tabSkin` | transition | 3.0-4.2 | 1279929 | 1 | 0 | 48 | |
-| `tabKeybindings` | transition | 0.8-1.2 | 260162 | 5 | 0 | 8 | |
-| `tabMasterControls` | transition | 1.5-2.1 | 694663 | 1 | 0 | 20 | |
-| `reportList` | frame | 0.3-0.5 | 27197 | 37 | 0 | 0 | 37 |
-| `reportDiagnostics` | frame | 2.4-3.2 | 507268 | 137 | 16 | 0 | 49 |
+| `generalFirstOpen` | open | 1.4-2.1 | 1052856 | 13 | 7 | 22 | |
+| `tabNotifications` | transition | 2.0-2.4 | 996011 | 1 | 0 | 37 | |
+| `tabWindow` | transition | 0.6-0.8 | 256569 | 1 | 0 | 8 | |
+| `tabSkin` | transition | 3.0-4.2 | 1283141 | 1 | 0 | 48 | |
+| `tabKeybindings` | transition | 0.8-1.2 | 246070 | 5 | 0 | 8 | |
+| `tabMasterControls` | transition | 0.3-0.5 | 37176 | 1 | 0 | 0 | |
+| `reportList` | frame | 0.3-0.5 | 27659 | 38 | 0 | 0 | 38 |
+| `reportDiagnostics` | frame | 2.4-3.2 | 511423 | 136 | 16 | 0 | 48 |
 
 - **What is covered.** The popup, the addon's one window: its first open, a full repaint (a capture
   repopulating it), the combat-gate flip (its only transition: it has no tabs, list, filter or
@@ -244,6 +245,12 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
   iteration. Because the count ceilings carry no slack, a start that leaks one frame reads 2/1 on its
   first iteration and fails the run (the review of PL-R-WhatGroup found the earlier +2% rule had
   rounded these ceilings up to 2, so a leaked frame read 2/2 and passed).
+- **What moved by 2026-12-30.** `tabWindow` and `reportList` grew with the *Tool window scale* row
+  (LibKa0s v1.148.0), one more widget and one more printed line. `tabMasterControls` fell from 694663
+  bytes and 20 widgets to 37176 and none: the library keeps a tab the player leaves (LibKa0s#160,
+  [settings-panel.md](./settings-panel.md)), so the click back re-shows the tab the page's first draw
+  built. Its ceiling in `tests/perf.lua` is still the old 708600 bytes and 20 widgets, and
+  `reportDiagnostics` still allows 137 calls and 49 lines.
 - **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
   the library's renderer), which the 2% covers. The counts never move between runs.
 - **The open timer's own cost is in the popup rows** (PL-R-WhatGroup, 2026-12-20). Every popup open

@@ -11,6 +11,7 @@ Every stored setting except one. That is every profile-scoped row of the schema:
 - the Master controls stored at the profile root: `enabled`, `visibility`, `scale`, `alpha`, `locked`;
 - the **Notifications** tab: `notify.delay`, `notify.enabled` and the `notify.show*` lines, then
   `frame.autoShow`, `frame.width`, `frame.height`;
+- the **Window** tab: `window.fade`, `window.fadeIn`, `window.fadeOut`, `window.toolScale`;
 - the **Skin** tab: `skin.source`, `skin.skin`, `skin.ignorePanel`, `skin.ignoreFonts`, `skin.font`,
   `skin.texture`, `skin.outline` (the Font outline), and `skin.pickerSeen`, the first-run skin picker's memory (a new or reset profile shows
   the picker once; a copy carries its source's).

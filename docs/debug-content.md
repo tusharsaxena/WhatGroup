@@ -3,9 +3,9 @@
 The on-screen debug console is **LibKa0s-DebugLog-1.0**, wired by `core/DebugLogSetup.lua` from a
 descriptor. The window, the line format, the buffer, the scrollbar and line counter, the copy and
 clear controls, the enable seam and the diagnostics report's frame are all the library's, and the
-library documents them once: LibKa0s `docs/api/DebugLog/` (major `LibKa0s-DebugLog-1.0`, minor 19 with
-its `DebugLogDiagnostics.lua` secondary file at minor 2 and its `DebugLogGates.lua` secondary file at minor 1,
-documented as version 19.2.1; the vendored tag is the one on the `CLAUDE.md` provenance line). This page does not restate any of it.
+library documents them once: LibKa0s `docs/api/DebugLog/` (major `LibKa0s-DebugLog-1.0`, minor 28 with
+its secondary files `DebugLogDiagnostics.lua` at minor 19, `DebugLogGates.lua` at minor 2,
+`DebugLogWindow.lua` at minor 7 and `DebugLogTiming.lua` at minor 1, documented as version 28.19.2.7.1; the vendored tag is the one on the `CLAUDE.md` provenance line). This page does not restate any of it.
 
 What this page holds is the part only WhatGroup knows: what the descriptor hands the library, the
 tags this addon logs under, where the session flag lives, what `/wg debug` does, and how to add a

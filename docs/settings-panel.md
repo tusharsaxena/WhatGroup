@@ -562,7 +562,7 @@ writes nothing.
 
 ## The Skin tab
 
-The General page's third tab, after Notifications and before Keybindings (skinning-§3). It is the
+The General page's fourth tab, after Window and before Keybindings (skinning-§3). It is the
 library's: `settings/Panel.lua` passes
 `Helpers.AppearanceTab({ owner = addonName, get = NS.SkinChoice, set = NS.WriteSkinChoice })` in
 `RenderTabbedSchema`'s `opts.tabs`, and `LibKa0s-Options-1.0` (`OptionsAppearance.lua`, LibKa0s

@@ -13,13 +13,13 @@ WhatGroup has two debug surfaces, and both write into the same window:
   console carries, what writes it and when, and which repeating paths stay quiet on purpose.
 
 The console and the report frame are the library's, and their contract lives in LibKa0s's
-[`docs/api/DebugLog/version-24.17.2.5-docs.md`](https://github.com/tusharsaxena/LibKa0s/blob/master/docs/api/DebugLog/version-24.17.2.5-docs.md)
-(DebugLog minor 24 with its `DebugLogDiagnostics.lua` secondary file at minor 17, its
-`DebugLogGates.lua` secondary file at minor 2 and its `DebugLogWindow.lua` secondary file at
-minor 5, as vendored from the LibKa0s tag on the
+[`docs/api/DebugLog/version-28.19.2.7.1-docs.md`](https://github.com/tusharsaxena/LibKa0s/blob/master/docs/api/DebugLog/version-28.19.2.7.1-docs.md)
+(DebugLog minor 28 with its `DebugLogDiagnostics.lua` secondary file at minor 19, its
+`DebugLogGates.lua` secondary file at minor 2, its `DebugLogWindow.lua` secondary file at
+minor 7 and its `DebugLogTiming.lua` secondary file at minor 1, as vendored from the LibKa0s tag on the
 [`CLAUDE.md`](../CLAUDE.md) provenance line: the resizable
-console, the title bar's Diagnostics link, a report run that turns logging on for the session, and
-the change gates and at-enable queue).
+console, the title bar's Diagnostics link, a report run that turns logging on for the session,
+the change gates and at-enable queue, and the open timer).
 This page covers only what WhatGroup adds on top.
 
 ## The console in one table

@@ -169,7 +169,7 @@ end
 
 The other master-control seams are one function each: `WhatGroup:ApplyFrameVisibility(inCombat)` (re-applies the gate to a popup that already exists — the `visibility` row's `onChange` **and** both combat-transition events) and `WhatGroup:ResetFramePosition()` (the Master controls tab's *Reset position* button: drops `db.global.windows.popup` **and** re-anchors the live frame to the shipped `CENTER` point; the re-anchor is combat-guarded, dropping the stored point is not, because either half alone is a reset the next login undoes).
 
-Test mode adds four: `WhatGroup:SampleInfo(variant)` (`core/TestPreview.lua`, the sample capture, a fresh table per call; `"sparse"` answers the sparse sample, `"long"` the long one, `"raid"` the raid one), `WhatGroup:TestModeCheckbox()` (the Master controls row's get/set), `WhatGroup:HoldTestSample(word)` (`/wg test sparse`'s pick of which sample the mode holds) and `WhatGroup:EndTestModeForCombat()` (the `PLAYER_REGEN_DISABLED` half). See § Test mode.
+Test mode adds four: `WhatGroup:SampleInfo(variant)` (`core/TestPreview.lua`, the sample capture, a fresh table per call; `"sparse"` answers the sparse sample, `"long"` the long one, `"raid"` the raid one), `WhatGroup:TestModeCheckbox()` (the Master controls row's get/set), `WhatGroup:HoldTestSample(word)` (the pick of which sample the mode holds, from `/wg test sparse`, `long` or `raid`) and `WhatGroup:EndTestModeForCombat()` (the `PLAYER_REGEN_DISABLED` half). See § Test mode.
 
 ## Fade
 
