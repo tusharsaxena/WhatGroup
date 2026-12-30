@@ -152,12 +152,16 @@ popup that is not drawn is not a coherent request, so they refuse while the addo
 ### The gate is the library's, not this file's
 
 `settings/Slash.lua` used to name the live set itself (`ALWAYS_LIVE`) and wrap `entry[3]` for every
-row that was not on it. Both moved into `LibKa0s-Slash-1.0` at **minor 13**. The host now passes three
+row that was not on it. Both moved into `LibKa0s-Slash-1.0` at **minor 13**. The host now passes four
 descriptor fields and nothing else:
 
 - **`isEnabled`** — a function, asked at **dispatch time** and never cached, so the command after an
-  `enable` works. It asks the **latch** (`NS.IsStoodDown`) rather than `db.profile.enabled`, so the
-  `perf` hold and the `disabled` hold give the CLI one answer between them.
+  `enable` works. It asks the **latch** for the `disabled` hold rather than reading
+  `db.profile.enabled`.
+- **`isPerfHeld`** — the same question for the `perf` hold. Under that hold alone a feature verb
+  prints `Not available during a performance capture.`, because the disabled line's `/wg enable`
+  would be false advice (slash-commands-§7, *Which refusal, by hold*); with both held the disabled
+  line wins. Nothing takes the `perf` hold today, because this addon declines `LibKa0s-Perf-1.0`.
 - **`brandName`** — the plain-text `Ka0s WhatGroup`, the **same string** `core/LauncherSetup.lua`
   gives the LDB object as `label`. One brand spelling per addon, not a second one invented for a
   message.

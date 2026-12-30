@@ -268,9 +268,16 @@ Sl = lib:New({
 
     -- THE GATE (slash-commands-§7). A function, asked at dispatch time and never cached, because
     -- the value changes between two commands and a cached answer would refuse the one that follows
-    -- the `enable` that just worked. It asks the LATCH rather than `db.profile.enabled`, so the
-    -- perf hold and the disabled hold give the CLI one answer between them.
-    isEnabled = function() return not NS.IsStoodDown() end,
+    -- the `enable` that just worked. Both ask the LATCH, one per hold (slash-commands-§7, *Which
+    -- refusal, by hold*): the disabled line names `/wg enable`, which is false advice while only the
+    -- `perf` hold is down. The library lets the disabled line win when both are held. No latch yet
+    -- means running, as in NS.IsStoodDown.
+    isEnabled = function()
+        return not (NS.Lifecycle and NS.Lifecycle:IsHeld(NS.HOLD_DISABLED))
+    end,
+    isPerfHeld = function()
+        return NS.Lifecycle ~= nil and NS.Lifecycle:IsHeld(NS.HOLD_PERF)
+    end,
     -- Required alongside `isEnabled`, and it is the same string core/LauncherSetup.lua gives the
     -- LDB object as `label`. One brand spelling per addon, not a second one invented for a message.
     brandName = "Ka0s WhatGroup",

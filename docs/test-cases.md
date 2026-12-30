@@ -1256,7 +1256,7 @@ Total.
 
 - every evidence id the register cites is assigned by its bundle in docs/audits/ or docs/reviews/
 
-### test_disabled.lua (23)
+### test_disabled.lua (24)
 
 - disabled 1: enabled, the addon holds a NON-EMPTY registration set
 - disabled 3: the registration set is EMPTY, by count and by name
@@ -1269,6 +1269,7 @@ Total.
 - disabled 7: every reserved verb answers normally, and the bare /wg opens the panel
 - disabled 7: `profile` is live — it lists while off, and a switch to an enabled profile is a way back
 - disabled 7: each FEATURE verb answers exactly one refusal line and reaches no write seam
+- disabled 7: under the perf hold alone each FEATURE verb answers the perf line, never the disabled one
 - disabled 8: left-click opens the panel; right-click's menu grays every feature entry
 - disabled 8: the Show window key press refuses by hold: the disabled line, then the perf line
 - disabled 8: with LibKa0s absent the button still exists and a press refuses on the stub's line
@@ -1455,7 +1456,7 @@ Total.
 | test_lintconfig.lua | 6 |
 | test_doc_structure.lua | 10 |
 | test_register.lua | 1 |
-| test_disabled.lua | 23 |
+| test_disabled.lua | 24 |
 | test_vendor_sync.lua | 3 |
 | test_glyphs.lua | 1 |
 | test_eol.lua | 2 |
@@ -1469,4 +1470,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1231** |
+| **Total** | **1232** |

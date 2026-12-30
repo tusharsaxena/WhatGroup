@@ -475,11 +475,15 @@ test("disabled 7: `profile` is live — it lists while off, and a switch to an e
     assertFalse(NS.IsStoodDown(), "and the enabled profile stood the addon back up")
 end)
 
+-- Every feature verb this addon ships, `skin` included (slash-commands-§7, step 7).
+local FEATURE_VERBS = { "show", "test on", "test notify", "lock", "unlock", "skin" }
+
 test("disabled 7: each FEATURE verb answers exactly one refusal line and reaches no write seam",
 function()
-    -- This addon TAKES slash-commands-§2's SHOULD, and there are four verbs in scope: `show` and
-    -- `test`, the two that put the popup on screen, and `lock` and `unlock`, which move it
-    -- (slash-commands-§8's MAY, taken by AF-HDR-WG; §8 calls them feature verbs). Pinned so the
+    -- This addon TAKES slash-commands-§2's SHOULD, and there are five verbs in scope: `show` and
+    -- `test`, the two that put the popup on screen, `lock` and `unlock`, which move it
+    -- (slash-commands-§8's MAY, taken by AF-HDR-WG; §8 calls them feature verbs), and `skin`,
+    -- which shows the picker (tests/test_skin_verb.lua pins that none opens). Pinned so the
     -- choice cannot drift silently -- an addon that declined the SHOULD would assert the opposite
     -- here, and either is conformant.
     -- red under: letting `show` fall through to ShowFrame, a lock verb that writes the row while
@@ -490,7 +494,7 @@ function()
                              shortName = "", playstyleString = "", generalPlaystyle = 0 }
     mock.__resetSvWrites()
 
-    for _, verb in ipairs({ "show", "test on", "test notify", "lock", "unlock" }) do
+    for _, verb in ipairs(FEATURE_VERBS) do
         local mark = #mock.prints
         NS.addon:OnSlashCommand(verb)
         assertEqual(#mock.prints - mark, 1, verb .. " answers on exactly one line")
@@ -502,6 +506,38 @@ function()
     assertEqual(#mock.__svWrites(), 0, "and no refusal reached a write seam")
     assertFalse(helpers(NS).Get("state.testMode"), "test mode never started")
     assertFalse(helpers(NS).Get("locked"), "the lock never moved")
+end)
+
+test("disabled 7: under the perf hold alone each FEATURE verb answers the perf line, never the "
+     .. "disabled one", function()
+    -- slash-commands-§7, *Which refusal, by hold*: the disabled line names `/wg enable`, which is
+    -- false advice while `enabled` is already on. Nothing in this addon takes the `perf` hold today
+    -- (Perf is declined), so the case takes it by hand.
+    -- red under: isEnabled keyed on IsStoodDown, or no `isPerfHeld` on the descriptor.
+    local NS, mock = up()
+    local line = "Not available during a performance capture."
+    T.assertLibraryConstant(line, "LibKa0s-Slash-1.0", "PERF_HELD_LINE")
+    NS.addon.pendingInfo = { title = "Stonevault", leaderName = "L", fullName = "F",
+                             shortName = "", playstyleString = "", generalPlaystyle = 0 }
+    NS.Lifecycle:Hold(NS.HOLD_PERF)
+    assertTrue(NS.IsStoodDown(), "the perf hold alone stands it down")
+    mock.__resetSvWrites()
+
+    for _, verb in ipairs(FEATURE_VERBS) do
+        local mark = #mock.prints
+        NS.addon:OnSlashCommand(verb)
+        assertEqual(#mock.prints - mark, 1, verb .. " answers on exactly one line")
+        assertEqual(mock.prints[#mock.prints], NS.PREFIX .. " " .. line, verb .. " prints the perf line")
+    end
+    assertEqual(#mock.__svWrites(), 0, "and no refusal reached a write seam")
+    assertEqual(#visibleFrames(mock), 0, "and nothing was shown")
+
+    -- Both holds: the disabled line wins, because enabling is still the player's to do.
+    switchOff(NS)
+    local mark = #mock.prints
+    NS.addon:OnSlashCommand("show")
+    assertEqual(#mock.prints - mark, 1)
+    assertTrue(mock.prints[#mock.prints]:find("/wg enable", 1, true) ~= nil, "both held: disabled wins")
 end)
 
 -- ---------------------------------------------------------------------------
