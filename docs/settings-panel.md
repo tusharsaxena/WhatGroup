@@ -645,3 +645,25 @@ after `UPDATE_BINDINGS`, a second key reading `<key> +1` on the button, and the 
 ## Adding a setting
 
 One row to `Schema`. The UI, CLI, defaults, and reset surfaces all follow automatically. See [common-tasks.md](./common-tasks.md#add-a-setting) for the recipe. A row that belongs to the **Master controls** block is the exception: that block is options-ui-§15's canonical set and is not extended by hand — a new master control is a change to `LibKa0s`'s composer, not to this addon.
+
+## Fixed by design
+
+What the player can see, or the addon decides, that has no setting on purpose (options-ui-§27). A row whose *Re-open when* has
+happened goes back to the owner in the next settings review. Typed colors the test kit already allows are not repeated here.
+
+| Element | Where | Fixed value | Why | Re-open when | Ruled |
+|---|---|---|---|---|---|
+| Which rows the popup shows | `modules/Frame.lua` (PopulateFields) | all seven | The popup is the full record of what was captured. With rows hidden, a missing one could not be told from a failed capture (`docs/scope.md`) | a player asks for a shorter popup, or the popup gains a row | 2026-12-31, `settings/2026-12-30` |
+| Spacing inside the popup, the teleport button's size and the *Close* button's | `modules/FrameLayout.lua` | 72 px labels, 18 px between rows, 24 px button, 90 by 24 px *Close* | Geometry inside the window. *Master scale* resizes all of it together | a translation needs a wider label column, or the popup gains a second column | 2026-12-31, `settings/2026-12-30` |
+| How the teleport shows it is not ready: the grayed button, and the countdown text once a second | `modules/Frame.lua` (ConfigureTeleportButton, applyTeleportNote) | gray at 50% opacity, 1 second | It says whether a click will cast. A setting could make a dead button look live, and the text shows no finer unit than a second | the game draws its own state on spell buttons, or the text shows tenths | 2026-12-31, `settings/2026-12-30` |
+| Popup layer | `core/Constants.lua` (`LAYERS`) | Dialog | The popup has to show over the settings page while it is being sized (`docs/ARCHITECTURE.md`, the frame-layering rows) | the popup is no longer previewed from Settings, or a player reports it covering a window they need | 2026-12-31, `settings/2026-12-30` |
+| Popup closes at once, with no fade | `modules/Frame.lua` (the fader's `secure`) | no fade out | Client limit: it holds the secure teleport button, which would stay clickable while fading | the teleport button leaves the popup, or the client lifts the limit | 2026-12-31, `settings/2026-12-30` |
+| Chat headline | `core/WhatGroup.lua` (ShowNotification) | *You have joined a group!* | It says what the lines under it are. *Print to chat* turns off the whole summary | the summary becomes a single line | 2026-12-31, `settings/2026-12-30` |
+| Chat summary colors | `core/WhatGroup.lua` (`GOLD`, the link) | gold labels, green link | Chat is not a skinned surface, and the green marks the one part that can be clicked | chat lines become a skinned surface | 2026-12-31, `settings/2026-12-30` |
+| How long the popup stays up | `modules/Frame.lua` (dismissPopup) | until you close it | It carries the teleport, and a timer that ran out in combat could not really hide it: the game refuses that | a player asks for the popup to close by itself | 2026-12-31, `settings/2026-12-30` |
+| Which joins are reported | `core/WhatGroup.lua` (_TryFireJoinNotify) | every group joined through the Premade Group Finder | Only a listing has details to show, and each one was chosen by the player | a player asks to leave out a kind of group | 2026-12-31, `settings/2026-12-30` |
+| How long the details are kept | `core/WhatGroup.lua` (WipeCapture) | until you leave the group or reload | They describe the group you are in; kept longer they would describe the wrong one (`docs/scope.md`) | the addon gains a history of groups | 2026-12-31, `settings/2026-12-30` |
+| Chat window the summary prints to | `core/CoreSetup.lua` (the shared printer) | the default chat window | Every Ka0s addon prints through one shared printer, so its lines are in one place | the shared printer can target another window | 2026-12-31, `settings/2026-12-30` |
+| A popup asked for in combat | `modules/Frame.lua` (ShowFrame) | opens when combat ends | Client limit: a window with a secure button cannot be shown in combat | the client lifts the limit | 2026-12-31, `settings/2026-12-30` |
+| Skin picker at login | `core/SkinSetup.lua` (ScheduleSkinPicker) | 2 seconds in | It appears at most once per profile, so by the time a player could set the delay it has gone | the picker is shown again on later logins | 2026-12-31, `settings/2026-12-30` |
+| Which sample test mode shows | `modules/Frame.lua` (HoldTestSample) | the full sample; `/wg test sparse`, `/wg test long` and `/wg test raid` for the others | The others are for checking the layout and mean nothing to a player's setup | a player asks to place the popup with another sample | 2026-12-31, `settings/2026-12-30` |
