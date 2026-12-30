@@ -1227,6 +1227,23 @@ Total.
 - debuglog: the [Init] line names the degraded chat-link route, and only there
 - debuglog: pin — the degraded chat link clicked while stood down logs the refusal
 
+### test_debug_coverage.lua (14)
+
+- debug coverage: with logging off, four event lines turn no value into text (debug-logging-§4)
+- debug coverage: with logging on, the same four lines read as before
+- debug coverage: a secret application id reaches the dropped-capture line as <secret>
+- debug coverage: deleting a profile logs one [Set] line naming it, and reloads nothing
+- debug coverage: an activity the client has no data for says so; a known one does not
+- debug coverage: a known teleport the client gives no name for says the button is not armed
+- debug coverage: an accepted invite names the role it captured, nil when there is none
+- debug coverage: the report names every source of the role, the type and the playstyle
+- debug coverage: a sparse capture reports what is absent, and no capture has no role line
+- debug coverage: secret values in the role line degrade in place
+- debug coverage: stood down, the pending and teleport sections say the state was released
+- debug coverage: the popup key refused while stood down logs the holds and opens nothing
+- debug coverage: a declined open says not shown, with its reason, and never shown
+- debug coverage: a normal open, a preview and test mode each say shown exactly once
+
 ### test_library_lines.lua (8)
 
 - library lines: an unknown verb writes the library's [Cmd] refusal, once
@@ -1465,6 +1482,7 @@ Total.
 | test_keybinds.lua | 9 |
 | test_lifecycle.lua | 49 |
 | test_debuglog.lua | 72 |
+| test_debug_coverage.lua | 14 |
 | test_library_lines.lua | 8 |
 | test_docmap.lua | 1 |
 | test_lintconfig.lua | 6 |
@@ -1484,4 +1502,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1238** |
+| **Total** | **1252** |

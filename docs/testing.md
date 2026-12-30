@@ -75,7 +75,7 @@ The suites, in run order: `test_harness`, `test_libka0s`, `test_libka0s_degraded
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
 `test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_frame_timing`, `test_panel`, `test_panel_rows`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
 `test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
-`test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
+`test_debuglog`, `test_debug_coverage`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
 `test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Ten more run last and arrive with the
 vendored kit rather than living in `tests/`, each declared by the pair form
 `{ name = ..., dir = "tests/_kit/" }` (testing-§9): `test_eol` (line-endings-§7), `test_prose`

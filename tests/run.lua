@@ -230,6 +230,8 @@ Kit.run{
         "test_keybinds",
         "test_lifecycle",
         "test_debuglog",
+        -- The rows ruled in from docs/debug-coverage/, by DC number.
+        "test_debug_coverage",
         "test_library_lines",
         "test_docmap",
         "test_lintconfig",

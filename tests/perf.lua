@@ -382,7 +382,9 @@ local CEIL = {
     reportList         = { bytes = 29200, api = 39, frames = 0, widgets = 0, lines = 39 },
     -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
     -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
-    reportDiagnostics  = { bytes = 517500, api = 137, frames = 16, widgets = 0, lines = 49 },
+    -- Re-pinned 2026-12-31 (DC-6 of docs/debug-coverage/2026-12-30/): the captured group's
+    -- `pending role:` line (api 137 -> 139, lines 49 -> 50 measured; 513948 bytes, ceiling kept).
+    reportDiagnostics  = { bytes = 517500, api = 139, frames = 16, widgets = 0, lines = 50 },
 }
 
 local bNS, _, bMock = loadAddon({})

@@ -88,9 +88,9 @@ Each console line carries its tag in brackets; the tag is the first argument at 
   `Lifecycle` line (below); this addon writes no edge line of its own.
 - **Capture flow** (`core/WhatGroup.lua`) — `Apply` (one merged line per apply:
   `id=… captured "…" (activity=… map=… m+=…)`), `Capture` (no-op / wipe decisions), `LFG` (status
-  events), `Invite` (accepted, with the winning `source=fresh|queued`), `Roster` (in-group transitions
+  events), `Invite` (accepted, with the captured role and the winning `source=fresh|queued`), `Roster` (in-group transitions
   only), `Notify` (`scheduling` / `fired` / `canceled` / skip), `ChatLink`, `Test`.
-- **Frame** (`modules/Frame.lua`) — `Frame` (`popup shown …`, `teleport spellID=… known=…`, the
+- **Frame** (`modules/Frame.lua`) — `Frame` (`popup shown …` or `popup not shown …`, `teleport spellID=… known=…`, the
   teleport button press) and `Test`.
 - **Settings** — `Set`, the tag every settings line carries (debug-logging-§10):
   - `[Set] <path> = <value>` — the one canonical settings-change line, written by
@@ -100,6 +100,7 @@ Each console line carries its tag in brackets; the tag is the first argument at 
     the panel's Defaults button), logged once by the `OnProfileReset` handler in `core/WhatGroup.lua`.
     N is the rows the reset changed. A reset driven straight at the db logs the line without a count.
   - `[Set] copied profile '<A>' → '<B>'` — a profile copy, logged once by `OnProfileCopied`.
+  - `[Set] deleted profile '<name>'` — a profile deletion, logged once by `OnProfileDeleted`.
   - `[Set] reset <scope>: N rows` — the bulk bracket's one line around the library's reset walks.
     N is the rows whose stored value changed.
 
@@ -196,6 +197,8 @@ path, and the one-`[Set]`-per-change and one-`[Set]`-per-bulk-reset content rule
 bound bare, the frame globals and the composed window title are unchanged, the flag stays the
 addon's, and `[Init]` is reached through the descriptor. `tests/test_libka0s_degraded.lua` covers the
 degraded stub, which answers every member while copying no formatter.
+
+`tests/test_debug_coverage.lua` covers the lines ruled in from `docs/debug-coverage/`.
 
 The diagnostics report's cases are listed in [debug.md](./debug.md#where-else-this-is-pinned).
 

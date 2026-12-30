@@ -302,7 +302,7 @@ autoShow=…, inGroup=…, hasPending=…)` — so a pasted log is self-identify
   no-op decisions (`GetSearchResultInfo returned nil …`, `wiped (addon disabled)`)
   — for "capture is empty / vanished".
 - **`[LFG]`** → every `appID status=…` event, and **`[Invite]`** → `accepted … →
-  "<title>" map=… (source=fresh|queued)` showing which capture won the merge —
+  "<title>" map=… role=… (source=fresh|queued)` showing which capture won the merge —
   for "the LFG sequence is misordered".
 - **`[Roster]`** → `inGroup / wasInGroup / hasPending` on in-group transitions
   only (no-op ticks suppressed) — for "notification fires at the wrong time".

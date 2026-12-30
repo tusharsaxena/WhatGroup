@@ -25,7 +25,7 @@ number out of use rather than handing it to a new one.
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
-| DIAG-1 – DIAG-36, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section |
+| DIAG-1 – DIAG-37, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section, the debug review's new lines |
 | SKIN-1 – SKIN-47 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons; the teleport icon cropped 0.08; the bounded popup title |
 | FADE-1 – FADE-11 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out; Tool window scale, a composed row's default sentence and the windows the scale's tooltip names |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
@@ -716,14 +716,15 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   [LFG] appID=<N> status=applied
   [LFG] appID=<N> status=invited            (some flows skip this)
   [LFG] appID=<N> status=inviteaccepted
-  [Invite] accepted appID=<N> → "<title>" map=<M> (source=fresh)
+  [Invite] accepted appID=<N> → "<title>" map=<M> role=<ROLE> (source=fresh)
   [Roster] inGroup=true wasInGroup=false hasPending=true
   [Notify] scheduling in <delay>s (<reason>)
   [Notify] fired
+  [Frame] teleport spellID=<S> known=<true|false> (activity=<A> map=<M>)
   [Frame] popup shown "<title>" map=<M>
   ```
 
-  Result: pass (owner-marked 2026-10-10)
+  `<ROLE>` is the role you signed up as (`TANK`, `HEALER` or `DAMAGER`). Result:
 - **LFG-2. The real join's details link.** After LFG-1, close the popup and click that join's own
   `[Click here to view details]` → the popup reopens with the real group's data, no ItemRef tooltip
   and no error. Close it and **shift-click** the link, once with the chat edit box closed and once
@@ -1007,6 +1008,17 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   report carries a `timing` section with a line `popup: <n>x, first <ms> ms, last <ms> ms, largest
   <ms> ms`, `<n>` the opens since the `/reload`. **Fail:** no `timing` section, a count that
   misses an open, or a Lua error naming `DebugLogTiming.lua`. Result: owner reported pass (2026-12-25)
+- **DIAG-37. The lines and report rows of the 2026-12-30 debug review.** `/reload`, `/wg debug on`.
+  In a Mythic+ group that you joined through the Group Finder, `/wg diagnostics` → the pending
+  section has one `pending role:` line whose application, offered and assigned roles, type and
+  playstyle match the sign-up and the popup. Set **General visibility** to *Only in combat* and, out
+  of combat, `/wg show` → no popup, and one `[Frame] popup not shown "<title>" …: visibility =
+  inCombat` line with no `popup shown` line beside it; set it back. On **Profiles**, make a profile,
+  switch back and delete it → one `[Set] deleted profile '<name>'` line. Bind **Toggle group popup**,
+  `/wg disable`, press the key → chat prints the disabled line and the console gains one `[Frame]
+  popup key refused: addon stood down (holds: disabled)` line. `/wg diagnostics` now reads `pending:
+  stood down, runtime state released`, and the same for `teleport`. `/wg enable` afterwards. **Fail:**
+  a missing or doubled line, `<secret>` for a role out of combat, or a Lua error. Result:
 - **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
   — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
   `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
@@ -1762,3 +1774,7 @@ off.
 Owed from the 2026-12-30 settings review (`docs/settings/2026-12-30/`): the new PANEL-25, the Group
 line's checkbox (D-1); PANEL-2, amended to the line toggles' new pairs; and PANEL-21, amended to the
 Notifications tab's new words (D-3). Both pass marks are off.
+
+Owed from the 2026-12-30 debug coverage review (`docs/debug-coverage/2026-12-30/`): the new DIAG-37;
+and LFG-1, amended to the role on the `[Invite]` line and the teleport line before `popup shown`, its
+pass mark off.

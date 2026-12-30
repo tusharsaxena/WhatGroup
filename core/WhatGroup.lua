@@ -306,7 +306,7 @@ end
 -- MultiMeters tag theirs. AceDB fires OnProfileChanged(event, db, newProfileKey). A method, like
 -- OnProfileCopied, so a test can call it with those arguments directly.
 function WhatGroup:OnProfileChanged(_, _, key)
-    NS.Debug("Profile", "switched to '%s'", tostring(key or self.db:GetCurrentProfile()))
+    NS.Debug("Profile", "switched to '%s'", key or self.db:GetCurrentProfile())
     reloadProfile(self)
 end
 
@@ -318,6 +318,13 @@ end
 function WhatGroup:OnProfileCopied(_, _, source)
     NS.Debug("Set", "copied profile '%s' \226\134\146 '%s'", source, self.db:GetCurrentProfile())
     reloadProfile(self)
+end
+
+-- A profile deletion is logged HERE, once (debug-logging-§8, a data mutation). Nothing reloads: AceDB
+-- refuses to delete the active profile, so no value this addon is showing moved. AceDB fires
+-- OnProfileDeleted(event, db, deletedProfileKey). A method for the same reason OnProfileCopied is.
+function WhatGroup:OnProfileDeleted(_, _, key)
+    NS.Debug("Set", "deleted profile '%s'", key)
 end
 
 function WhatGroup:OnInitialize()
@@ -371,6 +378,7 @@ function WhatGroup:OnInitialize()
         end
         self.db.RegisterCallback(self, "OnProfileChanged", function(...) self:OnProfileChanged(...) end)
         self.db.RegisterCallback(self, "OnProfileCopied",  function(...) self:OnProfileCopied(...) end)
+        self.db.RegisterCallback(self, "OnProfileDeleted", function(...) self:OnProfileDeleted(...) end)
         self.db.RegisterCallback(self, "OnProfileReset",   function()
             logReset()
             reloadProfile(self)
@@ -682,6 +690,11 @@ function WhatGroup:CaptureGroupInfo(searchResultID)
         local actInfo = NS.Compat.GetActivityInfoTable(firstActivityID)
         if actInfo then
             applyActivityInfo(captured, actInfo)
+        else
+            -- The capture still stands, with "Unknown" for its instance and no teleport. Without
+            -- this line that reads the same as an activity that has no map (debug-logging-§8).
+            NS.Debug("Capture", "no activity data for activity=%s (id=%s)", firstActivityID,
+                searchResultID)
         end
     end
 
@@ -737,7 +750,7 @@ function WhatGroup:ResolveSearchResultID(appID)
                 resultID = res
             else
                 NS.Debug("Capture", "GetApplicationInfo gave no id for appID=%s; falling back to appID",
-                    NS.SafeToString(appID))
+                    appID)
             end
         end
     else
@@ -1196,8 +1209,7 @@ local function dropApplication(self, appID, newStatus)
     capturesByResult[resultID] = nil
     pendingApplications[appID] = nil
     if dropped then
-        NS.Debug("LFG", "dropped the capture for appID=%s (%s)",
-            NS.SafeToString(appID), NS.SafeToString(newStatus))
+        NS.Debug("LFG", "dropped the capture for appID=%s (%s)", appID, newStatus)
     end
 end
 
@@ -1251,8 +1263,8 @@ function WhatGroup:LFG_LIST_APPLICATION_STATUS_UPDATED(event, appID, newStatus)
         notifiedFor      = nil  -- new pendingInfo identity → eligible to fire again
 
         if final then
-            NS.Debug("Invite", 'accepted appID=%s → "%s" map=%s (source=%s)', appID, final.title,
-                final.mapID, source)
+            NS.Debug("Invite", 'accepted appID=%s → "%s" map=%s role=%s (source=%s)', appID,
+                final.title, final.mapID, final.role, source)
         else
             NS.Debug("Invite", "accepted appID=%s → no capture", appID)
         end

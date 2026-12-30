@@ -34,13 +34,14 @@ A new profile starts from `defaults/Profile.lua` (`NS.C`), the one place a profi
 `OnInitialize` in `core/WhatGroup.lua` opens the store with
 `AceDB:New("WhatGroupDB", defaults, true)`. The `true` puts every character on the shared `Default`
 profile until the player picks a per-character, per-class, per-realm or per-faction one on the
-Profiles page. It then runs `RunMigrations` and registers the three profile callbacks:
+Profiles page. It then runs `RunMigrations` and registers four profile callbacks:
 
 | AceDB event | Handler | Arguments AceDB passes |
 |---|---|---|
 | `OnProfileChanged` | `WhatGroup:OnProfileChanged` | `(event, db, newProfileKey)` |
 | `OnProfileCopied` | `WhatGroup:OnProfileCopied` | `(event, db, sourceProfileKey)` |
 | `OnProfileReset` | a closure that logs the reset | `(event, db)` |
+| `OnProfileDeleted` | `WhatGroup:OnProfileDeleted`, which logs the deletion and nothing else: AceDB refuses to delete the active profile, so there is nothing to reload | `(event, db, deletedProfileKey)` |
 
 ## The Profiles page
 
@@ -146,6 +147,7 @@ in combat (nothing drawn until combat ends), the `[Profile]` line, the popup re-
 (size, scale and alpha, and `visibility` taking an open popup off screen), the latch following
 `enabled`, the Reset all settings tooltip, and the `/wg profile` verb (the list, a switch that runs
 the handler, an unknown name refused with nothing created, quotes, the combat refusal). The copy
-and reset lines are in `tests/test_debuglog.lua`; the latch across a switch is also in
+and reset lines are in `tests/test_debuglog.lua`, the deletion's in
+`tests/test_debug_coverage.lua`; the latch across a switch is also in
 `tests/test_disabled.lua`, which also pins `/wg profile` as live while the addon is disabled; the
 library-absent verb is in `tests/test_libka0s_degraded.lua`.

@@ -175,7 +175,7 @@
       "blocks_release": true,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:core/WhatGroup.lua:OnInitialize:OnProfileDeleted",
@@ -191,7 +191,7 @@
       "blocks_release": true,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:core/WhatGroup.lua:CaptureGroupInfo",
@@ -207,7 +207,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/Frame.lua:logTeleportState",
@@ -223,7 +223,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:core/WhatGroup.lua:LFG_LIST_APPLICATION_STATUS_UPDATED:role",
@@ -239,7 +239,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:diagnostics:pending",
@@ -255,7 +255,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/FrameBinding.lua:OnClick",
@@ -271,7 +271,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:noise:modules/Frame.lua:preparePopup",
@@ -287,7 +287,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:core/SkinSetup.lua:MaybeShowSkinPicker",
@@ -303,7 +303,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:unsafe:LibKa0s/DebugLogTiming.lua:OpenTimer",
@@ -415,6 +415,22 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
+      "applied": false
+    },
+    {
+      "id": "CCN:core/WhatGroup.lua:reloadProfile",
+      "asked_by": "debug",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Split reloadProfile so that it is back under the complexity limit (it measures 17, and the limit is 15)?",
+      "evidence": "core/WhatGroup.lua:248",
+      "before": "The call that drops unsaved settings text on a profile change (LibKa0s v1.151.0, commit cd0ae94) took reloadProfile from 15 to 17. No other function is above 15.",
+      "after": "Its settings half (drop the unsaved text, refresh the panel, re-draw the Profiles page) becomes a small function of its own. Nothing the player sees changes.",
+      "recommendation": "Yes. The release battery needs zero functions above 15, so this blocks the tag.",
+      "changes_files": true,
+      "blocks_release": true,
+      "answer": null,
+      "date": null,
       "applied": false
     }
   ],

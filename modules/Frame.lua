@@ -752,12 +752,15 @@ end
 -- DG-WG-01; a Clear never re-armed it.
 local TELEPORT_GATE_KEY = "teleport"
 
-local function logTeleportState(spellID, known, remaining, onCooldown, info)
+-- A known spell the client gave no name for leaves the button drawn as ready with nothing to cast
+-- (applyTeleportAction needs the name for its macro), so the line says so (debug-logging-§8).
+local function logTeleportState(spellID, known, remaining, onCooldown, info, spellName)
     if not NS.State.debug then return end
     local activityID, mapID = info and info.activityID, info and info.mapID
     local wrote = NS.DebugLog.DebugChanged(TELEPORT_GATE_KEY, "Frame",
-        "teleport spellID=%s known=%s (activity=%s map=%s)%s", spellID, known, activityID, mapID,
-        onCooldown and " on cooldown" or "")
+        "teleport spellID=%s known=%s (activity=%s map=%s)%s%s", spellID, known, activityID, mapID,
+        onCooldown and " on cooldown" or "",
+        known and not spellName and " no spell name: button not armed" or "")
     if wrote and remaining and remaining > 0 then
         NS.Debug("Frame", "teleport on cooldown, %s remaining (spellID=%s)",
             NS.FormatDuration(remaining), NS.SafeToString(spellID))
@@ -773,7 +776,8 @@ local function resolveTeleportState(info)
     if known then remaining, active = NS.Compat.GetSpellCooldownRemaining(spellID) end
     local onCooldown
     if remaining == nil then onCooldown = active and true or false else onCooldown = remaining > 0 end
-    logTeleportState(spellID, known, remaining, onCooldown, info)
+    local spellName = NS.Compat.GetSpellName(spellID)   -- nil for a nil id
+    logTeleportState(spellID, known, remaining, onCooldown, info, spellName)
     if not spellID then return nil end
 
     return {
@@ -782,7 +786,7 @@ local function resolveTeleportState(info)
         remaining  = remaining,
         onCooldown = onCooldown,
         ready      = known and not onCooldown,
-        spellName  = NS.Compat.GetSpellName(spellID),
+        spellName  = spellName,
         texID      = NS.Compat.GetSpellTexture(spellID) or 134400,
     }
 end
@@ -1056,15 +1060,30 @@ local function preparePopup()
     WhatGroup:ApplyFrameAlpha()
     t:Mark("apply")
     NS.DebugLog.DebugForget(TELEPORT_GATE_KEY)   -- a new show request logs its teleport state once
+    PopulateFields()
+    t:Mark("fill")
+    return t
+end
+
+-- ONE LINE PER SHOW REQUEST, written by its caller once the outcome is known: the popup went up, or
+-- the visibility gate declined it. preparePopup wrote "popup shown" before anyone had asked the
+-- gate, so a declined open said both (debug-logging-§9).
+local function logPopupShown()
     local info = shownInfo()
     if info then
         NS.Debug("Frame", 'popup shown "%s" map=%s', info.title, info.mapID)
     else
         NS.Debug("Frame", "popup shown (no pendingInfo → 'No data' fallbacks)")
     end
-    PopulateFields()
-    t:Mark("fill")
-    return t
+end
+
+local function logPopupDeclined(v)
+    local info = shownInfo()
+    if info then
+        NS.Debug("Frame", 'popup not shown "%s" map=%s: visibility = %s', info.title, info.mapID, v)
+    else
+        NS.Debug("Frame", "popup not shown (no pendingInfo): visibility = %s", v)
+    end
 end
 
 -- ---------------------------------------------------------------------------
@@ -1111,6 +1130,7 @@ local function startTestMode()
     local t = preparePopup()
     Layout.MarkTest(f, true)   -- the amber strip under the title bar (modules/FrameLayout.lua)
     showPopup()
+    logPopupShown()
     t:Mark("show")
     t:Done("test mode")
     NS.Debug("Test", "test mode on")
@@ -1162,7 +1182,7 @@ function WhatGroup:HoldTestSample(word)
     if not NS.State.testMode then return end
     previewInfo = WhatGroup:SampleInfo(word)
     PopulateFields()
-    NS.Debug("Test", "test mode holds the %s sample", tostring(word))
+    NS.Debug("Test", "test mode holds the %s sample", word)
 end
 
 -- PLAYER_REGEN_DISABLED's half: on that frame secure writes are still allowed, so the popup comes
@@ -1199,7 +1219,7 @@ local function declineShow(preview)
         return
     end
     gateWithheld = true
-    NS.Debug("Frame", "popup built but not shown: visibility = %s", v)
+    logPopupDeclined(v)
 end
 
 -- Public API. `preview`, when given, is a ONE-SHOT PREVIEW (core/TestPreview.lua's RunTest): the
@@ -1260,6 +1280,7 @@ function WhatGroup:ShowFrame(preview)
     -- The one-shot preview wears its own strip (TS2-1); endPreview takes it down.
     if preview then Layout.MarkPreview(f, true) end
     showPopup()
+    logPopupShown()
     t:Mark("show")
     t:Done(preview and "preview" or nil)
 end

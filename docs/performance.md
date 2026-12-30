@@ -231,7 +231,7 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
 | `tabKeybindings` | transition | 0.8-1.2 | 246070 | 5 | 0 | 8 | |
 | `tabMasterControls` | transition | 0.3-0.5 | 37176 | 1 | 0 | 0 | |
 | `reportList` | frame | 0.3-0.5 | 28559 | 39 | 0 | 0 | 39 |
-| `reportDiagnostics` | frame | 2.4-3.2 | 511423 | 136 | 16 | 0 | 48 |
+| `reportDiagnostics` | frame | 2.4-3.2 | 513948 | 139 | 16 | 0 | 50 |
 
 - **What is covered.** The popup, the addon's one window: its first open, a full repaint (a capture
   repopulating it), the combat-gate flip (its only transition: it has no tabs, list, filter or
@@ -250,11 +250,13 @@ largest iteration on the mock, for orientation; the frame and widget counts carr
   bytes and 20 widgets to 37176 and none: the library keeps a tab the player leaves (LibKa0s#160,
   [settings-panel.md](./settings-panel.md)), so the click back re-shows the tab the page's first draw
   built. Its ceiling in `tests/perf.lua` was re-pinned on 2026-12-31 to 38000 bytes and no widgets, so
-  a rebuilt tab trips it. `reportDiagnostics` still allows 137 calls and 49 lines.
+  a rebuilt tab trips it.
 - **What moved on 2026-12-31.** The Group line's checkbox (D-1 of `docs/settings/2026-12-30/`) is one more
   widget on the Notifications tab (`tabNotifications` 996011 -> 1022611 bytes, 37 -> 38 widgets) and one
   more line in `/wg list` (`reportList` 27659 -> 28559 bytes, 38 -> 39 calls and lines). Both ceilings
-  were re-pinned (options-ui-§29's row in [ARCHITECTURE.md](./ARCHITECTURE.md#documented-deviations)).
+  were re-pinned (options-ui-§29's row in [ARCHITECTURE.md](./ARCHITECTURE.md#documented-deviations)). `reportDiagnostics` gained the captured
+  group's `pending role:` line (DC-6 of `docs/debug-coverage/2026-12-30/`); its ceiling moved from 137
+  calls and 49 lines to 139 and 50, and its bytes ceiling did not.
 - **Bytes move a little between runs** (a few hundred bytes on the tab switches, table-hash order in
   the library's renderer), which the 2% covers. The counts never move between runs.
 - **The open timer's own cost is in the popup rows** (PL-R-WhatGroup, 2026-12-20). Every popup open
