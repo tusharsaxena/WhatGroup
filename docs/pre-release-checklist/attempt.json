@@ -400,6 +400,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "README:Tool window scale",
+      "asked_by": "readme",
+      "apply_in": "readme",
+      "kind": "readme",
+      "question": "Should the README's Usage say that the Window tab also has Tool window scale, which sizes the debug console, its copy window and the skin picker?",
+      "evidence": "README.md:63",
+      "before": "The **General** page's **Window** tab turns the fade off or sets how long it takes, from 0 to 1 second. The slider (settings/Panel.lua:285) is never mentioned.",
+      "after": "The same sentence, followed by: **Tool window scale** on the same tab makes the debug and skin windows bigger or smaller, from half to double size; the popup has **Master scale** for that.",
+      "recommendation": "Yes. One sentence, about 25 words, and Usage stays far under its limits.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
