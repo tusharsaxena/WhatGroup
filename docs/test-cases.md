@@ -287,7 +287,7 @@ Total.
 - settings: every row's group is one of the designed tabs
 - settings: the popup size defaults are the literals they replaced
 - settings: the size sliders cannot travel outside the frame's own clamp
-- settings: the size tooltips do not restate a default number
+- settings: the size tooltips name no number but the row's own default
 - settings: the Master controls block is the FIRST group, in canonical order
 - settings: the Master controls rows are the COMPOSER's, not hand-written
 - settings: Enable names the addon, and visibility is a four-value dropdown
@@ -791,7 +791,7 @@ Total.
 - panel: a dirty landing page re-renders in place instead of stacking a second copy
 - panel: the landing page is drawn by the library's BuildLandingPage, logo and commands
 
-### test_panel_rows.lua (28)
+### test_panel_rows.lua (29)
 
 - panel: every schema row renders a widget, on its own tab
 - panel: the strip draws one tab per schema group, in declaration order
@@ -813,6 +813,7 @@ Total.
 - panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)
 - panel: the delay and size sliders name their units (options-ui-§21, WG-OC3)
 - panel: one noun per output -- chat summary, group info popup (WHA-L06, L09, L13, L15)
+- panel: every Notifications tooltip states its row's own default (options-ui-§32)
 - panel: the ten dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
 - panel: the eight line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
 - panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)
@@ -1448,7 +1449,7 @@ Total.
 | test_frame_tooltip.lua | 10 |
 | test_frame_timing.lua | 6 |
 | test_panel.lua | 43 |
-| test_panel_rows.lua | 28 |
+| test_panel_rows.lua | 29 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 34 |
@@ -1483,4 +1484,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1237** |
+| **Total** | **1238** |

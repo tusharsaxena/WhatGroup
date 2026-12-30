@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1237%2F1237_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1238%2F1238_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![WhatGroup: The group you just joined, remembered after the Group Finder closes](https://media.forgecdn.net/attachments/2505/653/whatgroup-showcase-webp.webp)
 
@@ -44,13 +44,13 @@ WhatGroup works from the moment it loads, with nothing to switch on, but you won
 Joining a group through the Group Finder goes like this.
 
 - Apply. Find a group in the Premade Group Finder and click **Apply**. WhatGroup notes what the listing said at that moment, so it keeps several applications apart. Groups you join from a guild or party invite aren't covered, because there's no listing to read.
-- Join, and read the summary. Accept the invite and a chat line with a cyan `[WG]` tag lists the instance, type, leader, your role and the playstyle, and the popup opens with the same details. The role is the one the leader assigned you, else the one your application carried, else the roles you offered. Both appear at once unless you set **Notifications → Delay after joining (seconds)**, and if you join mid-fight the popup waits until combat ends.
+- Join, and read the summary. Accept the invite and a chat line with a cyan `[WG]` tag lists the instance, type, leader, your role and the playstyle, and the popup opens with the same details. The role is the one the leader assigned you, else the one your application carried, else the roles you offered. Both appear at once unless you set **Notifications → Notification delay (seconds)**, and if you join mid-fight the popup waits until combat ends.
 - Teleport. The popup's last row is the dungeon's teleport, a real spell button that casts when clicked. It stays gray until you've learned that teleport and while it recharges, with the time left beside it. A dungeon with no teleport skips the row.
 - Close it, and bring it back. `ESC`, the **Close** button or the X puts the popup away, and the gear beside the X opens the settings. `/wg show` or the chat line's "Click here to view details" link opens it again while you're in the group. WhatGroup forgets the group once you leave.
 
 ### Notifications and master controls
 
-The **Notifications** tab holds the whole join flow. **Delay after joining (seconds)** sits at the top because it holds back both the chat line and the popup. Under **Chat summary**, **Print to chat** turns the chat line on or off, and the checkboxes below it pick its lines. Under **Popup window**, **Open on join** does the same for the popup, with **Width (px)** and **Height (px)** below it. Both sizes are multiplied by **Master scale** on **Master controls**, so if the popup isn't the size you set, that slider is why. **Master controls** also holds **Master opacity**, **General visibility** (Always, Only in combat, Only out of combat or Never) and **Reset position**, which puts the popup back where it started.
+The **Notifications** tab holds the whole join flow. **Notification delay (seconds)** sits at the top because it holds back both the chat line and the popup. Under **Chat summary**, **Print to chat** turns the chat line on or off, and the checkboxes below it pick its lines. Under **Popup window**, **Open on join** does the same for the popup, with **Width (px)** and **Height (px)** below it. Both sizes are multiplied by **Master scale** on **Master controls**, so if the popup isn't the size you set, that slider is why. **Master controls** also holds **Master opacity**, **General visibility** (Always, Only in combat, Only out of combat or Never) and **Reset position**, which puts the popup back where it started.
 
 ### The minimap button and key binding
 
@@ -79,7 +79,7 @@ The group info doesn't outlive the session. WhatGroup drops it the moment you le
 | Does this work for cross-realm or cross-faction groups? | Yes. WhatGroup reads whatever the group finder shows it, so realm, faction and category don't matter. |
 | Is anything saved between sessions? | Your settings and the place you dragged the popup to. The debug console's position isn't saved, and the group info clears the moment you leave the group. |
 | Does a test overwrite my real group's info? | No. `/wg test` and `/wg test notify` use a sample group and leave your real group info alone, so `/wg show` still opens it afterwards. |
-| Can I delay the message and popup instead of getting them instantly? | Yes. They appear instantly by default; set a pause under **Notifications → Delay after joining (seconds)** (0-10 seconds). |
+| Can I delay the message and popup instead of getting them instantly? | Yes. They appear instantly by default; set a pause under **Notifications → Notification delay (seconds)** (0-10 seconds). |
 | What is the **Debug console**, and how do I turn on debug logging? | `/wg debug` opens the on-screen window; `/wg debug on` starts logging into it, `off` stops it. Logging is session-only and starts off after every login. The **Debug console** checkbox only shows or hides the window; it doesn't turn logging on. |
 | Why is the teleport button or teleport line grayed out or missing? | Three reasons, and the popup says which: you haven't learned the spell (`Teleport spell not learned` beside the button), you have it but it's still recharging (`On cooldown — 7h 58m 12s`, counting down, with a cooldown swipe over the icon), or that dungeon has no teleport at all, in which case the row is skipped. |
 | Can I keep the chat message but hide the popup, or the reverse? | Yes. Turn off **Notifications → Open on join** to skip the popup, or **Print to chat** to skip the message. |

@@ -87,7 +87,7 @@ end
 --     <afterGroup: Reset position | Reset all settings>
 --
 --   --- Notifications ---      the join flow: when it fires, what chat says, how the popup opens
---   [Delay after joining (seconds)]            unheaded, solo: the tab's governing row (U-05b(c))
+--   [Notification delay (seconds)]             unheaded, solo: the tab's governing row (U-05b(c))
 --   -- Chat summary --
 --   [Print to chat]                            master toggle, on its own line
 --   [Group]               | [Instance]
@@ -150,7 +150,10 @@ local function add(t) Schema[#Schema + 1] = t end
 -- the old General tab with the master switch, then on Chat. Neither General nor Chat survives:
 -- General is options-ui-§15's Master controls tab, and this row is not one of its canonical rows.
 -- It delays the chat summary and the popup alike, so it stands above both subsections, and its
--- label names the event it waits on rather than one of its two consumers.
+-- label is the glossary's "<Thing> delay (seconds)" (options-ui-§33), naming neither consumer.
+--
+-- EVERY TOOLTIP ON THIS TAB STATES ITS DEFAULT (options-ui-§32; D-3 of docs/settings/2026-12-30/),
+-- before any closing tail. The library adds that sentence only to the rows it composes.
 --
 -- UNHEADED, THE TAB'S ONE GOVERNING ROW (options-ui-§7 U-05b(c), standard v2.129.0). A shared input
 -- whose value applies to every subsection below it leads the tab with no heading of its own; its
@@ -164,8 +167,8 @@ local function add(t) Schema[#Schema + 1] = t end
 add{
     section = "notify",  group = "Notifications",
     path    = "notify.delay",  type = "number",
-    label   = "Delay after joining (seconds)",
-    tooltip = "Applies to both the chat summary and the popup. Seconds to wait after joining before printing the notification and showing the popup. Lets the zone-in settle.",
+    label   = "Notification delay (seconds)",
+    tooltip = "How long to wait after you join before printing the chat summary and showing the popup. Applies to both the chat summary and the popup, and lets the zone-in settle. Default: 0 seconds.",
     default = C.notify.delay,
     min = 0, max = 10, step = 0.5, fmt = "%.1fs",
     solo    = true,
@@ -203,7 +206,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.enabled",  type = "bool",
     label   = "Print to chat",
-    tooltip = "Print the group-details summary to chat after joining a group. The rows below choose what that summary contains. The popup always shows every line; these choose the chat summary only.",
+    tooltip = "Print the group-details summary to chat after joining a group. The rows below choose what that summary contains. The popup always shows every line; these choose the chat summary only. Default: on.",
     default = C.notify.enabled,
     solo    = true,
 }
@@ -223,7 +226,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showInstance",  type = "bool",
     label   = "Instance",
-    tooltip = "Include the Instance line in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Instance line in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showInstance,
     disabledIf = printToChatOff,
 }
@@ -232,7 +235,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showType",  type = "bool",
     label   = "Type",
-    tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showType,
     disabledIf = printToChatOff,
 }
@@ -241,7 +244,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showLeader",  type = "bool",
     label   = "Leader",
-    tooltip = "Include the Leader line in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Leader line in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showLeader,
     disabledIf = printToChatOff,
 }
@@ -255,7 +258,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showRole",  type = "bool",
     label   = "Role",
-    tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showRole,
     disabledIf = printToChatOff,
 }
@@ -264,7 +267,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showPlaystyle",  type = "bool",
     label   = "Playstyle",
-    tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showPlaystyle,
     disabledIf = printToChatOff,
 }
@@ -273,7 +276,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showTeleport",  type = "bool",
     label   = "Teleport spell",
-    tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport. Needs Print to chat.",
+    tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport. Default: on. Needs Print to chat.",
     default = C.notify.showTeleport,
     disabledIf = printToChatOff,
 }
@@ -282,7 +285,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showClickLink",  type = "bool",
     label   = "Details link",
-    tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines. Needs Print to chat.",
+    tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines. Default: on. Needs Print to chat.",
     default = C.notify.showClickLink,
     disabledIf = printToChatOff,
 }
@@ -295,7 +298,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.autoShow",  type = "bool",
     label   = "Open on join",
-    tooltip = "Open the group info popup automatically when joining. With this off, the chat summary still prints and you can re-open the popup with /wg show or the chat link.",
+    tooltip = "Open the group info popup automatically when joining. With this off, you can still open it with /wg show, or with the link in the chat summary when that is printed. Default: on.",
     default = C.frame.autoShow,
     solo    = true,
 }
@@ -324,7 +327,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.width",  type = "number",
     label   = "Width (px)",
-    tooltip = "Width of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Multiplied by Master scale on General > Master controls.",
+    tooltip = "Width of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Default: 420 px. Multiplied by Master scale on General > Master controls.",
     default = C.frame.width,
     min = 320, max = 700, step = 10, fmt = "%d px",
     onChange = function() if WhatGroup.ApplyFrameSize then WhatGroup:ApplyFrameSize() end end,
@@ -334,7 +337,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.height",  type = "number",
     label   = "Height (px)",
-    tooltip = "Height of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Multiplied by Master scale on General > Master controls.",
+    tooltip = "Height of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Default: 280 px. Multiplied by Master scale on General > Master controls.",
     default = C.frame.height,
     min = 200, max = 520, step = 10, fmt = "%d px",
     onChange = function() if WhatGroup.ApplyFrameSize then WhatGroup:ApplyFrameSize() end end,

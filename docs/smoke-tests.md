@@ -128,7 +128,7 @@ number out of use rather than handing it to a new one.
   headings; **Defaults** in the top-right corner; hovering any widget shows its tooltip. **Master
   controls** reads, in order, *Enable WhatGroup | General visibility*, *Master scale | Master
   opacity*, *Lock frame | Debug console*, *Minimap button | Test mode*, then the **Reset position |
-  Reset all settings** buttons. **Notifications**: *Delay after joining (seconds)* alone at the top,
+  Reset all settings** buttons. **Notifications**: *Notification delay (seconds)* alone at the top,
   with no heading over it; a **Chat summary** heading over *Print to chat* alone, then *Group | Instance*, *Type |
   Leader*, *Role | Playstyle*, *Teleport spell | Details link*; a **Popup window** heading over *Open on
   join* alone, then *Width (px) | Height (px)*; then the **Test notification** button. No **Timing**, **Chat**,
@@ -143,10 +143,10 @@ number out of use rather than handing it to a new one.
   the 2026-12-16 pass mark came off.)
   Result:
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
-  slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
+  slide *Notification delay (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
   open → the checkbox ticks in place, without a rebuild. Restore both. Result: pass (owner-marked 2026-10-10)
-- **PANEL-4. A slider commits on release.** Drag *Delay after joining (seconds)* slowly and watch the value
+- **PANEL-4. A slider commits on release.** Drag *Notification delay (seconds)* slowly and watch the value
   → the stored value changes when you release, not on every frame of the drag. Reopen the page: it
   kept what you released on. Result: pass (owner-marked 2026-10-10)
 - **PANEL-5. Defaults button.** Open **General** for the first time this session → the
@@ -210,19 +210,22 @@ number out of use rather than handing it to a new one.
   ends `Scales the group info popup; not changed in combat, applied on the next open.`, *Master
   opacity* ends `Opacity of the group info popup.`, *Lock frame* ends `Stops the group info popup
   being dragged by its title bar.`, and *Test mode* opens with the library's own sentence and ends
-  `Untick Lock frame first if you want to move it.` Notifications: *Delay after joining (seconds)* opens
-  `Applies to both the chat summary and the popup.`; *Print to chat* ends `The popup always shows
-  every line; these choose the chat summary only.`; every line toggle says `chat summary`, never
+  `Untick Lock frame first if you want to move it.` Notifications: *Notification delay (seconds)* reads
+  on one line and opens `How long to wait after you join`; every tooltip on the tab states its default,
+  which matches the value on a fresh profile (`Default: 0 seconds.`, `Default: on.`, `Default: 420 px.`,
+  `Default: 280 px.`), and no text follows it but the closing sentences named here; *Open on join* says
+  the chat link works when the summary is printed; every line toggle says `chat summary`, never
   `chat notification` and ends `Needs Print to chat.`; *Width (px)* and *Height (px)* say `Tick Test
   mode on General > Master controls to see the popup while you size it.` and end `Multiplied by Master
   scale on General > Master controls.`; **Test notification**'s tooltip names `/wg test notify` and
   Test mode. Untick *Print to chat* → the eight line toggles gray out at once and each still shows its
-  tooltip on hover; *Delay after joining (seconds)*, *Open on join*, *Width (px)* and *Height (px)* stay
+  tooltip on hover; *Notification delay (seconds)*, *Open on join*, *Width (px)* and *Height (px)* stay
   live. Tick it → the eight come back, holding the values they had. Now `/reload` and `/wg list` again
   → the same paths, in the same sections, with the same values as before the change: no setting lost, no key moved, no default changed. (Amended by the
   settings rework 2026-12-09: the two tails and the dimmed line toggles; the 2026-10-24 pass covered
-  the wording before them.)
-  Result: pass (owner-marked 2026-12-10)
+  the wording before them. Amended by D-3 of `docs/settings/2026-12-30/`: the delay's new label, the
+  default sentences and *Open on join*; the 2026-12-10 pass mark came off.)
+  Result:
 - **PANEL-22. The landing page's command words (SM-WG-LY).** `/wg config` → the landing list reads
   `/wg show — Show the group info popup again`, `/wg config — Open the Ka0s WhatGroup settings`
   and `/wg resetall — Reset this profile to defaults`; `/wg help` prints the same three lines. The
@@ -422,7 +425,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   popup moves; `/reload` keeps the new position. If the client turns out to permit the move in
   combat, record that here: the guard is then only conservative. Result: owner reported pass (2026-12-25)
 - **COMBAT-16. The reset popup accepted in combat resets nothing (options-ui-§2).** Out of combat,
-  change *Delay after joining (seconds)*, then **General** → **Defaults** → the confirmation shows;
+  change *Notification delay (seconds)*, then **General** → **Defaults** → the confirmation shows;
   leave it up. Pull a dummy and click **Yes** → nothing is reset (the delay keeps its value), no
   `[WG] all settings reset to defaults` line, and at most one gray `settings are locked during
   combat` line this combat. With `/wg debug on`, the console shows one `[Cfg] reset all settings
@@ -1757,4 +1760,5 @@ TEST-17 (the server's playstyle text) and TEST-18 (the fourth sample), all amend
 off.
 
 Owed from the 2026-12-30 settings review (`docs/settings/2026-12-30/`): the new PANEL-25, the Group
-line's checkbox (D-1); and PANEL-2, amended to the line toggles' new pairs, its pass mark off.
+line's checkbox (D-1); PANEL-2, amended to the line toggles' new pairs; and PANEL-21, amended to the
+Notifications tab's new words (D-3). Both pass marks are off.

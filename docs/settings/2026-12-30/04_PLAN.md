@@ -44,5 +44,5 @@ The other tabs, the landing page and *Profiles* stay as they are.
 |---|---|---|---|---|---|---|---|
 | D-1 | SC-1 | build | `defaults/Profile.lua`, `settings/Schema.lua`, `core/WhatGroup.lua`, `tests/perf.lua` | `tests/test_notify.lua`, `tests/test_settings.lua`, `tests/test_panel_rows.lua` | PANEL-25, PANEL-2 amended | done | |
 | D-2 | SC-2 | fixed | `docs/settings-panel.md` | none, documents only | none | done | |
-| D-3 | SR-1 to SR-3 | fix | | | | open | |
+| D-3 | SR-1 to SR-3 | fix | `settings/Schema.lua`, `README.md`, the docs that name the old label | `tests/test_panel_rows.lua` | PANEL-21 amended | done | |
 | D-4 | SR-4, SR-5 | report | none here | none | none | handed off to LibKa0s | |

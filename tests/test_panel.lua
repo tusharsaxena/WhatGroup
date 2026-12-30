@@ -311,7 +311,7 @@ test("panel: releasing the slider writes through to db.profile", function()
     -- passes neither: the one number row is a notify delay, which nothing previews while dragging.
     local NS, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    local s = widget(mock, "Slider", "Delay after joining (seconds)")
+    local s = widget(mock, "Slider", "Notification delay (seconds)")
     s:Fire("OnValueChanged", 7.5)
     assertEqual(NS.addon.db.profile.notify.delay, 0, "a drag alone does not commit")
     s:Fire("OnMouseUp", 7.5)
@@ -323,7 +323,7 @@ test("panel: the slider snaps its committed value to the schema step", function(
     -- commit a value the slider could never reach by dragging.
     local NS, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    widget(mock, "Slider", "Delay after joining (seconds)"):Fire("OnMouseUp", 3.3)
+    widget(mock, "Slider", "Notification delay (seconds)"):Fire("OnMouseUp", 3.3)
     assertEqual(NS.addon.db.profile.notify.delay, 3.5, "step 0.5 from min 0")
 end)
 
@@ -382,10 +382,10 @@ test("panel: RestoreAllDefaults re-syncs every open widget once", function()
     local NS, _, mock = openGeneral()
     selectTab(mock, "Notifications")
     NS.addon.Settings.Helpers.Set("notify.delay", 9)
-    assertEqual(widget(mock, "Slider", "Delay after joining (seconds)"):GetValue(), 9,
+    assertEqual(widget(mock, "Slider", "Notification delay (seconds)"):GetValue(), 9,
         "the Notifications tab's slider followed the write")
     NS.addon.Settings.Helpers.RestoreAllDefaults()
-    assertEqual(widget(mock, "Slider", "Delay after joining (seconds)"):GetValue(), 0)
+    assertEqual(widget(mock, "Slider", "Notification delay (seconds)"):GetValue(), 0)
     -- And again on another tab, because the reset has to reach the widgets of whichever group is
     -- open, not just the one the page happened to start on.
     selectTab(mock, "Master controls")
@@ -402,7 +402,7 @@ test("panel: a throwing refresher does not abort the remaining ones", function()
     -- Inserted FIRST, so a sweep that aborted on it would never reach the widget asserted below.
     table.insert(ctx.refreshers, 1, function() error("refresher exploded") end)
     NS.addon.Settings.Helpers.Set("notify.delay", 4)
-    assertEqual(widget(mock, "Slider", "Delay after joining (seconds)"):GetValue(), 4,
+    assertEqual(widget(mock, "Slider", "Notification delay (seconds)"):GetValue(), 4,
         "later refreshers still ran")
 end)
 

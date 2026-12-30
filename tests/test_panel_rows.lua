@@ -67,7 +67,7 @@ test("panel: bool rows render checkboxes, number rows sliders, enum rows dropdow
     assertEqual(widget(mock, "Dropdown", "General visibility").type, "Dropdown")
     assertEqual(widget(mock, "Slider", "Master scale").type, "Slider")
     selectTab(mock, "Notifications")
-    assertEqual(widget(mock, "Slider", "Delay after joining (seconds)").type, "Slider")
+    assertEqual(widget(mock, "Slider", "Notification delay (seconds)").type, "Slider")
 end)
 
 test("panel: widgets open showing the current profile value", function()
@@ -78,13 +78,13 @@ test("panel: widgets open showing the current profile value", function()
     open(mock, general)
     assertEqual(widget(mock, "CheckBox", "Enable WhatGroup"):GetValue(), false)
     selectTab(mock, "Notifications")
-    assertEqual(widget(mock, "Slider", "Delay after joining (seconds)"):GetValue(), 2.5)
+    assertEqual(widget(mock, "Slider", "Notification delay (seconds)"):GetValue(), 2.5)
 end)
 
 test("panel: the slider inherits its bounds and step from the schema row", function()
     local _, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    local s = widget(mock, "Slider", "Delay after joining (seconds)")
+    local s = widget(mock, "Slider", "Notification delay (seconds)")
     assertEqual(s.sliderMin, 0)
     assertEqual(s.sliderMax, 10)
     assertEqual(s.sliderStep, 0.5)
@@ -283,7 +283,7 @@ end)
 test("panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)", function()
     local NS = T.enableAddon()
     local H = NS.addon.Settings.Helpers
-    assertEqual(H.FindSchema("notify.delay").label, "Delay after joining (seconds)")
+    assertEqual(H.FindSchema("notify.delay").label, "Notification delay (seconds)")
     assertEqual(H.FindSchema("notify.enabled").label, "Print to chat")
     assertEqual(H.FindSchema("frame.autoShow").label, "Open on join")
 end)
@@ -292,7 +292,7 @@ test("panel: the delay and size sliders name their units (options-ui-§21, WG-OC
     -- red under: a slider label without its unit, so the reader learns it only from the value.
     local NS = T.enableAddon()
     local H = NS.addon.Settings.Helpers
-    assertEqual(H.FindSchema("notify.delay").label, "Delay after joining (seconds)")
+    assertEqual(H.FindSchema("notify.delay").label, "Notification delay (seconds)")
     assertEqual(H.FindSchema("frame.width").label, "Width (px)")
     assertEqual(H.FindSchema("frame.height").label, "Height (px)")
 end)
@@ -308,9 +308,11 @@ test("panel: one noun per output -- chat summary, group info popup (WHA-L06, L09
         assertNil(tip:find("group-info", 1, true), row.path .. " hyphenates group info")
     end
     local delay = H.FindSchema("notify.delay").tooltip
-    assertEqual(delay:sub(1, 52), "Applies to both the chat summary and the popup. Seco")
+    assertEqual(delay, "How long to wait after you join before printing the chat summary and showing the"
+        .. " popup. Applies to both the chat summary and the popup, and lets the zone-in settle."
+        .. " Default: 0 seconds.")
     assertTrue(endsWith(H.FindSchema("notify.enabled").tooltip,
-        "The popup always shows every line; these choose the chat summary only."))
+        "The popup always shows every line; these choose the chat summary only. Default: on."))
     assertNil(H.FindSchema("notify.showRole").tooltip:find("popup always shows it", 1, true))
     for _, path in ipairs({ "notify.showGroup", "notify.showInstance", "notify.showType",
         "notify.showLeader",
@@ -318,13 +320,44 @@ test("panel: one noun per output -- chat summary, group info popup (WHA-L06, L09
         assertTrue(H.FindSchema(path).tooltip:find("in the chat summary", 1, true) ~= nil,
             path .. " does not say chat summary")
     end
-    assertTrue(H.FindSchema("frame.autoShow").tooltip:find("the chat summary still prints", 1, true)
-        ~= nil)
+    -- red under: "the chat summary still prints", which is untrue while Print to chat is off.
+    assertEqual(H.FindSchema("frame.autoShow").tooltip, "Open the group info popup automatically when"
+        .. " joining. With this off, you can still open it with /wg show, or with the link in the chat"
+        .. " summary when that is printed. Default: on.")
     for _, path in ipairs({ "frame.width", "frame.height" }) do
         assertTrue(H.FindSchema(path).tooltip:find(
             "Tick Test mode on General > Master controls to see the popup while you size it.", 1, true)
             ~= nil, path)
     end
+end)
+
+-- D-3 of docs/settings/2026-12-30/ (options-ui-§32): the library adds this sentence only to the rows it
+-- composes, so a host row says it itself. The value is worked out from the row's own default, so a
+-- default that moves without its tooltip fails here.
+-- red under: a tooltip with no default sentence, one naming another value, or text between it and the
+-- closing tails other than the tails themselves.
+test("panel: every Notifications tooltip states its row's own default (options-ui-§32)", function()
+    local NS = T.enableAddon()
+    local TAILS = { "", " Needs Print to chat.",
+        " Multiplied by Master scale on General > Master controls." }
+    local n = 0
+    for _, row in ipairs(NS.addon.Settings.Schema) do
+        if row.group == "Notifications" then
+            n = n + 1
+            local value = row.default
+            if type(value) == "boolean" then
+                value = value and "on" or "off"
+            else
+                value = ("%d %s"):format(value, row.path == "notify.delay" and "seconds" or "px")
+            end
+            local closes = false
+            for _, tail in ipairs(TAILS) do
+                closes = closes or endsWith(row.tooltip, " Default: " .. value .. "." .. tail)
+            end
+            assertTrue(closes, row.path .. " tooltip: " .. row.tooltip)
+        end
+    end
+    assertEqual(n, 13, "every row on the tab was read")
 end)
 
 test("panel: the ten dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)", function()
@@ -336,26 +369,26 @@ test("panel: the ten dependent tooltips end on their parent, exactly (options-ui
     local want = {
         ["notify.showGroup"] = "Include the Group line, the listing's title, in the chat summary."
             .. " Default: on. Needs Print to chat.",
-        ["notify.showInstance"] = "Include the Instance line in the chat summary. Needs Print to chat.",
+        ["notify.showInstance"] = "Include the Instance line in the chat summary. Default: on. Needs Print to chat.",
         ["notify.showType"] = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary."
-            .. " Needs Print to chat.",
-        ["notify.showLeader"] = "Include the Leader line in the chat summary. Needs Print to chat.",
+            .. " Default: on. Needs Print to chat.",
+        ["notify.showLeader"] = "Include the Leader line in the chat summary. Default: on. Needs Print to chat.",
         ["notify.showRole"] = "Include the Role line (the role you signed up as: the one the leader"
             .. " assigned, else the one your application carried, else the roles you offered) in the"
-            .. " chat summary. Needs Print to chat.",
+            .. " chat summary. Default: on. Needs Print to chat.",
         ["notify.showPlaystyle"] = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious)"
-            .. " / Expert) in the chat summary. Needs Print to chat.",
+            .. " / Expert) in the chat summary. Default: on. Needs Print to chat.",
         ["notify.showTeleport"] = "Include a Teleport line in the chat summary, with the dungeon's"
             .. " teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently"
-            .. " when the dungeon has no known teleport. Needs Print to chat.",
+            .. " when the dungeon has no known teleport. Default: on. Needs Print to chat.",
         ["notify.showClickLink"] = "Include the clickable \"Click here to view details\" link in the"
             .. " chat summary; it re-opens the popup. Disable if you only want the summary lines."
-            .. " Needs Print to chat.",
+            .. " Default: on. Needs Print to chat.",
         ["frame.width"] = "Width of the group info popup, in pixels. Tick Test mode on General >"
-            .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
+            .. " Master controls to see the popup while you size it. Default: 420 px. Multiplied by Master scale on"
             .. " General > Master controls.",
         ["frame.height"] = "Height of the group info popup, in pixels. Tick Test mode on General >"
-            .. " Master controls to see the popup while you size it. Multiplied by Master scale on"
+            .. " Master controls to see the popup while you size it. Default: 280 px. Multiplied by Master scale on"
             .. " General > Master controls.",
     }
     for _, path in ipairs({ "notify.showGroup", "notify.showInstance", "notify.showType",
@@ -469,13 +502,13 @@ end)
 test("panel: a General tab left and clicked back is re-shown, its widgets kept (LibKa0s#160)", function()
     local _, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    local slider = lastWidget(mock, "Slider", "Delay after joining (seconds)")
+    local slider = lastWidget(mock, "Slider", "Notification delay (seconds)")
     assertTrue(slider ~= nil, "the Notifications tab drew its delay slider")
     selectTab(mock, "Master controls")
     local before = #mock.aceWidgets
     selectTab(mock, "Notifications")
     assertEqual(#mock.aceWidgets, before, "the click back made no widget: the body was re-shown")
-    assertTrue(lastWidget(mock, "Slider", "Delay after joining (seconds)") == slider,
+    assertTrue(lastWidget(mock, "Slider", "Notification delay (seconds)") == slider,
         "the delay slider on screen is the one the first visit drew")
 end)
 
@@ -483,11 +516,11 @@ test("panel: a kept General tab re-reads a value written while another tab showe
     function()
     local NS, _, mock = openGeneral()
     selectTab(mock, "Notifications")
-    local slider = lastWidget(mock, "Slider", "Delay after joining (seconds)")
+    local slider = lastWidget(mock, "Slider", "Notification delay (seconds)")
     selectTab(mock, "Master controls")
     NS.addon.Settings.Helpers.Set("notify.delay", 3.5)
     selectTab(mock, "Notifications")
-    assertTrue(lastWidget(mock, "Slider", "Delay after joining (seconds)") == slider,
+    assertTrue(lastWidget(mock, "Slider", "Notification delay (seconds)") == slider,
         "the body was re-shown, not built")
     assertEqual(slider:GetValue(), 3.5, "the kept slider shows the value written meanwhile")
 end)

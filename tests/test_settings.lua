@@ -616,14 +616,18 @@ test("settings: the size sliders cannot travel outside the frame's own clamp", f
     assertEqual(h.min, 200); assertEqual(h.max, 520); assertEqual(h.step, 10)
 end)
 
-test("settings: the size tooltips do not restate a default number", function()
-    -- The Height tooltip once said "The default 260" after the default had moved to 280. The
-    -- slider already shows the value, so the prose names no figure and cannot drift again.
+test("settings: the size tooltips name no number but the row's own default", function()
+    -- The Height tooltip once said "The default 260" after the default had moved to 280, so for a while
+    -- neither named a figure. options-ui-§32 asks for the default (D-3 of docs/settings/2026-12-30/),
+    -- so the one figure allowed is read back from the row and cannot drift again.
+    -- red under: a default moved without its tooltip, or a second figure in the prose.
     local NS = T.newAddon()
     local H = NS.addon.Settings.Helpers
     for _, path in ipairs({ "frame.width", "frame.height" }) do
-        local tip = H.FindSchema(path).tooltip
-        assertTrue(not tip:find("%d"), path .. " tooltip states a number: " .. tip)
+        local row = H.FindSchema(path)
+        local rest, n = row.tooltip:gsub(" Default: " .. row.default .. " px%.", "")
+        assertEqual(n, 1, path .. " tooltip states its default once: " .. row.tooltip)
+        assertTrue(not rest:find("%d"), path .. " tooltip states another number: " .. rest)
     end
 end)
 
