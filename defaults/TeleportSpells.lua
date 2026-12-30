@@ -33,10 +33,11 @@
 -- Refresh recipe (new season / patch): see
 -- docs/common-tasks.md → "Add a dungeon teleport spell mapping".
 --
--- RE-VALIDATED AGAINST BUILD 12.1.5.70783 (Retail, 2026-11-15) by
+-- RE-VALIDATED AGAINST BUILD 12.1.7.71586 (Retail, 2026-12-30) by
 -- tools/seeds/teleports.py, against the client's own DB2 tables on wago.tools
--- (docs/validate-seeds.md; the run is docs/seed-research/2026-11-15-retail/).
--- That run moved three keys the build showed were wrong: Scarlet Halls is
+-- (docs/validate-seeds.md; the run is docs/seed-research/2026-12-30-retail/,
+-- which changed no row). The first run, docs/seed-research/2026-11-15-retail/,
+-- moved three keys the build showed were wrong: Scarlet Halls is
 -- map 1001 and Scarlet Monastery 1004 (the two had been swapped), and
 -- Brackenhide Hollow is 2520 (2080 is no map at all). A key the Group Finder
 -- never hands over fails as quietly as a wrong spell: no teleport row at all.

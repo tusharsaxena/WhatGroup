@@ -1,0 +1,87 @@
+{
+ "build": "12.1.7.71586",
+ "candidates": [
+  {
+   "activity": false,
+   "conflict": "",
+   "description": "Returns you to $z. Speak to an Innkeeper in a different place to change your home location.",
+   "expansion": null,
+   "instanceType": null,
+   "key": "candidate:412555",
+   "mapName": "",
+   "name": "Path of the Naaru",
+   "named": [],
+   "resolved": null,
+   "spell": 412555,
+   "subtext": "",
+   "why": "the description names no entrance"
+  },
+  {
+   "activity": true,
+   "conflict": "the subtext names 'Waterworks'",
+   "description": "Teleport to the entrance to Cinderbrew Meadery.",
+   "expansion": 10,
+   "instanceType": 1,
+   "key": "candidate:467546",
+   "mapName": "Cinderbrew Meadery",
+   "name": "Path of the Waterworks",
+   "named": [
+    2661
+   ],
+   "resolved": 2661,
+   "spell": 467546,
+   "subtext": "Waterworks",
+   "why": ""
+  }
+ ],
+ "client": "retail",
+ "date": "2026-12-30",
+ "fetched": "Wed, 30 Dec 2026 15:13:43 GMT",
+ "flags": [
+  {
+   "destination": null,
+   "detail": "'Teleport to the entrance to Siege of Niuzao.' unresolved: no party or raid map is named 'Siege of Niuzao'",
+   "dungeon": "Siege of Niuzao Temple",
+   "key": "shipped:pairing:1011:131228",
+   "kind": "pairing",
+   "map": 1011,
+   "rekeyTo": null,
+   "spell": 131228,
+   "spells": [
+    131228
+   ]
+  },
+  {
+   "destination": 532,
+   "detail": "'Teleport to the entrance to Karazhan.' resolves to 532 (Karazhan)",
+   "dungeon": "Return to Karazhan",
+   "key": "shipped:pairing:1651:373262",
+   "kind": "pairing",
+   "map": 1651,
+   "rekeyTo": 532,
+   "spell": 373262,
+   "spells": [
+    373262
+   ]
+  },
+  {
+   "detail": "Map 2441 is 'Tazavesh, the Veiled Market'",
+   "dungeon": "Tazavesh",
+   "key": "shipped:map-renamed:2441",
+   "kind": "map-renamed",
+   "map": 2441,
+   "mapName": "Tazavesh, the Veiled Market",
+   "rekeyTo": null,
+   "spell": null,
+   "spells": [
+    367416
+   ]
+  }
+ ],
+ "product": "wow",
+ "shipped": {
+  "rows": 82,
+  "spells": 85
+ },
+ "tool": "tools/seeds/teleports.py derive"
+}

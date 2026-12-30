@@ -144,6 +144,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "SEED:retail:candidate:467546",
+      "asked_by": "seeds",
+      "apply_in": "seeds",
+      "kind": "seed",
+      "question": "Should the teleport list keep leaving out spell 467546, Path of the Waterworks, whose own data names two different places?",
+      "evidence": "tools/seeds/retail_rulings.json:6",
+      "before": "Rejected on 2026-11-15 and marked for your review. Its description says it goes to Cinderbrew Meadery, which already has 445440 Path of the Flaming Brewery; its name and subtext say Waterworks, a delve. Build 12.1.7.71586 has the same text, and no spellbook has shown a player owning it.",
+      "after": "Yes: the rejection stands as your ruling and the \"needs owner review\" mark goes. If a character of yours knows the spell, say so, and it can be added beside 445440 for Cinderbrew Meadery.",
+      "recommendation": "Yes, keep it out. Nothing confirms that a player can own it, and Cinderbrew Meadery already has its teleport.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
