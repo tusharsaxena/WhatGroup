@@ -75,7 +75,7 @@ core\Labels.lua
 # that alone: its bodies run at call time.
 core\TestPreview.lua
 # After core\WhatGroup.lua, which assigns NS.FONT_MONO at file scope, not in a function. The
-# LibKa0s-DebugLog :New here runs at file scope (core/DebugLogSetup.lua:162) and the library
+# LibKa0s-DebugLog :New here runs at file scope (core/DebugLogSetup.lua's NS.DebugLog) and the library
 # validates `font` as a string, so above that line the console is built from nil. Load-bearing.
 core\DebugLogSetup.lua
 # The launcher (launcher-§1): one LibDataBroker object, the minimap button and the broker row.
@@ -90,14 +90,14 @@ core\LifecycleSetup.lua
 
 # Defaults (data tables; conventional apart from the annotated line)
 # Before settings\Schema.lua: this file publishes NS.C, which Schema takes as a file-scope upvalue
-# (settings/Schema.lua:29) and dereferences in every add{} at load. Load-bearing.
+# (settings/Schema.lua's `local C`) and dereferences in every add{} at load. Load-bearing.
 defaults\Profile.lua
 defaults\TeleportSpells.lua
 
 # Modules (conventional: modules\Frame.lua reads NS.addon and NS.L, and modules\FrameBinding.lua reads
 # NS.BRAND_NAME (core\CoreSetup.lua), at file scope, all published above this group. One later file
 # reads FrameBinding's output at load:
-# settings\Panel.lua builds GENERAL_OPTS from NS.BINDINGS at file scope (settings/Panel.lua:332),
+# settings\Panel.lua builds GENERAL_OPTS from NS.BINDINGS at file scope,
 # which modules\FrameBinding.lua publishes. The # Modules -> # Settings group order already
 # guarantees that read, so the slot stays conventional (toc-file-§5).)
 # The popup's look (WG-02). Directly above modules\Frame.lua, which takes NS.FrameSkin as a
@@ -116,18 +116,18 @@ modules\FrameBinding.lua
 modules\Diagnostics.lua
 
 # Settings (conventional WITHIN the group apart from the three annotated lines; the group as a whole
-# must follow # Core, because settings\Slash.lua:146 builds CLI_MISSING from NS.LIBKA0S_MISSING at
-# file scope and core\CoreSetup.lua:41 publishes it)
+# must follow # Core, because settings\Slash.lua builds CLI_MISSING from NS.LIBKA0S_MISSING at
+# file scope and core\CoreSetup.lua publishes it)
 # Directly above settings\Schema.lua: this file publishes Settings.SchemaLib (LibKa0s-Schema-1.0,
 # or the host's degradation stub), and Schema.lua calls its :New at file scope
-# (settings/Schema.lua:548). Above it that member does not exist yet. Load-bearing.
+# (settings/Schema.lua's `local S`). Above it that member does not exist yet. Load-bearing.
 settings\SchemaSetup.lua
 # Before settings\Panel.lua: this file creates Settings.Schema and its runtime NS.SchemaRuntime,
-# which Panel splices its master rows into at file scope (settings/Panel.lua:261). Load-bearing.
+# which Panel splices its master rows into at file scope (settings/Panel.lua's AddRows call). Load-bearing.
 settings\Schema.lua
 # Before settings\Panel.lua: this file publishes the LibKa0s-Options instance as Settings.Helpers
-# (settings/OptionsSetup.lua:383), and Panel calls Helpers.MasterControls at file scope
-# (settings/Panel.lua:152). Above it that member does not exist yet. Load-bearing.
+# (settings/OptionsSetup.lua's `Settings.Helpers = O`), and Panel calls Helpers.MasterControls at file scope
+# (settings/Panel.lua's MASTER_ROWS). Above it that member does not exist yet. Load-bearing.
 settings\OptionsSetup.lua
 settings\Panel.lua
 settings\Slash.lua
