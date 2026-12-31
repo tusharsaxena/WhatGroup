@@ -429,8 +429,8 @@
       "recommendation": "Yes: name the rows and drop the line numbers. This release's Group checkbox moved them, and any later row would move them again (comment only).",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -445,8 +445,8 @@
       "recommendation": "Yes: drop the number; the name is enough to find it (comment only).",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     }
   ],
