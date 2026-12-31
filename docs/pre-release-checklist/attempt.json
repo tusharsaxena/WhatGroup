@@ -448,6 +448,22 @@
       "answer": "yes, as recommended",
       "date": "2026-12-31",
       "applied": false
+    },
+    {
+      "id": "STD:docs/testing.md:evaluated by bump-version",
+      "asked_by": "standard",
+      "apply_in": "standard",
+      "kind": "docs",
+      "question": "May the two docs that say bump-version evaluates the release gate name the pre-release run instead, as the standard has since v2.151.0 (automated-tests-§3)?",
+      "evidence": "docs/testing.md:545",
+      "before": "docs/testing.md:542 and :545: \"A full bundle is produced as part of every version bump, before the tag\" and \"evaluated by `/dev-copilot:bump-version` from that run's `manifest.json`\"; docs/automated-tests/README.md:35-36: \"evaluated by `/dev-copilot:bump-version` from the release run's `manifest.json`\"",
+      "after": "\"A full bundle is produced in the pre-release run, before the version bump\"; and in both files \"judged from the release run's `manifest.json` by `/dev-copilot:wow-automated-tests release=X.Y.Z` and answered by `/dev-copilot:wow-release-checklist`; `/dev-copilot:bump-version` refuses without that ready result\"",
+      "recommendation": "Yes: bump-version no longer runs this gate for an addon, so the two sentences name the wrong command. Which suites gate which checkpoint does not change.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
