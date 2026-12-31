@@ -227,11 +227,11 @@ When the user does ask, the version sites are:
 | Settings parent panel subtitle | derived from `WhatGroup.VERSION` at runtime — no hard-coded copy |
 | `/wg help` output | derived from `WhatGroup.VERSION` at runtime — no hard-coded copy |
 
-The user has a `/dev-copilot:bump-version <X.Y.Z>` slash command in their personal `dev-copilot` plugin that updates every site in one pass. Prefer that over manual edits.
+The user has a `/dev-copilot:bump-version <X.Y.Z>` slash command in their personal `dev-copilot` plugin that updates every site in one pass. Prefer that over manual edits. It refuses until `/dev-copilot:wow-pre-release` has recorded a ready result, so the two checks below happen in that run, before the bump.
 
-**In the same change, re-look at the test-mode sample** (preview-mode, *Kept current at every release*, a MUST from the first release after standard v2.87.0). The data is `WhatGroup:SampleInfo()` (`core/TestPreview.lua`): check that its dungeon (name, `mapID` and the teleport spell that `mapID` resolves to) is still in the season the TOC `## Interface:` targets, and that every field the popup reads is still in it (§ Test mode in [frame.md](./frame.md#test-mode)). WhatGroup has no simulator yet (WhatGroup#24), so there are no scenarios to re-look at. Record the answer (Current, Refreshed or Deferred) in the release run's `ANALYSIS.md` under `## Preview and simulation data`. From dev-copilot 2.5.0, `/dev-copilot:bump-version` asks the question before its release gate and writes that section.
+**In the pre-release run, re-look at the test-mode sample** (preview-mode, *Kept current at every release*, a MUST from the first release after standard v2.87.0). The data is `WhatGroup:SampleInfo()` (`core/TestPreview.lua`): check that its dungeon (name, `mapID` and the teleport spell that `mapID` resolves to) is still in the season the TOC `## Interface:` targets, and that every field the popup reads is still in it (§ Test mode in [frame.md](./frame.md#test-mode)). WhatGroup has no simulator yet (WhatGroup#24), so there are no scenarios to re-look at. Record the answer (Current, Refreshed or Deferred) in the release run's `ANALYSIS.md` under `## Preview and simulation data`. `/dev-copilot:wow-test-sim-mode-data` does the re-look, and `/dev-copilot:wow-automated-tests release=X.Y.Z` writes that section from its newest `docs/test-sim/` bundle.
 
-**In the same change, before the tag:** regenerate the complexity report through the kit and read its diff —
+**In the pre-release run, before the bump:** regenerate the complexity report through the kit and read its diff —
 
 ```sh
 bash tests/_kit/run-automated-tests.sh --suite complexity
