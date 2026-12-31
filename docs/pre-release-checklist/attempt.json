@@ -480,6 +480,22 @@
       "answer": "yes, as recommended",
       "date": "2026-12-31",
       "applied": true
+    },
+    {
+      "id": "BAND:tests/test_testmode.lua",
+      "asked_by": "tests",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should `tests/test_testmode.lua` (1169 lines) be split by verb, now that 2.3.0 is the third release running to carry it as Accepted? (automated-tests-§4 and performance-§10)",
+      "evidence": "docs/automated-tests/RESULTS.md:153",
+      "before": "One test file over 1000 lines, marked \"Owed now\" in the test record at the 2.3.0 release run.",
+      "after": "The test mode, notify preview and sample cases sit in separate files under 1000 lines each. Pure moves; the case count stays the same.",
+      "recommendation": "Split it, but after 2.3.0 ships: answer `leave` for this release. The split changes test files only, yet doing it now would outdate the green 2.3.0 battery and need a new one.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
