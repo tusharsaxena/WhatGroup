@@ -158,7 +158,7 @@ if not lib then
         NS.Print(L["%s is unavailable: the LibKa0s library did not load."]:format("/wg profile"))
     end
 
-    -- A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT` (:94), and the only place
+    -- A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT`, and the only place
     -- this addon may spell the refusal line (slash-commands-§7). It is a copy because this is the
     -- branch where the library is absent and there is nothing to ask; it is pinned to the live
     -- library's bytes by tests/test_libka0s_degraded.lua through Kit.assertLibraryConstant, so a

@@ -431,7 +431,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DOCS:settings/Slash.lua:lib.DISABLED_LINE_FORMAT",
@@ -447,7 +447,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "STD:docs/testing.md:evaluated by bump-version",
