@@ -461,8 +461,8 @@
       "recommendation": "Yes: bump-version no longer runs this gate for an addon, so the two sentences name the wrong command. Which suites gate which checkpoint does not change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -477,8 +477,8 @@
       "recommendation": "Yes. It is a two-line doc fix with no risk; it does not block the release.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     }
   ],
