@@ -539,10 +539,12 @@ capture half stays declined as a ratified deviation, so no bundle here carries a
 The runner is **vendored** from `LibKa0s`'s `testkit/`; never edit `tests/_kit/`. A kit fix goes
 upstream and is re-vendored.
 
-**At release, not at commit.** A full bundle is produced as part of every version bump, before the
-tag, with an `ANALYSIS.md` write-up. Commits are gated on lint + tests only; the **tag** is gated on
+**At release, not at commit.** A full bundle is produced in the pre-release run, before the version
+bump, with an `ANALYSIS.md` write-up. Commits are gated on lint + tests only; the **tag** is gated on
 all four suites at `pass` plus zero functions above CCN 15 (`automated-tests-§3`, *The release
-gate*), evaluated by `/dev-copilot:bump-version` from that run's `manifest.json`.
+gate*), judged from the release run's `manifest.json` by
+`/dev-copilot:wow-automated-tests release=X.Y.Z` and answered by
+`/dev-copilot:wow-release-checklist`; `/dev-copilot:bump-version` refuses without that ready result.
 
 Results live in [`automated-tests/`](./automated-tests/): `RESULTS.md` is one row per run across all
 four suites plus the current complexity watch list — **one file, overwritten in place**, so its git
