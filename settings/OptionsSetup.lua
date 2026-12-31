@@ -210,13 +210,6 @@ if not lib then
     -- asks for (options-ui-§2). Without the library there is no page and no combat lock, so it
     -- answers false, the live member's answer while no lock is up, and prints nothing.
     H.RefuseInCombat       = function() return false end
-    -- The save box (LibKa0s v1.151.0, OptionsSaveBox minor 1): O.SaveBox, O.SaveBoxState and
-    -- O.DropSaveDrafts. Without the library no box is drawn and no unsaved text is kept, so the first
-    -- two answer nil, as the live ones do for a widget they cannot serve, and the third is a no-op.
-    -- core/WhatGroup.lua's reloadProfile calls DropSaveDrafts on this path too.
-    H.SaveBox              = function() return nil end
-    H.SaveBoxState         = function() return nil end
-    H.DropSaveDrafts       = function() end
     H.SetRenderer          = function() end
     H.RegisterOptionsPage  = function() end
     H.RefreshAllPanels     = function() end

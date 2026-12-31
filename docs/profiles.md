@@ -77,7 +77,6 @@ OnProfileChanged / OnProfileCopied / OnProfileReset
        ├─ HideSkinPicker()              a shown first-run picker down, unmarked, its preview put back
        ├─ RunMigrations()               the incoming profile may predate the schema version
        ├─ ApplySkinChoice()             the incoming profile's skin, Scope and overrides, live
-       ├─ Helpers.DropSaveDrafts()      text typed in a settings box and not saved is forgotten
        ├─ Helpers.RefreshAll()          open General widgets re-read their rows
        ├─ Settings.RefreshProfilesPage  the Profiles page re-draws (or is marked to)
        ├─ Lifecycle:Set / :Reevaluate   `enabled` is profile-scoped, so the latch re-syncs:

@@ -181,35 +181,6 @@ test("profiles: a switch logs ONE [Profile] line naming the incoming profile (de
     assertEqual(countLines(NS, "[Set]") - set, 0, "and no [Set] line")
 end)
 
--- LibKa0s v1.151.0, "What a consumer owes": a settings box keeps text that was typed and not saved,
--- and a profile event replaces the values it was typed over. Called with no argument, which means
--- every box, and before the refresh, so the refresh reads the stored text.
--- red under: reloadProfile without the O.DropSaveDrafts call, or with it after RefreshAll.
-test("profiles: a switch, a copy and a reset each forget unsaved settings text before the refresh", function()
-    local NS = T.quietPicker(T.bootAddon())
-    local H = NS.addon.Settings.Helpers
-    assertEqual(type(H.DropSaveDrafts), "function", "the library's member is on the instance")
-    local db, calls = NS.addon.db, {}
-    local drop, refresh = H.DropSaveDrafts, H.RefreshAll
-    H.DropSaveDrafts = function(...)
-        calls[#calls + 1] = "drop" .. select("#", ...)
-        return drop(...)
-    end
-    H.RefreshAll = function(...)
-        calls[#calls + 1] = "refresh"
-        return refresh(...)
-    end
-    for _, act in ipairs({
-        { "switch", function() db:SetProfile("Alt") end },
-        { "copy",   function() db:CopyProfile("Default") end },
-        { "reset",  function() db:ResetProfile() end },
-    }) do
-        calls = {}
-        act[2]()
-        assertEqual(table.concat(calls, ","), "drop0,refresh", act[1])
-    end
-end)
-
 test("profiles: a switch re-applies the popup's size, scale and alpha from the incoming profile", function()
     -- Those three reach an open popup only through their rows' onChange, and a profile switch
     -- writes no row, so without the re-apply the popup kept the outgoing profile's look until the

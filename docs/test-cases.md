@@ -917,7 +917,7 @@ Total.
 - skin tools: the Profiles page paints the tree AceConfigDialog drew, after every Open
 - skin tools: the debug console and its copy window are painted for this owner
 
-### test_profiles.lua (20)
+### test_profiles.lua (19)
 
 - profiles: the page registers this db's AceDBOptions table, as the LAST subcategory
 - profiles: the page has no Defaults button
@@ -927,7 +927,6 @@ Total.
 - profiles: a switch while the page is HIDDEN re-draws it on its next show
 - profiles: a page first shown in combat draws nothing, then draws once at combat end
 - profiles: a switch logs ONE [Profile] line naming the incoming profile (debug-logging-§10)
-- profiles: a switch, a copy and a reset each forget unsaved settings text before the refresh
 - profiles: a switch re-applies the popup's size, scale and alpha from the incoming profile
 - profiles: a switch to a profile whose visibility is 'never' takes an open popup off screen
 - profiles: switching to a disabled profile stands the addon down, and back brings it up
@@ -1472,7 +1471,7 @@ Total.
 | test_skin_picker.lua | 34 |
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
-| test_profiles.lua | 20 |
+| test_profiles.lua | 19 |
 | test_testmode.lua | 54 |
 | test_real_name.lua | 4 |
 | test_snapshot.lua | 10 |
@@ -1502,4 +1501,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1252** |
+| **Total** | **1251** |
