@@ -418,22 +418,6 @@
       "applied": true
     },
     {
-      "id": "CCN:core/WhatGroup.lua:reloadProfile",
-      "asked_by": "debug",
-      "apply_in": "fixes",
-      "kind": "code",
-      "question": "Split reloadProfile so that it is back under the complexity limit (it measures 17, and the limit is 15)?",
-      "evidence": "core/WhatGroup.lua:248",
-      "before": "The call that drops unsaved settings text on a profile change (LibKa0s v1.151.0, commit cd0ae94) took reloadProfile from 15 to 17. No other function is above 15.",
-      "after": "Its settings half (drop the unsaved text, refresh the panel, re-draw the Profiles page) becomes a small function of its own. Nothing the player sees changes.",
-      "recommendation": "Yes. The release battery needs zero functions above 15, so this blocks the tag.",
-      "changes_files": true,
-      "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false
-    },
-    {
       "id": "DOCS:.luacheckrc:settings/Schema.lua",
       "asked_by": "docs",
       "apply_in": "docs",

@@ -242,6 +242,20 @@ end
 -- Lifecycle
 -- ---------------------------------------------------------------------------
 
+-- Every open panel is showing the outgoing profile's values: General's widgets re-read their rows,
+-- and the Profiles page (settings/Profiles.lua) is re-drawn, because AceConfigDialog names the
+-- active profile only when it is fed again.
+local function rereadPanels()
+    local S = NS.Settings
+    local H = S and S.Helpers
+    -- Text typed in a settings box and never saved belongs to the outgoing profile, so it is
+    -- forgotten before the refresh (LibKa0s v1.151.0, O.DropSaveDrafts). The schema has no text row
+    -- today; the library asks every host for the call.
+    if H and H.DropSaveDrafts then H.DropSaveDrafts() end
+    if H and H.RefreshAll then H.RefreshAll() end
+    if S and S.RefreshProfilesPage then S.RefreshProfilesPage() end
+end
+
 -- The three profile events' shared reaction: switching, copying or resetting a profile replaces
 -- every stored value at once. At file scope, so the OnProfileChanged and OnProfileCopied methods
 -- below and the reset closure OnInitialize registers share one copy.
@@ -256,17 +270,7 @@ local function reloadProfile(self)
     -- The incoming profile's skin, before anything re-reads (core/SkinSetup.lua): Skin:SetChoice
     -- repaints every frame recorded for this owner, with the stored Scope and overrides.
     if NS.ApplySkinChoice then NS.ApplySkinChoice() end
-    -- And every open panel is showing the outgoing profile's values: General's widgets re-read
-    -- their rows, and the Profiles page (settings/Profiles.lua) is re-drawn, because AceConfigDialog
-    -- names the active profile only when it is fed again.
-    local S = NS.Settings
-    local H = S and S.Helpers
-    -- Text typed in a settings box and never saved belongs to the outgoing profile, so it is
-    -- forgotten before the refresh (LibKa0s v1.151.0, O.DropSaveDrafts). The schema has no text row
-    -- today; the library asks every host for the call.
-    if H and H.DropSaveDrafts then H.DropSaveDrafts() end
-    if H and H.RefreshAll then H.RefreshAll() end
-    if S and S.RefreshProfilesPage then S.RefreshProfilesPage() end
+    rereadPanels()
     -- THE INCOMING PROFILE CARRIES ITS OWN ANSWER TO `enabled`, and nothing else in this addon
     -- would notice: a profile switch flips the stored path with no checkbox clicked and no verb
     -- typed. `Set` re-reads the path and `Reevaluate` fires a stand-down or a stand-up only on an
