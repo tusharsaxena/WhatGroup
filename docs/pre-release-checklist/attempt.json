@@ -496,6 +496,38 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "DOCS:core/DebugLogSetup.lua:core/WhatGroup.lua",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "May the comment that says NS.Print is reclaimed at core/WhatGroup.lua:191 name the assignment instead, since `NS.Print = p` is now at line 193?",
+      "evidence": "core/DebugLogSetup.lua:208",
+      "before": "not final until core/WhatGroup.lua:191 reclaims the name from AceConsole's embed",
+      "after": "not final until core/WhatGroup.lua's `NS.Print = p` reclaims the name from AceConsole's embed",
+      "recommendation": "Correct it, but after 2.3.0 ships: answer `leave` for this release. It is a comment only, yet changing a file under core/ now would outdate the green 2.3.0 battery and need a new one. If you accept the test_testmode.lua split now, accept this too, because the battery is then run again anyway.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "DOCS:tests/test_database.lua:AceDB-3.0.lua",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "May the comment that says AceDB's logout strip is removeDefaults at AceDB-3.0.lua:134-178, run from :425, name the functions instead, since the logout handler now starts it at line 398?",
+      "evidence": "tests/test_database.lua:36",
+      "before": "Mirrors AceDB's logout strip (removeDefaults, AceDB-3.0.lua:134-178, run from :425)",
+      "after": "Mirrors AceDB's logout strip (AceDB-3.0.lua's removeDefaults, run from logoutHandler through RegisterDefaults(nil))",
+      "recommendation": "Correct it, but after 2.3.0 ships: answer `leave` for this release. It is a comment only, yet changing a file under tests/ now would outdate the green 2.3.0 battery and need a new one. If you accept the test_testmode.lua split now, accept this too, because the battery is then run again anyway.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
