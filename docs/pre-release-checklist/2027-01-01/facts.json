@@ -1,7 +1,7 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WhatGroup",
   "addon": "WhatGroup",
-  "head": "65513756a5abad283b560bb78d9c3987177444d8",
+  "head": "8562a124d922ba722bcc3dec7c86206b447b91d8",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "retail",
@@ -24,7 +24,7 @@
     "date": "2026-12-26",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 57,
+  "commits_since_tag": 58,
   "smoke": {
     "file": "docs/smoke-tests.md",
     "checks": 263,
@@ -242,6 +242,12 @@
       }
     ],
     "commits": [
+      {
+        "sha": "8562a124d9",
+        "subject": "Record release checklist 2027-01-01",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
       {
         "sha": "65513756a5",
         "subject": "Smoke tests: the open release checks passed, the owner's word 2027-01-01",

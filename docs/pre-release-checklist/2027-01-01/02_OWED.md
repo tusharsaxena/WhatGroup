@@ -2,7 +2,6 @@
 
 ## A command
 
-- B4, the one blocker left: the commit gate at HEAD, as CLAUDE.md writes it. `/dev-copilot:wow-release-checklist commit retail=120107` runs it and rewrites this record. This run was told to run no suite. The 2.3.0 battery still holds and does not need to run again.
 - `/dev-copilot:wow-screenshot-showcase`, optional (W3).
 
 ## The owner, a decision

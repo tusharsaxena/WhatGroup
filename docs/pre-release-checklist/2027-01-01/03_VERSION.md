@@ -2,10 +2,11 @@
 
 - Base: 2.2.0 (the TOC at 2.2.0-release)
 - Proposed: **2.3.0 (minor)**. The owner confirms it.
-- Range: 2.2.0-release..6551375, 57 commits, merges left out
+- Range: 2.2.0-release..8562a12, 58 commits, merges left out
 
 ## The commits
 
+- 8562a12 Record release checklist 2027-01-01: none. Touches only paths .pkgmeta ignores
 - 6551375 Smoke tests: the open release checks passed, the owner's word 2027-01-01: none. Touches only paths .pkgmeta ignores
 - cd3e397 Pre-release: the owner's answers to the last list, 2027-01-01: none. Touches only paths .pkgmeta ignores
 - 1ff6cd5 Record release checklist 2027-01-01: none. Touches only paths .pkgmeta ignores
@@ -72,7 +73,7 @@ None.
 
 ## The drafted highlights
 
-Carried over unchanged from the first run of the day, where the version step drafted them and did the de-AI pass by hand. The three commits since change nothing for players. They are not the owner's words yet.
+Carried over unchanged from the first run of the day, where the version step drafted them and did the de-AI pass by hand. The four commits since change nothing for players. They are not the owner's words yet.
 
 - Added a Group checkbox under Notifications > Chat summary, so the line with the listing's title can be turned off like the others. It starts on<br>- Added a Tool window scale slider to the General page's Window tab. It sizes the debug console, its copy window and the skin picker, from half to double size<br>- Added `/wg test raid`, which shows the popup with a sample raid that has no teleport. `/wg test notify raid` plays the chat line and popup once for the same group<br>- Setting tooltips on the Master controls, Notifications and Window tabs now state the default, and "Delay after joining (seconds)" is now called "Notification delay (seconds)"
 

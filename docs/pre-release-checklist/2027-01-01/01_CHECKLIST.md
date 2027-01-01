@@ -1,15 +1,15 @@
 # WhatGroup: checklist, 2027-01-01 (check, standard v2.154.0)
 
-Last release: 2.2.0-release (2026-12-26), 57 commits since. HEAD 6551375 on feat/2026-12-30-pre-release.
+Last release: 2.2.0-release (2026-12-26), 58 commits since. HEAD 8562a12 on feat/2026-12-30-pre-release.
 
 The first run of the day read every row at e98e968. Since then only docs/smoke-tests.md (four `Result:` texts), docs/pre-release-checklist/ and its attempt file changed (`git diff --stat e98e968..HEAD`). A row marked "read at e98e968" rests on that reading, because nothing it reads has changed.
 
 | Id | Check | State | Evidence |
 |---|---|---|---|
 | releasing-§2.B1 | Clean, current branch | pass | `git status --porcelain` empty when the rows were read; after `git fetch`, `git rev-list --count HEAD..origin/master` prints 0. The branch is feat/2026-12-30-pre-release |
-| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:56 v1.152.0 = newest remote tag v1.152.0; byte identity proved by the vendor suite in the gate run at e98e968, and libs/ and tests/ are unchanged since |
+| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:56 v1.152.0 = newest remote tag v1.152.0; byte identity proved by the vendor suite in the commit gate (B4) |
 | releasing-§2.B3 | Standard reference current | pass | three places present (TOC `X-Standard`, README badge, CLAUDE.md); docs/midnight-quirks.md stamp v2.154.0 = current |
-| releasing-§2.B4 | Four-suite battery | not evaluated | Commit gate at HEAD: not run, because this run was told to run no suite. It last passed at e98e968 (1251 passed, 0 failed, 1 skipped; luacheck 0 / 0; seed tests 26 OK), but the suites read docs and docs/smoke-tests.md has changed since, so that is not a result for HEAD. The battery half is met: docs/automated-tests/20270101-021458 (release 2.3.0, sha 69ae524), four suites pass, max CCN 15, no blind or crashed file; `prerelease.py holds --step tests --version 2.3.0` prints `holds` |
+| releasing-§2.B4 | Four-suite battery | pass | Commit gate at 8562a12, as CLAUDE.md writes it, all rc 0: `lua tests/run.lua` 1251 passed, 0 failed, 1 skipped; the same with `--jobs 4` (in place of `auto`, to share the machine) 1251 / 0 / 1; `ka0s-bounded luacheck .` 0 warnings / 0 errors in 86 files; the seed tests OK. The battery: docs/automated-tests/20270101-021458 (release 2.3.0, sha 69ae524), four suites pass, max CCN 15, no blind or crashed file; `prerelease.py holds --step tests --version 2.3.0` prints `holds` |
 | releasing-§2.B5 | Interface numbers current | pass | WhatGroup.toc:1 `120107` with standard / camelot load types (Retail only, as the roster); 120107 is the Live Retail number this chain was started with (`retail=120107`); README badge Midnight 12.1.7, `badges_match` true |
 | releasing-§2.B6 | Quirks catalogs current | pass | docs/midnight-quirks.md present, stamp v2.154.0; no docs/forever-quirks.md, and none expected |
 | releasing-§2.B7 | Dual-client loads clean | n/a | roster Clients is Retail |
@@ -124,6 +124,7 @@ Both are comments. No path or line cited in the live docs is missing, the Docume
 
 ## Commits since 2.2.0-release
 
+- 8562a12 Record release checklist 2027-01-01
 - 6551375 Smoke tests: the open release checks passed, the owner's word 2027-01-01
 - cd3e397 Pre-release: the owner's answers to the last list, 2027-01-01
 - 1ff6cd5 Record release checklist 2027-01-01
