@@ -174,6 +174,8 @@ Kit.run{
     suites = {
         "test_harness",
         "test_libka0s",
+        -- The install with LibKa0s missing, split out of test_libka0s (WG-95).
+        "test_libka0s_degraded",
         "test_surface_parity",
         "test_mediasetup",
         "test_envsetup",
@@ -203,6 +205,8 @@ Kit.run{
         -- The popup's open timer (performance-§13, PL-R-WhatGroup): one [TIMING] line per open.
         "test_frame_timing",
         "test_panel",
+        -- What the General page's tabs draw, split out of test_panel (WG-95).
+        "test_panel_rows",
         -- The skin seam (core/SkinSetup.lua, skinning-§1 to §3): the owner, its tokens, the skin
         -- rows, the Skin tab's place, the profile events and the degraded arm.
         "test_skinsetup",
@@ -226,6 +230,8 @@ Kit.run{
         "test_keybinds",
         "test_lifecycle",
         "test_debuglog",
+        -- The rows ruled in from docs/debug-coverage/, by DC number.
+        "test_debug_coverage",
         "test_library_lines",
         "test_docmap",
         "test_lintconfig",

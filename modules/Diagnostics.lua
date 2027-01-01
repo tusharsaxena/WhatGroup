@@ -147,7 +147,33 @@ local function capture(out)
     out:add(TAG, "wasInGroup=%s notified=%s", snap.wasInGroup, snap.notified)
 end
 
+--- The roles ticked at apply time, in the popup's order; "none" when none was, nil when the capture
+--- never saw an apply. `== true` is safe: core/WhatGroup.lua's `offered` stores plain booleans only.
+local OFFERED = { "tank", "healer", "damage" }
+local function offeredRoles(applied)
+    if type(applied) ~= "table" then return nil end
+    local parts = {}
+    for _, key in ipairs(OFFERED) do
+        if applied[key] == true then parts[#parts + 1] = key end
+    end
+    return #parts > 0 and table.concat(parts, ", ") or "none"
+end
+
+--- The type as the popup's Type row words it (modules/Frame.lua's PopulateFields).
+local function typeText(info)
+    return info.shortName ~= "" and info.shortName or WhatGroup.Labels.GetGroupTypeLabel(info)
+end
+
+--- What the Role, Type and Playstyle rows are drawn from. The role has three sources and the assigned
+--- one wins (core/Labels.lua's GetRoleLabel), so "wrong role" needs all three.
+local function pendingRole(out, info)
+    out:add(TAG, "pending role: application=%s offered=%s assigned=%s type=%s playstyle=%s",
+        info.role, offeredRoles(info.appliedRoles), read(NS.Compat.AssignedRole),
+        read(typeText, info), info.generalPlaystyle)
+end
+
 local function pending(out)
+    if released(out, "pending") then return end
     local info = WhatGroup.pendingInfo
     if not info then
         out:add(TAG, "pending: none")
@@ -156,6 +182,7 @@ local function pending(out)
             info.voiceChat)
         out:add(TAG, "pending activity: activityID=%s mapID=%s fullName=%s", info.activityID,
             info.mapID, info.fullName)
+        pendingRole(out, info)
     end
     local timer = WhatGroup.notifyTimer
     out:add(TAG, "notify timer armed=%s left=%s", timer ~= nil,
@@ -174,6 +201,7 @@ local function cooldown(out, spellID)
 end
 
 local function teleport(out)
+    if released(out, "teleport") then return end
     local info = WhatGroup.pendingInfo
     if not info then return out:add(TAG, "teleport: no pending group") end
     local spells = WhatGroup.TeleportSpells or NS.TeleportSpells or {}

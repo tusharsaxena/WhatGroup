@@ -16,16 +16,16 @@ number out of use rather than handing it to a new one.
 |---|---|---|
 | INSTALL-1 – INSTALL-5 | [Install](#install) | Cold load, `/reload`, the GameMenu Logout taint check, patch day |
 | SLASH-1 – SLASH-13 | [Slash commands](#slash-commands) | Help, alias, the schema CLI, reset verbs, `show` with nothing captured, `lock` and `unlock` (`/wg skin` is SKIN-27) |
-| PANEL-1 – PANEL-24 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording, the kept tab bodies |
+| PANEL-1 – PANEL-25 | [Settings panel](#settings-panel) | Landing page, the General tab strip, widgets, Defaults, the frame rows, raw-key trap, the pooled strip, the folder name on the Options descriptor, the item 020 layout and wording, the kept tab bodies, the Group line's checkbox |
 | PROFILE-1 – PROFILE-14 | [Profiles](#profiles) | The Profiles page, `/wg profile`, persistence, what a switch leaves alone, the page in combat |
 | STATE-1 – STATE-8 | [Enable and disable](#enable-and-disable) | The stand-down, refusals while disabled, the way back, the chat-link callback |
 | COMBAT-1 – COMBAT-16 | [Combat](#combat) | Reset popup and Settings registration in combat, the reset refused when accepted in combat, Close and ESC in combat, the visibility gate on combat edges, a soft-hidden popup's mouse-dead controls and its residual, the visible popup's drag refused in combat |
 | POPUP-1 – POPUP-16 | [The popup](#the-popup) | `/wg test notify`, reopening, the chat link, ESC, drag, position, the window chrome, the Role row at the minimum height, the popup's layering, the body-mouse probe, the title bar's settings and close marks, its lock mark and its face after many toggles |
-| TEST-1 – TEST-19 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client, the long sample cut off at the popup's edge, no real character name, the one-shot preview's strip |
+| TEST-1 – TEST-20 | [Test mode](#test-mode) | The sample popup, its checkbox and verb, every way it ends, the sample role, the sample leader, the amber strip under the title bar, the sparse sample, the sample's game content on the live client, the long sample cut off at the popup's edge, no real character name, the one-shot preview's strip, the raid sample |
 | TELE-1 – TELE-10 | [The teleport button](#the-teleport-button) | Casting, not learned, the cooldown display and its ticker, the rows the 2026-11-15 seed validation moved, where the spell tooltip opens, and what the leave hides |
 | LFG-1 – LFG-9 | [Real Group Finder flow](#real-group-finder-flow) | A real application, its details link, concurrent applications, leaving, the signed-up role, a loading screen while an application is out |
 | LAUNCH-1 – LAUNCH-20 | [The launcher](#the-launcher) | The AddOns icon, the minimap button, its menu and tooltip, broker displays, the Show window key binding |
-| DIAG-1 – DIAG-36, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section |
+| DIAG-1 – DIAG-37, WT-1 | [Debug console and diagnostics](#debug-console-and-diagnostics) | The console window, logging, the buffer, shared art, `/wg diagnostics` and the logging it turns on, resizing the console and its copy window, the console's Diagnostics link, the library's own lines in the console, the console's fold to its title bar, the popup's [TIMING] lines and the timing section, the debug review's new lines |
 | SKIN-1 – SKIN-47 | [Skins](#skins) | Ka0s Default as before but for its face, title band, Close button and teleport icon edge; the Skin tab; each skin live on the popup; the teleport button beside its label; fonts, corners, the settings panel's Scope, the debug console; what stays Blizzard's; EllesmereUI on and off; copy, profiles, combat, the overrides; the first-run skin picker; other addons unchanged; the popup without the library; the Font outline, no font settings of its own, `/wg skin`, width parity across skins, the picker and the overrides; every media picker previewing its entries; the one picker every media row draws; a stored pick of the deleted Friz; a dropdown's list closing on an outside press; the dark gold title band, no line under it and the icon's outline; the popup built with no divider; the teleport icon keeping the window outline beside HUD icons; the teleport icon cropped 0.08; the bounded popup title |
 | FADE-1 – FADE-11 | [Window fade](#window-fade) | The General > Window tab, the popup's fade-in and its close at once, a double toggle, 0 s and the setting off, the opacity it fades to, a close in combat mid-fade, the library windows that fade out; Tool window scale, a composed row's default sentence and the windows the scale's tooltip names |
 | DEGRADED-1 – DEGRADED-5 | [Library-absent install](#library-absent-install) | Running with `libs/LibKa0s` missing |
@@ -128,9 +128,9 @@ number out of use rather than handing it to a new one.
   headings; **Defaults** in the top-right corner; hovering any widget shows its tooltip. **Master
   controls** reads, in order, *Enable WhatGroup | General visibility*, *Master scale | Master
   opacity*, *Lock frame | Debug console*, *Minimap button | Test mode*, then the **Reset position |
-  Reset all settings** buttons. **Notifications**: *Delay after joining (seconds)* alone at the top,
-  with no heading over it; a **Chat summary** heading over *Print to chat* alone, then *Instance | Type*, *Leader |
-  Role*, *Playstyle | Teleport spell*, *Details link* alone; a **Popup window** heading over *Open on
+  Reset all settings** buttons. **Notifications**: *Notification delay (seconds)* alone at the top,
+  with no heading over it; a **Chat summary** heading over *Print to chat* alone, then *Group | Instance*, *Type |
+  Leader*, *Role | Playstyle*, *Teleport spell | Details link*; a **Popup window** heading over *Open on
   join* alone, then *Width (px) | Height (px)*; then the **Test notification** button. No **Timing**, **Chat**,
   **Popup**, **Text**, **Behavior** or **Layout** label is left anywhere. Each tab swaps the content rather
   than scrolling; clicking the current tab does nothing; the **Test notification** button shows on
@@ -138,13 +138,15 @@ number out of use rather than handing it to a new one.
   (SKIN-2 walks it). (Amended by WG-05, 2026-10-29, the skinning rollout: the Skin tab; the
   2026-10-24 pass covered three tabs. Amended at the LibKa0s v1.130.0 re-vendor, 2026-12-09: the
   delay leads Notifications unheaded. Amended by FF-2, 2026-12-15, the window fade: the **Window**
-  tab between Notifications and Skin, which FADE-1 walks; the 2026-12-10 pass covered four tabs.)
-  Result: pass (owner-marked 2026-12-16)
+  tab between Notifications and Skin, which FADE-1 walks; the 2026-12-10 pass covered four tabs.
+  Amended by D-1 of `docs/settings/2026-12-30/`: *Group* leads the line toggles, so their pairs moved;
+  the 2026-12-16 pass mark came off.)
+  Result:
 - **PANEL-3. Widget and CLI round-trip.** **Notifications** → untick *Open on join*, then
-  slide *Delay after joining (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
+  slide *Notification delay (seconds)* to 3.0s; close Settings. `/wg get frame.autoShow` → `false`;
   `/wg get notify.delay` → `3.0s`. Reopen the Notifications tab, then `/wg set frame.autoShow on` with it
   open → the checkbox ticks in place, without a rebuild. Restore both. Result: pass (owner-marked 2026-10-10)
-- **PANEL-4. A slider commits on release.** Drag *Delay after joining (seconds)* slowly and watch the value
+- **PANEL-4. A slider commits on release.** Drag *Notification delay (seconds)* slowly and watch the value
   → the stored value changes when you release, not on every frame of the drag. Reopen the page: it
   kept what you released on. Result: pass (owner-marked 2026-10-10)
 - **PANEL-5. Defaults button.** Open **General** for the first time this session → the
@@ -208,19 +210,22 @@ number out of use rather than handing it to a new one.
   ends `Scales the group info popup; not changed in combat, applied on the next open.`, *Master
   opacity* ends `Opacity of the group info popup.`, *Lock frame* ends `Stops the group info popup
   being dragged by its title bar.`, and *Test mode* opens with the library's own sentence and ends
-  `Untick Lock frame first if you want to move it.` Notifications: *Delay after joining (seconds)* opens
-  `Applies to both the chat summary and the popup.`; *Print to chat* ends `The popup always shows
-  every line; these choose the chat summary only.`; every line toggle says `chat summary`, never
+  `Untick Lock frame first if you want to move it.` Notifications: *Notification delay (seconds)* reads
+  on one line and opens `How long to wait after you join`; every tooltip on the tab states its default,
+  which matches the value on a fresh profile (`Default: 0 seconds.`, `Default: on.`, `Default: 420 px.`,
+  `Default: 280 px.`), and no text follows it but the closing sentences named here; *Open on join* says
+  the chat link works when the summary is printed; every line toggle says `chat summary`, never
   `chat notification` and ends `Needs Print to chat.`; *Width (px)* and *Height (px)* say `Tick Test
   mode on General > Master controls to see the popup while you size it.` and end `Multiplied by Master
   scale on General > Master controls.`; **Test notification**'s tooltip names `/wg test notify` and
-  Test mode. Untick *Print to chat* → the seven line toggles gray out at once and each still shows its
-  tooltip on hover; *Delay after joining (seconds)*, *Open on join*, *Width (px)* and *Height (px)* stay
-  live. Tick it → the seven come back, holding the values they had. Now `/reload` and `/wg list` again
+  Test mode. Untick *Print to chat* → the eight line toggles gray out at once and each still shows its
+  tooltip on hover; *Notification delay (seconds)*, *Open on join*, *Width (px)* and *Height (px)* stay
+  live. Tick it → the eight come back, holding the values they had. Now `/reload` and `/wg list` again
   → the same paths, in the same sections, with the same values as before the change: no setting lost, no key moved, no default changed. (Amended by the
   settings rework 2026-12-09: the two tails and the dimmed line toggles; the 2026-10-24 pass covered
-  the wording before them.)
-  Result: pass (owner-marked 2026-12-10)
+  the wording before them. Amended by D-3 of `docs/settings/2026-12-30/`: the delay's new label, the
+  default sentences and *Open on join*; the 2026-12-10 pass mark came off.)
+  Result:
 - **PANEL-22. The landing page's command words (SM-WG-LY).** `/wg config` → the landing list reads
   `/wg show — Show the group info popup again`, `/wg config — Open the Ka0s WhatGroup settings`
   and `/wg resetall — Reset this profile to defaults`; `/wg help` prints the same three lines. The
@@ -237,11 +242,17 @@ number out of use rather than handing it to a new one.
   rows and values as left, scrolled to the top as a first visit is. Change a value with `/wg set`
   while another tab shows (`/wg set notify.delay 3`), then return to Notifications → the row shows
   the new value. Untick *Print to chat* on Notifications, switch to Master controls and back → the
-  seven line toggles are still grayed. Switch profiles on the Profiles page, then return to General
+  eight line toggles are still grayed. Switch profiles on the Profiles page, then return to General
   → every tab shows the new profile's values. Switch skins with the panel open → the panel repaints
   in the new skin with no row missing or doubled. Fail: a blank or half-drawn tab, a stale value or
   gray state, a row drawn twice, or a Lua error.
   Result: owner reported pass (2026-12-25)
+- **PANEL-25. The Group line has a checkbox (D-1 of `docs/settings/2026-12-30/`).** On a profile that
+  never touched it, General → **Notifications** → *Group* is ticked, first under *Print to chat* and
+  beside *Instance*. **Test notification** → the summary reads as POPUP-1 has it, *Group* first. Untick
+  *Group*, **Test notification** → *You have joined a group!* is followed by *Instance*, every other line
+  is as before, and the popup still shows its Group row. Untick *Print to chat* → *Group* grays out
+  with the other line toggles. Tick both again. Result: pass (the owner's word, 2027-01-01)
 
 ## Profiles
 
@@ -414,7 +425,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   popup moves; `/reload` keeps the new position. If the client turns out to permit the move in
   combat, record that here: the guard is then only conservative. Result: owner reported pass (2026-12-25)
 - **COMBAT-16. The reset popup accepted in combat resets nothing (options-ui-§2).** Out of combat,
-  change *Delay after joining (seconds)*, then **General** → **Defaults** → the confirmation shows;
+  change *Notification delay (seconds)*, then **General** → **Defaults** → the confirmation shows;
   leave it up. Pull a dummy and click **Yes** → nothing is reset (the delay keeps its value), no
   `[WG] all settings reset to defaults` line, and at most one gray `settings are locked during
   combat` line this combat. With `/wg debug on`, the console shows one `[Cfg] reset all settings
@@ -546,8 +557,9 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `Test mode off` prints. `/wg test notify` opens it where you left it. Result: pass (owner-marked 2026-10-10)
 - **TEST-4. The verb.** With the panel open, `/wg test` → the box ticks and the sample opens;
   `/wg test` again → it unticks and closes. `/wg test on` twice leaves it on; `/wg test off` turns
-  it off; `/wg test sideways` prints a five-line usage naming `on|off`, `sparse`, `long` and
-  `notify [sparse|long]`. Result: pass (owner-marked 2026-12-16)
+  it off; `/wg test sideways` prints a six-line usage naming `on|off`, `sparse`, `long`,
+  `raid` and `notify [sparse|long|raid]`. (Amended by TS3-2 of `docs/test-sim/2026-12-30/`; the
+  2026-12-16 pass mark came off.) Result:
 - **TEST-5. It overrides the gates.** *General visibility* → *Never* and **Notifications** → *Open
   on join* off, then tick *Test mode* → the popup opens anyway. Untick and restore both.
   Result: pass (owner-marked 2026-10-10)
@@ -588,12 +600,13 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   Result: pass (owner-marked 2026-12-10)
 - **TEST-15. The sparse sample (TS-2).** Out of a group, `/wg test sparse` → test mode turns on
   (the box ticks, the amber strip shows) on *Test Group — sparse listing*, one chat line says it holds
-  the sparse sample, and the popup reads `Instance: Unknown`, `Type: Dungeon`, the dim `—` for Role
+  the sparse sample, and the popup reads `Instance: Unknown`, `Type: Dungeon`, `Leader: Unknown`, the dim `—` for Role
   and Playstyle, and an empty Teleport row: no icon, no note. `/wg test` ends it, and the next
   `/wg test` shows the usual Windrunner Spire sample. With test mode on, `/wg test sparse` swaps to
   the sparse sample without closing the popup. `/wg test notify sparse` prints the summary with
-  `Instance: Unknown` and no Role, Playstyle or Teleport line. In a group where the leader assigned
-  you a role, Role shows that role instead of the dash. Result: pass (owner-marked 2026-12-10)
+  `Instance: Unknown`, `Leader: Unknown` and no Role, Playstyle or Teleport line. In a group where
+  the leader assigned you a role, Role shows that role instead of the dash. (Amended by TS3-1 of
+  `docs/test-sim/2026-12-30/`; the 2026-12-10 pass mark came off.) Result:
 - **TEST-16. The sample's game content is current (TS-4).** On the client the TOC's `## Interface`
   names, `/wg test` → the Instance row reads `Dungeons > Mythic+ > Windrunner Spire`, and the
   Teleport icon is *Path of the Windrunners* (hover it, or the note if unlearned), never
@@ -604,13 +617,16 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   group, `/wg set frame.width 320`, then `/wg test long` → test mode turns on, one chat line says it
   holds the long sample, and the popup's Group and Instance rows each stay on one line and end in
   `...` at the popup's right edge, inside its border; no text runs past the edge or onto a second
-  line. Every other value (Type, Leader, Role, Playstyle) still reads in full. `/wg set frame.width
+  line. Every other value (Type, Leader, Role, Playstyle) still reads in full, and Playstyle reads
+  `Beat the timer`, the text a listing carries from the server. `/wg set frame.width
   700` → the same two rows read further, still on one line. `/wg test notify long` prints the whole
-  title and instance path in chat. Restore the width with `/wg set frame.width 420`. Result: pass (owner-marked 2026-12-16)
+  title and instance path in chat. Restore the width with `/wg set frame.width 420`. (Amended by TS3-3 of
+  `docs/test-sim/2026-12-30/`; the 2026-12-16 pass mark came off.) Result:
 - **TEST-18. Test mode never shows your character (LibKa0s#138).** On a character whose name and
-  realm you know, `/wg test`, `/wg test sparse`, `/wg test long` and `/wg test notify` → neither the
-  popup nor the chat summary shows your character's name or realm anywhere; the leader reads
-  `Mockshield-Mockrealm`. Result: pass (owner-marked 2026-12-16)
+  realm you know, `/wg test`, `/wg test sparse`, `/wg test long`, `/wg test raid` and
+  `/wg test notify` → neither the popup nor the chat summary shows your character's name or realm
+  anywhere; the leader reads `Mockshield-Mockrealm`, or `Unknown` on the sparse sample. (Amended by
+  TS3-1 and TS3-2 of `docs/test-sim/2026-12-30/`; the 2026-12-16 pass mark came off.) Result:
 - **TEST-19. The one-shot preview's strip (TS2-1, preview-mode).** Out of a group with test mode off,
   `/wg test notify` → an amber strip reading
   `PREVIEW: sample group info from a test notification, not a real group.` spans the popup directly
@@ -622,6 +638,13 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   the strip goes each time. With a preview up, tick *Test mode* → the preview strip is replaced by the
   `TEST MODE` strip, never both; `/wg test notify` then swaps them back. No `ADDON_ACTION_BLOCKED` at
   any step. Result: pass (owner-marked 2026-12-17)
+- **TEST-20. The raid sample (TS3-2).** Out of a group, `/wg test raid` → test mode turns on, one chat
+  line says it holds the raid sample, and the popup reads *Test Group — The Venomous Abyss Heroic*,
+  `Instance: Raids > Midnight > The Venomous Abyss (Heroic)`, `Type: Raid (Current)`, the healer icon
+  and `Healer`, and an empty Teleport row: no icon, no note. Check that The Venomous Abyss is a raid
+  the Group Finder lists for this season; if it is not, record that here. `/wg test long` swaps to
+  the long sample without closing the popup. `/wg test notify raid` prints the summary with
+  `Type: Raid (Current)` and no Teleport line, and the popup wears the preview strip. Result: pass (the owner's word, 2027-01-01)
 
 ## The teleport button
 
@@ -693,14 +716,15 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   [LFG] appID=<N> status=applied
   [LFG] appID=<N> status=invited            (some flows skip this)
   [LFG] appID=<N> status=inviteaccepted
-  [Invite] accepted appID=<N> → "<title>" map=<M> (source=fresh)
+  [Invite] accepted appID=<N> → "<title>" map=<M> role=<ROLE> (source=fresh)
   [Roster] inGroup=true wasInGroup=false hasPending=true
   [Notify] scheduling in <delay>s (<reason>)
   [Notify] fired
+  [Frame] teleport spellID=<S> known=<true|false> (activity=<A> map=<M>)
   [Frame] popup shown "<title>" map=<M>
   ```
 
-  Result: pass (owner-marked 2026-10-10)
+  `<ROLE>` is the role you signed up as (`TANK`, `HEALER` or `DAMAGER`). Result:
 - **LFG-2. The real join's details link.** After LFG-1, close the popup and click that join's own
   `[Click here to view details]` → the popup reopens with the real group's data, no ItemRef tooltip
   and no error. Close it and **shift-click** the link, once with the chat edit box closed and once
@@ -984,6 +1008,17 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   report carries a `timing` section with a line `popup: <n>x, first <ms> ms, last <ms> ms, largest
   <ms> ms`, `<n>` the opens since the `/reload`. **Fail:** no `timing` section, a count that
   misses an open, or a Lua error naming `DebugLogTiming.lua`. Result: owner reported pass (2026-12-25)
+- **DIAG-37. The lines and report rows of the 2026-12-30 debug review.** `/reload`, `/wg debug on`.
+  In a Mythic+ group that you joined through the Group Finder, `/wg diagnostics` → the pending
+  section has one `pending role:` line whose application, offered and assigned roles, type and
+  playstyle match the sign-up and the popup. Set **General visibility** to *Only in combat* and, out
+  of combat, `/wg show` → no popup, and one `[Frame] popup not shown "<title>" …: visibility =
+  inCombat` line with no `popup shown` line beside it; set it back. On **Profiles**, make a profile,
+  switch back and delete it → one `[Set] deleted profile '<name>'` line. Bind **Toggle group popup**,
+  `/wg disable`, press the key → chat prints the disabled line and the console gains one `[Frame]
+  popup key refused: addon stood down (holds: disabled)` line. `/wg diagnostics` now reads `pending:
+  stood down, runtime state released`, and the same for `teleport`. `/wg enable` afterwards. **Fail:**
+  a missing or doubled line, `<secret>` for a role out of combat, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
   — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
   `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
@@ -1440,7 +1475,7 @@ only. Escape on a library window still closes it at once. Start each check at th
   **Window** → hover *Tool window scale* → "Scales this addon's debug console, copy and skin picker windows.
   Separate from Master scale.", then "Default: 1." Open each: `/wg debug`, the console's **Copy** and
   `/wg skin`. **Fail:** an export, simulator, performance or icon window named, one of the three missing, or a
-  Lua error. Result:
+  Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## Library-absent install
 
@@ -1457,7 +1492,7 @@ proves they do.
   load, and `/wg list` prints one `[WG]` line, *The LibKa0s library is missing from this
   installation of Ka0s WhatGroup (expected in libs/LibKa0s), so the settings CLI is unavailable.*,
   not a listing: the schema CLI is the library's. That the schema itself loads whole is headless
-  (`tests/test_libka0s.lua` "degraded: every HAND-WRITTEN schema row survives the options
+  (`tests/test_libka0s_degraded.lua` "degraded: every HAND-WRITTEN schema row survives the options
   library's absence (options-ui-§1)"). Result: pass (owner-marked 2026-10-10)
 - **DEGRADED-2. The notices, counted.** `/wg config` twice, `/wg debug on`, `/wg debug` twice →
   every notice is one `[WG]` line starting *The LibKa0s library is missing from this installation
@@ -1730,3 +1765,16 @@ as they were, with the fourth below them.
 Owed from the LibKa0s v1.149.0 re-vendor (Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`, item
 R2-WG, `docs/revendor/2026-12-29-v1.149.0/`): the new FADE-11, the windows Tool window scale's tooltip
 names (LibKa0s#179). No other check moves.
+
+Owed from the 2026-12-30 test/sim re-look (`docs/test-sim/2026-12-30/`): the new TEST-20, the raid
+sample `/wg test raid` (TS3-2); and TEST-4 (the six-line usage), TEST-15 (Leader reads `Unknown`),
+TEST-17 (the server's playstyle text) and TEST-18 (the fourth sample), all amended, their pass marks
+off.
+
+Owed from the 2026-12-30 settings review (`docs/settings/2026-12-30/`): the new PANEL-25, the Group
+line's checkbox (D-1); PANEL-2, amended to the line toggles' new pairs; and PANEL-21, amended to the
+Notifications tab's new words (D-3). Both pass marks are off.
+
+Owed from the 2026-12-30 debug coverage review (`docs/debug-coverage/2026-12-30/`): the new DIAG-37;
+and LFG-1, amended to the role on the `[Invite]` line and the teleport line before `popup shown`, its
+pass mark off.

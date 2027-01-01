@@ -22,7 +22,7 @@ two things it is:
 2. **A change to the standard itself** — the standard's definition should evolve; the update
    belongs upstream in the WowAddonStandards repo, after which this addon conforms to the new rule.
 
-The newest frozen compliance snapshot is `docs/audits/2026-12-08/`.
+The newest frozen compliance snapshot is `docs/audits/2026-12-31/`.
 
 When in doubt, treat standard conformance as a hard requirement and ask.
 
@@ -53,6 +53,6 @@ the vendor gate against the tag below (`tests/test_vendor_sync.lua`), and
 `docs/validate-seeds.md` -> `## Gate` writes them; no network). Never auto-stage/commit/push
 and never bump the version without an explicit instruction.
 
-Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.149.0 (MIT).
+Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.152.0 (MIT).
 LibKa0s icons: chevron-down, chevron-up, clear, close, confirm, copy, expand, eye, info, lock, minimise, move, reset, settings, unlock, volume-high.
 LibKa0s forever: no.

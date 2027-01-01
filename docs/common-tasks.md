@@ -10,7 +10,7 @@ One row to `Settings.Schema` in `settings/Schema.lua`. The UI, CLI, defaults, an
 
 **Do not add a row to `Master controls`.** That tab is `options-ui-§15`'s canonical block, composed by `Helpers.MasterControls` in `settings/Panel.lua` and spliced at the head of the array; a new master control is a change to `LibKa0s`'s composer, not to this addon. `tests/test_settings.lua` reads `settings/Schema.lua` and fails a hand-written declaration of any of its paths.
 
-**If the tab you file under mixes control kinds, give the row a `subgroup`** (`options-ui-§7`) — the kind of control, never a repeat of the tab's own name. Notifications uses `Chat summary` and `Popup window`. The one exception is a governing row, a row whose value applies to every subsection below it: it leads the tab with no `subgroup` (options-ui-§7 U-05b), as *Delay after joining (seconds)* does, and a tab has at most one.
+**If the tab you file under mixes control kinds, give the row a `subgroup`** (`options-ui-§7`) — the kind of control, never a repeat of the tab's own name. Notifications uses `Chat summary` and `Popup window`. The one exception is a governing row, a row whose value applies to every subsection below it: it leads the tab with no `subgroup` (options-ui-§7 U-05b), as *Notification delay (seconds)* does, and a tab has at most one.
 
 The value itself goes in `defaults/Profile.lua` as `NS.C.<path>`, and the row references it as `default = C.<path>` — two literals for one value is the shape that drifts.
 
@@ -227,11 +227,11 @@ When the user does ask, the version sites are:
 | Settings parent panel subtitle | derived from `WhatGroup.VERSION` at runtime — no hard-coded copy |
 | `/wg help` output | derived from `WhatGroup.VERSION` at runtime — no hard-coded copy |
 
-The user has a `/dev-copilot:bump-version <X.Y.Z>` slash command in their personal `dev-copilot` plugin that updates every site in one pass. Prefer that over manual edits.
+The user has a `/dev-copilot:bump-version <X.Y.Z>` slash command in their personal `dev-copilot` plugin that updates every site in one pass. Prefer that over manual edits. It refuses until `/dev-copilot:wow-pre-release` has recorded a ready result, so the two checks below happen in that run, before the bump.
 
-**In the same change, re-look at the test-mode sample** (preview-mode, *Kept current at every release*, a MUST from the first release after standard v2.87.0). The data is `WhatGroup:SampleInfo()` (`core/TestPreview.lua`): check that its dungeon (name, `mapID` and the teleport spell that `mapID` resolves to) is still in the season the TOC `## Interface:` targets, and that every field the popup reads is still in it (§ Test mode in [frame.md](./frame.md#test-mode)). WhatGroup has no simulator yet (WhatGroup#24), so there are no scenarios to re-look at. Record the answer (Current, Refreshed or Deferred) in the release run's `ANALYSIS.md` under `## Preview and simulation data`. From dev-copilot 2.5.0, `/dev-copilot:bump-version` asks the question before its release gate and writes that section.
+**In the pre-release run, re-look at the test-mode sample** (preview-mode, *Kept current at every release*, a MUST from the first release after standard v2.87.0). The data is `WhatGroup:SampleInfo()` (`core/TestPreview.lua`): check that its dungeon (name, `mapID` and the teleport spell that `mapID` resolves to) is still in the season the TOC `## Interface:` targets, and that every field the popup reads is still in it (§ Test mode in [frame.md](./frame.md#test-mode)). WhatGroup has no simulator yet (WhatGroup#24), so there are no scenarios to re-look at. Record the answer (Current, Refreshed or Deferred) in the release run's `ANALYSIS.md` under `## Preview and simulation data`. `/dev-copilot:wow-test-sim-mode-data` does the re-look, and `/dev-copilot:wow-automated-tests release=X.Y.Z` writes that section from its newest `docs/test-sim/` bundle.
 
-**In the same change, before the tag:** regenerate the complexity report through the kit and read its diff —
+**In the pre-release run, before the bump:** regenerate the complexity report through the kit and read its diff —
 
 ```sh
 bash tests/_kit/run-automated-tests.sh --suite complexity
@@ -302,7 +302,7 @@ autoShow=…, inGroup=…, hasPending=…)` — so a pasted log is self-identify
   no-op decisions (`GetSearchResultInfo returned nil …`, `wiped (addon disabled)`)
   — for "capture is empty / vanished".
 - **`[LFG]`** → every `appID status=…` event, and **`[Invite]`** → `accepted … →
-  "<title>" map=… (source=fresh|queued)` showing which capture won the merge —
+  "<title>" map=… role=… (source=fresh|queued)` showing which capture won the merge —
   for "the LFG sequence is misordered".
 - **`[Roster]`** → `inGroup / wasInGroup / hasPending` on in-group transitions
   only (no-op ticks suppressed) — for "notification fires at the wrong time".

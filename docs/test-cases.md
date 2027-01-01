@@ -28,7 +28,7 @@ Total.
 - degraded: the Core stub's SafeRegisterEvent survives a bad name
 - events: a stand-up after a rejection records the name once
 
-### test_libka0s.lua (60)
+### test_libka0s.lua (39)
 
 - libka0s: every vendored major registers under LibStub
 - libka0s: MODULES names every file of every major, at a positive integer minor
@@ -62,6 +62,16 @@ Total.
 - slash: `toggle` survived the adoption, through the descriptor's parse adapter
 - slash: the descriptor's L overrides exactly one string and nothing else
 - slash: every user-visible CLI string resolves to prose, not to its own key
+- libka0s: no seam re-spells the refusal line (slash-commands-§7)
+- libka0s: the Master controls hook is keyed off the library's constant, not a copy of it
+- libka0s: the L-trap matcher flags the table and the `or` spelling, not the `and` one
+- libka0s: no seam file hands a descriptor this addon's locale table (the L trap)
+- libka0s: Core has no STRINGS and reads no descriptor L (tripwire)
+- libka0s: Options reads no descriptor L (tripwire)
+- locale: every key enUS.lua defines has a reader
+
+### test_libka0s_degraded.lua (21)
+
 - degraded: the addon loads with LibKa0s absent
 - degraded: the cause clause is published on BOTH paths
 - degraded: the printer announces the absence exactly ONCE, then prints normally
@@ -82,14 +92,7 @@ Total.
 - degraded: the settings panel explains itself once at load and once per config
 - degraded: a bare /wg runs `config`, as the library's dispatcher does
 - degraded: `/wg debug on` still moves the flag and explains the missing window ONCE
-- libka0s: no seam re-spells the refusal line (slash-commands-§7)
 - degraded: the Slash stub's DisabledLine uses the library's DISABLED_LINE_FORMAT bytes
-- libka0s: the Master controls hook is keyed off the library's constant, not a copy of it
-- libka0s: the L-trap matcher flags the table and the `or` spelling, not the `and` one
-- libka0s: no seam file hands a descriptor this addon's locale table (the L trap)
-- libka0s: Core has no STRINGS and reads no descriptor L (tripwire)
-- libka0s: Options reads no descriptor L (tripwire)
-- locale: every key enUS.lua defines has a reader
 
 ### test_surface_parity.lua (10)
 
@@ -235,7 +238,7 @@ Total.
 - database: the profile is untouched by a migration pass
 - database: a stored pick of Ka0s Friz Quadrata TT moves to Ka0s Ubuntu, in every profile (R3-FRIZ)
 
-### test_settings.lua (60)
+### test_settings.lua (61)
 
 - settings: BuildDefaults threads profile + global defaults
 - settings: defaults source from NS.C (defaults/Profile.lua, WG-24)
@@ -284,7 +287,7 @@ Total.
 - settings: every row's group is one of the designed tabs
 - settings: the popup size defaults are the literals they replaced
 - settings: the size sliders cannot travel outside the frame's own clamp
-- settings: the size tooltips do not restate a default number
+- settings: the size tooltips name no number but the row's own default
 - settings: the Master controls block is the FIRST group, in canonical order
 - settings: the Master controls rows are the COMPOSER's, not hand-written
 - settings: Enable names the addon, and visibility is a four-value dropdown
@@ -295,6 +298,7 @@ Total.
 - settings: every row on every page carries a `group`
 - settings: every color row is followed by its class-color companion, and none is disabled
 - settings: notify.showRole is a Notifications > Chat summary bool row, default on
+- settings: notify.showGroup is a Chat summary bool row, default on, and /wg set reaches it
 - settings: the Role label string is in the locale
 - settings: the layout pass moved no key, default, range or section (item 020)
 
@@ -457,7 +461,7 @@ Total.
 - capture: a table-shaped GetApplicationInfo still resolves both the id and the role
 - capture: a role that is not one of the three tokens is refused
 
-### test_notify.lua (56)
+### test_notify.lua (60)
 
 - notify: no pendingInfo schedules no timer
 - notify: out of a group schedules no timer even with pendingInfo
@@ -479,7 +483,11 @@ Total.
 - notify: notify.enabled off prints nothing at all
 - notify: no pendingInfo prints nothing
 - notify: the default summary carries every row
-- notify: the Group row always prints, even with every toggle off
+- notify: the default summary prints its lines in order, Group first
+- notify: a listing with no title prints Unknown on the Group line
+- notify: with every toggle off only the headline prints
+- notify: notify.showGroup off drops the Group: row
+- notify: notify.showGroup on keeps the Group: row
 - notify: notify.showInstance off drops the Instance: row
 - notify: notify.showInstance on keeps the Instance: row
 - notify: notify.showType off drops the Type: row
@@ -737,7 +745,7 @@ Total.
 - timing: the diagnostics report carries the timing section
 - timing: the long-frame watch is never armed, even with logging on
 
-### test_panel.lua (71)
+### test_panel.lua (43)
 
 - panel: OnEnable registers the parent category and the General subcategory
 - panel: the parent category is added to the AddOns list
@@ -757,21 +765,6 @@ Total.
 - panel: in combat the reset press opens no popup and the library says why, once
 - panel: a popup opened before combat and accepted in it resets nothing
 - panel: both reset presses go through the one combat-gated opener
-- panel: every schema row renders a widget, on its own tab
-- panel: the strip draws one tab per schema group, in declaration order
-- panel: bool rows render checkboxes, number rows sliders, enum rows dropdowns
-- panel: widgets open showing the current profile value
-- panel: the slider inherits its bounds and step from the schema row
-- panel: a tabbed page draws its group names as TABS, never as headings
-- panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)
-- panel: no subgroup heading repeats its own tab's name
-- panel: paired rows get half width, solo rows go full width
-- panel: the Notifications group renders its Test notification button
-- panel: the Master controls tab closes with the reset button PAIR
-- panel: Reset all settings raises the confirmation, it does not reset on the click
-- panel: Reset position drops the stored point and re-anchors
-- panel: the Test notification button runs the same path as /wg test notify
-- panel: a throwing button onClick is caught, not propagated
 - panel: the Debug console renders as an ordinary Master controls checkbox
 - panel: ticking Debug console shows the window without touching db.profile
 - panel: unticking Debug console hides the window
@@ -797,13 +790,32 @@ Total.
 - panel: the landing page adds logo, notes, heading and command rows in that order
 - panel: a dirty landing page re-renders in place instead of stacking a second copy
 - panel: the landing page is drawn by the library's BuildLandingPage, logo and commands
+
+### test_panel_rows.lua (29)
+
+- panel: every schema row renders a widget, on its own tab
+- panel: the strip draws one tab per schema group, in declaration order
+- panel: bool rows render checkboxes, number rows sliders, enum rows dropdowns
+- panel: widgets open showing the current profile value
+- panel: the slider inherits its bounds and step from the schema row
+- panel: a tabbed page draws its group names as TABS, never as headings
+- panel: a mixed tab draws its SUBGROUPS as headings (options-ui-§7)
+- panel: no subgroup heading repeats its own tab's name
+- panel: paired rows get half width, solo rows go full width
+- panel: the Notifications group renders its Test notification button
+- panel: the Master controls tab closes with the reset button PAIR
+- panel: Reset all settings raises the confirmation, it does not reset on the click
+- panel: Reset position drops the stored point and re-anchors
+- panel: the Test notification button runs the same path as /wg test notify
+- panel: a throwing button onClick is caught, not propagated
 - panel: the Notifications tab declares the join flow in print order (WHA-L01..L04)
 - panel: the delay leads Notifications unheaded, the one governing row (U-05b)
 - panel: the join-flow rows are sentence case and say what they wait on (WHA-L05..L07)
 - panel: the delay and size sliders name their units (options-ui-§21, WG-OC3)
 - panel: one noun per output -- chat summary, group info popup (WHA-L06, L09, L13, L15)
-- panel: the nine dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
-- panel: the seven line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
+- panel: every Notifications tooltip states its row's own default (options-ui-§32)
+- panel: the ten dependent tooltips end on their parent, exactly (options-ui-§21, SR 2026-12-09)
+- panel: the eight line toggles gray out while Print to chat is off (options-ui-§22, SR 2026-12-09)
 - panel: the composed rows name the popup through `notes`, never a host rewrite (WHA-L11, L17)
 - panel: Master controls draws no Sim mode row, because WhatGroup has no simulation (R6-RV2)
 - panel: the Test notification button names its run and its preview (WHA-L08)
@@ -927,7 +939,7 @@ Total.
 - profile verb: surrounding quotes are stripped, case and inner spaces kept
 - profile verb: a switch in combat is refused and nothing moves
 
-### test_testmode.lua (50)
+### test_testmode.lua (54)
 
 - testmode: bare /wg test toggles test mode, and the checkbox follows
 - testmode: /wg test on|off sets it, and repeating either changes nothing
@@ -972,8 +984,12 @@ Total.
 - testmode: /wg test sparse in combat is refused, and the next start holds the default
 - testmode: /wg test notify sparse prints the sparse summary
 - testmode: the sparse sample is deterministic and leaves the teleport keys unresolvable
+- testmode: the sparse sample shows an unknown leader, on the popup and in chat (TS3-1)
 - testmode: /wg test long holds the long sample, the longest title and instance path
 - testmode: /wg test notify long prints the long summary
+- testmode: the long sample shows the server's own playstyle text (TS3-3)
+- testmode: /wg test raid holds the raid sample, its Type worked out and no teleport
+- testmode: /wg test notify raid prints the raid summary
 - testmode: no sample hands its synthetic activityID to the client
 - testmode: the sample capture is a fresh table each time
 - testmode: the sample leader is the shared set's tank, on a fictional realm (LibKa0s#87)
@@ -984,7 +1000,7 @@ Total.
 
 - real name: the check is live on this host, a planted line and a planted row are caught
 - real name: test mode's default sample never names the player
-- real name: test mode's sparse and long samples never name the player
+- real name: test mode's sparse, long and raid samples never name the player
 - real name: /wg test notify, the join notice and the popup, never names the player
 
 ### test_snapshot.lua (10)
@@ -1210,6 +1226,23 @@ Total.
 - debuglog: the [Init] line names the degraded chat-link route, and only there
 - debuglog: pin — the degraded chat link clicked while stood down logs the refusal
 
+### test_debug_coverage.lua (14)
+
+- debug coverage: with logging off, four event lines turn no value into text (debug-logging-§4)
+- debug coverage: with logging on, the same four lines read as before
+- debug coverage: a secret application id reaches the dropped-capture line as <secret>
+- debug coverage: deleting a profile logs one [Set] line naming it, and reloads nothing
+- debug coverage: an activity the client has no data for says so; a known one does not
+- debug coverage: a known teleport the client gives no name for says the button is not armed
+- debug coverage: an accepted invite names the role it captured, nil when there is none
+- debug coverage: the report names every source of the role, the type and the playstyle
+- debug coverage: a sparse capture reports what is absent, and no capture has no role line
+- debug coverage: secret values in the role line degrade in place
+- debug coverage: stood down, the pending and teleport sections say the state was released
+- debug coverage: the popup key refused while stood down logs the holds and opens nothing
+- debug coverage: a declined open says not shown, with its reason, and never shown
+- debug coverage: a normal open, a preview and test mode each say shown exactly once
+
 ### test_library_lines.lua (8)
 
 - library lines: an unknown verb writes the library's [Cmd] refusal, once
@@ -1251,7 +1284,7 @@ Total.
 
 - every evidence id the register cites is assigned by its bundle in docs/audits/ or docs/reviews/
 
-### test_disabled.lua (23)
+### test_disabled.lua (24)
 
 - disabled 1: enabled, the addon holds a NON-EMPTY registration set
 - disabled 3: the registration set is EMPTY, by count and by name
@@ -1264,6 +1297,7 @@ Total.
 - disabled 7: every reserved verb answers normally, and the bare /wg opens the panel
 - disabled 7: `profile` is live — it lists while off, and a switch to an enabled profile is a way back
 - disabled 7: each FEATURE verb answers exactly one refusal line and reaches no write seam
+- disabled 7: under the perf hold alone each FEATURE verb answers the perf line, never the disabled one
 - disabled 8: left-click opens the panel; right-click's menu grays every feature entry
 - disabled 8: the Show window key press refuses by hold: the disabled line, then the perf line
 - disabled 8: with LibKa0s absent the button still exists and a press refuses on the stub's line
@@ -1408,18 +1442,19 @@ Total.
 | Suite | Cases |
 |-------|------:|
 | test_harness.lua | 17 |
-| test_libka0s.lua | 60 |
+| test_libka0s.lua | 39 |
+| test_libka0s_degraded.lua | 21 |
 | test_surface_parity.lua | 10 |
 | test_mediasetup.lua | 14 |
 | test_envsetup.lua | 10 |
 | test_util.lua | 33 |
 | test_compat.lua | 47 |
 | test_database.lua | 12 |
-| test_settings.lua | 60 |
+| test_settings.lua | 61 |
 | test_slash.lua | 67 |
 | test_labels.lua | 40 |
 | test_capture.lua | 43 |
-| test_notify.lua | 56 |
+| test_notify.lua | 60 |
 | test_frame.lua | 64 |
 | test_frame_visibility.lua | 36 |
 | test_frame_fade.lua | 15 |
@@ -1429,14 +1464,15 @@ Total.
 | test_frame_header.lua | 20 |
 | test_frame_tooltip.lua | 10 |
 | test_frame_timing.lua | 6 |
-| test_panel.lua | 71 |
+| test_panel.lua | 43 |
+| test_panel_rows.lua | 29 |
 | test_skinsetup.lua | 23 |
 | test_skin_outline.lua | 10 |
 | test_skin_picker.lua | 34 |
 | test_skin_verb.lua | 7 |
 | test_skin_tools.lua | 5 |
 | test_profiles.lua | 19 |
-| test_testmode.lua | 50 |
+| test_testmode.lua | 54 |
 | test_real_name.lua | 4 |
 | test_snapshot.lua | 10 |
 | test_diagnostics.lua | 20 |
@@ -1445,12 +1481,13 @@ Total.
 | test_keybinds.lua | 9 |
 | test_lifecycle.lua | 49 |
 | test_debuglog.lua | 72 |
+| test_debug_coverage.lua | 14 |
 | test_library_lines.lua | 8 |
 | test_docmap.lua | 1 |
 | test_lintconfig.lua | 6 |
 | test_doc_structure.lua | 10 |
 | test_register.lua | 1 |
-| test_disabled.lua | 23 |
+| test_disabled.lua | 24 |
 | test_vendor_sync.lua | 3 |
 | test_glyphs.lua | 1 |
 | test_eol.lua | 2 |
@@ -1464,4 +1501,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1226** |
+| **Total** | **1251** |

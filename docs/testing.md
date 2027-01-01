@@ -40,6 +40,7 @@ What stays this addon's is what is genuinely per-addon:
 | `tests/wow_mock.lua` | a thin **extender** over `mock_base`, never a replacement |
 | `tests/test_*.lua` | the suites |
 | `tests/frame_fixture.lua` | the popup helpers `test_frame`, `test_frame_visibility` and `test_frame_fade` use: a pending capture, the popup and its Close button, the drag handle, the ESC proxy and a simulated Escape. Not a suite; each of the three `dofile`s it |
+| `tests/panel_fixture.lua` | the settings-panel helpers `test_panel` and `test_panel_rows` use: opening a panel, finding a widget or a tab button, and clicking a tab. Not a suite; each of the two `dofile`s it |
 | `tests/skin_surfaces.lua` | this addon's painted surfaces for the kit's skin-switch test: `tests/run.lua` sets `Kit.skinSwitch` from it; not a suite |
 | `tests/prose_waivers.lua` | the kit prose gate's per-file, per-word waivers: tokens this repo does not own (Blizzard's LFG status, AceTimer's field name) |
 
@@ -69,12 +70,12 @@ reason: on Retail the library answers `"ka0s"`, the same string a literal would
 write, so only a case naming another skin proves `NS.DEFAULT_SKIN` and
 `skin.skin`'s default read the library (skinning-§2, AD-DS-WG).
 
-The suites, in run order: `test_harness`, `test_libka0s`,
+The suites, in run order: `test_harness`, `test_libka0s`, `test_libka0s_degraded`,
 `test_surface_parity`, `test_mediasetup`, `test_envsetup`, `test_util`,
 `test_compat`, `test_database`, `test_settings`, `test_slash`, `test_labels`,
-`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_frame_timing`, `test_panel`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
+`test_capture`, `test_notify`, `test_frame`, `test_frame_visibility`, `test_frame_fade`, `test_frame_secure`, `test_frame_layers`, `test_frame_skin`, `test_frame_header`, `test_frame_tooltip`, `test_frame_timing`, `test_panel`, `test_panel_rows`, `test_skinsetup`, `test_skin_outline`, `test_skin_picker`, `test_skin_verb`, `test_skin_tools`, `test_profiles`, `test_testmode`, `test_real_name`,
 `test_snapshot`, `test_diagnostics`, `test_launcher`, `test_launcher_skin_entry`, `test_keybinds`, `test_lifecycle`,
-`test_debuglog`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
+`test_debuglog`, `test_debug_coverage`, `test_library_lines`, `test_docmap`, `test_lintconfig`, `test_doc_structure`,
 `test_register`, `test_disabled`, `test_vendor_sync`, `test_glyphs`. Ten more run last and arrive with the
 vendored kit rather than living in `tests/`, each declared by the pair form
 `{ name = ..., dir = "tests/_kit/" }` (testing-§9): `test_eol` (line-endings-§7), `test_prose`
@@ -93,8 +94,9 @@ lines of it nothing else reads), and `test_foreverdb_loads` (kit revision 78, pe
 addon file outside `libs/` and `tests/` loads ForeverDB itself; WhatGroup reads no ForeverDB data).
 
 `test_libka0s` is the integration suite for the adopted LibKa0s majors: that
-each really registers, that each descriptor is well-formed, that the degraded
-install answers rather than errors, and the two halves of the `L`-trap guard. It
+each really registers, that each descriptor is well-formed, and the two halves
+of the `L`-trap guard. `test_libka0s_degraded` holds the install where the library
+is missing, which has to answer rather than error. `test_libka0s`
 also carries the three cases that pin the ARGUMENT nothing else can see — that
 `NS.MakeCloseButton` forwards the addon **folder** name as the library's third
 argument, that the DebugLog descriptor passes `addonName` beside `name`, and that
@@ -168,7 +170,7 @@ and sync-debounce cases are the library's and are not repeated here (testing-§8
 verb on one row, every start and end, the two amber strips (test mode's, TS-1 of
 `docs/test-sim/2026-12-09/`, and the one-shot preview's, TS2-1 of `docs/test-sim/2026-12-16/`), each
 with every end that hides it, never both at once, and the title word a load with no Widgets library
-shows instead; the held state words `sparse` and `long`; the sample leader read from the library;
+shows instead; the held state words `sparse`, `long` and `raid`; the sample leader read from the library;
 and (TS2-2) a spy over the activity lookup, every spell reader, every `NS.Compat` member and the
 teleport tooltip proving no sample hands its synthetic activityID 990001 to the client.
 `test_real_name` (LibKa0s#138, kit revision 75) runs test mode and the one-shot preview under the
@@ -186,7 +188,8 @@ kit's `tests/_kit/mock_layers.lua` recorder, in `test_frame_layers`; the title-b
 mark's repaint through the strip's `SetArt` and its `SetTexture` fallback, in `test_frame_header`; the
 teleport tooltip's placement through `LibKa0s-Tooltip-1.0`'s `PlaceOr`, its `FollowGrowth` re-place
 and the `HideFor` leave, in `test_frame_tooltip`), the settings
-panel's deferred build and widget write-back (`test_panel`), the Profiles page and the
+panel's deferred build and widget write-back (`test_panel`), what each settings tab draws
+(`test_panel_rows`), the Profiles page and the
 reaction to a profile switch, copy or reset (`test_profiles`), the delayed
 join-notify pipeline (`test_notify`), and the event/hook wiring
 (`test_lifecycle`). What genuinely **cannot** be reproduced headlessly stays in
@@ -536,10 +539,12 @@ capture half stays declined as a ratified deviation, so no bundle here carries a
 The runner is **vendored** from `LibKa0s`'s `testkit/`; never edit `tests/_kit/`. A kit fix goes
 upstream and is re-vendored.
 
-**At release, not at commit.** A full bundle is produced as part of every version bump, before the
-tag, with an `ANALYSIS.md` write-up. Commits are gated on lint + tests only; the **tag** is gated on
+**At release, not at commit.** A full bundle is produced in the pre-release run, before the version
+bump, with an `ANALYSIS.md` write-up. Commits are gated on lint + tests only; the **tag** is gated on
 all four suites at `pass` plus zero functions above CCN 15 (`automated-tests-§3`, *The release
-gate*), evaluated by `/dev-copilot:bump-version` from that run's `manifest.json`.
+gate*), judged from the release run's `manifest.json` by
+`/dev-copilot:wow-automated-tests release=X.Y.Z` and answered by
+`/dev-copilot:wow-release-checklist`; `/dev-copilot:bump-version` refuses without that ready result.
 
 Results live in [`automated-tests/`](./automated-tests/): `RESULTS.md` is one row per run across all
 four suites plus the current complexity watch list — **one file, overwritten in place**, so its git

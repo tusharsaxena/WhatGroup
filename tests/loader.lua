@@ -167,6 +167,8 @@ local LIBKA0S = {
     "libs/LibKa0s/WidgetsMarker.lua",
     -- and the Tool window scale (LibKa0s#167).
     "libs/LibKa0s/WidgetsToolScale.lua",
+    -- LibKa0s v1.151.0: the save box (WidgetsSaveBox). Nothing here draws one.
+    "libs/LibKa0s/WidgetsSaveBox.lua",
     -- New in LibKa0s v1.129.0: the Export major (Export, ExportWindow, LibKa0s#122). Nothing here
     -- adopts it.
     "libs/LibKa0s/Export.lua",

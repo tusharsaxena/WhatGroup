@@ -240,7 +240,8 @@ assert_(gateSteady.apiPerIter == 0,
 --    this file asserted "at most one Show or Hide per edge" and was simply wrong about the design.
 --    A hide edge is `Hide, Hide, SetAlpha` — the popup, its secure child, and the alpha restore
 --    that undoes a lockdown-deferred hide. A show edge re-anchors and repopulates the fields, which
---    is the work that puts the right group on screen. Seven calls per edge, averaged over the pair.
+--    is the work that puts the right group on screen. 7.5 calls per edge, averaged over the pair
+--    (seven until the window fade, 2026-12-15).
 --
 --    What is asserted is the property that matters: it is CONSTANT. A player in combat crosses two
 --    edges per pull, so a figure that does not grow is a cost that does not accumulate. A rise here
@@ -250,7 +251,7 @@ local gateFlip = measure("combatGateFlipping", N, function(i)
     NS.addon:ApplyFrameVisibility(i % 2 == 0)
 end)
 assert_(gateFlip.apiPerIter <= 8,
-    ("a flipping combat transition made %.1f API calls/edge, over its measured 7 (+1)"):format(
+    ("a flipping combat transition made %.1f API calls/edge, over its measured 7.5 (at most 8)"):format(
         gateFlip.apiPerIter))
 p.visibility = "always"
 NS.addon:ApplyFrameVisibility(false)
@@ -355,6 +356,10 @@ end
 -- LibKa0s v1.148.0 (RV-WG, 2026-12-28): the Window tab draws a fourth row, Tool window scale
 -- (tabWindow 229265 -> 256569 bytes, 7 -> 8 widgets), and `/wg list` prints it (reportList 37 -> 38
 -- calls and lines, 27197 -> 27665 bytes).
+--
+-- Re-pinned 2026-12-31 for the Group line's checkbox (D-1 of docs/settings/2026-12-30/): one more
+-- widget on the Notifications tab (tabNotifications 996011 -> 1022611 bytes, 37 -> 38 widgets) and one
+-- more printed setting in `/wg list` (reportList 27659 -> 28559 bytes, 38 -> 39 calls and lines).
 local PB = dofile("tests/_kit/perf_budget.lua")
 
 local CEIL = {
@@ -368,15 +373,19 @@ local CEIL = {
     testNotifyStart    = { bytes = 50900, api = 49, frames = 1, widgets = 0 },
     scaleSliderWrite   = { bytes = 24, api = 1, frames = 0, widgets = 0 },
     generalFirstOpen   = { bytes = 1067300, api = 13, frames = 7, widgets = 22 },
-    tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 37 },
+    tabNotifications   = { bytes = 1035800, api = 1, frames = 0, widgets = 38 },
     tabWindow          = { bytes = 261800, api = 1, frames = 0, widgets = 8 },
     tabSkin            = { bytes = 1305600, api = 1, frames = 0, widgets = 48 },
     tabKeybindings     = { bytes = 265400, api = 5, frames = 0, widgets = 8 },
-    tabMasterControls  = { bytes = 708600, api = 1, frames = 0, widgets = 20 },
-    reportList         = { bytes = 28300, api = 38, frames = 0, widgets = 0, lines = 38 },
+    -- Re-pinned 2026-12-31: the library keeps a tab the player leaves (LibKa0s#160), so the click
+    -- back re-shows this one (694663 -> 37176 bytes, 20 -> 0 widgets). A rebuilt tab trips it.
+    tabMasterControls  = { bytes = 38000, api = 1, frames = 0, widgets = 0 },
+    reportList         = { bytes = 29200, api = 39, frames = 0, widgets = 0, lines = 39 },
     -- Re-pinned 2026-12-20 (PL-R-WhatGroup): the timing section's line and its read (507268 bytes,
     -- 137 api, 49 lines measured); the long-frame watch is not armed, so no extra frame.
-    reportDiagnostics  = { bytes = 517500, api = 137, frames = 16, widgets = 0, lines = 49 },
+    -- Re-pinned 2026-12-31 (DC-6 of docs/debug-coverage/2026-12-30/): the captured group's
+    -- `pending role:` line (api 137 -> 139, lines 49 -> 50 measured; 513948 bytes, ceiling kept).
+    reportDiagnostics  = { bytes = 517500, api = 139, frames = 16, widgets = 0, lines = 50 },
 }
 
 local bNS, _, bMock = loadAddon({})
@@ -456,7 +465,7 @@ end
 
 -- The General settings page: its first draw (Show, then the library's next-frame render, as the
 -- client sequences it), then each tab from the one before it. Tab buttons are frames, re-read every
--- click (a switch rebuilds the strip; the last match is the live one, as tests/test_panel.lua finds).
+-- click (a switch rebuilds the strip; the last match is the live one, as tests/panel_fixture.lua finds).
 do
     local general = bMock.frames["WhatGroupGeneralPanel"]
     B:open("generalFirstOpen", function()

@@ -161,6 +161,7 @@ test("testmode: /wg test with an unknown word prints usage and changes nothing",
     assertTrue(printedSince(mock, mark, "/wg test"), "the usage names the verb")
     assertTrue(printedSince(mock, mark, "/wg test sparse"), "and the sparse state word (TS-2)")
     assertTrue(printedSince(mock, mark, "/wg test long"), "and the long state word (TS-3)")
+    assertTrue(printedSince(mock, mark, "/wg test raid"), "and the raid state word (TS3-2)")
 end)
 
 test("testmode: the COMMANDS row describes the mode and the notify sub-word", function()
@@ -445,11 +446,12 @@ local function previewStrip(mock)
     return f and rawget(f, "previewStrip")
 end
 
--- Every way a one-shot preview starts: the three notify words and the button's RunTest().
+-- Every way a one-shot preview starts: the four notify words and the button's RunTest().
 local PREVIEW_STARTS = {
     { "notify",        function(NS) wgTest(NS, "notify") end },
     { "notify sparse", function(NS) wgTest(NS, "notify sparse") end },
     { "notify long",   function(NS) wgTest(NS, "notify long") end },
+    { "notify raid",   function(NS) wgTest(NS, "notify raid") end },
     { "the button",    function(NS) NS.addon:RunTest() end },
 }
 
@@ -817,7 +819,8 @@ end)
 
 local function rowValues(mock)
     local fs = contentFrame(mock).__fontStrings
-    return { instance = fs[4]:GetText(), type = fs[6]:GetText(), role = fs[10]:GetText(),
+    return { instance = fs[4]:GetText(), type = fs[6]:GetText(), leader = fs[8]:GetText(),
+             role = fs[10]:GetText(),
              playstyle = fs[12]:GetText(), note = fs[14] }
 end
 
@@ -901,7 +904,16 @@ test("testmode: the sparse sample is deterministic and leaves the teleport keys 
     assertEqual(a.title, b.title)
     assertNil(a.mapID, "no map, so nothing resolves a teleport")
     assertNil(NS.addon:GetTeleportSpell(a.activityID, a.mapID), "the synthetic activityID resolves nothing")
-    assertEqual(a.leaderName, NS.addon:SampleInfo().leaderName, "the same shared-set leader")
+end)
+
+test("testmode: the sparse sample shows an unknown leader, on the popup and in chat (TS3-1)", function()
+    -- red under: the sparse sample naming the shared-set leader, which a listing without one never does.
+    local NS, _, mock = T.enableAddon()
+    wgTest(NS, "sparse")
+    assertEqual(rowValues(mock).leader, NS.L["Unknown"], "the popup's Leader row")
+    local mark = #mock.prints
+    wgTest(NS, "notify sparse")
+    assertFalse(printedSince(mock, mark, NS.addon:SampleInfo().leaderName), "no leader name in chat")
 end)
 
 -- The held state word `long` (TS-3 of docs/test-sim/2026-12-09/, unblocked by LibKa0s#135 TS-SF-1):
@@ -931,6 +943,52 @@ test("testmode: /wg test notify long prints the long summary", function()
     wgTest(NS, "notify long")
     assertTrue(printedSince(mock, mark, NS.addon:SampleInfo("long").title), "the long sample")
     assertEqual(groupText(mock), NS.addon:SampleInfo("long").title, "the popup previews it too")
+end)
+
+test("testmode: the long sample shows the server's own playstyle text (TS3-3)", function()
+    -- red under: an empty playstyleString in the long sample, which falls back to the enum's label.
+    local NS, _, mock = T.enableAddon()
+    wgTest(NS, "long")
+    local long = NS.addon:SampleInfo("long")
+    assertTrue(long.playstyleString ~= "", "the sample carries the server's text")
+    assertTrue(long.playstyleString ~= NS.addon.Labels.PLAYSTYLE[long.generalPlaystyle],
+        "and it is not the enum's label, so the row says which one it read")
+    assertEqual(rowValues(mock).playstyle, long.playstyleString)
+end)
+
+-- The held state word `raid` (TS3-2 of docs/test-sim/2026-12-30/): the one Type label that is worked
+-- out from the raid flag, and a real map the teleport list has no spell for.
+test("testmode: /wg test raid holds the raid sample, its Type worked out and no teleport", function()
+    -- red under: no such word (the usage lines print instead).
+    local NS, _, mock = T.enableAddon()
+    NS.addon.pendingInfo = pending()
+    local mark = #mock.prints
+    wgTest(NS, "raid")
+    assertTrue(isOn(NS), "the word turns test mode on")
+    assertTrue(printedSince(mock, mark, "raid sample"), "the word is acknowledged")
+    local raid = NS.addon:SampleInfo("raid")
+    assertEqual(groupText(mock), raid.title)
+    local v = rowValues(mock)
+    assertEqual(v.instance, raid.fullName)
+    assertEqual(v.type, NS.L["Raid (Current)"], "derived: the sample has no short name")
+    assertEqual(v.role, NS.addon.Labels.GetRoleLabel({ role = "HEALER" }), "the healer role")
+    assertTrue(raid.mapID ~= nil, "a real map, unlike the sparse sample")
+    assertFalse(teleportButton(mock):IsShown(), "that has no teleport: the button is hidden")
+    assertEqual(NS.addon.pendingInfo.title, "Stonevault Speedrun", "the real capture is untouched")
+    wgTest(NS, "")
+    wgTest(NS, "")
+    assertEqual(groupText(mock), NS.addon:SampleInfo().title, "and the next start holds the default")
+end)
+
+test("testmode: /wg test notify raid prints the raid summary", function()
+    -- red under: the notify form ignoring its word (the default sample prints Mythic+ and Teleport).
+    local NS, _, mock = T.enableAddon()
+    local mark = #mock.prints
+    wgTest(NS, "notify raid")
+    assertTrue(printedSince(mock, mark, NS.addon:SampleInfo("raid").title), "the raid sample")
+    assertTrue(printedSince(mock, mark, NS.L["Raid (Current)"]), "its derived Type")
+    assertFalse(printedSince(mock, mark, "Teleport:"), "no Teleport row")
+    assertFalse(isOn(NS), "the one-shot preview, not test mode")
 end)
 
 -- The samples' synthetic activityID (preview-mode's invented-id rule, v2.129.0; TS2-2 of
@@ -1000,7 +1058,7 @@ local function checkSampleVariant(variant)
     wgTest(NS, variant == "" and "notify" or ("notify " .. variant))
     hoverTeleport(mock)
     local readPort = checkSampleReads(calls, variant)
-    if variant ~= "sparse" then
+    if variant ~= "sparse" and variant ~= "raid" then
         assertTrue(readPort, "the spies saw the sample's teleport read (" .. variant .. ")")
     end
 end
@@ -1008,7 +1066,7 @@ end
 test("testmode: no sample hands its synthetic activityID to the client", function()
     -- red under: a sample read routed through Compat.GetActivityInfoTable(info.activityID)
     -- (falsified once by that mutation in core/TestPreview.lua's SampleInfo, then reverted).
-    for _, variant in ipairs({ "", "sparse", "long" }) do checkSampleVariant(variant) end
+    for _, variant in ipairs({ "", "sparse", "long", "raid" }) do checkSampleVariant(variant) end
 end)
 
 test("testmode: the sample capture is a fresh table each time", function()

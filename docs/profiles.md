@@ -11,6 +11,7 @@ Every stored setting except one. That is every profile-scoped row of the schema:
 - the Master controls stored at the profile root: `enabled`, `visibility`, `scale`, `alpha`, `locked`;
 - the **Notifications** tab: `notify.delay`, `notify.enabled` and the `notify.show*` lines, then
   `frame.autoShow`, `frame.width`, `frame.height`;
+- the **Window** tab: `window.fade`, `window.fadeIn`, `window.fadeOut`, `window.toolScale`;
 - the **Skin** tab: `skin.source`, `skin.skin`, `skin.ignorePanel`, `skin.ignoreFonts`, `skin.font`,
   `skin.texture`, `skin.outline` (the Font outline), and `skin.pickerSeen`, the first-run skin picker's memory (a new or reset profile shows
   the picker once; a copy carries its source's).
@@ -33,13 +34,14 @@ A new profile starts from `defaults/Profile.lua` (`NS.C`), the one place a profi
 `OnInitialize` in `core/WhatGroup.lua` opens the store with
 `AceDB:New("WhatGroupDB", defaults, true)`. The `true` puts every character on the shared `Default`
 profile until the player picks a per-character, per-class, per-realm or per-faction one on the
-Profiles page. It then runs `RunMigrations` and registers the three profile callbacks:
+Profiles page. It then runs `RunMigrations` and registers four profile callbacks:
 
 | AceDB event | Handler | Arguments AceDB passes |
 |---|---|---|
 | `OnProfileChanged` | `WhatGroup:OnProfileChanged` | `(event, db, newProfileKey)` |
 | `OnProfileCopied` | `WhatGroup:OnProfileCopied` | `(event, db, sourceProfileKey)` |
 | `OnProfileReset` | a closure that logs the reset | `(event, db)` |
+| `OnProfileDeleted` | `WhatGroup:OnProfileDeleted`, which logs the deletion and nothing else: AceDB refuses to delete the active profile, so there is nothing to reload | `(event, db, deletedProfileKey)` |
 
 ## The Profiles page
 
@@ -90,13 +92,14 @@ it needs no re-apply.
 
 **One debug line per event** (debug-logging-§10). A switch rewrites no row through the write seam,
 so it gets no `[Set]` line; a reset and a copy replace the rows wholesale, so each gets one `[Set]`
-line from its handler:
+line from its handler. A deletion reloads nothing and gets one `[Set]` line too:
 
 | Event | Line |
 |---|---|
 | Switch | `[Profile] switched to '<name>'` |
 | Copy | `[Set] copied profile '<source>' → '<active>'` |
 | Reset | `[Set] reset profile '<name>' to defaults (N rows)`, or without the count when the reset did not come through `Helpers.RestoreAllDefaults` (the Profiles page's own Reset Profile, a `/run`) |
+| Delete | `[Set] deleted profile '<name>'` |
 
 ## Reset all settings is Reset Profile
 
@@ -144,6 +147,7 @@ in combat (nothing drawn until combat ends), the `[Profile]` line, the popup re-
 (size, scale and alpha, and `visibility` taking an open popup off screen), the latch following
 `enabled`, the Reset all settings tooltip, and the `/wg profile` verb (the list, a switch that runs
 the handler, an unknown name refused with nothing created, quotes, the combat refusal). The copy
-and reset lines are in `tests/test_debuglog.lua`; the latch across a switch is also in
+and reset lines are in `tests/test_debuglog.lua`, the deletion's in
+`tests/test_debug_coverage.lua`; the latch across a switch is also in
 `tests/test_disabled.lua`, which also pins `/wg profile` as live while the addon is disabled; the
-library-absent verb is in `tests/test_libka0s.lua`.
+library-absent verb is in `tests/test_libka0s_degraded.lua`.

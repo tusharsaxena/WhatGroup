@@ -32,12 +32,23 @@ local L = NS.L
 NS.TOGGLE_BUTTON  = "WhatGroupTogglePopup"
 NS.TOGGLE_COMMAND = ("CLICK %s:LeftButton"):format(NS.TOGGLE_BUTTON)
 
+-- The refused press in the log, naming the holds (debug-logging-§8). The dispatcher's own line covers
+-- the slash verbs only. The hold list is built behind the gate (debug-logging-§4).
+local function logRefusedPress()
+    if not NS.State.debug then return end
+    NS.Debug("Frame", "popup key refused: addon stood down (holds: %s)",
+        table.concat(NS.Lifecycle:Holds(), ", "))
+end
+
 do
     local button = CreateFrame("Button", NS.TOGGLE_BUTTON, UIParent)
     button:RegisterForClicks("AnyDown")
     button:SetScript("OnClick", function()
         local line = NS.StandDownRefusal()
-        if line then return NS.Print(line) end
+        if line then
+            logRefusedPress()
+            return NS.Print(line)
+        end
         NS.addon:ToggleFrame()
     end)
     button:Hide()

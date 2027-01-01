@@ -42,7 +42,7 @@ local COMMANDS = {
         function() Sl:PrintHelp() end},
     {"show",     L["Show the group info popup again"],
         function() runShow() end},
-    {"test",     L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test notify [sparse|long]` runs the join notice + popup once"],
+    {"test",     L["Toggle test mode (sample group info on the popup) — `/wg test on|off`; `/wg test sparse` holds the sample with empty rows; `/wg test long` holds the sample with the longest values; `/wg test raid` holds a raid sample; `/wg test notify [sparse|long|raid]` runs the join notice + popup once"],
         function(rest) runTest(rest) end},
     -- The reserved lock pair (slash-commands-§8, AF-HDR-WG): ALIASES for the Lock frame checkbox,
     -- as `enable` / `disable` are for Enable WhatGroup. Both write the `locked` row through the
@@ -158,11 +158,11 @@ if not lib then
         NS.Print(L["%s is unavailable: the LibKa0s library did not load."]:format("/wg profile"))
     end
 
-    -- A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT` (:94), and the only place
+    -- A BYTE COPY of libs/LibKa0s/Slash.lua's `lib.DISABLED_LINE_FORMAT`, and the only place
     -- this addon may spell the refusal line (slash-commands-§7). It is a copy because this is the
     -- branch where the library is absent and there is nothing to ask; it is pinned to the live
-    -- library's bytes by tests/test_libka0s.lua through Kit.assertLibraryConstant, so a library-side
-    -- rewording reddens here instead of leaving two sentences in the collection.
+    -- library's bytes by tests/test_libka0s_degraded.lua through Kit.assertLibraryConstant, so a
+    -- library-side rewording reddens here instead of leaving two sentences in the collection.
     local DISABLED_LINE_FORMAT = "%s is disabled \226\128\148 enable it with |cFFFFFF00%s|r"
 
     Sl = {
@@ -268,9 +268,16 @@ Sl = lib:New({
 
     -- THE GATE (slash-commands-§7). A function, asked at dispatch time and never cached, because
     -- the value changes between two commands and a cached answer would refuse the one that follows
-    -- the `enable` that just worked. It asks the LATCH rather than `db.profile.enabled`, so the
-    -- perf hold and the disabled hold give the CLI one answer between them.
-    isEnabled = function() return not NS.IsStoodDown() end,
+    -- the `enable` that just worked. Both ask the LATCH, one per hold (slash-commands-§7, *Which
+    -- refusal, by hold*): the disabled line names `/wg enable`, which is false advice while only the
+    -- `perf` hold is down. The library lets the disabled line win when both are held. No latch yet
+    -- means running, as in NS.IsStoodDown.
+    isEnabled = function()
+        return not (NS.Lifecycle and NS.Lifecycle:IsHeld(NS.HOLD_DISABLED))
+    end,
+    isPerfHeld = function()
+        return NS.Lifecycle ~= nil and NS.Lifecycle:IsHeld(NS.HOLD_PERF)
+    end,
     -- Required alongside `isEnabled`, and it is the same string core/LauncherSetup.lua gives the
     -- LDB object as `label`. One brand spelling per addon, not a second one invented for a message.
     brandName = "Ka0s WhatGroup",
@@ -355,7 +362,8 @@ end
 -- test mode on through the same row, holding the sample with the rows a capture can leave empty, and
 -- `/wg test notify sparse` runs the one-shot flow on that sample. `long` is the second held word
 -- (TS-3, unblocked by LibKa0s#135 TS-SF-1): the longest title and instance path, so the popup's
--- truncation at width 320 can be checked.
+-- truncation at width 320 can be checked. `raid` is the third (TS3-2 of docs/test-sim/2026-12-30/): a
+-- current raid, whose Type is worked out and which has no teleport.
 local TEST_MODE_PATH = "state.testMode"
 
 -- THE LIBRARY-ABSENT LINE (options-ui-§1 route (b); the owner's ruling on WhatGroup#22). The rows
@@ -384,6 +392,11 @@ local TEST_MODE_VERBS = {
         if not H.Get(TEST_MODE_PATH) then H.Set(TEST_MODE_PATH, true) end
         if H.Get(TEST_MODE_PATH) then NS.Print(L["Test mode holds the long sample: the longest title and instance path, to check where they cut off."]) end
     end,
+    raid   = function(H)
+        WhatGroup:HoldTestSample("raid")
+        if not H.Get(TEST_MODE_PATH) then H.Set(TEST_MODE_PATH, true) end
+        if H.Get(TEST_MODE_PATH) then NS.Print(L["Test mode holds the raid sample: a current raid with no teleport."]) end
+    end,
 }
 
 local function testUsage()
@@ -391,7 +404,8 @@ local function testUsage()
     NS.Print("       /wg test on|off   (turn it on or off)")
     NS.Print("       /wg test sparse   (hold the sample with the rows a capture can leave empty)")
     NS.Print("       /wg test long     (hold the sample with the longest title and instance path)")
-    NS.Print("       /wg test notify [sparse|long]   (run the join notice + popup once)")
+    NS.Print("       /wg test raid     (hold the sample of a current raid, which has no teleport)")
+    NS.Print("       /wg test notify [sparse|long|raid]   (run the join notice + popup once)")
 end
 
 function runTest(rest)

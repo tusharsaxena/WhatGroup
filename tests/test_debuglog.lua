@@ -554,7 +554,7 @@ test("debuglog: pin — an accepted invite with a capture logs the [Invite] line
     mock.searchResults[100] = searchResult("Fresh", 501)
     mock.activities[501] = { fullName = "F", mapID = 222 }
     NS.addon:LFG_LIST_APPLICATION_STATUS_UPDATED("evt", 100, "inviteaccepted")
-    assertLogged(NS, '[Invite] accepted appID=100 ' .. ARROW .. ' "Fresh" map=222 (source=fresh)')
+    assertLogged(NS, '[Invite] accepted appID=100 ' .. ARROW .. ' "Fresh" map=222 role=nil (source=fresh)')
 end)
 
 test("debuglog: pin — an accepted invite with no capture logs the [Invite] no-capture line", function()
@@ -635,7 +635,7 @@ test("debuglog: pin — a show the visibility gate withholds logs the [Frame] no
     NS.State.debug = true
     NS.addon.db.profile.visibility = "inCombat"
     NS.addon:ShowFrame()
-    assertLogged(NS, "[Frame] popup built but not shown: visibility = inCombat")
+    assertLogged(NS, "[Frame] popup not shown (no pendingInfo): visibility = inCombat")
 end)
 
 test("debuglog: pin — unticking test mode logs the [Test] off line with its reason", function()

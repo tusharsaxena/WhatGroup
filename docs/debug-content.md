@@ -3,9 +3,9 @@
 The on-screen debug console is **LibKa0s-DebugLog-1.0**, wired by `core/DebugLogSetup.lua` from a
 descriptor. The window, the line format, the buffer, the scrollbar and line counter, the copy and
 clear controls, the enable seam and the diagnostics report's frame are all the library's, and the
-library documents them once: LibKa0s `docs/api/DebugLog/` (major `LibKa0s-DebugLog-1.0`, minor 19 with
-its `DebugLogDiagnostics.lua` secondary file at minor 2 and its `DebugLogGates.lua` secondary file at minor 1,
-documented as version 19.2.1; the vendored tag is the one on the `CLAUDE.md` provenance line). This page does not restate any of it.
+library documents them once: LibKa0s `docs/api/DebugLog/` (major `LibKa0s-DebugLog-1.0`, minor 28 with
+its secondary files `DebugLogDiagnostics.lua` at minor 19, `DebugLogGates.lua` at minor 2,
+`DebugLogWindow.lua` at minor 7 and `DebugLogTiming.lua` at minor 1, documented as version 28.19.2.7.1; the vendored tag is the one on the `CLAUDE.md` provenance line). This page does not restate any of it.
 
 What this page holds is the part only WhatGroup knows: what the descriptor hands the library, the
 tags this addon logs under, where the session flag lives, what `/wg debug` does, and how to add a
@@ -88,9 +88,9 @@ Each console line carries its tag in brackets; the tag is the first argument at 
   `Lifecycle` line (below); this addon writes no edge line of its own.
 - **Capture flow** (`core/WhatGroup.lua`) — `Apply` (one merged line per apply:
   `id=… captured "…" (activity=… map=… m+=…)`), `Capture` (no-op / wipe decisions), `LFG` (status
-  events), `Invite` (accepted, with the winning `source=fresh|queued`), `Roster` (in-group transitions
+  events), `Invite` (accepted, with the captured role and the winning `source=fresh|queued`), `Roster` (in-group transitions
   only), `Notify` (`scheduling` / `fired` / `canceled` / skip), `ChatLink`, `Test`.
-- **Frame** (`modules/Frame.lua`) — `Frame` (`popup shown …`, `teleport spellID=… known=…`, the
+- **Frame** (`modules/Frame.lua`) — `Frame` (`popup shown …` or `popup not shown …`, `teleport spellID=… known=…`, the
   teleport button press) and `Test`.
 - **Settings** — `Set`, the tag every settings line carries (debug-logging-§10):
   - `[Set] <path> = <value>` — the one canonical settings-change line, written by
@@ -100,6 +100,7 @@ Each console line carries its tag in brackets; the tag is the first argument at 
     the panel's Defaults button), logged once by the `OnProfileReset` handler in `core/WhatGroup.lua`.
     N is the rows the reset changed. A reset driven straight at the db logs the line without a count.
   - `[Set] copied profile '<A>' → '<B>'` — a profile copy, logged once by `OnProfileCopied`.
+  - `[Set] deleted profile '<name>'` — a profile deletion, logged once by `OnProfileDeleted`.
   - `[Set] reset <scope>: N rows` — the bulk bracket's one line around the library's reset walks.
     N is the rows whose stored value changed.
 
@@ -194,8 +195,10 @@ path, and the one-`[Set]`-per-change and one-`[Set]`-per-bulk-reset content rule
 
 `tests/test_libka0s.lua` covers the seam: `NS.DebugLog` is the library's instance and `NS.Debug` is
 bound bare, the frame globals and the composed window title are unchanged, the flag stays the
-addon's, `[Init]` is reached through the descriptor, and the degraded stub answers every member while
-copying no formatter.
+addon's, and `[Init]` is reached through the descriptor. `tests/test_libka0s_degraded.lua` covers the
+degraded stub, which answers every member while copying no formatter.
+
+`tests/test_debug_coverage.lua` covers the lines ruled in from `docs/debug-coverage/`.
 
 The diagnostics report's cases are listed in [debug.md](./debug.md#where-else-this-is-pinned).
 

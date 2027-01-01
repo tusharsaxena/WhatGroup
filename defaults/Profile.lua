@@ -42,6 +42,7 @@ NS.C = {
     notify = {
         enabled      = true,        -- print the chat summary on join
         delay        = 0,           -- seconds to wait before notify + popup
+        showGroup    = true,        -- the Group line, the listing's title (docs/settings/2026-12-30/, D-1)
         showInstance = true,
         showType     = true,
         showLeader   = true,

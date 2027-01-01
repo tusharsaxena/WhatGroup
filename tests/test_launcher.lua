@@ -44,8 +44,8 @@ end
 -- The General settings page, built the way the client builds it: Show the panel (which fires
 -- OnShow), then let the next frame run -- settings/OptionsSetup.lua defers the render one C_Timer
 -- hop, out of Blizzard's secure-execute chain. Spelled out here rather than reached across from
--- tests/test_panel.lua, which keeps its own copy: a suite importing another suite's locals would
--- couple two files that have no other relationship.
+-- tests/panel_fixture.lua, the settings-panel suites' own copy: sharing it would
+-- couple files that have no other relationship.
 local function openGeneral()
     local NS, env, mock = T.enableAddon()
     mock.frames["WhatGroupGeneralPanel"]:Show()
@@ -535,7 +535,7 @@ test("launcher: the tooltip reads title, status, lock, test mode, then the two c
     -- onTooltipShow drawing a title or hint of its own.
     local _, _, object = launched()
     assertLines(plain(hover(object)), {
-        "Ka0s WhatGroup  v2.2.0",
+        "Ka0s WhatGroup  v2.3.0",
         "Enabled: Yes",
         "Locked: No",
         "Test mode: Off",
@@ -554,7 +554,7 @@ test("launcher: Locked and Test mode are read on every hover, from the rows' own
     H.Set("state.testMode", true)
     local lines = hover(object)
     assertLines(plain(lines), {
-        "Ka0s WhatGroup  v2.2.0",
+        "Ka0s WhatGroup  v2.3.0",
         "Enabled: Yes",
         "Locked: Yes",
         "Test mode: On",
@@ -580,7 +580,7 @@ function()
     NS.addon.Settings.Helpers.Set("enabled", false)
     local lines = hover(object)
     assertLines(plain(lines), {
-        "Ka0s WhatGroup  v2.2.0",
+        "Ka0s WhatGroup  v2.3.0",
         "Enabled: No",
         "Locked: No",
         "Test mode: Off",

@@ -26,7 +26,7 @@ if not lib then
     -- WhatGroup's measured load-time set is EMPTY. settings/Schema.lua builds the whole schema from
     -- defaults/Profile.lua and touches nothing here; settings/Panel.lua reaches this table only
     -- inside `Settings.Register` and inside its page builder, both of which run at PLAYER_LOGIN.
-    -- tests/test_libka0s.lua pins that by loading with the library absent and comparing the schema
+    -- tests/test_libka0s_degraded.lua pins that by loading with the library absent and comparing the schema
     -- row count against a full load — those two numbers agreeing is the whole thing standing
     -- between this stub and a silent half-load.
     --

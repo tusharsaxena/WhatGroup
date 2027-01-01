@@ -32,9 +32,10 @@ silently by the next re-vendor.
 used to block a commit.** A threshold that fails a run teaches everyone to reach for `--no-verify`,
 after which the gate protects nothing and the habit remains. They contribute `amber`, which is a
 signal rather than a stop. The **tag** is a different question: it is gated on all four suites at
-`pass` plus zero functions above CCN 15 (`automated-tests-§3`, *The release gate*), evaluated by
-`/dev-copilot:bump-version` from the release run's `manifest.json` — not by the runner, whose exit
-code is unchanged.
+`pass` plus zero functions above CCN 15 (`automated-tests-§3`, *The release gate*), judged from the
+release run's `manifest.json` by `/dev-copilot:wow-automated-tests release=X.Y.Z` and answered by
+`/dev-copilot:wow-release-checklist`; `/dev-copilot:bump-version` refuses without that ready result.
+The runner does not judge it, and its exit code is unchanged.
 
 **A missing tool is a skip, not a failure**, and the skip is recorded with its reason — so a green
 run that measured nothing cannot be mistaken for a green run that measured everything. At the

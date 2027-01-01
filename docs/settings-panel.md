@@ -152,7 +152,7 @@ function Settings.BuildDefaults()
 end
 ```
 
-**The seed is not redundant.** On a full load the two halves agree key for key and the walk writes back what the seed already put there. What it buys is the *degraded* load: the Master controls block is composed by LibKa0s, so with the library absent those rows are not in the schema at all — and a schema-only sweep would hand AceDB a profile with no `enabled` key, which reads as false and silently turns the addon off for exactly the install that is already missing a library. `tests/test_libka0s.lua` compares the two `BuildDefaults` outputs shape for shape.
+**The seed is not redundant.** On a full load the two halves agree key for key and the walk writes back what the seed already put there. What it buys is the *degraded* load: the Master controls block is composed by LibKa0s, so with the library absent those rows are not in the schema at all — and a schema-only sweep would hand AceDB a profile with no `enabled` key, which reads as false and silently turns the addon off for exactly the install that is already missing a library. `tests/test_libka0s_degraded.lua` compares the two `BuildDefaults` outputs shape for shape.
 
 A `sessionOnly` row is skipped outright: its storage is its own `set()`, and threading a default for it would materialize the very `db.profile` branch WG-12 keeps empty.
 
@@ -286,7 +286,7 @@ The combat refusal is not deferred-and-replayed: Blizzard's category switch is p
 
 ### When `LibKa0s-Options-1.0` is absent
 
-`settings/OptionsSetup.lua` installs a stub and returns. It is **the one seam in this addon whose stub no-ops instead of printing an honest line per member**, and the reason is timing: this addon's load-time use of the options surface is empty — `settings/Schema.lua` builds the whole schema from `defaults/Profile.lua`, and `settings/Panel.lua` reaches the instance only inside `Settings.Register` and its page builder, both of which run at `PLAYER_LOGIN`. `tests/test_libka0s.lua` pins that by loading with the library absent and comparing every hand-written row against a full load — and, separately, comparing the two `BuildDefaults` outputs, which must be identical because the *stored* shape may not depend on whether the library is installed.
+`settings/OptionsSetup.lua` installs a stub and returns. It is **the one seam in this addon whose stub no-ops instead of printing an honest line per member**, and the reason is timing: this addon's load-time use of the options surface is empty — `settings/Schema.lua` builds the whole schema from `defaults/Profile.lua`, and `settings/Panel.lua` reaches the instance only inside `Settings.Register` and its page builder, both of which run at `PLAYER_LOGIN`. `tests/test_libka0s_degraded.lua` pins that by loading with the library absent and comparing every hand-written row against a full load — and, separately, comparing the two `BuildDefaults` outputs, which must be identical because the *stored* shape may not depend on whether the library is installed.
 
 **What is genuinely lost on that path is the settings panel itself.** The Master controls rows are the composer's, and the stub answers `MasterControls` with `{}, function() end` — no rows and a hook that draws nothing — so nothing raises. `RegisterOptionsPage`, `RenderTabbedSchema`, `AppearanceTab`'s render and `KeybindingsTab` are stub no-ops too, so no tab renders at all: not Master controls, Notifications, Window, Skin or Keybindings (`FadeRows` answers `{}`, so the Window rows are not in the schema either; `NS.C.window` still seeds the profile). The profile still arrives with every key.
 
@@ -308,6 +308,7 @@ profile = {
   notify  = {
     enabled       = true,
     delay         = 0,
+    showGroup     = true,
     showInstance  = true,
     showType      = true,
     showLeader    = true,
@@ -352,7 +353,7 @@ The page is **tabbed** (`options-ui-§13`). `LibKa0s-Options-1.0`'s `RenderTabbe
 | # | Tab | Rows | Subgroups | What it is for |
 |---|---|---|---|---|
 | 1 | **Master controls** | 8 | — | options-ui-§15's canonical block, composed rather than written: enable, general visibility, master scale, master alpha, lock frame, debug console, minimap button, test mode — closed by the **Reset position | Reset all settings** button pair (`afterGroup`). It is the **first** tab, and the name is the literal options-ui-§15 mandates. |
-| 2 | **Notifications** | 12 | `Chat summary`, `Popup window` | The whole join flow on one tab (item 020): when it fires (*Delay after joining (seconds)*, which holds back both the chat summary and the popup, and so leads the tab unheaded as its one governing row, options-ui-§7 U-05b(c)), what the chat summary says (the **Print to chat** master and the seven lines it can contain, in print order), and whether and how big the group info popup opens. Closed by the **Test notification** button (`afterGroup`). |
+| 2 | **Notifications** | 13 | `Chat summary`, `Popup window` | The whole join flow on one tab (item 020): when it fires (*Notification delay (seconds)*, which holds back both the chat summary and the popup, and so leads the tab unheaded as its one governing row, options-ui-§7 U-05b(c)), what the chat summary says (the **Print to chat** master and the eight lines it can contain, in print order), and whether and how big the group info popup opens. Closed by the **Test notification** button (`afterGroup`). |
 | 3 | **Window** | 4 | — | The window fade (LibKa0s#98, standard v2.133.0): the library's rows (`Helpers.FadeRows{ base = "window", toolScale = { windows, masterScale } }`, OptionsWindowTab minor 2), spliced by `settings/Panel.lua` before the first `Appearance` row, so the tab sits after the addon's own tabs and before Skin. *Fade windows and displays* (on), *Fade-in duration (s)* and *Fade-out duration (s)* (0.2 s each, 0 to 1 in 0.05 steps, 0 = no fade), the two sliders disabled while the fade is off, then *Tool window scale* (1, 0.5 to 2 in 0.05 steps, LibKa0s#167), the size of the library's own windows. The library reads them live through `W.RegisterFade` (`core/WhatGroup.lua`'s `OnInitialize`). The rows keep the library's words as `desc`, never restamped (XC-04). The group info popup parents the secure teleport button, so it fades in only and closes at once; the fade-out applies to the library's windows (the debug console and its copy window). |
 | 4 | **Skin** (key `Appearance`) | 8 (`skipRender`) | — | The library's skin tab (skinning-§3), a host tab keyed by the `Appearance` group the eight `skin.*` rows carry, so it takes that group's place, after Window: see [The Skin tab](#the-skin-tab). The rows are `skipRender`, so the library's grids draw them rather than the schema renderer. |
 | 5 | **Keybindings** | — | — | The library's key editor (options-ui-§20), a host tab rather than a schema group: see [The Keybindings tab](#the-keybindings-tab). Always last. |
@@ -379,16 +380,17 @@ Rows on the **Master controls** tab are emitted by `Helpers.MasterControls` and 
 | Master controls | general | `state.debugConsole` | bool | false | (paired) | *Debug console*, `sessionOnly`. Shows/hides the console **window**; never `db.profile`, never the logging flag (WG-12). |
 | Master controls | general | `global.minimap.shown` | bool | true (the ROW's sense: *shown*) | startsLine, (paired) | *Minimap button*, composed from `minimapPath` (compose minor 7). The one **global** row, stored at `db.global.minimap.hide` — see [The minimap button row](#the-minimap-button-row) below. |
 | Master controls | general | `state.testMode` | bool | false | (paired) | *Test mode*, `sessionOnly`, composed from `testModePath`; its tooltip is the composer's, followed by the host's `notes.testMode` sentence (`settings/Panel.lua`). `/wg test` drives the same row (bare toggles, `on\|off` sets). Ticked, the popup shows sample group info (`WhatGroup:SampleInfo()`) from a record of its own, never `pendingInfo`, whatever `frame.autoShow` and `visibility` say; `locked` still applies to dragging. Refused in combat: a click on the box is refused by the library's combat lock (its one gray `COMBAT_LOCKED_NOTICE` line; the row's set never runs), and `/wg test` by the host's own `startTestMode` guard (one gray line, `cannot start test mode during combat`). Ends on untick, on Close / ESC, on an explicit show (`/wg show`, `/wg test notify`, the chat link), on *Reset all settings* (the composed row's own `default = false`, OptionsComposeMaster minor 2), and at `PLAYER_REGEN_DISABLED` with `Test mode off — combat started`. The join popup does not end it: that capture waits. Never `db.profile`. |
-| Notifications | notify | `notify.delay` | number | 0 | unheaded (U-05b(c)), solo | *Delay after joining (seconds)*: seconds (0–10, step 0.5) between joining and notifying **and** showing the popup. Default 0 = immediately; raise it to let the zone-in settle. Not one of options-ui-§15's canonical rows, so it heads the join-flow tab, above both things it delays, with no heading of its own: a shared input that governs every subsection below it leads unheaded (options-ui-§7 U-05b(c), standard v2.129.0). Until the LibKa0s v1.130.0 re-vendor it sat under a one-row *Timing* subsection, kept against U-05c's merge SHOULD (settings rework 2026-12-09, C3) and filed as the gap (G-08) the standard closed with this shape. |
-| Notifications | notify | `notify.enabled` | bool | true | subgroup `Chat summary`, solo | *Print to chat*: print the chat summary on group join. The master for the seven rows under it, and the one tooltip that states the chat-only rule. |
+| Notifications | notify | `notify.delay` | number | 0 | unheaded (U-05b(c)), solo | *Notification delay (seconds)*: seconds (0–10, step 0.5) between joining and notifying **and** showing the popup. Default 0 = immediately; raise it to let the zone-in settle. Not one of options-ui-§15's canonical rows, so it heads the join-flow tab, above both things it delays, with no heading of its own: a shared input that governs every subsection below it leads unheaded (options-ui-§7 U-05b(c), standard v2.129.0). Until the LibKa0s v1.130.0 re-vendor it sat under a one-row *Timing* subsection, kept against U-05c's merge SHOULD (settings rework 2026-12-09, C3) and filed as the gap (G-08) the standard closed with this shape. |
+| Notifications | notify | `notify.enabled` | bool | true | subgroup `Chat summary`, solo | *Print to chat*: print the chat summary on group join. The master for the eight rows under it, and the one tooltip that states the chat-only rule. |
+| Notifications | notify | `notify.showGroup` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | *Group*: include the Group line, the listing's title, in the chat summary. The first toggle because the summary prints it first. Until D-1 of `docs/settings/2026-12-30/` the line always printed. |
 | Notifications | notify | `notify.showInstance` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Instance line in the chat summary. |
 | Notifications | notify | `notify.showType` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Type line in the chat summary. |
 | Notifications | notify | `notify.showLeader` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Leader line in the chat summary. |
 | Notifications | notify | `notify.showRole` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Role line (WhatGroup#1): the role the leader assigned, else the application's, else the roles offered; skipped when none is known. The popup's Role row is always drawn. |
 | Notifications | notify | `notify.showPlaystyle` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the Playstyle line in the chat summary. |
 | Notifications | notify | `notify.showTeleport` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include a Teleport line; skipped silently when `WhatGroup:GetTeleportSpell` returns nil. |
-| Notifications | notify | `notify.showClickLink` | bool | true | subgroup `Chat summary`, solo by position (last, alone), `disabledIf` Print to chat off | Include the green "[Click here to view details]" chat link. Last because the summary prints it last: an affordance, not an info line. |
-| Notifications | frame | `frame.autoShow` | bool | true | subgroup `Popup window`, solo | *Open on join*: auto-open the popup on group join. With this off, the chat summary still prints and the user can re-open via the chat link or `/wg show`. |
+| Notifications | notify | `notify.showClickLink` | bool | true | subgroup `Chat summary`, (paired), `disabledIf` Print to chat off | Include the green "[Click here to view details]" chat link. Last because the summary prints it last: an affordance, not an info line. |
+| Notifications | frame | `frame.autoShow` | bool | true | subgroup `Popup window`, solo | *Open on join*: auto-open the popup on group join. With this off, `/wg show` still opens it, and so does the chat summary's link when that is printed. |
 | Notifications | frame | `frame.width` | number | 420 | subgroup `Popup window`, (paired) | Popup width in pixels (320–700, step 10). Was `FRAME_WIDTH`, a file-local in `modules/Frame.lua`; the default is the number it replaced. The tooltip points at Test mode to see the popup while sizing it, then ends `Multiplied by Master scale on General > Master controls.` (options-ui-§21), because the popup is drawn at width × *Master scale*. |
 | Notifications | frame | `frame.height` | number | 280 | subgroup `Popup window`, (paired) | Popup height in pixels (200–520, step 10). Was `FRAME_HEIGHT` (260); 280 since the Role row added one 18px row, rounded up to the step. Its tooltip ends as *Width (px)*'s does. |
 | Window | window | `window.fade` | bool | true | library row | *Fade windows and displays* (LibKa0s#98): the popup and the library's windows fade in on show (and the library's out on hide). Off, everything shows and hides at once. The library's row, words and all. |
@@ -406,9 +408,11 @@ Rows on the **Master controls** tab are emitted by `Helpers.MasterControls` and 
 
 The popup dialog always renders every field; the `notify.show*` rows gate **chat output only**. See [scope.md](./scope.md#resolved-decisions) for why.
 
-Each of the seven `notify.show*` tooltips ends `Needs Print to chat.` (options-ui-§21, dependent rows). *Print to chat* sits on the same tab, so the tail carries no location.
+Every tooltip on the **Notifications** tab states its row's default as `Default: <value>.` (options-ui-§32), before any closing tail. The library adds that sentence only to the rows it composes, so `settings/Schema.lua` writes it for these.
 
-The seven are also **dimmed while *Print to chat* is off** (options-ui-§22): each carries `disabledIf = printToChatOff`, one shared predicate in `settings/Schema.lua` that reads `notify.enabled` through `Helpers.Get` on every refresh, because `core/WhatGroup.lua` returns before it reads any `notify.show*` value when the master is off. It is a predicate, not the bare path, which would dim the rows while the master is *on*. A dimmed row keeps its tooltip and its stored value; ticking *Print to chat* (or `/wg set notify.enabled on`) brings the seven back. *Print to chat* itself and the three *Popup window* rows carry no `disabledIf`.
+Each of the eight `notify.show*` tooltips ends `Needs Print to chat.` (options-ui-§21, dependent rows). *Print to chat* sits on the same tab, so the tail carries no location.
+
+The eight are also **dimmed while *Print to chat* is off** (options-ui-§22): each carries `disabledIf = printToChatOff`, one shared predicate in `settings/Schema.lua` that reads `notify.enabled` through `Helpers.Get` on every refresh, because `core/WhatGroup.lua` returns before it reads any `notify.show*` value when the master is off. It is a predicate, not the bare path, which would dim the rows while the master is *on*. A dimmed row keeps its tooltip and its stored value; ticking *Print to chat* (or `/wg set notify.enabled on`) brings the eight back. *Print to chat* itself and the three *Popup window* rows carry no `disabledIf`.
 
 `frame.width` / `frame.height` are **clamped on read**, in `modules/Frame.lua`, not on write: the slider cannot produce an illegal value but SavedVariables and `/wg set frame.width 4000` both can, and a popup wider than the monitor reads as the setting being broken rather than as the value being refused. `WhatGroup:ApplyFrameSize()` is the one seam that resizes a live popup; it **refuses in combat** (the popup parents a `SecureActionButtonTemplate` button anchored off the frame's own edges) and every `ShowFrame` re-applies, so a change taken in combat lands on the next open. `scale` reads and clamps the same way, through `WhatGroup:ApplyFrameScale()`, and refuses in combat for the same reason; `alpha` does not, because opacity moves nothing.
 
@@ -427,13 +431,13 @@ Rendered panel layout:
   <Reset position | Reset all settings>      afterGroup["Master controls"] = the composer's tail
 
 --- Notifications ---
-[Delay after joining (seconds)]              unheaded: the governing row (options-ui-§7 U-05b(c))
+[Notification delay (seconds)]               unheaded: the governing row (options-ui-§7 U-05b(c))
 -- Chat summary --
-[Print to chat]                              the master: the seven below gray out while it is off
-[Instance]            | [Type]
-[Leader]              | [Role]
-[Playstyle]           | [Teleport spell]
-[Details link]
+[Print to chat]                              the master: the eight below gray out while it is off
+[Group]               | [Instance]
+[Type]                | [Leader]
+[Role]                | [Playstyle]
+[Teleport spell]      | [Details link]
 -- Popup window --
 [Open on join]
 [Width (px)]          | [Height (px)]
@@ -562,7 +566,7 @@ writes nothing.
 
 ## The Skin tab
 
-The General page's third tab, after Notifications and before Keybindings (skinning-§3). It is the
+The General page's fourth tab, after Window and before Keybindings (skinning-§3). It is the
 library's: `settings/Panel.lua` passes
 `Helpers.AppearanceTab({ owner = addonName, get = NS.SkinChoice, set = NS.WriteSkinChoice })` in
 `RenderTabbedSchema`'s `opts.tabs`, and `LibKa0s-Options-1.0` (`OptionsAppearance.lua`, LibKa0s
@@ -643,3 +647,25 @@ after `UPDATE_BINDINGS`, a second key reading `<key> +1` on the button, and the 
 ## Adding a setting
 
 One row to `Schema`. The UI, CLI, defaults, and reset surfaces all follow automatically. See [common-tasks.md](./common-tasks.md#add-a-setting) for the recipe. A row that belongs to the **Master controls** block is the exception: that block is options-ui-§15's canonical set and is not extended by hand — a new master control is a change to `LibKa0s`'s composer, not to this addon.
+
+## Fixed by design
+
+What the player can see, or the addon decides, that has no setting on purpose (options-ui-§27). A row whose *Re-open when* has
+happened goes back to the owner in the next settings review. Typed colors the test kit already allows are not repeated here.
+
+| Element | Where | Fixed value | Why | Re-open when | Ruled |
+|---|---|---|---|---|---|
+| Which rows the popup shows | `modules/Frame.lua` (PopulateFields) | all seven | The popup is the full record of what was captured. With rows hidden, a missing one could not be told from a failed capture (`docs/scope.md`) | a player asks for a shorter popup, or the popup gains a row | 2026-12-31, `settings/2026-12-30` |
+| Spacing inside the popup, the teleport button's size and the *Close* button's | `modules/FrameLayout.lua` | 72 px labels, 18 px between rows, 24 px button, 90 by 24 px *Close* | Geometry inside the window. *Master scale* resizes all of it together | a translation needs a wider label column, or the popup gains a second column | 2026-12-31, `settings/2026-12-30` |
+| How the teleport shows it is not ready: the grayed button, and the countdown text once a second | `modules/Frame.lua` (ConfigureTeleportButton, applyTeleportNote) | gray at 50% opacity, 1 second | It says whether a click will cast. A setting could make a dead button look live, and the text shows no finer unit than a second | the game draws its own state on spell buttons, or the text shows tenths | 2026-12-31, `settings/2026-12-30` |
+| Popup layer | `core/Constants.lua` (`LAYERS`) | Dialog | The popup has to show over the settings page while it is being sized (`docs/ARCHITECTURE.md`, the frame-layering rows) | the popup is no longer previewed from Settings, or a player reports it covering a window they need | 2026-12-31, `settings/2026-12-30` |
+| Popup closes at once, with no fade | `modules/Frame.lua` (the fader's `secure`) | no fade out | Client limit: it holds the secure teleport button, which would stay clickable while fading | the teleport button leaves the popup, or the client lifts the limit | 2026-12-31, `settings/2026-12-30` |
+| Chat headline | `core/WhatGroup.lua` (ShowNotification) | *You have joined a group!* | It says what the lines under it are. *Print to chat* turns off the whole summary | the summary becomes a single line | 2026-12-31, `settings/2026-12-30` |
+| Chat summary colors | `core/WhatGroup.lua` (`GOLD`, the link) | gold labels, green link | Chat is not a skinned surface, and the green marks the one part that can be clicked | chat lines become a skinned surface | 2026-12-31, `settings/2026-12-30` |
+| How long the popup stays up | `modules/Frame.lua` (dismissPopup) | until you close it | It carries the teleport, and a timer that ran out in combat could not really hide it: the game refuses that | a player asks for the popup to close by itself | 2026-12-31, `settings/2026-12-30` |
+| Which joins are reported | `core/WhatGroup.lua` (_TryFireJoinNotify) | every group joined through the Premade Group Finder | Only a listing has details to show, and each one was chosen by the player | a player asks to leave out a kind of group | 2026-12-31, `settings/2026-12-30` |
+| How long the details are kept | `core/WhatGroup.lua` (WipeCapture) | until you leave the group or reload | They describe the group you are in; kept longer they would describe the wrong one (`docs/scope.md`) | the addon gains a history of groups | 2026-12-31, `settings/2026-12-30` |
+| Chat window the summary prints to | `core/CoreSetup.lua` (the shared printer) | the default chat window | Every Ka0s addon prints through one shared printer, so its lines are in one place | the shared printer can target another window | 2026-12-31, `settings/2026-12-30` |
+| A popup asked for in combat | `modules/Frame.lua` (ShowFrame) | opens when combat ends | Client limit: a window with a secure button cannot be shown in combat | the client lifts the limit | 2026-12-31, `settings/2026-12-30` |
+| Skin picker at login | `core/SkinSetup.lua` (ScheduleSkinPicker) | 2 seconds in | It appears at most once per profile, so by the time a player could set the delay it has gone | the picker is shown again on later logins | 2026-12-31, `settings/2026-12-30` |
+| Which sample test mode shows | `modules/Frame.lua` (HoldTestSample) | the full sample; `/wg test sparse`, `/wg test long` and `/wg test raid` for the others | The others are for checking the layout and mean nothing to a player's setup | a player asks to place the popup with another sample | 2026-12-31, `settings/2026-12-30` |

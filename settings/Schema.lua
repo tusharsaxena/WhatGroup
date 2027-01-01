@@ -87,13 +87,13 @@ end
 --     <afterGroup: Reset position | Reset all settings>
 --
 --   --- Notifications ---      the join flow: when it fires, what chat says, how the popup opens
---   [Delay after joining (seconds)]            unheaded, solo: the tab's governing row (U-05b(c))
+--   [Notification delay (seconds)]             unheaded, solo: the tab's governing row (U-05b(c))
 --   -- Chat summary --
 --   [Print to chat]                            master toggle, on its own line
---   [Instance]            | [Type]
---   [Leader]              | [Role]
---   [Playstyle]           | [Teleport spell]
---   [Details link]
+--   [Group]               | [Instance]
+--   [Type]                | [Leader]
+--   [Role]                | [Playstyle]
+--   [Teleport spell]      | [Details link]
 --   -- Popup window --
 --   [Open on join]                             on its own line
 --   [Width (px)]          | [Height (px)]
@@ -114,7 +114,7 @@ end
 -- a row's tab is where it is EDITED, its path is where it is STORED.
 --
 -- `subgroup` breaks a tab that mixes control kinds into named blocks (options-ui-§7): a slider
--- that says WHEN standing among seven checkboxes that say WHAT is two subjects under one label,
+-- that says WHEN standing among eight checkboxes that say WHAT is two subjects under one label,
 -- and so is a behavior toggle above two size sliders. The heading is declared by the row exactly
 -- as the tab is, and it is NOT suppressed the way the group heading is.
 
@@ -150,7 +150,10 @@ local function add(t) Schema[#Schema + 1] = t end
 -- the old General tab with the master switch, then on Chat. Neither General nor Chat survives:
 -- General is options-ui-§15's Master controls tab, and this row is not one of its canonical rows.
 -- It delays the chat summary and the popup alike, so it stands above both subsections, and its
--- label names the event it waits on rather than one of its two consumers.
+-- label is the glossary's "<Thing> delay (seconds)" (options-ui-§33), naming neither consumer.
+--
+-- EVERY TOOLTIP ON THIS TAB STATES ITS DEFAULT (options-ui-§32; D-3 of docs/settings/2026-12-30/),
+-- before any closing tail. The library adds that sentence only to the rows it composes.
 --
 -- UNHEADED, THE TAB'S ONE GOVERNING ROW (options-ui-§7 U-05b(c), standard v2.129.0). A shared input
 -- whose value applies to every subsection below it leads the tab with no heading of its own; its
@@ -164,8 +167,8 @@ local function add(t) Schema[#Schema + 1] = t end
 add{
     section = "notify",  group = "Notifications",
     path    = "notify.delay",  type = "number",
-    label   = "Delay after joining (seconds)",
-    tooltip = "Applies to both the chat summary and the popup. Seconds to wait after joining before printing the notification and showing the popup. Lets the zone-in settle.",
+    label   = "Notification delay (seconds)",
+    tooltip = "How long to wait after you join before printing the chat summary and showing the popup. Applies to both the chat summary and the popup, and lets the zone-in settle. Default: 0 seconds.",
     default = C.notify.delay,
     min = 0, max = 10, step = 0.5, fmt = "%.1fs",
     solo    = true,
@@ -173,11 +176,11 @@ add{
 
 -- THE VERTICAL CHECKLIST IS OVER, and only half of the argument for it expired.
 -- Every row here used to carry `solo = true` so the section read as a column of
--- "include this line" ticks. The subsection now says that: the seven rows under
+-- "include this line" ticks. The subsection now says that: the eight rows under
 -- "Chat summary" are the lines of that summary, so the reader no longer needs a
--- column to tell them apart from the rest of the panel -- and six half-empty
--- lines is a scroll where three full ones are a glance. What survives is the
--- solo on the MASTER: "Print to chat" governs the seven, and a master paired
+-- column to tell them apart from the rest of the panel -- and eight half-empty
+-- lines is a scroll where four full ones are a glance. What survives is the
+-- solo on the MASTER: "Print to chat" governs the eight, and a master paired
 -- against the first thing it governs reads as its equal.
 --
 -- The labels lost their "Show " prefix with the same move: under a heading that
@@ -188,12 +191,12 @@ add{
 -- The chat-only rule is stated ONCE, on the master: every `notify.show*` row gates the chat
 -- summary, and the popup always draws every field.
 --
--- Each of the seven ends `Needs Print to chat.` (options-ui-§21, dependent rows): the master sits
+-- Each of the eight ends `Needs Print to chat.` (options-ui-§21, dependent rows): the master sits
 -- on the same tab, so the tail names it without a location.
 --
 -- AND THE PANEL SAYS IT TOO (options-ui-§22, `disabledIf` for a row that only matters while a
 -- boolean is on): core/WhatGroup.lua returns before it reads a single `notify.show*` value when
--- `notify.enabled` is off, so the seven gray out with it. A PREDICATE, not the bare path: a path
+-- `notify.enabled` is off, so the eight gray out with it. A PREDICATE, not the bare path: a path
 -- dims while its value is true, which is backwards here. It reads through Helpers.Get at every
 -- refresh, never a captured value, so a `/wg set notify.enabled off` dims them too. The tooltips
 -- still show on a dimmed row, and the tail says why it is dimmed.
@@ -203,16 +206,27 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.enabled",  type = "bool",
     label   = "Print to chat",
-    tooltip = "Print the group-details summary to chat after joining a group. The rows below choose what that summary contains. The popup always shows every line; these choose the chat summary only.",
+    tooltip = "Print the group-details summary to chat after joining a group. The rows below choose what that summary contains. The popup always shows every line; these choose the chat summary only. Default: on.",
     default = C.notify.enabled,
     solo    = true,
+}
+
+-- The listing's title, the summary's first line. It printed with no switch of its own until D-1 of
+-- docs/settings/2026-12-30/; it is on by default, so an untouched profile prints what it always did.
+add{
+    section = "notify",  group = "Notifications",  subgroup = "Chat summary",
+    path    = "notify.showGroup",  type = "bool",
+    label   = "Group",
+    tooltip = "Include the Group line, the listing's title, in the chat summary. Default: on. Needs Print to chat.",
+    default = C.notify.showGroup,
+    disabledIf = printToChatOff,
 }
 
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showInstance",  type = "bool",
     label   = "Instance",
-    tooltip = "Include the Instance line in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Instance line in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showInstance,
     disabledIf = printToChatOff,
 }
@@ -221,7 +235,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showType",  type = "bool",
     label   = "Type",
-    tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Type line (Mythic+, Raid, Dungeon, ...) in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showType,
     disabledIf = printToChatOff,
 }
@@ -230,21 +244,21 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showLeader",  type = "bool",
     label   = "Leader",
-    tooltip = "Include the Leader line in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Leader line in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showLeader,
     disabledIf = printToChatOff,
 }
 
 -- IN PRINT ORDER (item 020, WHA-L03): the summary prints Group, Instance, Type, Leader, Role,
 -- Playstyle, Teleport and then the link (core/WhatGroup.lua), so the toggles read top to bottom
--- like the output they choose -- Instance | Type, Leader | Role, Playstyle | Teleport spell -- and
--- the clickable link, an affordance rather than an info line, closes the list alone as it closes
--- the output.
+-- like the output they choose -- Group | Instance, Type | Leader, Role | Playstyle, Teleport spell |
+-- Details link -- and the clickable link, an affordance rather than an info line, closes the list
+-- as it closes the output.
 add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showRole",  type = "bool",
     label   = "Role",
-    tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Role line (the role you signed up as: the one the leader assigned, else the one your application carried, else the roles you offered) in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showRole,
     disabledIf = printToChatOff,
 }
@@ -253,7 +267,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showPlaystyle",  type = "bool",
     label   = "Playstyle",
-    tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary. Needs Print to chat.",
+    tooltip = "Include the Playstyle line (Learning / Fun (Relaxed) / Fun (Serious) / Expert) in the chat summary. Default: on. Needs Print to chat.",
     default = C.notify.showPlaystyle,
     disabledIf = printToChatOff,
 }
@@ -262,7 +276,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showTeleport",  type = "bool",
     label   = "Teleport spell",
-    tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport. Needs Print to chat.",
+    tooltip = "Include a Teleport line in the chat summary, with the dungeon's teleport spell link (and a \"not learned\" tag if you don't have it). Skipped silently when the dungeon has no known teleport. Default: on. Needs Print to chat.",
     default = C.notify.showTeleport,
     disabledIf = printToChatOff,
 }
@@ -271,7 +285,7 @@ add{
     section = "notify",  group = "Notifications",  subgroup = "Chat summary",
     path    = "notify.showClickLink",  type = "bool",
     label   = "Details link",
-    tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines. Needs Print to chat.",
+    tooltip = "Include the clickable \"Click here to view details\" link in the chat summary; it re-opens the popup. Disable if you only want the summary lines. Default: on. Needs Print to chat.",
     default = C.notify.showClickLink,
     disabledIf = printToChatOff,
 }
@@ -284,7 +298,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.autoShow",  type = "bool",
     label   = "Open on join",
-    tooltip = "Open the group info popup automatically when joining. With this off, the chat summary still prints and you can re-open the popup with /wg show or the chat link.",
+    tooltip = "Open the group info popup automatically when joining. With this off, you can still open it with /wg show, or with the link in the chat summary when that is printed. Default: on.",
     default = C.frame.autoShow,
     solo    = true,
 }
@@ -313,7 +327,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.width",  type = "number",
     label   = "Width (px)",
-    tooltip = "Width of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Multiplied by Master scale on General > Master controls.",
+    tooltip = "Width of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Default: 420 px. Multiplied by Master scale on General > Master controls.",
     default = C.frame.width,
     min = 320, max = 700, step = 10, fmt = "%d px",
     onChange = function() if WhatGroup.ApplyFrameSize then WhatGroup:ApplyFrameSize() end end,
@@ -323,7 +337,7 @@ add{
     section = "frame",  group = "Notifications",  subgroup = "Popup window",
     path    = "frame.height",  type = "number",
     label   = "Height (px)",
-    tooltip = "Height of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Multiplied by Master scale on General > Master controls.",
+    tooltip = "Height of the group info popup, in pixels. Tick Test mode on General > Master controls to see the popup while you size it. Default: 280 px. Multiplied by Master scale on General > Master controls.",
     default = C.frame.height,
     min = 200, max = 520, step = 10, fmt = "%d px",
     onChange = function() if WhatGroup.ApplyFrameSize then WhatGroup:ApplyFrameSize() end end,
