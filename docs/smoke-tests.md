@@ -252,7 +252,7 @@ number out of use rather than handing it to a new one.
   beside *Instance*. **Test notification** → the summary reads as POPUP-1 has it, *Group* first. Untick
   *Group*, **Test notification** → *You have joined a group!* is followed by *Instance*, every other line
   is as before, and the popup still shows its Group row. Untick *Print to chat* → *Group* grays out
-  with the other line toggles. Tick both again. Result:
+  with the other line toggles. Tick both again. Result: pass (the owner's word, 2027-01-01)
 
 ## Profiles
 
@@ -644,7 +644,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   and `Healer`, and an empty Teleport row: no icon, no note. Check that The Venomous Abyss is a raid
   the Group Finder lists for this season; if it is not, record that here. `/wg test long` swaps to
   the long sample without closing the popup. `/wg test notify raid` prints the summary with
-  `Type: Raid (Current)` and no Teleport line, and the popup wears the preview strip. Result:
+  `Type: Raid (Current)` and no Teleport line, and the popup wears the preview strip. Result: pass (the owner's word, 2027-01-01)
 
 ## The teleport button
 
@@ -1018,7 +1018,7 @@ Setup: on the Profiles page create `Alt` (creating a profile switches to it) and
   `/wg disable`, press the key → chat prints the disabled line and the console gains one `[Frame]
   popup key refused: addon stood down (holds: disabled)` line. `/wg diagnostics` now reads `pending:
   stood down, runtime state released`, and the same for `teleport`. `/wg enable` afterwards. **Fail:**
-  a missing or doubled line, `<secret>` for a role out of combat, or a Lua error. Result:
+  a missing or doubled line, `<secret>` for a role out of combat, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **WT-1. Window titles read the plain name.** `/wg debug` → the console's title bar reads **WhatGroup
   — Debug**, with no "Ka0s"; `/wg test` → the popup still reads **WhatGroup — Group Info — Test mode**.
   `/wg diagnostics` → the report's markers still read "Ka0s WhatGroup diagnostics …"; the settings
@@ -1475,7 +1475,7 @@ only. Escape on a library window still closes it at once. Start each check at th
   **Window** → hover *Tool window scale* → "Scales this addon's debug console, copy and skin picker windows.
   Separate from Master scale.", then "Default: 1." Open each: `/wg debug`, the console's **Copy** and
   `/wg skin`. **Fail:** an export, simulator, performance or icon window named, one of the three missing, or a
-  Lua error. Result:
+  Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## Library-absent install
 
