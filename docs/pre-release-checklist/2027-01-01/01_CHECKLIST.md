@@ -1,51 +1,54 @@
 # WhatGroup: checklist, 2027-01-01 (check, standard v2.154.0)
 
-Last release: 2.2.0-release (2026-12-26), 54 commits since. HEAD e98e968 on feat/2026-12-30-pre-release.
+Last release: 2.2.0-release (2026-12-26), 57 commits since. HEAD 6551375 on feat/2026-12-30-pre-release.
+
+The first run of the day read every row at e98e968. Since then only docs/smoke-tests.md (four `Result:` texts), docs/pre-release-checklist/ and its attempt file changed (`git diff --stat e98e968..HEAD`). A row marked "read at e98e968" rests on that reading, because nothing it reads has changed.
 
 | Id | Check | State | Evidence |
 |---|---|---|---|
 | releasing-§2.B1 | Clean, current branch | pass | `git status --porcelain` empty when the rows were read; after `git fetch`, `git rev-list --count HEAD..origin/master` prints 0. The branch is feat/2026-12-30-pre-release |
-| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:56 v1.152.0 = newest remote tag v1.152.0; byte identity proved by the vendor suite in the commit gate (B4) |
+| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:56 v1.152.0 = newest remote tag v1.152.0; byte identity proved by the vendor suite in the gate run at e98e968, and libs/ and tests/ are unchanged since |
 | releasing-§2.B3 | Standard reference current | pass | three places present (TOC `X-Standard`, README badge, CLAUDE.md); docs/midnight-quirks.md stamp v2.154.0 = current |
-| releasing-§2.B4 | Four-suite battery | pass | Commit gate at HEAD: `ka0s-bounded lua tests/run.lua` 1251 passed, 0 failed, 1 skipped, the same with `--jobs auto`; `ka0s-bounded luacheck .` 0 warnings / 0 errors in 86 files; seed tests 26 OK. Battery docs/automated-tests/20270101-021458 (release 2.3.0, sha 69ae524, clean tree): lint, tests, perf and complexity pass, max CCN 15, no blind or crashed file. `prerelease.py holds --step tests --version 2.3.0` prints `holds` |
+| releasing-§2.B4 | Four-suite battery | not evaluated | Commit gate at HEAD: not run, because this run was told to run no suite. It last passed at e98e968 (1251 passed, 0 failed, 1 skipped; luacheck 0 / 0; seed tests 26 OK), but the suites read docs and docs/smoke-tests.md has changed since, so that is not a result for HEAD. The battery half is met: docs/automated-tests/20270101-021458 (release 2.3.0, sha 69ae524), four suites pass, max CCN 15, no blind or crashed file; `prerelease.py holds --step tests --version 2.3.0` prints `holds` |
 | releasing-§2.B5 | Interface numbers current | pass | WhatGroup.toc:1 `120107` with standard / camelot load types (Retail only, as the roster); 120107 is the Live Retail number this chain was started with (`retail=120107`); README badge Midnight 12.1.7, `badges_match` true |
 | releasing-§2.B6 | Quirks catalogs current | pass | docs/midnight-quirks.md present, stamp v2.154.0; no docs/forever-quirks.md, and none expected |
 | releasing-§2.B7 | Dual-client loads clean | n/a | roster Clients is Retail |
-| releasing-§2.B8 | No smoke debt since the last release | block | 7 checks new or changed since 2.2.0-release: PANEL-4, FADE-9 and FADE-10 cleared; PANEL-25 (docs/smoke-tests.md:250), TEST-20 (:641), DIAG-37 (:1011) and FADE-11 (:1474) blank |
+| releasing-§2.B8 | No smoke debt since the last release | pass | `smoke.blocking` is empty: all 7 checks new or changed since 2.2.0-release are cleared. PANEL-25 (docs/smoke-tests.md:250), TEST-20 (:641), DIAG-37 (:1011) and FADE-11 (:1474) read `pass (the owner's word, 2027-01-01)`, recorded in 6551375 |
 | releasing-§2.B9 | No open critical or high bug | pass | `gh issue list --repo tusharsaxena/WhatGroup --state open --label bug` with `severity:critical`, then `severity:high`: both empty (rc 0) |
 | releasing-§2.B10 | Changed schema has an upgrade test | n/a | `schema.changed` false: `NS.SCHEMA_VERSION` 2 at the tag and at HEAD (core/Database.lua:27), no migration file changed |
 | releasing-§2.B11 | Changed hot paths have a fresh capture | n/a | no hot path changed since 2.2.0-release; the files are judged below. No capture exists, and the addon does not claim the performance-§12 exemption (docs/ARCHITECTURE.md:421) |
 | releasing-§2.B12 | Version named everywhere | owed | after the bump: `/dev-copilot:bump-version 2.3.0` |
-| releasing-§2.B13 | No doc drift outside the README | block | two stale comment citations, both unanswered: core/DebugLogSetup.lua:208 and tests/test_database.lua:36. Nothing else found; details below |
+| releasing-§2.B13 | No doc drift outside the README | pass | nothing open. Two stale comment citations, both ruled by the owner 2027-01-01: leave (core/DebugLogSetup.lua:208 and tests/test_database.lua:36, evidence unchanged at HEAD). The rest read at e98e968; details below |
 | releasing-§2.B14 | CurseForge page matches the repo | owed | docs/curseforge.json is at HEAD; after the bump (`/dev-copilot:wow-update-curseforge-project apply`) |
 | releasing-§2.B15 | Test and sim data re-looked at | pass | docs/automated-tests/20270101-021458/ANALYSIS.md has `## Preview and simulation data`, answer Current; docs/test-sim/2026-12-31-3/03_FIX_LIST.md has nothing to fix |
-| releasing-§2.B16 | README passes the wow-readme check | pass | no finding; README.md is 137 lines, Usage 891 words; tables below |
-| releasing-§2.B17 | No open MUST deviation at Medium or above | pass | docs/audits/2026-12-31/02_DEVIATIONS.md (standard v2.154.0): no High or Medium row |
-| releasing-§2.B18 | The log can explain a bug, and no line is unsafe | pass | `holds --step debug` prints `holds`; docs/debug-coverage/2026-12-31-2 has nothing to fix |
-| releasing-§2.W1 | Older smoke debt | warn | 27 checks not new and not cleared, 26 blank, not run or only reported, and 1 failed (SKIN-32); listed below |
+| releasing-§2.B16 | README passes the wow-readme check | pass | no finding; README.md is 137 lines, Usage 891 words; tables below; read at e98e968 |
+| releasing-§2.B17 | No open MUST deviation at Medium or above | pass | docs/audits/2026-12-31/02_DEVIATIONS.md (standard v2.154.0): no High or Medium row; read at e98e968 |
+| releasing-§2.B18 | The log can explain a bug, and no line is unsafe | pass | `holds --step debug` prints `holds`; docs/debug-coverage/2026-12-31-2 has nothing to fix; read at e98e968 |
+| releasing-§2.W1 | Older smoke debt | warn | 27 checks not new and not cleared: 26 blank, not run or only reported, and 1 failed (SKIN-32). The owner's word of 2027-01-01 is recorded on the four B8 checks only, and these still read as they did; listed below |
 | releasing-§2.W2 | Open lesser bugs and enhancements | warn | bugs: medium 0, low 0. Enhancements 1: #2 "Validate the MapIDs and SpellIDs" (severity:medium) |
 | releasing-§2.W3 | Screenshots older than the look | warn | newest commit under media/screenshots/ is ef6e1d5 (2026-12-27); e4703d6, 6465b1f and ef5fbef changed the settings page since. The popup in the pictures is unchanged. Showcase: captured at ccfb244 (2026-12-13), 27 UI commits since. Re-run /dev-copilot:wow-screenshot-showcase to refresh the screenshots. |
 | releasing-§2.W4 | Nothing for players changed | pass | `pkgmeta.nothing_for_players` is false |
 | releasing-§2.W5 | Seed lists checked against the current build | pass | `python3 tools/seeds/teleports.py status --flavor retail` prints `CURRENT 12.1.7.71586 (2026-12-30-retail)` |
-| releasing-§2.W6 | Open MUST deviations graded Low | pass | none open. WG-97, the newest audit's one MUST row, was closed by ef081aa: docs/ARCHITECTURE.md:359 names the three stores and :439 gives the right line count, read at HEAD |
-| releasing-§2.W7 | Noisy debug output, and small gaps | pass | no row open. Lines: 115 in a normal session, 0 over 100 unchanged passes, 50 in the report (docs/debug-coverage/2026-12-31-2/02_COVERAGE.md:52) |
+| releasing-§2.W6 | Open MUST deviations graded Low | pass | none open. WG-97, the newest audit's one MUST row, was closed by ef081aa: docs/ARCHITECTURE.md:359 names the three stores and :439 gives the right line count; read at e98e968 |
+| releasing-§2.W7 | Noisy debug output, and small gaps | pass | no row open. Lines: 115 in a normal session, 0 over 100 unchanged passes, 50 in the report (docs/debug-coverage/2026-12-31-2/02_COVERAGE.md:52); read at e98e968 |
 
 Every id in the fetched releasing-§2 is above.
 
-## Open questions that hold the verdict (3)
+## Questions
 
-- `BAND:tests/test_testmode.lua` (code, asked by tests), docs/automated-tests/RESULTS.md:153
-- `DOCS:core/DebugLogSetup.lua:core/WhatGroup.lua` (code, asked by checklist), core/DebugLogSetup.lua:208
-- `DOCS:tests/test_database.lua:AceDB-3.0.lua` (code, asked by checklist), tests/test_database.lua:36
+None open. Four are answered `leave`, which means not in this release, and hold nothing:
 
-WG-76, a SHOULD about the length of docs/ARCHITECTURE.md, was answered `leave` and holds nothing.
+- `BAND:tests/test_testmode.lua` (2027-01-01), docs/automated-tests/RESULTS.md:153
+- `DOCS:core/DebugLogSetup.lua:core/WhatGroup.lua` (2027-01-01), core/DebugLogSetup.lua:208
+- `DOCS:tests/test_database.lua:AceDB-3.0.lua` (2027-01-01), tests/test_database.lua:36
+- `WG-76` (2026-12-31), docs/ARCHITECTURE.md:1
 
 ## B8: the new smoke checks
 
-- PANEL-25, docs/smoke-tests.md:250, blank, new since the tag: the Group checkbox.
-- TEST-20, docs/smoke-tests.md:641, blank, new since the tag: the raid sample, and whether the Group Finder lists The Venomous Abyss this season.
-- DIAG-37, docs/smoke-tests.md:1011, blank, new since the tag: the lines and report rows of the debug review.
-- FADE-11, docs/smoke-tests.md:1474, blank, new since the tag: the Tool window scale tooltip names this addon's three windows.
+- PANEL-25, docs/smoke-tests.md:250, cleared, new since the tag: the Group checkbox.
+- TEST-20, docs/smoke-tests.md:641, cleared, new since the tag: the raid sample, and whether the Group Finder lists The Venomous Abyss this season.
+- DIAG-37, docs/smoke-tests.md:1011, cleared, new since the tag: the lines and report rows of the debug review.
+- FADE-11, docs/smoke-tests.md:1474, cleared, new since the tag: the Tool window scale tooltip names this addon's three windows.
 - PANEL-4 (:149, its id line changed), FADE-9 (:1463) and FADE-10 (:1470): cleared.
 
 ## B11: changed files judged
@@ -57,8 +60,8 @@ WG-76, a SHOULD about the length of docs/ARCHITECTURE.md, was answered `leave` a
 
 ## B13: documentation findings
 
-- core/DebugLogSetup.lua:208 cites core/WhatGroup.lua:191 for `NS.Print = p`, which is at line 193. Question open.
-- tests/test_database.lua:36 cites AceDB-3.0.lua:134-178, run from :425. The logout handler starts the strip at line 398. Question open.
+- core/DebugLogSetup.lua:208 cites core/WhatGroup.lua:191 for `NS.Print = p`, which is at line 193. Ruled by the owner 2027-01-01: leave.
+- tests/test_database.lua:36 cites AceDB-3.0.lua:134-178, run from :425. The logout handler starts the strip at line 398. Ruled by the owner 2027-01-01: leave.
 
 Both are comments. No path or line cited in the live docs is missing, the Documentation map matches the disk, all 18 `/wg` commands are documented, the case counts agree (README badge, docs/test-cases.md:1504 and the gate, 1251) and no dead export was found.
 
@@ -121,6 +124,9 @@ Both are comments. No path or line cited in the live docs is missing, the Docume
 
 ## Commits since 2.2.0-release
 
+- 6551375 Smoke tests: the open release checks passed, the owner's word 2027-01-01
+- cd3e397 Pre-release: the owner's answers to the last list, 2027-01-01
+- 1ff6cd5 Record release checklist 2027-01-01
 - e98e968 Pre-release: one question from the 2.3.0 test run, on test_testmode.lua
 - 27d6b3e Record automated tests 20270101-021458 for 2.3.0
 - 69ae524 Docs: the release checks run in the pre-release run, before the bump

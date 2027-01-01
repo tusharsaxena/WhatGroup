@@ -4,7 +4,7 @@
   "date": "2027-01-01",
   "moment": "check",
   "verdict": "blocked",
-  "evaluated_head": "e98e9686985f6d9fa42ad06f78b258244a619872",
+  "evaluated_head": "65513756a5abad283b560bb78d9c3987177444d8",
   "standard_version": "2.154.0",
   "libka0s": "v1.152.0",
   "interface": {
@@ -17,16 +17,16 @@
     "B1": "pass",
     "B2": "pass",
     "B3": "pass",
-    "B4": "pass",
+    "B4": "not evaluated",
     "B5": "pass",
     "B6": "pass",
     "B7": "n/a",
-    "B8": "block",
+    "B8": "pass",
     "B9": "pass",
     "B10": "n/a",
     "B11": "n/a",
     "B12": "owed",
-    "B13": "block",
+    "B13": "pass",
     "B14": "owed",
     "B15": "pass",
     "B16": "pass",
@@ -558,8 +558,8 @@
       "recommendation": "Split it, but after 2.3.0 ships: answer `leave` for this release. The split changes test files only, yet doing it now would outdate the green 2.3.0 battery and need a new one.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     },
     {
@@ -574,8 +574,8 @@
       "recommendation": "Correct it, but after 2.3.0 ships: answer `leave` for this release. It is a comment only, yet changing a file under core/ now would outdate the green 2.3.0 battery and need a new one. If you accept the test_testmode.lua split now, accept this too, because the battery is then run again anyway.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     },
     {
@@ -590,26 +590,10 @@
       "recommendation": "Correct it, but after 2.3.0 ships: answer `leave` for this release. It is a comment only, yet changing a file under tests/ now would outdate the green 2.3.0 battery and need a new one. If you accept the test_testmode.lua split now, accept this too, because the battery is then run again anyway.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     }
   ],
-  "steps": [
-    {
-      "id": "version",
-      "status": "done",
-      "head": "69ae524ed1ea38b0e13a545019598d3002c8a10b",
-      "commits": []
-    },
-    {
-      "id": "tests",
-      "status": "done",
-      "head": "e98e9686985f6d9fa42ad06f78b258244a619872",
-      "commits": [
-        "27d6b3e0216df948e1a24b927bc6dffb847ff7d0",
-        "e98e9686985f6d9fa42ad06f78b258244a619872"
-      ]
-    }
-  ]
+  "steps": []
 }

@@ -1,7 +1,7 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WhatGroup",
   "addon": "WhatGroup",
-  "head": "e98e9686985f6d9fa42ad06f78b258244a619872",
+  "head": "65513756a5abad283b560bb78d9c3987177444d8",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "retail",
@@ -24,7 +24,7 @@
     "date": "2026-12-26",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 54,
+  "commits_since_tag": 57,
   "smoke": {
     "file": "docs/smoke-tests.md",
     "checks": 263,
@@ -46,13 +46,13 @@
       {
         "id": "PANEL-25",
         "line": 250,
-        "state": "blank",
+        "state": "cleared",
         "results": [
           {
             "label": null,
-            "value": "",
-            "state": "blank",
-            "date": null
+            "value": "pass (the owner's word, 2027-01-01)",
+            "state": "cleared",
+            "date": "2027-01-01"
           }
         ],
         "why": "new since tag"
@@ -60,13 +60,13 @@
       {
         "id": "TEST-20",
         "line": 641,
-        "state": "blank",
+        "state": "cleared",
         "results": [
           {
             "label": null,
-            "value": "",
-            "state": "blank",
-            "date": null
+            "value": "pass (the owner's word, 2027-01-01)",
+            "state": "cleared",
+            "date": "2027-01-01"
           }
         ],
         "why": "new since tag"
@@ -74,13 +74,13 @@
       {
         "id": "DIAG-37",
         "line": 1011,
-        "state": "blank",
+        "state": "cleared",
         "results": [
           {
             "label": null,
-            "value": "",
-            "state": "blank",
-            "date": null
+            "value": "pass (the owner's word, 2027-01-01)",
+            "state": "cleared",
+            "date": "2027-01-01"
           }
         ],
         "why": "new since tag"
@@ -116,24 +116,19 @@
       {
         "id": "FADE-11",
         "line": 1474,
-        "state": "blank",
+        "state": "cleared",
         "results": [
           {
             "label": null,
-            "value": "",
-            "state": "blank",
-            "date": null
+            "value": "pass (the owner's word, 2027-01-01)",
+            "state": "cleared",
+            "date": "2027-01-01"
           }
         ],
         "why": "new since tag"
       }
     ],
-    "blocking": [
-      "PANEL-25",
-      "TEST-20",
-      "DIAG-37",
-      "FADE-11"
-    ],
+    "blocking": [],
     "older_open": [
       "SLASH-1",
       "SLASH-13",
@@ -247,6 +242,24 @@
       }
     ],
     "commits": [
+      {
+        "sha": "65513756a5",
+        "subject": "Smoke tests: the open release checks passed, the owner's word 2027-01-01",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "cd3e397573",
+        "subject": "Pre-release: the owner's answers to the last list, 2027-01-01",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "1ff6cd58f8",
+        "subject": "Record release checklist 2027-01-01",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
       {
         "sha": "e98e968698",
         "subject": "Pre-release: one question from the 2.3.0 test run, on test_testmode.lua",
@@ -1094,8 +1107,6 @@
     "version": null,
     "interface": null,
     "waivers": [],
-    "open_questions": [
-      "BAND:tests/test_testmode.lua"
-    ]
+    "open_questions": []
   }
 }
