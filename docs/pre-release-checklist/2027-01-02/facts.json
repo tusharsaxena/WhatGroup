@@ -1,20 +1,20 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WhatGroup",
   "addon": "WhatGroup",
-  "head": "e8a438588545d10505da9425cd40d2bde564d960",
+  "head": "5463f6ef1d98ac4c21c53e97098ec653eb5a6c55",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "retail",
     "slug": "tusharsaxena/WhatGroup"
   },
   "branch": {
-    "current": "feat/2026-12-30-pre-release",
+    "current": "master",
     "default": "master",
     "dirty": [],
     "record": [],
-    "upstream": null,
-    "ahead": null,
-    "behind": null,
+    "upstream": "origin/master",
+    "ahead": 0,
+    "behind": 0,
     "note": "ahead/behind are as of the last fetch; the command fetches first"
   },
   "tag": {
@@ -24,7 +24,7 @@
     "date": "2026-12-26",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 60,
+  "commits_since_tag": 62,
   "smoke": {
     "file": "docs/smoke-tests.md",
     "checks": 263,
@@ -212,10 +212,10 @@
     "note": "whether each number is the current Live one is judged by the command (wow-bump-interface, clients-§1)"
   },
   "version": {
-    "toc": "2.2.0",
+    "toc": "2.3.0",
     "at_tag": "2.2.0",
-    "readme_top": "2.2.0",
-    "readme_top_date": "2026-12-26"
+    "readme_top": "2.3.0",
+    "readme_top_date": "2027-01-02"
   },
   "proposal": {
     "base": "2.2.0",
@@ -242,6 +242,18 @@
       }
     ],
     "commits": [
+      {
+        "sha": "bc593da9fc",
+        "subject": "Release 2.3.0",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "9c77e4ed67",
+        "subject": "Record release checklist 2027-01-02",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
       {
         "sha": "e8a4385885",
         "subject": "Docs: last sync before 2.3.0 (README's list of the chat summary's lines)",
@@ -945,6 +957,11 @@
   "screenshots": {
     "last_commit_date": "2026-12-27",
     "visual_candidates": [
+      {
+        "sha": "bc593da9fc",
+        "date": "2027-01-02",
+        "subject": "Release 2.3.0"
+      },
       {
         "sha": "e8a4385885",
         "date": "2027-01-02",
