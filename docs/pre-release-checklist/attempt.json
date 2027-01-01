@@ -493,8 +493,8 @@
       "recommendation": "Split it, but after 2.3.0 ships: answer `leave` for this release. The split changes test files only, yet doing it now would outdate the green 2.3.0 battery and need a new one.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     },
     {
@@ -509,8 +509,8 @@
       "recommendation": "Correct it, but after 2.3.0 ships: answer `leave` for this release. It is a comment only, yet changing a file under core/ now would outdate the green 2.3.0 battery and need a new one. If you accept the test_testmode.lua split now, accept this too, because the battery is then run again anyway.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     },
     {
@@ -525,8 +525,8 @@
       "recommendation": "Correct it, but after 2.3.0 ships: answer `leave` for this release. It is a comment only, yet changing a file under tests/ now would outdate the green 2.3.0 battery and need a new one. If you accept the test_testmode.lua split now, accept this too, because the battery is then run again anyway.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     }
   ],
